@@ -11,7 +11,7 @@ import tarfile
 import tempfile
 from urllib.request import urlopen
 
-REPO = 'Pircuremix/cissp-studying'
+REPO = 'Pircuremix/Summit'
 BASE = Path(__file__).resolve().parent
 CACHE = Path(os.environ.get('XDG_DATA_HOME',Path.home()/'.local/share'))/'summit/releases'
 

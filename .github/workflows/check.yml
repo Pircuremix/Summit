@@ -58,3 +58,30 @@ jobs:
           fi
         env:
           GH_TOKEN: ${{ github.token }}
+  locks:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: |
+          npm install --package-lock-only --ignore-scripts --save-exact --no-audit
+          node - <<'JS'
+          const pkg=require('./package.json'), lock=require('./package-lock.json')
+          for(const group of ['dependencies','devDependencies'])
+            for(const name of Object.keys(pkg[group]))
+              lock.packages[''][group][name]=pkg[group][name]=lock.packages['node_modules/'+name].version
+          for(const [path,data] of [['package.json',pkg],['package-lock.json',lock]])
+            require('fs').writeFileSync(path,JSON.stringify(data,null,2)+'\n')
+          JS
+          cd apps/desktop
+          cargo generate-lockfile
+          cargo fmt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: locks
+          path: |
+            package*.json
+            apps/desktop/Cargo.lock
+            apps/desktop/src/main.rs

@@ -9,8 +9,8 @@ Requires Python 3.12+, tar and a default browser. Install the GitHub CLI for ver
 ```fish
 sudo pacman -S --needed github-cli python
 gh auth login
-gh release download -R Pircuremix/cissp-studying -p summit-linux.tar.gz
-gh attestation verify summit-linux.tar.gz -R Pircuremix/cissp-studying --source-ref refs/heads/main --deny-self-hosted-runners --signer-workflow Pircuremix/cissp-studying/.github/workflows/check.yml
+gh release download -R Pircuremix/Summit -p summit-linux.tar.gz
+gh attestation verify summit-linux.tar.gz -R Pircuremix/Summit --source-ref refs/heads/main --deny-self-hosted-runners --signer-workflow Pircuremix/Summit/.github/workflows/check.yml
 ```
 
 After successful verification run

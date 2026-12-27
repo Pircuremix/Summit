@@ -1,0 +1,25 @@
+{
+  "name": "summit-platform",
+  "private": true,
+  "scripts": {
+    "check": "tsc --noEmit && vitest run && vite build",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@radix-ui/react-tabs": "latest",
+    "echarts": "latest",
+    "lucide-react": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "zod": "latest",
+    "zustand": "latest"
+  },
+  "devDependencies": {
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "axe-core": "latest",
+    "typescript": "latest",
+    "vite": "latest",
+    "vitest": "latest"
+  }
+}
