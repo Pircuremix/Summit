@@ -20,6 +20,6 @@ const paths = {
 };
 export function icon(name) {
   return (
-    '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="' + paths[name] + '"/></svg>'
+    '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="' + (paths[name] || paths.Star) + '"/></svg>'
   );
 }

@@ -26,14 +26,17 @@ export function shuffle(list) {
 
 export function pick(filter, mode, recent) {
   const ready = new Set(due());
-  const kind = mode === 'Mixed' ? (Math.random() < 0.5 ? 'Case' : 'Recall') : mode;
+  const recentHits = m.answers.slice(-12).filter(correct).length;
+  const challenge = recentHits >= 9 ? .75 : recentHits < 5 ? .25 : .5;
+  const kind = mode === 'Mixed' ? (Math.random() < challenge ? 'Case' : 'Recall') : mode;
   let best,
     max = -1;
   for (const q of filter ? m.domainItems[filter - 1] : m.items) {
     if (q.kind !== kind || recent.includes(q.id)) continue;
     const h = m.history[q.id] || [];
     const priority = !h.length ? 4 : ready.has(q.id) ? (correct(h.at(-1)) ? 5 : 10) : 1;
-    const weight =
+    const misconception = h.length && !correct(h.at(-1)) && m.ratings[h.at(-1).id]?.confidence==='high';
+    const weight = (misconception ? 2 : 1) *
       (priority * edition().weights[q.domain - 1]) /
       (m.domainItems[q.domain - 1].length * (1 + h.length * 0.1));
     const value = Math.random() ** (1 / weight);
@@ -130,9 +133,9 @@ function canReplace() {
   );
 }
 
-export async function begin(queue, day = 0, filter = 0, mode = 'Mixed') {
+export async function begin(queue, day = 0, filter = 0, mode = 'Mixed', advanced = false) {
   if (!canReplace()) return;
-  await advance({ type: 'study', queue, day, filter, mode, attempts: 0, hits: 0, recent: [] });
+  await advance({ type: 'study', advanced, uid:sessionId(), queue, day, filter, mode, attempts: 0, hits: 0, recent: [] });
 }
 
 async function advance(previous) {
@@ -142,6 +145,7 @@ async function advance(previous) {
   s.recent = [...s.recent.slice(-4), s.key];
   s.options = shuffle(Object.keys(m.bank[s.key].choices));
   s.selection = null;
+  s.opened = Date.now();
   await save({ session: s });
   question();
 }
@@ -165,6 +169,17 @@ function options(list, selected, q, answer) {
     .join('');
 }
 
+function sessionId() {
+  return crypto.randomUUID().replaceAll('-', '');
+}
+
+function response(session, key, value, confidence='unrated') {
+  const answer = record('answer',key,value);
+  const ms = Math.min(86400000,Math.max(0,Date.now() - (session.opened || Date.now())));
+  const rating = record('rating',key,{answer:answer.id,confidence,ms,session:session.uid || answer.id});
+  return [answer,rating];
+}
+
 export function question() {
   const s = m.state.session,
     q = m.bank[s.key],
@@ -183,7 +198,7 @@ export function question() {
     next.attempts++;
     if (value === q.answer) next.hits++;
     else if (next.queue) next.queue.push(s.key);
-    await save({ session: next }, [record('answer', s.key, value)]);
+    await save({ session: next }, response(s,s.key,value,$('#confidence').value || 'unrated'));
     question();
   }
   const last = s.queue && !s.queue.length;
@@ -218,6 +233,8 @@ export function question() {
       '<h2>' +
       q.stem +
       '</h2>' +
+      (selected ? '' : '<label class="certainty">Confidence<select id="confidence"><option value="unrated">Skip rating</option><option value="low">Guessing</option><option value="medium">Somewhat sure</option><option value="high">Confident</option></select></label>') +
+      (s.advanced ? '<p id="decision"></p>' : '') +
       options(s.options, selected, q, answer) +
       (selected
         ? '<aside role="status"><b>' +
@@ -244,6 +261,10 @@ export function question() {
       '</small>',
     true,
   );
+  if(s.advanced) ticker(()=>{
+    const left=Math.ceil((s.opened+60000-Date.now())/1000);
+    $('#decision').textContent=selected?'Decision recorded':left>0?left+'s left':'Over time · finish your decision';
+  });
 }
 
 export function reading(d) {
@@ -295,7 +316,7 @@ async function finish(s) {
 async function beginExam() {
   if (!canReplace()) return;
   const session = {
-    type: 'exam',
+    type: 'exam', uid:sessionId(), opened:Date.now(),
     ids: examPool(),
     results: [],
     end: Date.now() + edition().minutes * 60000,
@@ -384,7 +405,7 @@ function examQuestion() {
       const results = [...s.results, { key: q.id, value }];
       const next = m.bank[s.ids[results.length]];
       const order = next ? shuffle(Object.keys(next.choices)) : [];
-      await save({ session: { ...s, results, options: order } }, [record('answer', q.id, value)]);
+      await save({ session: { ...s, results, options: order, opened:Date.now() } }, response(s,q.id,value));
     } finally {
       answering = false;
     }

@@ -23,7 +23,7 @@ let busy = false;
 let timer;
 let pendingNote;
 let draftTimer;
-export const go = (page) => pages[page]();
+export const go = (page,...args) => pages[page](...args);
 export const button = (label, fn, style = '', attrs = '') =>
   '<button class="' +
   style +
@@ -53,8 +53,13 @@ function status(message = '') {
 
 export function start(page, locked = false) {
   clearInterval(timer);
+  window.releasePanel?.();
+  window.releasePanel = null;
+  window.saveJournal = null;
   actions = [];
   const root = document.documentElement;
+  root.classList.toggle('minimal', !locked && !!m.state.focus);
+  root.classList.toggle('compact', m.state.widgets===false);
   root.dataset.theme = m.state.theme;
   root.style.fontSize = m.state.scale + '%';
   root.classList.toggle('locked', locked);
@@ -85,7 +90,7 @@ export function start(page, locked = false) {
         .join('');
   $('#tools').innerHTML = locked
     ? 'Timed rehearsal'
-    : button(icon('Search') + 'Find a lesson <kbd>/</kbd>', search, 'searchBtn');
+    : button('⌘ Actions', palette,'link') + button(icon('Search') + 'Find a lesson <kbd>/</kbd>', search, 'searchBtn');
   $('footer').textContent =
     'Summit ' + m.version + '   ·   Independent ' + m.profile.name + ' study';
 }
@@ -108,6 +113,7 @@ function search() {
 
 let draftWrite;
 export async function flushDraft() {
+  await window.saveJournal?.();
   clearTimeout(draftTimer);
   while (pendingNote) {
     if (!draftWrite) {
@@ -137,6 +143,38 @@ export function bindDraft(day) {
   };
 }
 
+function palette() {
+  const dialog = document.createElement('dialog');
+  dialog.className='palette';
+  dialog.innerHTML = '<h2>Quick actions</h2><input aria-label="Find action" placeholder="Type to filter…"><section></section><small>Ctrl K · Actions &nbsp; / · Search &nbsp; 1–4 · Answer &nbsp; Enter · Continue &nbsp; Esc · Close</small>';
+  const commands = {...pages, [m.state.focus?'Exit focus mode':'Focus mode']: async()=>{
+    await save({focus:!m.state.focus});
+    document.documentElement.classList.toggle('minimal',!!m.state.focus);
+  }};
+  const input=dialog.querySelector('input');
+  const section=dialog.querySelector('section');
+  function list() {
+    section.replaceChildren();
+    for(const [name,action] of Object.entries(commands)){
+      if(!name.toLowerCase().includes(input.value.toLowerCase())) continue;
+      const item=document.createElement('button');
+      item.textContent=name;
+      item.onclick=async()=>{
+        dialog.close();
+        try { await flushDraft(); await action(); } catch(e){notice(e);}
+      };
+      section.append(item);
+    }
+  }
+  input.oninput=list;
+  input.onkeydown=e=>{if(e.key==='Enter') section.querySelector('button')?.click();};
+  dialog.onclose=()=>dialog.remove();
+  document.body.append(dialog);
+  list();
+  dialog.showModal();
+  input.focus();
+}
+
 export function mount(routes) {
   pages = routes;
   onSave(status);
@@ -147,8 +185,16 @@ export function mount(routes) {
     busy = true;
     $('#error').textContent = '';
     try {
+      const previousXP=m.xp;
       await flushDraft();
       await action();
+      if(m.state.alerts && m.xp>previousXP){
+        const toast = document.createElement('output');
+        toast.className='toast';
+        toast.textContent='+'+(m.xp-previousXP)+' XP · Level '+(1+Math.floor(m.xp/250));
+        document.body.append(toast);
+        setTimeout(()=>toast.remove(),2400);
+      }
     } catch (error) {
       notice(error);
       status('Check save status');
@@ -166,6 +212,12 @@ export function mount(routes) {
     if (document.hidden) flushDraft().catch(notice);
   });
   document.addEventListener('keydown', (e) => {
+    if (!busy && !e.repeat && (e.ctrlKey || e.metaKey) && e.key.toLowerCase()==='k' && $('#tools button') && !$('dialog[open]')) {
+      e.preventDefault();
+      palette();
+      return;
+    }
+    if ($('dialog[open]')) return;
     if (
       busy ||
       e.repeat ||

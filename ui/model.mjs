@@ -1,3 +1,4 @@
+import { interval as reviewInterval } from '../packages/learning-engine/engine.mjs';
 // Shared, append-only learner model. A write becomes visible after server acknowledgement.
 export const dayMs = 86_400_000;
 export const model = {};
@@ -15,6 +16,9 @@ function apply(e) {
   const m = model;
   const n = Number(e.key);
   switch (e.kind) {
+    case 'rating': m.ratings[e.value.answer] = e.value; break;
+    case 'journal': m.journal[n] = e.value; break;
+    case 'highlight': m.highlights[n] = e.value; break;
     case 'note':
       m.notes[n] = e.value;
       break;
@@ -51,7 +55,7 @@ export function initialize(payload) {
   const defaults = { theme: 'dark', scale: 100, target: 10, stars: [], session: null };
   Object.assign(model, payload, {
     state: { ...defaults, ...payload.state },
-    notes: {},
+    notes: {}, ratings:{}, journal:{}, highlights:{},
     history: {},
     activity: {},
     answers: [],
@@ -73,7 +77,7 @@ export function due(now = Date.now()) {
     const last = h.at(-1);
     let streak = 0;
     for (let i = h.length - 1; i >= 0 && streak < 5 && correct(h[i]); i--) streak++;
-    const interval = [0, 1, 3, 7, 14, 30][streak];
+    const interval = reviewInterval(streak, model.ratings[last.id]?.confidence);
     let lessons = 0;
     for (const e of model.completed) {
       if (e.at > last.at && +e.key !== model.bank[id].day) lessons++;
@@ -95,7 +99,7 @@ export function record(kind, key, value) {
   };
 }
 
-async function request(path, payload) {
+export async function request(path, payload) {
   const options = payload
     ? {
         method: 'POST',
@@ -103,7 +107,7 @@ async function request(path, payload) {
         body: JSON.stringify(payload),
       }
     : {};
-  const response = await fetch(path, options);
+  const response = await fetch('api/v1/'+path, options);
   const body = await response.json();
   if (!response.ok) throw new Error(body);
   return body;

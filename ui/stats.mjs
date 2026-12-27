@@ -104,6 +104,7 @@ export function home() {
   show(
     row('<h1>Study overview</h1>', '<span class="date">' + icon('Calendar') + date + '</span>') +
       resumeBanner() +
+      (m.state.widgets===false ? '' : '<div class="expedition">'+row('<b>Level '+(1+Math.floor(m.xp/250))+'</b> · '+(250-m.xp%250)+' XP to next level',button('View quests',()=>go('Expedition'),'link'))+'</div>') +
       '<div class="overview"><section class="hero">' +
       tag('Day ' + String(d.day).padStart(2, '0') + ' / 100  ·  Domain ' + d.domain) +
       '<h2>' +

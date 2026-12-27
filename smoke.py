@@ -115,6 +115,35 @@ def exercise(page, url):
     visible("Study overview")
     assert page.locator("html").get_attribute("data-theme") == "light"
     snapshot("daylight")
+    page.keyboard.press("Control+k")
+    page.get_by_label("Find action").fill("Expedition")
+    page.keyboard.press("Enter")
+    visible("Summit collection")
+    snapshot("expedition")
+    click("Notebook")
+    page.fill("#journal", "**check** <script>")
+    click("Save notes")
+    assert page.locator("#preview b").inner_text() == "check"
+    click("Recovery")
+    click("Take snapshot")
+    page.get_by_role("button", name="Merge", exact=True).first.wait_for()
+    click("Timer")
+    click("Start timer")
+    page.get_by_text("seconds left", exact=False).wait_for()
+    click("Reset")
+    click("Notebook")
+    assert page.input_value("#journal") == "**check** <script>"
+    if (s.ROOT / "dist/platform.js").exists():
+        click("Insights")
+        visible("Study calendar")
+        snapshot("insights")
+        page.get_by_role("tab",name="Retention").click()
+        visible("Recall by gap since last try")
+        click("Studio")
+        visible("Content studio")
+        page.fill("#query","Integrity")
+        snapshot("studio")
+
     assert not page.locator("#error").text_content()
 
 
