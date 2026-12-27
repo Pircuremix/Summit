@@ -91,8 +91,10 @@ def exercise(page, url):
     click('Start timed rehearsal')
     page.locator('.option').first.click()
     visible('Question 2 / 125')
+    order = page.locator('.option span').all_text_contents()
     page.reload()
     visible('Question 2 / 125')
+    assert page.locator('.option span').all_text_contents() == order
     click('End and score')
     visible('Practice report')
     click('Settings')

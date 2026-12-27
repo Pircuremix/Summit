@@ -11,7 +11,7 @@ import threading
 import webbrowser
 import sqlite3
 import storage
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 ROOT = Path(__file__).resolve().parent
 DATA = Path(os.environ.get("SUMMIT_HOME", Path.home()/".local/share/summit"))
@@ -158,6 +158,8 @@ def read_progress(store):
 
 
 class Handler(BaseHTTPRequestHandler):
+    timeout = 15
+
     def log_message(self,*args):
         pass
 
@@ -219,7 +221,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def server(port=0):
-    srv=HTTPServer(("127.0.0.1",port),Handler)
+    srv=ThreadingHTTPServer(("127.0.0.1",port),Handler)
     srv.host="127.0.0.1:"+str(srv.server_port)
     srv.prefix="/"+secrets.token_urlsafe(24)+"/"
     srv.url="http://"+srv.host+srv.prefix

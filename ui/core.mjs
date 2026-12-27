@@ -71,12 +71,24 @@ function search() {
   $('#find').focus();
 }
 
+let draftWrite;
 export async function flushDraft() {
   clearTimeout(draftTimer);
-  const draft = pendingNote;
-  if (!draft) return;
-  await save({},[record('note',draft.day,draft.value)]);
-  if (pendingNote===draft) pendingNote = null;
+  while (pendingNote) {
+    if (!draftWrite) {
+      const draft = pendingNote;
+      draftWrite = save({},[record('note',draft.day,draft.value)])
+        .then(() => {
+          if (pendingNote===draft) pendingNote = null;
+        })
+        .catch(error => {
+          status('Draft unsaved');
+          throw error;
+        })
+        .finally(() => { draftWrite = null; });
+    }
+    await draftWrite;
+  }
 }
 
 export function bindDraft(day) {

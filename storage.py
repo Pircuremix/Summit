@@ -58,12 +58,19 @@ class Store:
                     type(session['end']) is not int or not isinstance(session['results'],list)
                     or len(session['results']) > len(ids)):
                 raise ValueError('Invalid exam')
+            index = len(session['results'])
+            expected = self.bank[ids[index]]['choices'] if index < len(ids) else []
+            if not isinstance(session['options'], list) or sorted(session['options']) != sorted(expected):
+                raise ValueError('Invalid exam options')
             for i, result in enumerate(session['results']):
                 if result['key'] != ids[i] or result['value'] not in self.bank[ids[i]]['choices']:
                     raise ValueError('Invalid exam response')
         else:
             q = self.bank[session['key']]
-            if (sorted(session['options']) != sorted(q['choices']) or
+            if (not isinstance(session['options'],list) or
+                    not isinstance(session['recent'],list) or
+                    session['hits'] > session['attempts'] or
+                    sorted(session['options']) != sorted(q['choices']) or
                     session['selection'] not in [None,*q['choices']] or
                     type(session['day']) is not int or not 0 <= session['day'] <= 100 or
                     any(type(session[k]) is not int or session[k]<0 for k in ('attempts','hits','filter')) or
@@ -82,7 +89,7 @@ class Store:
                 state.get('target',10) not in (5,10,20,30,50)):
             raise ValueError('Invalid setting')
         stars = state.get('stars',[])
-        if not isinstance(stars,list) or len(stars)>len(self.bank) or any(k not in self.bank for k in stars):
+        if not isinstance(stars,list) or len(stars)!=len(set(stars)) or len(stars)>len(self.bank) or any(k not in self.bank for k in stars):
             raise ValueError('Invalid saved prompts')
         self.validate_session(state.get('session'))
 
@@ -99,6 +106,8 @@ class Store:
         return False
 
     def commit(self, revision, state, events):
+        if type(revision) is not int or revision < 0:
+            raise ValueError('Invalid revision')
         self.validate_state(state)
         if not isinstance(events,list):
             raise ValueError('Expected events')
@@ -126,9 +135,16 @@ class Store:
         try:
             with self.transaction() as db:
                 rows = db.execute('SELECT id,body FROM events WHERE pending=1 LIMIT 128').fetchall()
-                for key,body in rows:
+            # Never wait on a sync mount while holding a write lock.
+            delivered = []
+            for key,body in rows:
+                try:
                     write(json.loads(body))
-                    db.execute('UPDATE events SET pending=0 WHERE id=?',(key,))
+                    delivered.append((key,))
+                except (OSError,ValueError):
+                    break
+            with self.transaction() as db:
+                db.executemany('UPDATE events SET pending=0 WHERE id=?',delivered)
                 return bool(db.execute('SELECT 1 FROM events WHERE pending=1').fetchone())
         except (OSError,ValueError,sqlite3.Error):
             return True

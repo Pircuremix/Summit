@@ -128,7 +128,7 @@ export function question() {
     question();
   }
   const last = s.queue && !s.queue.length;
-  show(row(tag('Day '+q.day+' · '+q.kind+' · '+d.obj),button('End session',()=>{
+  show(row(tag('Day '+q.day+' · '+q.kind+' · '+d.obj),button(s.day?'Pause checkpoint':'End session',()=>{
     if (!s.day) return finish(s);
     return go('Today');
   },'link'))+
@@ -164,6 +164,7 @@ async function finish(s) {
 async function beginExam() {
   if (!canReplace()) return;
   const session={type:'exam',ids:examPool(),results:[],end:Date.now()+edition().minutes*60000};
+  session.options = shuffle(Object.keys(m.bank[session.ids[0]].choices));
   await save({session});
   return examQuestion();
 }
@@ -199,13 +200,15 @@ function examQuestion() {
     answering=true;
     try {
       const results=[...s.results,{key:q.id,value}];
-      await save({session:{...s,results}},[record('answer',q.id,value)]);
+      const next = m.bank[s.ids[results.length]];
+      const order = next ? shuffle(Object.keys(next.choices)) : [];
+      await save({session:{...s,results,options:order}},[record('answer',q.id,value)]);
     } finally { answering=false; }
     return examQuestion();
   }
   show(row(tag('Question '+(s.results.length+1)+' / '+s.ids.length),'<b id="clock"></b>')+
     bar(s.results.length,s.ids.length)+'<article><h2>'+q.stem+'</h2>'+
-    options(shuffle(Object.keys(q.choices)),null,q,submit)+'</article>'+button('End and score',report),true);
+    options(s.options,null,q,submit)+'</article>'+button('End and score',report),true);
   ticker(()=>{
     const t=Math.max(0,Math.ceil((s.end-Date.now())/1000));
     $('#clock').textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
