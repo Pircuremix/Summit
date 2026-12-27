@@ -1,5 +1,6 @@
 # Summit maintainer handoff
 Read [quality/PLAN.md](quality/PLAN.md) first. Run python3 quality.py and python3 quality.py --strict separately. Report outstanding evidence with exact counts.
+For application work also read [quality/APPLICATION.md](quality/APPLICATION.md) and follow its verification map.
 
 Read README, CHANGELOG, sources.json and the current course before making changes. Treat student records as private. Never commit events or credentials. Keep application delivery and course certification separate. The original preview branch is retired. Work on main via reviewed pull requests.
 

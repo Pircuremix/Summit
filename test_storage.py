@@ -1,4 +1,5 @@
 """Failure injection for local storage, transaction boundaries and restoring backups."""
+
 import json
 import tempfile
 import unittest
@@ -9,8 +10,8 @@ import storage
 import summit
 
 
-def note(i, text='note'):
-    return dict(v=1, id=f'{i:032x}', at=i+1, kind='note', key='1', value=text)
+def note(i, text="note"):
+    return dict(v=1, id=f"{i:032x}", at=i + 1, kind="note", key="1", value=text)
 
 
 class Persistence(unittest.TestCase):
@@ -29,85 +30,111 @@ class Persistence(unittest.TestCase):
 
     def test_second_writer_cannot_replace_newer_work(self):
         second = self.open_store()
-        self.store.commit(0, {'theme':'light'}, [note(1)])
+        self.store.commit(0, {"theme": "light"}, [note(1)])
         with self.assertRaises(storage.Conflict):
             second.commit(0, {}, [note(2)])
         current = second.snapshot()
-        self.assertEqual(current['events'], [note(1)])
-        self.assertEqual(current['state'], {'theme':'light'})
+        self.assertEqual(current["events"], [note(1)])
+        self.assertEqual(current["state"], {"theme": "light"})
 
     def test_mid_batch_failure_is_atomic(self):
         self.store.commit(0, {}, [note(1)])
         original = self.store.snapshot()
-        for conflict in [note(1,'overwritten'), {'bad':True}]:
+        for conflict in [note(1, "overwritten"), {"bad": True}]:
             with self.assertRaises(ValueError):
-                self.store.commit(1, {'target':30}, [note(2),conflict])
-            self.assertEqual(self.open_store().snapshot(),original)
+                self.store.commit(1, {"target": 30}, [note(2), conflict])
+            self.assertEqual(self.open_store().snapshot(), original)
 
     def test_sync_outage_retains_event(self):
         self.store.commit(0, {}, [note(1)])
+
         def offline(_):
-            raise OSError('Unavailable')
+            raise OSError("Unavailable")
+
         self.assertTrue(self.store.flush(offline))
-        self.assertEqual(self.open_store().snapshot()['events'],[note(1)])
+        self.assertEqual(self.open_store().snapshot()["events"], [note(1)])
         delivered = []
         self.assertFalse(self.open_store().flush(delivered.append))
         self.assertFalse(self.store.flush(delivered.append))
-        self.assertEqual(delivered,[note(1)])
+        self.assertEqual(delivered, [note(1)])
 
     def test_backup_recovery_and_merge(self):
-        self.store.commit(0, {'stars':['1.10'],'target':30}, [note(1)])
-        archive = dict(format='summit-backup-1',**self.store.snapshot())
-        restored = storage.Store(self.path/'new',summit.SPACE,summit.valid,summit.BANK)
-        restored.restore(0,archive)
-        self.assertEqual(restored.snapshot(),self.store.snapshot())
-        restored.commit(1,{'stars':['2.11'],'target':5},[note(2)])
-        restored.restore(2,archive)
+        self.store.commit(0, {"stars": ["1.10"], "target": 30}, [note(1)])
+        archive = dict(format="summit-backup-1", **self.store.snapshot())
+        restored = storage.Store(self.path / "new", summit.SPACE, summit.valid, summit.BANK)
+        restored.restore(0, archive)
+        self.assertEqual(restored.snapshot(), self.store.snapshot())
+        restored.commit(1, {"stars": ["2.11"], "target": 5}, [note(2)])
+        restored.restore(2, archive)
         snapshot = restored.snapshot()
-        self.assertEqual(snapshot['state'],{'stars':['1.10','2.11'],'target':5})
-        self.assertEqual(len(snapshot['events']),2)
+        self.assertEqual(snapshot["state"], {"stars": ["1.10", "2.11"], "target": 5})
+        self.assertEqual(len(snapshot["events"]), 2)
         with self.assertRaises(ValueError):
-            restored.restore(3,dict(archive,space='other'))
-        self.assertEqual(snapshot,restored.snapshot())
+            restored.restore(3, dict(archive, space="other"))
+        self.assertEqual(snapshot, restored.snapshot())
 
     def test_malformed_sync_file_does_not_hide_local_history(self):
-        with patch.object(summit,'DATA',self.path), patch.object(summit,'SYNC',self.path/'remote'):
-            remote = summit.SYNC/summit.SPACE
+        with (
+            patch.object(summit, "DATA", self.path),
+            patch.object(summit, "SYNC", self.path / "remote"),
+        ):
+            remote = summit.SYNC / summit.SPACE
             remote.mkdir(parents=True)
-            invalid = remote/'invalid.json'
-            invalid.write_text('{')
-            summit.save(self.path/summit.SPACE,note(1))
+            invalid = remote / "invalid.json"
+            invalid.write_text("{")
+            summit.save(self.path / summit.SPACE, note(1))
             result = summit.read_progress(self.store)
-            self.assertTrue(result['pending'])
-            self.assertEqual(result['events'],[note(1)])
+            self.assertTrue(result["pending"])
+            self.assertEqual(result["events"], [note(1)])
             self.assertTrue(invalid.exists())
 
     def test_resume_after_reopen(self):
-        q=summit.BANK['1.10']
-        session=dict(type='study',key=q['id'],day=1,attempts=1,hits=1,filter=0,
-                     mode='Mixed',queue=['1.11'],recent=['1.10'],
-                     options=list(q['choices']),selection=q['answer'])
-        answer=dict(note(1),kind='answer',key=q['id'],value=q['answer'])
-        self.store.commit(0,{'session':session},[answer])
-        current=self.open_store().snapshot()
-        self.assertEqual(current['events'],[answer])
-        self.assertEqual(current['state']['session'],session)
-        for change in [dict(selection='invalid'),dict(queue=['missing']),dict(options=[]),dict(recent=None),dict(hits=2)]:
+        q = summit.BANK["1.10"]
+        session = dict(
+            type="study",
+            key=q["id"],
+            day=1,
+            attempts=1,
+            hits=1,
+            filter=0,
+            mode="Mixed",
+            queue=["1.11"],
+            recent=["1.10"],
+            options=list(q["choices"]),
+            selection=q["answer"],
+        )
+        answer = dict(note(1), kind="answer", key=q["id"], value=q["answer"])
+        self.store.commit(0, {"session": session}, [answer])
+        current = self.open_store().snapshot()
+        self.assertEqual(current["events"], [answer])
+        self.assertEqual(current["state"]["session"], session)
+        for change in [
+            dict(selection="invalid"),
+            dict(queue=["missing"]),
+            dict(options=[]),
+            dict(recent=None),
+            dict(hits=2),
+        ]:
             with self.assertRaises(ValueError):
-                self.store.commit(1,{'session':dict(session,**change)},[])
-        self.assertEqual(self.store.snapshot(),current)
+                self.store.commit(1, {"session": dict(session, **change)}, [])
+        self.assertEqual(self.store.snapshot(), current)
 
     def test_exam_order_and_deadline(self):
-        q=summit.BANK['1.10']
-        session=dict(type='exam',ids=[q['id']],results=[],end=2000000000000,
-                     options=list(reversed(q['choices'])))
-        self.store.commit(0,{'session':session},[])
+        q = summit.BANK["1.10"]
+        session = dict(
+            type="exam",
+            ids=[q["id"]],
+            results=[],
+            end=2000000000000,
+            options=list(reversed(q["choices"])),
+        )
+        self.store.commit(0, {"session": session}, [])
         with self.assertRaises(ValueError):
-            self.store.commit(1,{'session':dict(session,options=[])},[])
-        self.assertEqual(self.open_store().snapshot()['state']['session'],session)
+            self.store.commit(1, {"session": dict(session, options=[])}, [])
+        self.assertEqual(self.open_store().snapshot()["state"]["session"], session)
 
     def test_folder_io_does_not_lock_database(self):
         self.store.commit(0, {}, [note(1)])
-        other=self.open_store()
-        self.assertTrue(self.store.flush(lambda event: other.commit(1,{},[note(2)])))
-        self.assertEqual(other.snapshot()['events'],[note(1),note(2)])
+        other = self.open_store()
+        self.assertTrue(self.store.flush(lambda event: other.commit(1, {}, [note(2)])))
+        self.assertEqual(other.snapshot()["events"], [note(1), note(2)])

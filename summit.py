@@ -1,4 +1,5 @@
 """Summit. A single-user loopback server with immutable, portable study events."""
+
 import argparse
 import datetime as dt
 import hashlib
@@ -14,68 +15,99 @@ import storage
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 ROOT = Path(__file__).resolve().parent
-DATA = Path(os.environ.get("SUMMIT_HOME", Path.home()/".local/share/summit"))
+DATA = Path(os.environ.get("SUMMIT_HOME", Path.home() / ".local/share/summit"))
 SYNC = Path(os.environ["SUMMIT_SYNC"]).expanduser() if os.getenv("SUMMIT_SYNC") else None
 import pack
-COURSE, PROFILE, SOURCES = pack.load(ROOT,os.getenv('SUMMIT_COURSE','cissp'))
-SPACE = PROFILE['slug']+'-v1'
-DOMAINS = PROFILE['editions'][0]['domains']
+
+COURSE, PROFILE, SOURCES = pack.load(ROOT, os.getenv("SUMMIT_COURSE", "cissp"))
+SPACE = PROFILE["slug"] + "-v1"
+DOMAINS = PROFILE["editions"][0]["domains"]
+
 
 def course():
     days, bank = [], {}
-    for n, row in enumerate((COURSE/"course.txt").read_text().splitlines(), 1):
+    for n, row in enumerate((COURSE / "course.txt").read_text().splitlines(), 1):
         obj, title, case, raw, why = row.split("|")
         terms = [pair.split("=") for pair in raw.split(";")]
         assert len(terms) == 5 and all(len(p) == 2 and all(p) for p in terms)
         # Stable IDs do not depend on randomized presentation order.
         order = sorted(range(5), key=lambda i: hashlib.sha256(terms[i][0].encode()).digest())
-        days.append(dict(day=n, domain=int(obj[0]), obj=obj, title=title,
-                         terms=[terms[i] for i in order], why=why, case=case))
+        days.append(
+            dict(
+                day=n,
+                domain=int(obj[0]),
+                obj=obj,
+                title=title,
+                terms=[terms[i] for i in order],
+                why=why,
+                case=case,
+            )
+        )
         for i in range(11):
             key = f"{n}.{i}"
             target = i % 5 if i < 10 else 0
             side = int(5 <= i < 10)
-            stem = (f"Which concept best matches this description? {terms[target][1]}" if i < 5
-                    else f"Which description best fits {terms[target][0]}?" if i < 10 else case)
-            omit = (target + 1 + (n+i) % 4) % 5
-            choices = {p[side]: p[1-side] for j, p in enumerate(terms) if j != omit}
-            bank[key] = dict(id=key, day=n, domain=int(obj[0]), stem=stem, answer=terms[target][side],
-                             choices=choices, kind="Case" if i == 10 else "Recall",
-                             why=why if i == 10 else " · ".join(terms[target]))
-    for line in (COURSE/"workshops.txt").read_text().splitlines():
+            stem = (
+                f"Which concept best matches this description? {terms[target][1]}"
+                if i < 5
+                else f"Which description best fits {terms[target][0]}?"
+                if i < 10
+                else case
+            )
+            omit = (target + 1 + (n + i) % 4) % 5
+            choices = {p[side]: p[1 - side] for j, p in enumerate(terms) if j != omit}
+            bank[key] = dict(
+                id=key,
+                day=n,
+                domain=int(obj[0]),
+                stem=stem,
+                answer=terms[target][side],
+                choices=choices,
+                kind="Case" if i == 10 else "Recall",
+                why=why if i == 10 else " · ".join(terms[target]),
+            )
+    for line in (COURSE / "workshops.txt").read_text().splitlines():
         day, a, b, c, d = line.split("|")
-        days[int(day)-1]["workshop"] = [[a,b],[c,d]]
-    pack.add_cases(COURSE,days,bank)
-    for ed in PROFILE['editions']:
-        for i,w in enumerate(ed['weights'],1):
-            if sum(d['domain']==i for d in days)*6 < round(w*ed['size']/100):
-                raise ValueError('Insufficient items for domain '+str(i))
+        days[int(day) - 1]["workshop"] = [[a, b], [c, d]]
+    pack.add_cases(COURSE, days, bank)
+    for ed in PROFILE["editions"]:
+        for i, w in enumerate(ed["weights"], 1):
+            if sum(d["domain"] == i for d in days) * 6 < round(w * ed["size"] / 100):
+                raise ValueError("Insufficient items for domain " + str(i))
     return days, bank
 
 
 DAYS, BANK = course()
-LABS = PROFILE['labs']
+LABS = PROFILE["labs"]
+
 
 def valid(e):
-    if not isinstance(e, dict) or set(e) != {"v","id","at","kind","key","value"}:
+    if not isinstance(e, dict) or set(e) != {"v", "id", "at", "kind", "key", "value"}:
         return False
-    if type(e["v"]) is not int or e["v"] != 1 or not re.fullmatch("[0-9a-f]{32}", str(e["id"])) or not isinstance(e["id"], str):
+    if (
+        type(e["v"]) is not int
+        or e["v"] != 1
+        or not re.fullmatch("[0-9a-f]{32}", str(e["id"]))
+        or not isinstance(e["id"], str)
+    ):
         return False
     if type(e["at"]) is not int or not 0 < e["at"] < 10**13 or type(e["key"]) is not str:
         return False
     k, v = e["key"], e["value"]
     match e["kind"]:
         case "answer":
-            return k in BANK and isinstance(v,str) and v in BANK[k]["choices"]
+            return k in BANK and isinstance(v, str) and v in BANK[k]["choices"]
         case "note":
-            return k in DAY_IDS and isinstance(v,str) and len(v) <= 3000
+            return k in DAY_IDS and isinstance(v, str) and len(v) <= 3000
         case "complete":
             return k in DAY_IDS and v is True
         case "lab":
-            return any(str(day)==k and type(v) is int and v==ans for day,_,_,ans,_ in LABS)
+            return any(str(day) == k and type(v) is int and v == ans for day, _, _, ans, _ in LABS)
         case "exam":
             try:
-                return k=="date" and isinstance(v,str) and dt.date.fromisoformat(v).isoformat()==v
+                return (
+                    k == "date" and isinstance(v, str) and dt.date.fromisoformat(v).isoformat() == v
+                )
             except ValueError:
                 return False
     return False
@@ -86,20 +118,20 @@ DAY_IDS = {str(d["day"]) for d in DAYS}
 
 def save(folder, event):
     folder.mkdir(mode=0o700, parents=True, exist_ok=True)
-    dest = folder/(event["id"]+".json")
+    dest = folder / (event["id"] + ".json")
     if dest.exists():
         if json.loads(dest.read_text()) != event:
             raise ValueError("Conflicting event")
         return
-    tmp = folder/("."+secrets.token_hex(16)+".tmp")
+    tmp = folder / ("." + secrets.token_hex(16) + ".tmp")
     with tmp.open("x") as out:
-        json.dump(event,out)
+        json.dump(event, out)
         out.flush()
         os.fsync(out.fileno())
     try:
         # Publish without replacing another writer's event.
         try:
-            os.link(tmp,dest)
+            os.link(tmp, dest)
         except FileExistsError:
             if json.loads(dest.read_text()) != event:
                 raise ValueError("Conflicting event")
@@ -108,134 +140,164 @@ def save(folder, event):
 
 
 def sync():
-    local = DATA/SPACE
+    local = DATA / SPACE
     events = {}
     folders = [local]
     if SYNC:
-        folders.append(SYNC/SPACE)
+        folders.append(SYNC / SPACE)
     for folder in folders:
         for path in folder.glob("*.json"):
             if path.stat().st_size > 65536:
                 raise ValueError("Oversized event")
             e = json.loads(path.read_text())
-            if not valid(e) or path.stem != e["id"] or events.get(e["id"],e)!=e:
-                raise ValueError("Invalid event "+path.name)
+            if not valid(e) or path.stem != e["id"] or events.get(e["id"], e) != e:
+                raise ValueError("Invalid event " + path.name)
             events[e["id"]] = e
     if SYNC:
         for folder in folders:
             for e in events.values():
-                if not (folder/(e["id"]+".json")).exists():
-                    save(folder,e)
-    return sorted(events.values(),key=lambda e:(e["at"],e["id"]))
+                if not (folder / (e["id"] + ".json")).exists():
+                    save(folder, e)
+    return sorted(events.values(), key=lambda e: (e["at"], e["id"]))
 
 
 def mirror(event):
-    save(DATA/SPACE,event)
+    save(DATA / SPACE, event)
     if SYNC:
-        save(SYNC/SPACE,event)
+        save(SYNC / SPACE, event)
 
 
 def read_progress(store):
-    pending=store.flush(mirror)
+    pending = store.flush(mirror)
     try:
-        files=sync()
-    except (OSError,ValueError,RecursionError):
+        files = sync()
+    except (OSError, ValueError, RecursionError):
         # Recover usable local records if the shared directory is offline or corrupt.
-        pending=True
-        files=[]
-        for path in (DATA/SPACE).glob("*.json"):
+        pending = True
+        files = []
+        for path in (DATA / SPACE).glob("*.json"):
             try:
-                if path.stat().st_size<=65536:
-                    e=json.loads(path.read_text())
-                    if valid(e) and path.stem==e["id"]:
+                if path.stat().st_size <= 65536:
+                    e = json.loads(path.read_text())
+                    if valid(e) and path.stem == e["id"]:
                         files.append(e)
-            except (OSError,ValueError,RecursionError):
+            except (OSError, ValueError, RecursionError):
                 continue
     try:
-        return dict(**store.snapshot(files),pending=pending)
+        return dict(**store.snapshot(files), pending=pending)
     except storage.Conflict:
-        return dict(**store.snapshot(),pending=True)
+        return dict(**store.snapshot(), pending=True)
 
 
 class Handler(BaseHTTPRequestHandler):
     timeout = 15
 
-    def log_message(self,*args):
+    def log_message(self, *args):
         pass
 
     def route(self):
-        if self.headers.get("Host") != self.server.host or not self.path.startswith(self.server.prefix):
+        if self.headers.get("Host") != self.server.host or not self.path.startswith(
+            self.server.prefix
+        ):
             return None
-        return self.path[len(self.server.prefix):]
+        return self.path[len(self.server.prefix) :]
 
-    def send(self,data,kind="application/json",status=200):
-        body = (json.dumps(data) if kind=="application/json" else data).encode()
+    def send(self, data, kind="application/json", status=200):
+        body = (json.dumps(data) if kind == "application/json" else data).encode()
         self.send_response(status)
-        self.send_header("Content-Type",kind+"; charset=utf-8")
-        self.send_header("Cache-Control","no-store")
-        self.send_header("Referrer-Policy","no-referrer")
-        self.send_header("Content-Security-Policy","default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'")
-        self.send_header("Content-Length",str(len(body)))
+        self.send_header("Content-Type", kind + "; charset=utf-8")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Referrer-Policy", "no-referrer")
+        self.send_header(
+            "Content-Security-Policy",
+            "default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'",
+        )
+        self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
 
     def do_GET(self):
         path = self.route()
-        if path in ("","app.js","style.css","peak.svg") or (
-                path and re.fullmatch(r"ui/[a-z-]+[.]mjs",path) and (ROOT/path).is_file()):
-            kind={"":"text/html","style.css":"text/css","peak.svg":"image/svg+xml"}
-            self.send((ROOT/(path or "index.html")).read_text(),kind.get(path,"text/javascript"))
-        elif path in ("data","backup"):
+        if path in ("", "app.js", "style.css", "peak.svg") or (
+            path and re.fullmatch(r"ui/[a-z-]+[.]mjs", path) and (ROOT / path).is_file()
+        ):
+            kind = {"": "text/html", "style.css": "text/css", "peak.svg": "image/svg+xml"}
+            self.send(
+                (ROOT / (path or "index.html")).read_text(), kind.get(path, "text/javascript")
+            )
+        elif path in ("data", "backup"):
             try:
-                store=storage.Store(DATA,SPACE,valid,BANK)
-                if path=="backup":
-                    self.send(dict(format="summit-backup-1",**store.snapshot()))
+                store = storage.Store(DATA, SPACE, valid, BANK)
+                if path == "backup":
+                    self.send(dict(format="summit-backup-1", **store.snapshot()))
                 else:
-                    self.send(dict(days=DAYS,bank=BANK,labs=LABS,domains=DOMAINS,
-                                   **read_progress(store),sources=SOURCES,profile=PROFILE,
-                                   shared=bool(SYNC),version=(ROOT/"VERSION").read_text().strip()))
-            except (ValueError,OSError,sqlite3.Error):
-                self.send("Unable to read progress. Check disk and folder access.",status=409)
+                    self.send(
+                        dict(
+                            days=DAYS,
+                            bank=BANK,
+                            labs=LABS,
+                            domains=DOMAINS,
+                            **read_progress(store),
+                            sources=SOURCES,
+                            profile=PROFILE,
+                            shared=bool(SYNC),
+                            version=(ROOT / "VERSION").read_text().strip(),
+                        )
+                    )
+            except (ValueError, OSError, sqlite3.Error):
+                self.send("Unable to read progress. Check disk and folder access.", status=409)
         else:
             self.send_error(404)
 
     def do_POST(self):
-        if (self.route() not in ("commit","restore") or self.headers.get("Origin")!="http://"+self.server.host
-                or self.headers.get("Content-Type")!="application/json"):
+        if (
+            self.route() not in ("commit", "restore")
+            or self.headers.get("Origin") != "http://" + self.server.host
+            or self.headers.get("Content-Type") != "application/json"
+        ):
             return self.send_error(403)
         try:
-            length = int(self.headers.get("Content-Length","0"))
-            if not 0 < length <= (64_000_000 if self.route()=="restore" else 256_000):
+            length = int(self.headers.get("Content-Length", "0"))
+            if not 0 < length <= (64_000_000 if self.route() == "restore" else 256_000):
                 raise ValueError()
-            payload=json.loads(self.rfile.read(length))
-            store=storage.Store(DATA,SPACE,valid,BANK)
-            if self.route()=="restore":
-                revision=store.restore(payload["revision"],payload["archive"])
+            payload = json.loads(self.rfile.read(length))
+            store = storage.Store(DATA, SPACE, valid, BANK)
+            if self.route() == "restore":
+                revision = store.restore(payload["revision"], payload["archive"])
             else:
-                revision=store.commit(payload["revision"],payload["state"],payload["events"])
-            self.send(dict(revision=revision,pending=store.flush(mirror)))
+                revision = store.commit(payload["revision"], payload["state"], payload["events"])
+            self.send(dict(revision=revision, pending=store.flush(mirror)))
         except storage.Conflict as err:
-            self.send(str(err),status=409)
-        except (ValueError,OSError,RecursionError,TypeError,KeyError,AttributeError,sqlite3.Error,OverflowError):
-            self.send("Save refused. Check available disk space and the file format.",status=422)
+            self.send(str(err), status=409)
+        except (
+            ValueError,
+            OSError,
+            RecursionError,
+            TypeError,
+            KeyError,
+            AttributeError,
+            sqlite3.Error,
+            OverflowError,
+        ):
+            self.send("Save refused. Check available disk space and the file format.", status=422)
 
 
 def server(port=0):
-    srv=ThreadingHTTPServer(("127.0.0.1",port),Handler)
-    srv.host="127.0.0.1:"+str(srv.server_port)
-    srv.prefix="/"+secrets.token_urlsafe(24)+"/"
-    srv.url="http://"+srv.host+srv.prefix
+    srv = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    srv.host = "127.0.0.1:" + str(srv.server_port)
+    srv.prefix = "/" + secrets.token_urlsafe(24) + "/"
+    srv.url = "http://" + srv.host + srv.prefix
     return srv
 
 
-if __name__=="__main__":
-    parser=argparse.ArgumentParser()
-    parser.add_argument("--no-browser",action="store_true")
-    args=parser.parse_args()
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--no-browser", action="store_true")
+    args = parser.parse_args()
     with server() as srv:
-        print(srv.url,flush=True)
+        print(srv.url, flush=True)
         if not args.no_browser:
-            threading.Timer(.25,webbrowser.open,args=(srv.url,)).start()
+            threading.Timer(0.25, webbrowser.open, args=(srv.url,)).start()
         try:
             srv.serve_forever()
         except KeyboardInterrupt:

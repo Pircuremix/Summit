@@ -1,3 +1,14 @@
+# Summit 1.2.0 · Linux study workspace
+
+- Redesigned Today, course navigation, lessons and feedback. Includes dark and light themes, text scaling, keyboard shortcuts and search.
+- Added daily goals, pace planning, time-window statistics, domain retries, saved questions and short practice sets.
+- Added autosaved notes, resumable checkpoints and timed rehearsals, transactional local storage, conflict detection and portable backup merging.
+- Added browser checks at three viewport sizes, synthetic long-history tests and storage fault tests. See quality/APPLICATION.md for all 20 acceptance criteria.
+
+**Upgrade** · Close Summit and back up the entire data directory before launching with an authenticated GitHub CLI. Existing v1 event files are imported on load and retained. Sessions, bookmarks and preferences are local to 1.2. Older builds can only see mirrored events. For clean installs see README.md.
+
+**Scope** · Course content is unchanged. Independent review remains open for 1,200 prompts and objective 3.7 requires external study. Physical CachyOS and KDE hardware validation remains open.
+
 # Summit 1.1.0 · Linux
 
 For installations already on 1.0, launch with an authenticated GitHub CLI for verified updates. Back up progress before upgrading. For a fresh installation follow README.md. Existing records remain valid. The older app cannot interpret new case IDs and lab results. Update synced devices together.

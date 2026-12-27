@@ -25,6 +25,14 @@ Open Summit from the KDE application menu or run ~/.local/bin/summit. For the fi
 
 The launcher checks GitHub Releases for newer versions. It requires GitHub CLI verification against this repository, main branch and build workflow before extraction. It then runs local checks and promotes by atomic rename. Unavailable or unverified updates leave the installed build active. Updates trust this repository’s maintainers and GitHub Actions. The installed bootstrap stays in place. Reinstall if bootstrap changes are announced. Run env SUMMIT_OFFLINE=1 ~/.local/bin/summit to skip downloads or env SUMMIT_BUNDLED=1 ~/.local/bin/summit to bypass the cache and return to the originally installed version. Cached versions live under XDG_DATA_HOME/summit/releases or ~/.local/share/summit/releases. Back up learner data before restoring.
 
+## Workspace
+
+Today shows the next lesson, any paused checkpoint, the review queue and a configurable daily answer target. Use / to search the course, 1–4 to answer and Enter after feedback to advance. Settings controls text size, dark or light mode and backups. Practice offers saved questions, short sets and unlimited draws. Timed rehearsals resume with the original deadline and option order.
+
+Statistics compares the last seven days, 30 days or all attempts. First try uses each question's earliest answer inside that window. Retry includes questions missed on the latest attempt. The activity plot uses local calendar days and shows up to 30 days. Goals includes separate rolling 24-hour and seven-day challenges.
+
+See the [20 application acceptance criteria and architecture](quality/APPLICATION.md).
+
 ## Your first week
 
 Start with Today. Write the decision before reading the distinctions. Complete the case and five recall prompts, retrying every miss. Explain the strongest alternative in your own words. The journal preserves your predictions. Start subsequent sessions with Review. For transfer, ask what changes if the business cannot tolerate an outage. At the end of each week, try ten mixed cases and revisit your two weakest domains. Run the ten optional labs when their lessons appear. After day 100, keep reviewing due cards and practice with independent official questions.
@@ -33,7 +41,11 @@ Choose your target date in Library. April 15, 2027 changes domain labels, weight
 
 ## Local data and sync
 
-By default ~/.local/share/summit/cissp-v1 stores plaintext events. Use a private folder with a trusted sync provider on both computers to enable exchange. Example for fish after configuring your provider:
+Before upgrading, close Summit and copy the entire ~/.local/share/summit directory (or SUMMIT_HOME) to private storage. Summit 1.2 imports existing events on launch. It stores progress and session state in cissp-v1.sqlite3 and mirrors events to cissp-v1/*.json. Both formats are plaintext. Never sync a live database.
+
+Use Settings → Export backup for a portable JSON copy. Merge backup accepts up to 64 MB for the same course. It combines records and bookmarks. An existing local session and preferences take priority. On a fresh installation, restore before starting work to recover those settings and the session. Conflicting record IDs abort the merge. Wait for the saved indicator before closing. A sync warning means the local database may be ahead of the folder. Check permissions, space, hard-link support and damaged JSON files, then reload. Keep a copy of any damaged files for diagnosis.
+
+Folder sync shares answers, notes, date, lab results and completed days. Live sessions, saved questions and settings remain local. Use a private folder with a trusted sync provider on both computers to enable exchange. Example for fish after configuring your provider:
 
 ```fish
 set -Ux SUMMIT_SYNC "$HOME/Sync/Summit"

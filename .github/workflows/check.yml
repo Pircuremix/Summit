@@ -58,22 +58,3 @@ jobs:
           fi
         env:
           GH_TOKEN: ${{ github.token }}
-  format-preview:
-    runs-on: ubuntu-latest
-    if: github.event_name == 'pull_request'
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-      - run: |
-          mkdir formatted
-          cp -r ui app.js journey.js style.css index.html storage.py summit.py smoke.py test_storage.py formatted/
-          cd formatted
-          npx --yes prettier@3.5.3 --write --single-quote --print-width 100 ui/*.mjs *.js style.css index.html
-          python3 -m pip install ruff==0.11.10
-          ruff format --line-length 100 *.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: format-preview
-          path: formatted
-          retention-days: 1
