@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import sqlite3
 import subprocess
 import sys
 import tarfile
@@ -62,12 +63,18 @@ def update(active):
         archive.write_bytes(blob)
         candidate=stage(archive,tag,folder)
         dest=CACHE/tag
+        from packages.storage.recovery import rotate
+        root=Path(os.environ.get("SUMMIT_HOME",Path.home()/".local/share/summit"))
+        for db in root.glob("*-v1.sqlite3"):
+            rotate(db,upgrade=True)
         candidate.rename(dest)
         print('Installed verified Summit',tag,flush=True)
         return dest
 
 
 def main():
+    if os.getenv("SUMMIT_SAFE")=="1":
+        os.environ["SUMMIT_OFFLINE"]="1"
     CACHE.mkdir(parents=True,exist_ok=True,mode=0o700)
     active=BASE
     if os.getenv('SUMMIT_BUNDLED')!='1':
@@ -79,7 +86,7 @@ def main():
             if os.getenv('SUMMIT_OFFLINE')!='1':
                 try:
                     active=update(active)
-                except (ValueError,OSError,KeyError,subprocess.SubprocessError,tarfile.TarError) as exc:
+                except (ValueError,OSError,KeyError,sqlite3.Error,subprocess.SubprocessError,tarfile.TarError) as exc:
                     print('Update skipped. Using installed build.',exc,flush=True)
     os.execv(sys.executable,[sys.executable,str(active/'summit.py'),*sys.argv[1:]])
 

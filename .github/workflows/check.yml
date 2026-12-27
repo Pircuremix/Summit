@@ -73,15 +73,17 @@ jobs:
           key: desktop-v1-${{ runner.os }}-${{ hashFiles('apps/desktop/Cargo.lock') }}
       - run: |
           sudo apt-get update
-          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+          sudo apt-get install -y libwebkit2gtk-4.1-dev librsvg2-bin libappindicator3-dev librsvg2-dev patchelf
       - run: |
           cd apps/desktop
+          mkdir -p icons
+          rsvg-convert -w 128 -h 128 ../../peak.svg -o icons/icon.png
           cargo test --locked --profile dev
           cargo build --locked
           strip target/debug/summit-window
         env:
           CARGO_PROFILE_DEV_DEBUG: 0
-          CARGO_PROFILE_DEV_INCREMENTAL: 0
+          CARGO_PROFILE_DEV_INCREMENTAL: 'false'
       - uses: actions/upload-artifact@v4
         with:
           name: linux-window

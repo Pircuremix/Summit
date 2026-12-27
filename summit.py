@@ -12,11 +12,17 @@ import threading
 import webbrowser
 import sqlite3
 import storage
+import subprocess
+import tempfile
+from packages.storage import recovery
+from packages.sync import transport
+SAFE = os.getenv("SUMMIT_SAFE") == "1"
+
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 ROOT = Path(__file__).resolve().parent
 DATA = Path(os.environ.get("SUMMIT_HOME", Path.home() / ".local/share/summit"))
-SYNC = Path(os.environ["SUMMIT_SYNC"]).expanduser() if os.getenv("SUMMIT_SYNC") else None
+SYNC = Path(os.environ["SUMMIT_SYNC"]).expanduser() if os.getenv("SUMMIT_SYNC") and not SAFE else None
 import pack
 
 COURSE, PROFILE, SOURCES = pack.load(ROOT, os.getenv("SUMMIT_COURSE", "cissp"))
@@ -97,6 +103,13 @@ def valid(e):
     match e["kind"]:
         case "answer":
             return k in BANK and isinstance(v, str) and v in BANK[k]["choices"]
+        case "rating":
+            return (k in BANK and isinstance(v,dict) and set(v)=={"answer","confidence","ms","session"}
+                    and all(isinstance(v[f],str) and re.fullmatch("[0-9a-f]{32}",v[f]) for f in ("answer","session"))
+                    and type(v["ms"]) is int and 0 <= v["ms"] <= 86400000
+                    and v["confidence"] in ("low","medium","high","unrated"))
+        case "journal" | "highlight":
+            return k in DAY_IDS and isinstance(v,str) and len(v)<=3000
         case "note":
             return k in DAY_IDS and isinstance(v, str) and len(v) <= 3000
         case "complete":
@@ -116,16 +129,23 @@ def valid(e):
 DAY_IDS = {str(d["day"]) for d in DAYS}
 
 
+def suffix(folder):
+    return ".age" if SYNC and folder == SYNC / SPACE and transport.encrypted() else ".json"
+
+
 def save(folder, event):
     folder.mkdir(mode=0o700, parents=True, exist_ok=True)
-    dest = folder / (event["id"] + ".json")
+    dest = folder / (event["id"] + suffix(folder))
     if dest.exists():
-        if json.loads(dest.read_text()) != event:
+        if transport.read(dest) != event:
             raise ValueError("Conflicting event")
         return
     tmp = folder / ("." + secrets.token_hex(16) + ".tmp")
-    with tmp.open("x") as out:
-        json.dump(event, out)
+    data = json.dumps(event).encode()
+    if dest.suffix == ".age":
+        data = transport.transform(data)
+    with tmp.open("xb") as out:
+        out.write(data)
         out.flush()
         os.fsync(out.fileno())
     try:
@@ -133,7 +153,7 @@ def save(folder, event):
         try:
             os.link(tmp, dest)
         except FileExistsError:
-            if json.loads(dest.read_text()) != event:
+            if transport.read(dest) != event:
                 raise ValueError("Conflicting event")
     finally:
         tmp.unlink(missing_ok=True)
@@ -146,17 +166,17 @@ def sync():
     if SYNC:
         folders.append(SYNC / SPACE)
     for folder in folders:
-        for path in folder.glob("*.json"):
+        for path in folder.glob("*"+suffix(folder)):
             if path.stat().st_size > 65536:
                 raise ValueError("Oversized event")
-            e = json.loads(path.read_text())
+            e = transport.read(path)
             if not valid(e) or path.stem != e["id"] or events.get(e["id"], e) != e:
                 raise ValueError("Invalid event " + path.name)
             events[e["id"]] = e
     if SYNC:
         for folder in folders:
             for e in events.values():
-                if not (folder / (e["id"] + ".json")).exists():
+                if not (folder / (e["id"] + suffix(folder))).exists():
                     save(folder, e)
     return sorted(events.values(), key=lambda e: (e["at"], e["id"]))
 
@@ -178,7 +198,7 @@ def read_progress(store):
         for path in (DATA / SPACE).glob("*.json"):
             try:
                 if path.stat().st_size <= 65536:
-                    e = json.loads(path.read_text())
+                    e = transport.read(path)
                     if valid(e) and path.stem == e["id"]:
                         files.append(e)
             except (OSError, ValueError, RecursionError):
@@ -200,7 +220,7 @@ class Handler(BaseHTTPRequestHandler):
             self.server.prefix
         ):
             return None
-        return self.path[len(self.server.prefix) :]
+        return self.path[len(self.server.prefix) :].removeprefix("api/v1/")
 
     def send(self, data, kind="application/json", status=200):
         body = (json.dumps(data) if kind == "application/json" else data).encode()
@@ -219,20 +239,25 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = self.route()
         if path in ("", "app.js", "style.css", "peak.svg") or (
-            path and re.fullmatch(r"ui/[a-z-]+[.]mjs", path) and (ROOT / path).is_file()
+            path and re.fullmatch(r"(?:ui|packages/(?:learning-engine|analytics))/[a-z-]+[.]mjs|dist/platform[.]js", path) and (ROOT / path).is_file()
         ):
             kind = {"": "text/html", "style.css": "text/css", "peak.svg": "image/svg+xml"}
             self.send(
                 (ROOT / (path or "index.html")).read_text(), kind.get(path, "text/javascript")
             )
-        elif path in ("data", "backup"):
+        elif path in ("data", "backup", "snapshots"):
             try:
                 store = storage.Store(DATA, SPACE, valid, BANK)
-                if path == "backup":
+                if path == "snapshots":
+                    self.send([dict(name=p.name, size=p.stat().st_size, at=int(p.stat().st_mtime*1000))
+                               for p in recovery.list_backups(store.path)])
+                elif path == "backup":
                     self.send(dict(format="summit-backup-1", **store.snapshot()))
                 else:
                     self.send(
                         dict(
+                            apiVersion=1, safe=SAFE, encrypted=transport.encrypted(),
+                            enhanced=not SAFE and (ROOT/"dist/platform.js").is_file(),
                             days=DAYS,
                             bank=BANK,
                             labs=LABS,
@@ -251,7 +276,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         if (
-            self.route() not in ("commit", "restore")
+            self.route() not in ("commit", "restore", "snapshot", "recover")
             or self.headers.get("Origin") != "http://" + self.server.host
             or self.headers.get("Content-Type") != "application/json"
         ):
@@ -262,7 +287,16 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError()
             payload = json.loads(self.rfile.read(length))
             store = storage.Store(DATA, SPACE, valid, BANK)
-            if self.route() == "restore":
+            if self.route() == "snapshot":
+                recovery.rotate(store.path)
+                return self.send({"ok":True})
+            if self.route() == "recover":
+                src = next(p for p in recovery.list_backups(store.path) if p.name == payload["name"])
+                with tempfile.TemporaryDirectory(dir=DATA) as tmp:
+                    recovery.copy_checked(src, Path(tmp)/store.path.name)
+                    previous = storage.Store(Path(tmp), SPACE, valid, BANK).snapshot()
+                    revision = store.restore(payload["revision"],dict(format="summit-backup-1",**previous))
+            elif self.route() == "restore":
                 revision = store.restore(payload["revision"], payload["archive"])
             else:
                 revision = store.commit(payload["revision"], payload["state"], payload["events"])
@@ -277,8 +311,9 @@ class Handler(BaseHTTPRequestHandler):
             KeyError,
             AttributeError,
             sqlite3.Error,
-            OverflowError,
-        ):
+            OverflowError, StopIteration,
+        ) as exc:
+            recovery.diagnostic(DATA,"commit",exc)
             self.send("Save refused. Check available disk space and the file format.", status=422)
 
 
@@ -294,10 +329,28 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--no-browser", action="store_true")
     args = parser.parse_args()
+    os.umask(0o077)
+    try:
+        store = storage.Store(DATA, SPACE, valid, BANK)
+        with store.transaction() as db:
+            recovery.check(db)
+        recovery.rotate(store.path)
+    except (ValueError, OSError, sqlite3.Error) as exc:
+        recovery.diagnostic(DATA, "startup",exc)
+        raise SystemExit("Startup check failed. Keep the data folder and run python3 recover.py.")
     with server() as srv:
         print(srv.url, flush=True)
+        def open_window():
+            if not SAFE and os.getenv("SUMMIT_NATIVE") == "1" and (ROOT/"summit-window").is_file():
+                try:
+                    if subprocess.run([ROOT/"summit-window",srv.url]).returncode == 0:
+                        srv.shutdown()
+                        return
+                except OSError as exc:
+                    recovery.diagnostic(DATA,"native",exc)
+            webbrowser.open(srv.url)
         if not args.no_browser:
-            threading.Timer(0.25, webbrowser.open, args=(srv.url,)).start()
+            threading.Timer(0.25, open_window).start()
         try:
             srv.serve_forever()
         except KeyboardInterrupt:
