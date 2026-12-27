@@ -24,6 +24,19 @@ def exercise(page, url):
     snapshot("desktop")
     page.set_viewport_size({"width": 1440, "height": 980})
     snapshot("laptop")
+    # Stable geometry and deterministic pixels across reload, excluding date.
+    box=page.locator(".hero").bounding_box()
+    assert 600 < box["width"] < 950 and box["height"] > 260, box
+    baseline=page.locator(".hero").screenshot(animations="disabled")
+    page.reload()
+    visible("Study overview")
+    assert baseline==page.locator(".hero").screenshot(animations="disabled")
+    axe=Path("node_modules/axe-core/axe.min.js")
+    if axe.is_file():
+        page.evaluate(axe.read_text()+"\n;void 0")
+        violations=page.evaluate("""async () => (await axe.run(document)).violations
+          .filter(v=>v.impact==='critical'||v.impact==='serious').map(v=>[v.id,v.nodes.map(n=>n.target)])""")
+        assert not violations,violations
     page.set_viewport_size({"width": 390, "height": 844})
     snapshot("narrow")
     page.set_viewport_size({"width": 1440, "height": 980})
@@ -124,6 +137,7 @@ def exercise(page, url):
     page.fill("#journal", "**check** <script>")
     click("Save notes")
     assert page.locator("#preview b").inner_text() == "check"
+    visible("Saved")
     click("Recovery")
     click("Take snapshot")
     page.get_by_role("button", name="Merge", exact=True).first.wait_for()

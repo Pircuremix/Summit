@@ -92,7 +92,7 @@ export function home() {
   start('Today');
   const d = nextLesson(),
     ready = due(),
-    complete = m.done.size === 100;
+    complete = m.done.size === m.days.length;
   const target = m.state.target,
     today = m.activity[localDate()] || 0;
   const date = new Date().toLocaleDateString('en', {
@@ -100,13 +100,13 @@ export function home() {
     month: 'long',
     day: 'numeric',
   });
-  const label = complete ? 'Revisit day 100' : m.notes[d.day] ? 'Resume lesson' : 'Start lesson';
+  const label = complete ? 'Revisit day '+m.days.length : m.notes[d.day] ? 'Resume lesson' : 'Start lesson';
   show(
     row('<h1>Study overview</h1>', '<span class="date">' + icon('Calendar') + date + '</span>') +
       resumeBanner() +
       (m.state.widgets===false ? '' : '<div class="expedition">'+row('<b>Level '+(1+Math.floor(m.xp/250))+'</b> · '+(250-m.xp%250)+' XP to next level',button('View quests',()=>go('Expedition'),'link'))+'</div>') +
       '<div class="overview"><section class="hero">' +
-      tag('Day ' + String(d.day).padStart(2, '0') + ' / 100  ·  Domain ' + d.domain) +
+      tag('Day ' + String(d.day).padStart(2, '0') + ' / '+m.days.length+'  ·  Domain ' + d.domain) +
       '<h2>' +
       (complete ? 'Course complete' : d.title) +
       '</h2><p>' +
@@ -115,7 +115,7 @@ export function home() {
       primary(label + ' ' + icon('Arrow'), () => lesson(d)) +
       '<div class="track">' +
       row('<b>Course progress</b>', m.done.size + '%') +
-      bar(m.done.size, 100) +
+      bar(m.done.size, m.days.length) +
       '</div></section>' +
       '<article class="goal">' +
       row(
@@ -135,7 +135,7 @@ export function home() {
       ' day streak</div></article></div>' +
       '<div class="stats">' +
       [
-        ['Course', 'Days complete', m.done.size + ' / 100'],
+        ['Course', 'Days complete', m.done.size + ' / '+m.days.length],
         ['Review', 'Due for review', ready.length],
         ['Target', 'Last 50 accuracy', score(m.answers.slice(-50))],
       ]
@@ -285,7 +285,7 @@ export function goals() {
     ['Correct on first sight', unique, 100],
     ['Learn from mistakes', recovered, 10],
     ['Lab collection', m.solved.size, m.labs.length],
-    ['Full course', m.done.size, 100],
+    ['Full course', m.done.size, m.days.length],
     ['Every prompt', first.length, m.items.length],
   ];
   const rows = breakdown(m.answers);

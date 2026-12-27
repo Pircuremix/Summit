@@ -34,8 +34,8 @@ def load(root,slug):
 
 def add_cases(path,days,bank):
     rows=(path/'transfer.txt').read_text().splitlines()
-    if len(rows)!=len(days) or len(days)!=100:
-        raise ValueError('Expected 100 paired scenarios')
+    if len(rows)!=len(days) or not days:
+        raise ValueError('Expected one transfer scenario per day')
     for d,line in zip(days,rows):
         ref,answer,stem,why=line.split('|')
         n=d['day']

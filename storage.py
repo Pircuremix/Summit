@@ -74,7 +74,7 @@ class Store:
                 or sorted(session["options"]) != sorted(q["choices"])
                 or session["selection"] not in [None, *q["choices"]]
                 or type(session["day"]) is not int
-                or not 0 <= session["day"] <= 100
+                or not 0 <= session["day"] <= max(q['day'] for q in self.bank.values())
                 or any(
                     type(session[k]) is not int or session[k] < 0
                     for k in ("attempts", "hits", "filter")

@@ -20,6 +20,7 @@ export const heading = (label, title, caption = '') =>
 let pages = {};
 let actions = [];
 let busy = false;
+let queuedPage;
 let timer;
 let pendingNote;
 let draftTimer;
@@ -180,7 +181,11 @@ export function mount(routes) {
   onSave(status);
   document.addEventListener('click', async (e) => {
     const el = e.target.closest('[data-act]');
-    if (!el || busy || el.disabled) return;
+    if (!el || el.disabled) return;
+    if (busy) {
+      if (el.closest('nav')) queuedPage = el.textContent.trim();
+      return;
+    }
     const action = actions[el.dataset.act];
     busy = true;
     $('#error').textContent = '';
@@ -196,10 +201,14 @@ export function mount(routes) {
         setTimeout(()=>toast.remove(),2400);
       }
     } catch (error) {
+      queuedPage = null;
       notice(error);
       status('Check save status');
     } finally {
       busy = false;
+      const route = queuedPage;
+      queuedPage = null;
+      if(route) [...document.querySelectorAll('nav button')].find(b=>b.textContent.trim()===route)?.click();
     }
   });
   window.addEventListener('beforeunload', (e) => {

@@ -21,7 +21,7 @@ export function course() {
   show(
     heading(
       'Study plan',
-      '100-day course',
+      m.days.length+'-day course',
       'Move at your own pace. Search any concept or objective.',
     ) +
       '<div class="filters"><input type="search" id="find" aria-label="Search lessons" placeholder="Search lessons, terms or objectives…">' +

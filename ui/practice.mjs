@@ -293,7 +293,7 @@ async function finish(s) {
           s.attempts +
           ' attempts. ' +
           m.done.size +
-          ' of 100 days completed.',
+          ' of '+m.days.length+' days completed.',
       ) +
       (d
         ? '<aside>' +

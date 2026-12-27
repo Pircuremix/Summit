@@ -22,7 +22,7 @@ jobs:
           name: platform
           path: dist/platform.js
       - run: sudo apt-get update && sudo apt-get install -y age
-      - run: node tests/engine.mjs
+      - run: node tests/engine.mjs && node tests/load.mjs
       - run: python3 -m unittest -v
       - run: python3 quality.py
       - name: Record editorial clearance separately from software checks
@@ -43,7 +43,7 @@ jobs:
       - if: github.event_name != 'pull_request'
         run: python3 monitor.py
   publish:
-    needs: check
+    needs: [check, native, compatibility]
     if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     concurrency: summit-release
@@ -54,9 +54,17 @@ jobs:
       artifact-metadata: write
     steps:
       - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v4
+        with:
+          name: platform
+          path: dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: linux-window
+          path: native
       - run: |
-          git archive --prefix=summit/ -o summit-linux.tar.gz HEAD
-          sha256sum summit-linux.tar.gz > SHA256SUMS
+          bash infrastructure/package.sh
+          bash infrastructure/verify.sh
       - uses: actions/attest@v4
         with:
           subject-path: summit-linux.tar.gz
@@ -67,6 +75,11 @@ jobs:
             awk '/^# / && ++n > 1 {exit} {print}' CHANGELOG.md > release-notes.md
             gh release create "$tag" --latest --target "$GITHUB_SHA" --title "Summit $tag for Linux" --notes-file release-notes.md summit-linux.tar.gz SHA256SUMS
           fi
+          mkdir -p verify
+          gh release download "$tag" --dir verify -p summit-linux.tar.gz -p SHA256SUMS
+          cd verify
+          sha256sum -c SHA256SUMS
+          gh attestation verify summit-linux.tar.gz -R "$GITHUB_REPOSITORY" --source-ref refs/heads/main --deny-self-hosted-runners --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/check.yml"
         env:
           GH_TOKEN: ${{ github.token }}
   native:
@@ -84,7 +97,7 @@ jobs:
           key: desktop-v1-${{ runner.os }}-${{ hashFiles('apps/desktop/Cargo.lock') }}
       - run: |
           sudo apt-get update
-          sudo apt-get install -y libwebkit2gtk-4.1-dev librsvg2-bin libappindicator3-dev librsvg2-dev patchelf
+          sudo apt-get install -y xvfb xdotool libwebkit2gtk-4.1-dev librsvg2-bin libappindicator3-dev librsvg2-dev patchelf
       - run: |
           cd apps/desktop
           mkdir -p icons
@@ -95,7 +108,20 @@ jobs:
         env:
           CARGO_PROFILE_DEV_DEBUG: 0
           CARGO_PROFILE_DEV_INCREMENTAL: 'false'
+      - run: xvfb-run -a bash infrastructure/desktop-smoke.sh
       - uses: actions/upload-artifact@v4
         with:
           name: linux-window
           path: apps/desktop/target/debug/summit-window
+
+  compatibility:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        python: ['3.12', '3.14']
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python3 -m unittest -q && bash check-install.sh

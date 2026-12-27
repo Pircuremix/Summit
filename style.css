@@ -873,3 +873,7 @@ nav .eyebrow{margin-top:1rem}
 #preview,#platform,article{overflow-wrap:anywhere}
 @media(max-width:54rem){#tools .link{font-size:.74rem;padding:.3rem}.searchBtn kbd{display:none}.heat{gap:3px}}
 @media(max-width:31rem){#tools .link{display:none}}
+@media(min-width:64.01rem){
+  nav{min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+  #status{padding-top:.85rem}
+}
