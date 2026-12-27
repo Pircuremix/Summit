@@ -11,7 +11,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - run: python3 -m unittest -v
       - run: node journey.js
       - run: pip install playwright && python3 -m playwright install chromium --with-deps
@@ -25,7 +25,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - run: |
           tag="v$(cat VERSION)"
           if ! gh release view "$tag" >/dev/null 2>&1; then

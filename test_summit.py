@@ -47,5 +47,6 @@ class Tests(unittest.TestCase):
                     with self.assertRaises(urllib.error.HTTPError) as raised:
                         url.urlopen(req)
                     self.assertIn(raised.exception.code,[403,404])
+                    raised.exception.close()
             finally:
                 srv.shutdown()
