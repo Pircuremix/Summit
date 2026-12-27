@@ -1,22 +1,5 @@
 #!/bin/sh
 set -eu
-cd "$(dirname "$0")"
 umask 077
-if [ "${SUMMIT_OFFLINE:-0}" != 1 ] && [ -d .git ] && [ "$(git branch --show-current)" = preview ] && [ -z "$(git status --porcelain)" ]; then
-    if GIT_TERMINAL_PROMPT=0 timeout 10 git fetch --no-tags https://github.com/Pircuremix/cissp-studying.git refs/heads/preview; then
-        if git merge-base --is-ancestor HEAD FETCH_HEAD && ! git diff --quiet HEAD FETCH_HEAD; then
-            stage=$(mktemp -d)
-            trap 'rm -rf "$stage"' EXIT
-            if git archive FETCH_HEAD > "$stage/update.tar" && tar xf "$stage/update.tar" -C "$stage" && (cd "$stage" && python3 -m unittest -q) && git merge --ff-only FETCH_HEAD; then
-                echo "Summit updated."
-            else
-                echo "Update failed. Keeping installed version."
-            fi
-            rm -rf "$stage"
-            trap - EXIT
-        fi
-    else
-        echo "Update unavailable. Starting offline."
-    fi
-fi
-exec python3 summit.py "$@"
+cd "$(dirname "$(readlink -f "$0")")"
+exec python3 updater.py "$@"

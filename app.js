@@ -35,11 +35,12 @@ function derive(){
 const right=e=>bank[e.key].answer===e.value;
 const score=list=>percent(list.filter(right).length,list.length);
 function due(){
+  const completed=events.filter(e=>e.kind==="complete");
   return Object.entries(historyById).map(([id,h])=>{
     let streak=0;
     for(let i=h.length-1;i>=0&&right(h[i]);i--)streak++;
     const last=h.at(-1), step=[0,1,3,7,14,30][Math.min(streak,5)];
-    const since=events.filter(e=>e.kind==="complete"&&e.at>last.at&&+e.key!==bank[id].day).length;
+    const since=completed.filter(e=>e.at>last.at&&+e.key!==bank[id].day).length;
     return {id,delay:Math.max(since,(Date.now()-last.at)/ms)-step};
   }).filter(x=>x.delay>=0).sort((a,b)=>b.delay-a.delay).map(x=>x.id);
 }
@@ -53,7 +54,7 @@ function start(page){
   current=page;actions=[];
   $('nav').innerHTML=Object.entries(pages).map(([name,fn])=>button(name,fn,name===page?'active':'')).join('');
   $('#xp').textContent='✦  '+(done.size*100+labs.size*50+Object.values(historyById).filter(h=>h.some(right)).length*5)+' XP';
-  $('footer').innerHTML='Summit '+data.version+'  ·  Independent CISSP study preview  ·  '+(data.shared?'Folder sync enabled':'Local progress')+'  ·  '+(upcoming?'2027':'2024')+' outline  ·  '+button('Exam settings',library,'link');
+  $('footer').innerHTML='Summit '+data.version+'  ·  Independent CISSP study  ·  '+(data.shared?'Folder sync enabled':'Local progress')+'  ·  '+(upcoming?'2027':'2024')+' outline  ·  '+button('Exam settings',library,'link');
 }
 function show(html,focus=false){
   main.innerHTML=focus?'<div class="focus">'+html+'</div>':html;
@@ -85,7 +86,7 @@ function course(){
   start('Course');
   show(tag('CISSP · '+(upcoming?'2027':'2024')+' weights')+'<h1>100-day course</h1><p>Choose any day. Take extra time or finish several in one sitting. Percentages show exam weights.</p>'+
     domains.map((name,i)=>'<section>'+row('<h2>'+(i+1)+' · '+name+'</h2>',weights[i]+'%')+
-    '<div class="days">'+days.filter(d=>d.domain===i+1).map(d=>button('<small>'+(done.has(d.day)?'✓ Complete · ':'')+'Day '+d.day+'</small>'+d.title,()=>lesson(d),done.has(d.day)?'good':'')).join('')+'</div></section>').join(''));
+    '<div class="days">'+days.filter(d=>d.domain===i+1).map(d=>button('<small>'+(done.has(d.day)?'✓ Complete · ':'')+'Day '+d.day+(d.workshop?' · Exercise':'')+'</small>'+d.title,()=>lesson(d),done.has(d.day)?'good':'')).join('')+'</div></section>').join(''));
 }
 function lesson(d,reveal=false){
   start('Course');
@@ -100,6 +101,7 @@ function lesson(d,reveal=false){
       '<aside>Close your notes for the next step. Resolve the case, then retrieve all five concepts. Misses return at the end.</aside>'+
       primary('Begin checkpoint →',async()=>{if($('#note').value!==notes[n])await log('note',n,$('#note').value);
         begin([n+'.10',...shuffle([0,1,2,3,4]).map(i=>n+'.'+(i+(Math.random()<.5?5:0)))],n)})+'</article>':'')+
+    (d.workshop?'<article>'+tag((upcoming?'2027':'2024')+' · Field exercise')+'<h2>'+d.workshop[+upcoming][0]+'</h2><p>Write three actions in order. Identify the evidence you would need before closing the issue.</p><details><summary>Compare your plan</summary>'+d.workshop[+upcoming][1]+'</details></article>':'')+
     '<details><summary>Domain reading</summary>'+data.sources.filter((s,i)=>s[2].includes(d.domain)&&(i>=5||i===+upcoming)).map(s=>'<p>'+link(s)+'</p>').join('')+'</details>',true);
 }
 function shuffle(a){
@@ -113,6 +115,7 @@ function practice(){
     '<label for="mode">Question type</label><select id="mode">'+['Mixed','Case','Recall'].map(m=>'<option '+(m===mode?'selected':'')+'>'+m+'</option>').join('')+'</select>'+
     '<aside>Misses and due prompts get more practice. Unseen questions receive extra weight. Mixed mode balances cases and recall.</aside>'+
     primary('Start practice →',()=>{filter=+$('#domain').value;mode=$('#mode').value;begin(null,0)})+'</article>'+
+    '<article><h2>Timed rehearsal</h2><p>All eight domains · '+(upcoming?125:100)+' questions · 180 minutes. Uses the selected exam weights. Each answer is final. Review mistakes at the end. Refreshing closes the session.</p>'+button('Start timed rehearsal',beginExam)+'</article>'+
     '<article><h2>Accuracy by domain</h2>'+domains.map((name,i)=>{const list=answers.filter(e=>bank[e.key].domain===i+1);return '<div class="line">'+row(name,'<small>'+list.length+' answers · '+score(list)+'</small>')+'</div>'}).join('')+'</article>');
 }
 function review(){
@@ -186,9 +189,9 @@ function library(){
   start('Library');
   show(tag('CISSP · Independent study')+'<h1>Exam & resources</h1><article><label for="date">Target exam date</label>'+
     '<input type="date" id="date" value="'+(exam||dateString())+'"> '+primary('Apply date',async()=>{if($('#date').value){await log('exam','date',$('#date').value);library()}})+
-    '<aside>Using the '+(upcoming?'April 15, 2027':'April 15, 2024')+' outline weights. The new weights begin April 15, 2027. Both tracks share the same lessons. Until you set a date, the app uses today.</aside>'+
+    '<aside>Using the '+(upcoming?'April 15, 2027':'April 15, 2024')+' outline weights. The new weights begin April 15, 2027. The tracks share a core, with 16 date-specific field exercises. Until you set a date, the app uses today.</aside>'+
     '<p>Computerized adaptive testing · 3 hours · 100–150 items · multiple choice and advanced formats · 700 of 1,000 scaled points. Practice percentages do not convert to that score.</p>'+
-    '<p>Outline checked December 27, 2026. Preview coverage is partial. Objective 3.7 is reserved for external reading. Use the official outline as your checklist and confirm exam and eligibility requirements with ISC2.</p></article>'+
+    '<p>Outline checked December 27, 2026. The course is supplemental. Objective 3.7 is reserved for external reading. Use the official outline as your checklist and confirm exam and eligibility requirements with ISC2.</p></article>'+
     '<article><h2>Source shelf</h2><p>Open online for official material and further reading. Domain links are reading guides, not verification of every individual answer.</p>'+
     data.sources.map(s=>'<div class="line">'+link(s)+'</div>').join('')+'</article>'+
     '<article><h2>Progress & sync</h2><p>'+(data.shared?'Folder sync is enabled. Reload to merge events.':'Stored locally under ~/.local/share/summit by default. Set SUMMIT_SYNC to a private synced folder before launch to merge across devices.')+'</p>'+
@@ -198,3 +201,55 @@ fetch('data').then(async r=>{
   data=await r.json();if(!r.ok)throw Error(data);
   ({days,bank,events}=data);derive();home();
 }).catch(err=>main.textContent='Could not load study data. '+err.message);
+
+// Fixed-length rehearsal. No adaptive stopping or conversion to a scaled score.
+let run=null, clock;
+function examPool(){
+  const size=upcoming?125:100;
+  return shuffle(domains.flatMap((name,i)=>{
+    const pool=Object.values(bank).filter(q=>q.domain===i+1);
+    const n=Math.round(weights[i]*size/100);
+    const cases=shuffle(pool.filter(q=>q.kind==='Case')).slice(0,Math.ceil(n*.7));
+    const recalled=shuffle(pool.filter(q=>+q.id.split('.')[1]<5 && !q.id.endsWith('.0')));
+    return [...cases,...recalled.slice(0,n-cases.length)].map(q=>q.id);
+  }));
+}
+function beginExam(){
+  run={ids:examPool(),results:[],end:Date.now()+180*60000};
+  examQuestion();
+}
+function examQuestion(){
+  clearInterval(clock);
+  if(run.results.length===run.ids.length || Date.now()>=run.end)return report();
+  start('Practice');
+  const q=bank[run.ids[run.results.length]];
+  $('nav').innerHTML='Timed rehearsal';
+  $('footer').innerHTML='Each choice is final. Feedback appears at the end. Leaving the page ends this session.';
+  show(row(tag('Question '+(run.results.length+1)+' / '+run.ids.length),'<b id="clock"></b>')+
+    progress(run.results.length,run.ids.length)+'<article><h2>'+q.stem+'</h2>'+
+    shuffle(Object.keys(q.choices)).map((v,i)=>button('<b>'+'ABCD'[i]+'</b>'+v,async()=>{
+      if(Date.now()>=run.end)return report();
+      await log('answer',q.id,v);
+      run.results.push({key:q.id,value:v});
+      examQuestion();
+    },'option')).join('')+'</article>'+button('End and score',report),true);
+  function tick(){
+    const t=Math.max(0,Math.ceil((run.end-Date.now())/1000));
+    $('#clock').textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+    if(!t&&!busy)report();
+  }
+  clock=setInterval(tick,1000);tick();
+}
+function report(){
+  clearInterval(clock);
+  start('Practice');
+  const list=run.results, misses=list.filter(e=>!right(e));
+  show(tag('Practice report')+'<h1>'+list.filter(right).length+' correct out of '+run.ids.length+'</h1><p>'+
+    misses.length+' incorrect · '+(run.ids.length-list.length)+' unanswered. This fixed set has no scaled passing score.</p>'+
+    '<article>'+domains.map((name,i)=>{
+      const subset=list.filter(e=>bank[e.key].domain===i+1);
+      return '<div class="line">'+row(name,subset.filter(right).length+' / '+run.ids.filter(k=>bank[k].domain===i+1).length)+'</div>';
+    }).join('')+'</article>'+button('Back to practice',practice)+' '+
+    (misses.length?primary('Retry missed questions',()=>begin(misses.map(e=>e.key),0)):'')+
+    '<p></p>'+misses.map(e=>{const q=bank[e.key];return '<details><summary>'+q.stem+'</summary><p>Your choice · '+e.value+' — '+q.choices[e.value]+'</p><aside>'+q.answer+' · '+q.why+'</aside>'+button('Study day '+q.day,()=>lesson(days[q.day-1]))+'</details>'}).join(''),true);
+}

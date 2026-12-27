@@ -1,13 +1,13 @@
 # Summit maintainer handoff
 
-Read README, CHANGELOG, sources.json and the current course before making changes. Treat student records as private. Never commit events or credentials. Keep preview and stable decisions separate. Only preview exists today.
+Read README, CHANGELOG, sources.json and the current course before making changes. Treat student records as private. Never commit events or credentials. Keep application delivery and course certification separate. The original preview branch is retired. Work on main via reviewed pull requests.
 
 ## Research and review
 
 1. Before each release, weekly and when ISC2 announces a change, check the official certification page, current outline, future PDF, exam policies and transition dates. Compare task numbers, examples, weights, format, languages and dates. Record date, retrieved URL, document revision, relevant section and impact in a PR. The weekly monitor checks only accessibility and markers. A failure requires investigation. Never bump the review date to silence CI.
 2. Maintain a matrix of objective, subtopic, lesson, scenario, retrieval prompts, source section and reviewer. Current day mappings are starting points only. Prioritize missing subtopics and a distinct 2027 curriculum. Objective 3.7 remains external. Do not imply full coverage from domain counts.
 3. Use approved public standards and licensed references. Link books. Reject recalled exam content, dumps and copied vendor banks. Author new situations with one decisive constraint and plausible alternatives. For each ID, record an independent blind solution, exact supporting passage reference, explanation of every distractor and ambiguity check. Recompute numerical answers independently. Flag unresolved disputes and withdraw affected items. Version changed IDs and migrate histories. Automated key checks cannot certify instructional truth.
-4. Stable release requires independent SME approval for every item, complete objective mapping, accessibility and KDE testing, protected promotion branch, signed updates and restore drill. None of these signoffs can be invented. Review misses and confusing distractors from consented, anonymized feedback only. Never convert raw practice accuracy to a probability of passing.
+4. Do not certify course completeness without independent SME approval for every item and complete objective mapping. For Linux delivery run browser, installer, attestation, rollback and restore tests. Track accessibility, physical KDE testing and repository protections separately. None of these signoffs can be invented. Review misses and confusing distractors from consented, anonymized feedback only. Never convert raw practice accuracy to a probability of passing.
 
 ## Teaching and extension
 
@@ -21,4 +21,4 @@ Use cissp-v1/<id>.json with random 32-character lowercase hexadecimal id, intege
 
 ## Delivery
 
-Use focused branches, linked issue, PR with rationale, validation evidence, migration and rollback notes. Review the diff, run README checks, update CHANGELOG and VERSION. GitHub Actions can create prereleases from main. Promote a reviewed, tested SHA to preview by fast-forward only. Never auto-promote a failing build. Diagnose workflow failures from job logs. Revert by forward commit, preserve learner data and rerun checks. Track outstanding work in CHANGELOG. Scheduled checks do not constitute autonomous AI maintenance.
+Use focused branches, linked issue, PR with rationale, validation evidence, migration and rollback notes. Review the diff, run README checks, update CHANGELOG and VERSION. On a version bump main builds an attested release. Verify the published SHA, asset and job logs. Never reuse a version tag. Never auto-promote a failing build. Diagnose workflow failures from job logs. Revert by forward commit, preserve learner data and rerun checks. Track outstanding work in CHANGELOG. Scheduled checks do not constitute autonomous AI maintenance.

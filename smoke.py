@@ -45,6 +45,12 @@ with tempfile.TemporaryDirectory() as tmp, s.server() as srv, sync_playwright() 
     assert page.locator('.days button').count()==100
     click('Review')
     assert '<test> integrity' in page.locator('main').text_content()
+    click("Practice")
+    click("Start timed rehearsal")
+    page.locator(".option").first.click()
+    page.get_by_text("Question 2 / 125",exact=True).wait_for()
+    click("End and score")
+    page.get_by_text("Practice report",exact=True).wait_for()
     assert not errors,errors
     browser.close()
     srv.shutdown()

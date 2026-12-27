@@ -40,6 +40,9 @@ def course():
             bank[key] = dict(id=key, day=n, domain=int(obj[0]), stem=stem, answer=terms[target][side],
                              choices=choices, kind="Case" if i == 10 else "Recall",
                              why=why if i == 10 else " · ".join(terms[target]))
+    for line in (ROOT/"workshops.txt").read_text().splitlines():
+        day, a, b, c, d = line.split("|")
+        days[int(day)-1]["workshop"] = [[a,b],[c,d]]
     return days, bank
 
 

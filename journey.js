@@ -36,5 +36,10 @@ for(filter=1;filter<=8;filter++){
  mode='Case';begin(null,0);
  for(let i=0;i<12;i++){assert.equal(quiz.q.domain,filter);next()}
 }
+for(upcoming of [false,true]){
+ exam=upcoming?"2027-04-15":"2027-04-14";events.push({kind:"exam",value:exam});derive();
+ const ids=examPool(); assert.equal(new Set(ids).size,upcoming?125:100);
+ weights.forEach((w,i)=>assert.equal(ids.filter(id=>bank[id].domain===i+1).length,Math.round(w*ids.length/100)));
+}
 console.log('Study journey passed');
 */

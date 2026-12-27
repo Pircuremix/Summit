@@ -1,26 +1,35 @@
 # Summit • CISSP
 
-Linux study preview 0.1.0. A local browser app for a self-paced 100-day course. Independent of ISC2. This is a practice supplement with an editorial backlog, not a complete exam preparation guarantee.
+A local Linux study application for a self-paced 100-day course. Independent of ISC2. Software releases and content review have separate status. The study pack is supplemental and still under editorial review.
 
 ## CachyOS / KDE Wayland
 
-Use Git, Python 3.10 or newer, GNU coreutils, tar and a default browser. On CachyOS install missing packages with pacman. No Python packages or root access are required to run the app.
+Requires Python 3.12+, tar and a default browser. Install the GitHub CLI for verified updates. Launches a private local server and opens the browser at the desktop scale. Keep its terminal open during study. Ctrl+C ends the server. No Python dependencies are required at runtime.
 
 ```fish
-git clone -b preview https://github.com/Pircuremix/cissp-studying.git
-cd cissp-studying
-./launch
+sudo pacman -S --needed github-cli python
+gh auth login
+gh release download -R Pircuremix/cissp-studying -p summit-linux.tar.gz
+gh attestation verify summit-linux.tar.gz -R Pircuremix/cissp-studying --source-ref refs/heads/main --deny-self-hosted-runners --signer-workflow Pircuremix/cissp-studying/.github/workflows/check.yml
 ```
 
-Run ./launch again from the same folder next time. Keep the terminal open. Ctrl+C stops the server. Use ./launch --no-browser to print a private loopback address. The browser handles fractional scaling. A normal git clone of preview is required for updates. ZIP and release archives are offline snapshots.
+After successful verification run
 
-Before opening, the launcher checks the fixed GitHub preview branch over HTTPS, stages a fast-forward candidate in a temporary directory, runs Python tests and updates a clean checkout. It trusts repository writers to execute code as your user, including staged tests. There is no independent signing authority. Run env SUMMIT_OFFLINE=1 ./launch to skip updates. For recovery use a separate checkout of a previous reviewed SHA and launch offline. Back up data before migrations.
+```fish
+tar -xzf summit-linux.tar.gz
+cd summit
+sh install.sh
+```
+
+Open Summit from the KDE application menu or run ~/.local/bin/summit. For the first upgrade from 0.1.0 install the new release this way once. Existing progress is retained. For standalone use from the extracted folder run ./launch. The CLI can be omitted for offline operation with a separately trusted copy.
+
+The launcher checks GitHub Releases for newer versions. It requires GitHub CLI verification against this repository, main branch and build workflow before extraction. It then runs local checks and promotes by atomic rename. Unavailable or unverified updates leave the installed build active. Updates trust this repository’s maintainers and GitHub Actions. The installed bootstrap stays in place. Reinstall if bootstrap changes are announced. Run env SUMMIT_OFFLINE=1 ~/.local/bin/summit to skip downloads or env SUMMIT_BUNDLED=1 ~/.local/bin/summit to bypass the cache and return to the originally installed version. Cached versions live under XDG_DATA_HOME/summit/releases or ~/.local/share/summit/releases. Back up learner data before restoring.
 
 ## Your first week
 
 Start with Today. Write the decision before reading the distinctions. Complete the case and five recall prompts, retrying every miss. Explain the strongest alternative in your own words. The journal preserves your predictions. Start subsequent sessions with Review. For transfer, ask what changes if the business cannot tolerate an outage. At the end of each week, try ten mixed cases and revisit your two weakest domains. Run the four optional labs when their lessons appear. After day 100, keep reviewing due cards and practice with independent official questions.
 
-Choose your target date in Library. April 15, 2027 switches domain labels and practice weights, not the lesson corpus. Both outlines are linked there. Official exam scope takes precedence. Objective 3.7 requires external reading. Subtopic coverage and independent answer review remain incomplete. See sources.json for official books, references and standards. No exam dumps, proprietary books or recalled items are included.
+Choose your target date in Library. April 15, 2027 changes domain labels, weights, timed practice length and 16 paired field exercises. The 100-day core is shared. Both outlines are linked there. Official exam scope takes precedence. Objective 3.7 requires external reading. Subtopic coverage and independent answer review remain incomplete. See sources.json for official books, references and standards. No exam dumps, proprietary books or recalled items are included.
 
 ## Local data and sync
 
