@@ -1,63 +1,139 @@
-"""Run against disposable learner state."""
-import shutil
+"""Exercise real browser navigation, writes and recovery with disposable learner data."""
+
+import json
 import tempfile
 import threading
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 import summit as s
 
-with tempfile.TemporaryDirectory() as tmp, s.server() as srv, sync_playwright() as pw:
-    s.DATA, s.SYNC = Path(tmp), None
-    threading.Thread(target=srv.serve_forever, daemon=True).start()
-    browser = pw.chromium.launch()
-    page = browser.new_page(viewport={"width":2259,"height":1271},device_scale_factor=1.7)
-    page.set_default_timeout(12000)
-    errors = []
-    page.on('pageerror', lambda err: errors.append(str(err)))
-    page.goto(srv.url)
+
+def exercise(page, url):
     def click(text):
-        page.get_by_role('button', name=text).first.click()
-    click('Start lesson')
-    page.fill('#note','<test> integrity')
-    click('Save & study')
-    click('Begin checkpoint')
-    for i in range(8):
-        page.wait_for_selector('.option')
-        idx = page.evaluate('quiz.options.indexOf(quiz.q.answer)')
-        page.locator('.option').nth(idx if i else (idx+1)%4).click()
-        click('Next question' if i<7 else 'Finish')
-    page.get_by_text('Day 1 complete',exact=True).wait_for()
+        page.get_by_role("button", name=text).first.click()
+
+    def visible(text):
+        page.get_by_text(text, exact=True).first.wait_for()
+
+    def snapshot(name):
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), name
+        page.screenshot(path=f"screens/{name}.png", scale="css", full_page=False)
+
+    page.goto(url)
+    visible("Study overview")
+    snapshot("desktop")
+    page.set_viewport_size({"width": 1440, "height": 980})
+    snapshot("laptop")
+    page.set_viewport_size({"width": 390, "height": 844})
+    snapshot("narrow")
+    page.set_viewport_size({"width": 1440, "height": 980})
+    click("Start lesson")
+    page.fill("#note", "<test> integrity")
+    visible("Saved locally")
     page.reload()
-    page.locator('.stats').get_by_text('1 / 100',exact=True).wait_for()
-    click('Practice')
-    click('Start practice')
-    page.locator('.option').first.click()
-    click('Next question')
-    click('Labs')
-    page.fill('#lab11','1000')
-    click('Check answer')
-    page.get_by_text('Day 11 · Complete').wait_for()
-    click('Library')
-    page.fill('#date','2027-04-15')
-    click('Apply date')
-    page.get_by_text('Using the April 15, 2027',exact=False).wait_for()
-    click('Course')
-    assert page.locator('.days button').count()==100
-    click('Review')
-    assert '<test> integrity' in page.locator('main').text_content()
+    click("Resume lesson")
+    assert page.input_value("#note") == "<test> integrity"
+    click("Save & study")
+    click("Begin checkpoint")
+    for i in range(8):
+        page.wait_for_selector(".option:enabled")
+        stem = page.locator("article h2").inner_text()
+        q = next(item for item in s.BANK.values() if item["stem"] == stem)
+        options = page.locator(".option span").all_text_contents()
+        idx = options.index(q["answer"])
+        page.keyboard.press(str(idx + 1 if i else (idx + 1) % 4 + 1))
+        if not i:
+            page.locator(".wrong").wait_for()
+            page.reload()
+            click("Resume session")
+            page.locator(".wrong").wait_for()
+            assert page.locator("article h2").inner_text() == stem
+            snapshot("feedback")
+        click("Next question" if i < 7 else "Finish")
+    visible("Day 1 complete")
+    page.reload()
+    page.locator(".stats").get_by_text("1 / 100", exact=True).wait_for()
+    page.keyboard.press("/")
+    page.fill("#find", "Kerberos")
+    assert page.locator(".days button:visible").count() == 1
+    page.fill("#find", "")
+    page.select_option("#condition", label="Completed")
+    assert page.locator(".days button:visible").count() == 1
     click("Practice")
+    page.select_option("#length", "5")
+    click("Start practice")
+    click("Save question")
+    visible("Saved")
+    page.locator(".option").first.click()
+    click("Next question")
+    click("End session")
+    click("Labs")
+    page.fill("#lab11", "1000")
+    click("Check answer")
+    visible("Day 11 · Complete")
+    click("Library")
+    page.fill("#date", "2027-04-15")
+    click("Apply date")
+    page.get_by_text("Using the April 15, 2027", exact=False).wait_for()
+    click("Course")
+    assert page.locator(".days button").count() == 100
+    click("Review")
+    assert "<test> integrity" in page.locator("main").text_content()
+    click("Statistics")
+    click("30 days")
+    visible("Domain results")
+    snapshot("statistics")
     click("Goals")
-    page.get_by_text("Domain challenges",exact=True).wait_for()
+    visible("Domain challenges")
     click("Start challenge")
     page.locator(".option").first.wait_for()
     click("End session")
     click("Practice")
     click("Start timed rehearsal")
     page.locator(".option").first.click()
-    page.get_by_text("Question 2 / 125",exact=True).wait_for()
+    visible("Question 2 / 125")
+    order = page.locator(".option span").all_text_contents()
+    page.reload()
+    visible("Question 2 / 125")
+    assert page.locator(".option span").all_text_contents() == order
     click("End and score")
-    page.get_by_text("Practice report",exact=True).wait_for()
-    assert not errors,errors
-    browser.close()
-    srv.shutdown()
-    print('Browser journey passed')
+    visible("Practice report")
+    click("Settings")
+    page.select_option("#theme", "light")
+    page.select_option("#scale", "110")
+    click("Save settings")
+    page.locator("html[data-theme=light]").wait_for()
+    with page.expect_download() as dl:
+        page.get_by_text("Export backup ↓").click()
+    backup = dl.value.path()
+    assert json.loads(backup.read_text())["state"]["stars"]
+    page.set_input_files("#backup", backup)
+    page.once("dialog", lambda dialog: dialog.accept())
+    click("Merge backup")
+    page.get_by_text("Backup merged.", exact=False).wait_for()
+    page.reload()
+    visible("Study overview")
+    assert page.locator("html").get_attribute("data-theme") == "light"
+    snapshot("daylight")
+    assert not page.locator("#error").text_content()
+
+
+with tempfile.TemporaryDirectory() as tmp, s.server() as srv, sync_playwright() as pw:
+    s.DATA, s.SYNC = Path(tmp), None
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    browser = pw.chromium.launch()
+    page = browser.new_page(viewport={"width": 2259, "height": 1271}, device_scale_factor=1.7)
+    page.set_default_timeout(9000)
+    errors = []
+    page.on("pageerror", lambda err: errors.append(str(err)))
+    try:
+        exercise(page, srv.url)
+        assert not errors, errors
+        print("Browser journey passed")
+    finally:
+        if errors:
+            print(errors)
+        page.screenshot(path="screens/final.png", scale="css")
+        print(page.locator("body").inner_text()[:330])
+        browser.close()
+        srv.shutdown()

@@ -1,0 +1,409 @@
+import { model as m, save, record, edition, correct, due } from './model.mjs';
+import {
+  start,
+  show,
+  go,
+  button,
+  primary,
+  heading,
+  tag,
+  row,
+  bar,
+  link,
+  $,
+  ticker,
+  notice,
+} from './core.mjs';
+import { icon } from './icons.mjs';
+
+export function shuffle(list) {
+  for (let i = list.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [list[i], list[j]] = [list[j], list[i]];
+  }
+  return list;
+}
+
+export function pick(filter, mode, recent) {
+  const ready = new Set(due());
+  const kind = mode === 'Mixed' ? (Math.random() < 0.5 ? 'Case' : 'Recall') : mode;
+  let best,
+    max = -1;
+  for (const q of filter ? m.domainItems[filter - 1] : m.items) {
+    if (q.kind !== kind || recent.includes(q.id)) continue;
+    const h = m.history[q.id] || [];
+    const priority = !h.length ? 4 : ready.has(q.id) ? (correct(h.at(-1)) ? 5 : 10) : 1;
+    const weight =
+      (priority * edition().weights[q.domain - 1]) /
+      (m.domainItems[q.domain - 1].length * (1 + h.length * 0.1));
+    const value = Math.random() ** (1 / weight);
+    if (value > max) {
+      best = q.id;
+      max = value;
+    }
+  }
+  return best;
+}
+
+export function examPool() {
+  const { size, weights } = edition();
+  return shuffle(
+    m.domainItems.flatMap((domain, i) => {
+      const count = (weights[i] * size) / 100;
+      const cases = shuffle(domain.filter((q) => q.kind === 'Case')).slice(0, Math.round(count));
+      const other = shuffle(domain.filter((q) => q.kind === 'Recall' && +q.id.split('.')[1] < 5));
+      return [...cases, ...other.slice(0, Math.round(count) - cases.length)].map((q) => q.id);
+    }),
+  );
+}
+
+export function resumeBanner() {
+  const s = m.state.session;
+  if (!s) return '';
+  const exam = s.type === 'exam';
+  const title = exam
+    ? 'Timed rehearsal · ' + s.results.length + ' answered'
+    : (s.day ? 'Day ' + s.day + ' checkpoint' : 'Practice') + ' · ' + s.attempts + ' answered';
+  return '<aside>' + row('<b>' + title + '</b>', primary('Resume session', resume)) + '</aside>';
+}
+
+export function practice() {
+  start('Practice');
+  const stars = m.state.stars;
+  show(
+    heading(
+      'Question bank',
+      'Practice',
+      'Build recall or work through decisions. Choose how much to take on today.',
+    ) +
+      resumeBanner() +
+      '<div class="split"><article>' +
+      tag('Adaptive') +
+      '<h2>Build a session</h2><label for="domain">Domain</label><select id="domain">' +
+      ['All domains', ...m.domains]
+        .map((name, i) => '<option value="' + i + '">' + name + '</option>')
+        .join('') +
+      '</select><label for="mode">Question type</label><select id="mode"><option>Mixed</option><option>Case</option><option>Recall</option></select>' +
+      '<label for="length">Length</label><select id="length"><option value="0">Unlimited</option>' +
+      [5, 10, 20, 30]
+        .map((n) => '<option value="' + n + '">' + n + ' questions</option>')
+        .join('') +
+      '</select>' +
+      '<p>Misses return for another try. Short sets use distinct prompts and stop at the available pool size.</p>' +
+      primary('Start practice', custom) +
+      '</article><div><article>' +
+      tag('Timed rehearsal') +
+      '<h2>' +
+      edition().size +
+      ' questions</h2><p>' +
+      edition().minutes +
+      ' minutes · weighted by domain. Each response is final. Your deadline continues during a restart. This is a fixed set, not a scaled score.</p>' +
+      button('Start timed rehearsal', beginExam) +
+      '</article><article>' +
+      tag('Your collection') +
+      '<h2>' +
+      stars.length +
+      ' saved questions</h2><p>Use the bookmark on a practice question to add it here.</p>' +
+      (stars.length ? button('Practice saved', () => begin(shuffle([...stars]))) : '') +
+      '</article></div></div>',
+  );
+}
+
+function custom() {
+  const filter = +$('#domain').value,
+    mode = $('#mode').value,
+    limit = +$('#length').value;
+  if (!limit) return begin(null, 0, filter, mode);
+  const ids = [];
+  while (ids.length < limit) {
+    const key = pick(filter, mode, ids) || pick(filter, 'Recall', ids);
+    if (!key || (mode !== 'Mixed' && m.bank[key].kind !== mode)) break;
+    ids.push(key);
+  }
+  return begin(ids, 0, filter, mode);
+}
+
+function canReplace() {
+  return (
+    !m.state.session ||
+    confirm('Replace the current session? Completed answers will remain in your history.')
+  );
+}
+
+export async function begin(queue, day = 0, filter = 0, mode = 'Mixed') {
+  if (!canReplace()) return;
+  await advance({ type: 'study', queue, day, filter, mode, attempts: 0, hits: 0, recent: [] });
+}
+
+async function advance(previous) {
+  const s = structuredClone(previous);
+  if (s.queue && !s.queue.length) return finish(s);
+  s.key = s.queue ? s.queue.shift() : pick(s.filter, s.mode, s.recent);
+  s.recent = [...s.recent.slice(-4), s.key];
+  s.options = shuffle(Object.keys(m.bank[s.key].choices));
+  s.selection = null;
+  await save({ session: s });
+  question();
+}
+
+export function resume() {
+  return m.state.session.type === 'exam' ? examQuestion() : question();
+}
+
+function options(list, selected, q, answer) {
+  return list
+    .map((opt, i) => {
+      const match = selected && opt === q.answer;
+      const wrong = opt === selected && !match;
+      return button(
+        '<b>' + 'ABCD'[i] + '</b><span>' + opt + '</span>' + (match ? ' ✓' : wrong ? ' ✕' : ''),
+        () => answer(opt),
+        'option' + (match ? ' correct' : wrong ? ' wrong' : ''),
+        selected ? 'disabled' : '',
+      );
+    })
+    .join('');
+}
+
+export function question() {
+  const s = m.state.session,
+    q = m.bank[s.key],
+    d = m.days[q.day - 1];
+  const selected = s.selection;
+  const starred = m.state.stars.includes(s.key);
+  start(s.day ? 'Course' : 'Practice');
+  async function mark() {
+    const stars = starred ? m.state.stars.filter((k) => k !== s.key) : [...m.state.stars, s.key];
+    await save({ stars });
+    question();
+  }
+  async function answer(value) {
+    const next = structuredClone(s);
+    next.selection = value;
+    next.attempts++;
+    if (value === q.answer) next.hits++;
+    else if (next.queue) next.queue.push(s.key);
+    await save({ session: next }, [record('answer', s.key, value)]);
+    question();
+  }
+  const last = s.queue && !s.queue.length;
+  show(
+    row(
+      tag('Day ' + q.day + ' · ' + q.kind + ' · ' + d.obj),
+      button(
+        s.day ? 'Pause checkpoint' : 'End session',
+        () => {
+          if (!s.day) return finish(s);
+          return go('Today');
+        },
+        'link',
+      ),
+    ) +
+      '<article>' +
+      row(
+        '<small>' +
+          s.hits +
+          ' correct / ' +
+          s.attempts +
+          ' attempts' +
+          (s.queue ? ' · ' + (s.queue.length + (selected ? 0 : 1)) + ' left' : '') +
+          '</small>',
+        button(
+          icon('Saved') + (starred ? 'Saved' : 'Save question'),
+          mark,
+          'link',
+          'aria-pressed="' + starred + '"',
+        ),
+      ) +
+      '<h2>' +
+      q.stem +
+      '</h2>' +
+      options(s.options, selected, q, answer) +
+      (selected
+        ? '<aside role="status"><b>' +
+          (selected === q.answer ? 'Correct' : 'Review this') +
+          ' · ' +
+          q.answer +
+          '</b><p>' +
+          q.why +
+          '</p>' +
+          (selected !== q.answer
+            ? '<p>Your choice · ' + selected + ' — ' + q.choices[selected] + '</p>'
+            : '') +
+          '<details><summary>Compare all options</summary>' +
+          s.options.map((o) => '<p>' + o + ' — ' + q.choices[o] + '</p>').join('') +
+          '</details>' +
+          reading(d) +
+          '</aside>' +
+          button(last ? 'Finish' : 'Next question', () => advance(s), 'primary next')
+        : '<small>Choose an option or use keys 1–4.</small>') +
+      '</article><small>Item ' +
+      q.id +
+      ' · ' +
+      d.title +
+      '</small>',
+    true,
+  );
+}
+
+export function reading(d) {
+  const p = m.profile;
+  return (
+    '<small>' +
+    link(['Objective ' + d.obj, m.sources[+m.future][1]]) +
+    ' · ' +
+    link([p.reading + ' ' + d.reading, m.sources[p.readingIndex][1]]) +
+    '</small>'
+  );
+}
+
+async function finish(s) {
+  const day = s.day,
+    d = m.days[day - 1];
+  await save({ session: null }, day && !m.done.has(day) ? [record('complete', day, true)] : []);
+  start(day ? 'Course' : 'Practice');
+  show(
+    '<article>' +
+      heading(
+        'Session summary',
+        day ? 'Day ' + day + ' complete' : 'Practice complete',
+        s.hits +
+          ' correct in ' +
+          s.attempts +
+          ' attempts. ' +
+          m.done.size +
+          ' of 100 days completed.',
+      ) +
+      (d
+        ? '<aside>' +
+          d.why +
+          '</aside><h3>When the answer changes</h3><p>' +
+          d.contrast +
+          '</p><p>' +
+          m.bank[day + '.11'].why +
+          '</p><p>Teach it back. Give another example where ' +
+          d.terms[1][0] +
+          ' matters and explain how to verify it.</p>'
+        : '') +
+      (m.labs.some((l) => l[0] === day) ? button('Try related lab', () => go('Labs')) : '') +
+      primary('Dashboard', () => go('Today')) +
+      '</article>',
+    true,
+  );
+}
+
+async function beginExam() {
+  if (!canReplace()) return;
+  const session = {
+    type: 'exam',
+    ids: examPool(),
+    results: [],
+    end: Date.now() + edition().minutes * 60000,
+  };
+  session.options = shuffle(Object.keys(m.bank[session.ids[0]].choices));
+  await save({ session });
+  return examQuestion();
+}
+
+let ending = false;
+async function report() {
+  if (ending) return;
+  ending = true;
+  const s = m.state.session;
+  try {
+    await save({ session: null });
+  } finally {
+    ending = false;
+  }
+  start('Practice');
+  const list = s.results,
+    misses = list.filter((e) => !correct(e));
+  show(
+    heading(
+      'Practice report',
+      list.filter(correct).length + ' correct out of ' + s.ids.length,
+      misses.length +
+        ' incorrect · ' +
+        (s.ids.length - list.length) +
+        ' unanswered. This fixed set has no scaled passing score.',
+    ) +
+      '<article>' +
+      m.domains
+        .map((name, i) => {
+          const subset = list.filter((e) => m.bank[e.key].domain === i + 1);
+          return (
+            '<div class="line">' +
+            row(
+              name,
+              subset.filter(correct).length +
+                ' / ' +
+                s.ids.filter((k) => m.bank[k].domain === i + 1).length,
+            ) +
+            '</div>'
+          );
+        })
+        .join('') +
+      '</article>' +
+      button('Back to practice', practice) +
+      ' ' +
+      (misses.length
+        ? primary('Retry missed questions', () => begin(misses.map((e) => e.key)))
+        : '') +
+      misses
+        .map((e) => {
+          const q = m.bank[e.key];
+          return (
+            '<details><summary>' +
+            q.stem +
+            '</summary><p>Your choice · ' +
+            e.value +
+            ' — ' +
+            q.choices[e.value] +
+            '</p><aside>' +
+            q.answer +
+            ' · ' +
+            q.why +
+            '</aside></details>'
+          );
+        })
+        .join(''),
+    true,
+  );
+}
+
+let answering = false;
+function examQuestion() {
+  const s = m.state.session;
+  if (s.results.length === s.ids.length || Date.now() >= s.end) return report();
+  start('Practice', true);
+  const q = m.bank[s.ids[s.results.length]];
+  async function submit(value) {
+    if (ending || Date.now() >= s.end) return report();
+    answering = true;
+    try {
+      const results = [...s.results, { key: q.id, value }];
+      const next = m.bank[s.ids[results.length]];
+      const order = next ? shuffle(Object.keys(next.choices)) : [];
+      await save({ session: { ...s, results, options: order } }, [record('answer', q.id, value)]);
+    } finally {
+      answering = false;
+    }
+    return examQuestion();
+  }
+  show(
+    row(tag('Question ' + (s.results.length + 1) + ' / ' + s.ids.length), '<b id="clock"></b>') +
+      bar(s.results.length, s.ids.length) +
+      '<article><h2>' +
+      q.stem +
+      '</h2>' +
+      options(s.options, null, q, submit) +
+      '</article>' +
+      button('End and score', report),
+    true,
+  );
+  ticker(() => {
+    const t = Math.max(0, Math.ceil((s.end - Date.now()) / 1000));
+    $('#clock').textContent = Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0');
+    if (!t && !answering && !ending) report().catch(notice);
+  });
+}
