@@ -21,6 +21,12 @@ jobs:
       - run: node journey.js
       - run: pip install playwright && python3 -m playwright install chromium --with-deps
       - run: python3 smoke.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: desktop-screens
+          path: screens/*.png
+          retention-days: 7
       - run: bash check-install.sh
       - run: command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
       - if: github.event_name != 'pull_request'

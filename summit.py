@@ -9,6 +9,8 @@ import re
 import secrets
 import threading
 import webbrowser
+import sqlite3
+import storage
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 ROOT = Path(__file__).resolve().parent
@@ -94,7 +96,15 @@ def save(folder, event):
         json.dump(event,out)
         out.flush()
         os.fsync(out.fileno())
-    tmp.replace(dest)
+    try:
+        # Publish without replacing another writer's event.
+        try:
+            os.link(tmp,dest)
+        except FileExistsError:
+            if json.loads(dest.read_text()) != event:
+                raise ValueError("Conflicting event")
+    finally:
+        tmp.unlink(missing_ok=True)
 
 
 def sync():
@@ -119,6 +129,34 @@ def sync():
     return sorted(events.values(),key=lambda e:(e["at"],e["id"]))
 
 
+def mirror(event):
+    save(DATA/SPACE,event)
+    if SYNC:
+        save(SYNC/SPACE,event)
+
+
+def read_progress(store):
+    pending=store.flush(mirror)
+    try:
+        files=sync()
+    except (OSError,ValueError,RecursionError):
+        # Recover usable local records if the shared directory is offline or corrupt.
+        pending=True
+        files=[]
+        for path in (DATA/SPACE).glob("*.json"):
+            try:
+                if path.stat().st_size<=65536:
+                    e=json.loads(path.read_text())
+                    if valid(e) and path.stem==e["id"]:
+                        files.append(e)
+            except (OSError,ValueError,RecursionError):
+                continue
+    try:
+        return dict(**store.snapshot(files),pending=pending)
+    except storage.Conflict:
+        return dict(**store.snapshot(),pending=True)
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self,*args):
         pass
@@ -141,36 +179,43 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = self.route()
-        if path in ("","app.js","style.css","peak.svg"):
-            self.send((ROOT/(path or "index.html")).read_text(),
-                      {"":"text/html","app.js":"text/javascript","style.css":"text/css","peak.svg":"image/svg+xml"}[path])
-        elif path=="data":
+        if path in ("","app.js","style.css","peak.svg") or (
+                path and re.fullmatch(r"ui/[a-z-]+[.]mjs",path) and (ROOT/path).is_file()):
+            kind={"":"text/html","style.css":"text/css","peak.svg":"image/svg+xml"}
+            self.send((ROOT/(path or "index.html")).read_text(),kind.get(path,"text/javascript"))
+        elif path in ("data","backup"):
             try:
-                self.send(dict(days=DAYS,bank=BANK,labs=LABS,domains=DOMAINS,events=sync(),
-                               sources=SOURCES,profile=PROFILE,shared=bool(SYNC),
-                               version=(ROOT/"VERSION").read_text().strip()))
-            except (ValueError,OSError) as err:
-                self.send(str(err),status=409)
+                store=storage.Store(DATA,SPACE,valid,BANK)
+                if path=="backup":
+                    self.send(dict(format="summit-backup-1",**store.snapshot()))
+                else:
+                    self.send(dict(days=DAYS,bank=BANK,labs=LABS,domains=DOMAINS,
+                                   **read_progress(store),sources=SOURCES,profile=PROFILE,
+                                   shared=bool(SYNC),version=(ROOT/"VERSION").read_text().strip()))
+            except (ValueError,OSError,sqlite3.Error):
+                self.send("Unable to read progress. Check disk and folder access.",status=409)
         else:
             self.send_error(404)
 
     def do_POST(self):
-        if (self.route()!="event" or self.headers.get("Origin")!="http://"+self.server.host
+        if (self.route() not in ("commit","restore") or self.headers.get("Origin")!="http://"+self.server.host
                 or self.headers.get("Content-Type")!="application/json"):
             return self.send_error(403)
         try:
             length = int(self.headers.get("Content-Length","0"))
-            if not 0 < length <= 65536:
+            if not 0 < length <= (64_000_000 if self.route()=="restore" else 256_000):
                 raise ValueError()
-            e = json.loads(self.rfile.read(length))
-            if not valid(e):
-                raise ValueError()
-            save(DATA/SPACE,e)
-            if SYNC:
-                save(SYNC/SPACE,e)
-            self.send(True)
-        except (ValueError,OSError,RecursionError):
-            self.send("Could not save event",status=409)
+            payload=json.loads(self.rfile.read(length))
+            store=storage.Store(DATA,SPACE,valid,BANK)
+            if self.route()=="restore":
+                revision=store.restore(payload["revision"],payload["archive"])
+            else:
+                revision=store.commit(payload["revision"],payload["state"],payload["events"])
+            self.send(dict(revision=revision,pending=store.flush(mirror)))
+        except storage.Conflict as err:
+            self.send(str(err),status=409)
+        except (ValueError,OSError,RecursionError,TypeError,KeyError,AttributeError,sqlite3.Error,OverflowError):
+            self.send("Save refused. Check available disk space and the file format.",status=422)
 
 
 def server(port=0):

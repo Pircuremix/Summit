@@ -3,3 +3,6 @@ __pycache__/
 *.events
 .env
 .venv/
+
+screens/
+*.sqlite3*

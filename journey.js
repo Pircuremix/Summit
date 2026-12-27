@@ -1,71 +1,92 @@
-// Run with node journey.js. Lightweight view harness against a disposable local server.
-const fs=require('node:fs'),assert=require('node:assert/strict'),cp=require('node:child_process');
-const dir=fs.mkdtempSync('./test-');
-const child=cp.spawn('python3',['summit.py','--no-browser'],{env:{...process.env,SUMMIT_HOME:dir,SUMMIT_SYNC:''}});
-child.stdout.once('data',async buf=>{
-  const base=String(buf).trim(),nodes={};
-  const document={querySelector:key=>nodes[key]??={},addEventListener(){}},window={scrollTo(){}};
-  const fetch=(p,opt={})=>globalThis.fetch(base+p,{...opt,headers:{...opt.headers,Origin:new URL(base).origin}});
-  const crypto=require('node:crypto');
-  try{
-    await eval('(async()=>{'+fs.readFileSync('app.js','utf8').replace("fetch('data').then","await fetch('data').then")+fs.readFileSync(__filename,'utf8').split('// JOURNEY\n').at(-1).slice(2,-3)+'})()');
-  }finally{child.kill();fs.rmSync(dir,{recursive:true,force:true})}
-});
-// JOURNEY
-/*
-assert(main.innerHTML.includes('Start lesson'));
-const hit=async label=>{
- const id=main.innerHTML.split('>'+label)[0].split('data-act="').at(-1).split('"')[0];
- assert(main.innerHTML.includes('>'+label),label);
- await actions[Number(id)]();
-};
-await hit('Start lesson');
-$('#note').value='memo';
-await hit('Save & study');
-await hit('Begin checkpoint');
-for(let i=0;i<8;i++){
- const idx=quiz.options.indexOf(quiz.q.answer);
- await actions[actions.length-4+(i?idx:(idx+1)%4)]();
- await hit(i===7?'Finish':'Next question');
+// Exercise real ES modules against a disposable loopback server without evaluating source strings.
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+const {spawn} = require('node:child_process');
+const {once} = require('node:events');
+
+async function main() {
+  const dir = fs.mkdtempSync('./test-');
+  const child = spawn('python3',['summit.py','--no-browser'], {
+    env:{...process.env,SUMMIT_HOME:dir,SUMMIT_SYNC:''}
+  });
+  child.stderr.pipe(process.stderr);
+  try {
+    const [output] = await once(child.stdout,'data');
+    const base = String(output).trim();
+    const nativeFetch = global.fetch;
+    global.fetch = (path,options={}) => nativeFetch(base+path,{
+      ...options,headers:{...options.headers,Origin:new URL(base).origin}
+    });
+    const nodes = {};
+    const empty = () => {};
+    global.document = {
+      querySelector: key => nodes[key] ??= {value:'',focus:empty,scrollIntoView:empty,classList:{toggle:empty}},
+      querySelectorAll: () => [],
+      documentElement:{dataset:{},style:{},classList:{toggle:empty}},
+      addEventListener:empty
+    };
+    global.window = {scrollTo:empty,addEventListener:empty};
+    const {model:m,save,load,record,dayMs,initialize,due,edition} = await import('./ui/model.mjs');
+    const {mount} = await import('./ui/core.mjs');
+    const {home,statistics,goals} = await import('./ui/stats.mjs');
+    const {lesson,course,review,labs,library,settings} = await import('./ui/study.mjs');
+    const {question,practice,examPool,pick} = await import('./ui/practice.mjs');
+    mount({});
+    await load();
+    const payload = await (await fetch('data')).json();
+    await save({},[record('note',1,'memo')]);
+    await load();
+    assert.equal(m.notes[1],'memo');
+    for (const render of [home,statistics,goals,course,review,practice,labs,library,settings]) render();
+    for (const day of m.days) {
+      lesson(day,true);
+      assert(nodes.main.innerHTML.includes(day.case));
+      assert(nodes.main.innerHTML.includes(day.reading));
+    }
+    for (const q of m.items) {
+      m.state.session={key:q.id,options:Object.keys(q.choices),selection:q.answer,day:q.day};
+      question();
+      assert(nodes.main.innerHTML.includes(q.why));
+    }
+    for (const date of ['2027-04-14','2027-04-15']) {
+      initialize({...payload,events:[record('exam','date',date)]});
+      const ids=examPool();
+      assert.equal(new Set(ids).size,date.endsWith('15')?125:100);
+      edition().weights.forEach((w,i)=>assert.equal(ids.filter(id=>m.bank[id].domain===i+1).length,Math.round(w*ids.length/100)));
+    }
+    for (let filter=1;filter<=8;filter++) {
+      for (const mode of ['Case','Recall']) {
+        const q=m.bank[pick(filter,mode,[])];
+        assert.equal(q.domain,filter);
+        assert.equal(q.kind,mode);
+      }
+    }
+    const now=Date.now();
+    const sample = (value,offset) => ({kind:'answer',key:'1.10',value,at:now-offset*dayMs});
+    initialize({...payload,events:[sample('Integrity',1.1)]});
+    assert.deepEqual(due(),['1.10']);
+    initialize({...payload,events:[sample('Integrity',1.1),sample('Integrity',0)]});
+    assert.deepEqual(due(),[]);
+    initialize({...payload,events:[sample('wrong',0)]});
+    assert.deepEqual(due(),['1.10']);
+    const events=Array.from({length:50000},(_,i)=>{
+      const q=m.items[i%m.items.length];
+      return {kind:'answer',key:q.id,value:q.answer,at:now-50000+i};
+    });
+    const started=performance.now();
+    initialize({...payload,events});
+    const ready=performance.now();
+    for (let i=0;i<100;i++) pick(0,'Mixed',[]);
+    const elapsed=performance.now()-ready;
+    console.log('50k attempts indexed in',Math.round(ready-started),'ms. 100 draws in',Math.round(elapsed),'ms.');
+    assert(elapsed<5000,'Adaptive selection regression');
+    initialize({...payload,events:m.days.map(d=>record('complete',d.day,true))});
+    home();
+    assert(nodes.main.innerHTML.includes('Course complete'));
+    console.log('Study journey passed');
+  } finally {
+    child.kill();
+    fs.rmSync(dir,{recursive:true,force:true});
+  }
 }
-assert(done.has(1));
-assert.equal(quiz.hits,7);
-assert.equal((await (await fetch('data')).json()).events.length,10);
-for(const fn of Object.values(pages))fn();
-for(filter=1;filter<=8;filter++){
- mode='Case';begin(null,0);
- for(let i=0;i<12;i++){assert.equal(quiz.q.domain,filter);next()}
-}
-for(upcoming of [false,true]){
- exam=upcoming?"2027-04-15":"2027-04-14";events.push({kind:"exam",value:exam});derive();
- const ids=examPool(); assert.equal(new Set(ids).size,upcoming?125:100);
- weights.forEach((w,i)=>assert.equal(ids.filter(id=>bank[id].domain===i+1).length,Math.round(w*ids.length/100)));
-}
-for(const d of days){
- lesson(d,true);
- assert(main.innerHTML.includes(d.case));
- assert(main.innerHTML.includes(d.reading));
- for(const key of ['.10','.11']){
-   begin([d.day+key],d.day);
-   assert(main.innerHTML.includes(bank[d.day+key].stem));
- }
-}
-for(const q of Object.values(bank)){
- begin([q.id],0);
- assert.equal(quiz.options.length,4);
- assert(quiz.options.includes(q.answer));
- selection=q.answer;question();
- assert(main.innerHTML.includes(q.why));
-}
-const resetTime=Date.now();
-const sample=(key,answer,daysAgo)=>({kind:'answer',key,value:answer,at:resetTime-daysAgo*ms});
-events=[sample('1.10','Integrity',0)];
-derive();assert.equal(due().length,0);
-events=[sample('1.10','Integrity',1.1)];
-derive();assert.deepEqual(due(),['1.10']);
-events.push(sample('1.10','Integrity',0));derive();assert.equal(due().length,0);
-events.push(sample('1.10','wrong',0));derive();assert.deepEqual(due(),['1.10']);
-events=days.map(d=>({kind:'complete',key:String(d.day),at:resetTime}));derive();home();
-assert(main.innerHTML.includes('Course complete'));
-console.log('Study journey passed');
-*/
+main().catch(error=>{ console.error(error); process.exitCode=1; });
