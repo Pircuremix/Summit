@@ -13,6 +13,11 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - run: python3 -m unittest -v
+      - run: python3 quality.py
+      - name: Record editorial clearance separately from software checks
+        run: |
+          python3 quality.py >> "$GITHUB_STEP_SUMMARY"
+          if ! python3 quality.py --strict; then echo "Course certification withheld" >> "$GITHUB_STEP_SUMMARY"; fi
       - run: node journey.js
       - run: pip install playwright && python3 -m playwright install chromium --with-deps
       - run: python3 smoke.py
