@@ -1,0 +1,27 @@
+# CISSP evidence register · 2026-12-27
+
+## Delivery decision
+
+The application is eligible for a software update when the required CI jobs pass. The included study pack remains supplemental. Its strict clearance is withheld. No assessment here establishes a passing probability or certifies that a question appeared on an examination.
+
+| Evidence | Observed | Still open |
+| --- | --- | --- |
+| L1 / L2 | Per-user launcher smoke and Chromium journey on Linux with 2259 × 1271 CSS viewport at 1.7 device scale. Negative checks cover rejected signature, unsafe paths and version mismatch. | Physical CachyOS / NVIDIA / KDE, Wayland fractional scaling, a live update between two end-user installations |
+| S1 | Replay 1,200 events, merge, deduplicate, reject collisions, restore from replica | Production use across heterogeneous devices, independent mobile client |
+| E1 | ISC2 outlines effective 2024-04-15 and 2027-04-15, linked in sources.json. Live job compares expected IDs, domain weights, dates and selected exam markers against HTML and PDF | Detect every subtopic or wording change, including additions. Verify online before scheduling an exam |
+| E2 / E3 | 100 core days across eight domains. 61 numbered objective tags out of 62. Ten worked numerical labs. Sixteen field exercises per edition. Timed sets of 100 or 125 with exact practice weights. | External 3.7. Objective tags do not establish depth across every example. Written reflections are self-assessed |
+| E4 | Goals, first-attempt accuracy, delayed recall, domain challenges, daily and weekly activity, recovery counts | No behavioral pilot or measurement of learning gains |
+| Q1 | 1,200 locked stems. 500 term pairs in two directions, plus 100 initial and 100 changed-context cases. All 4,800 options checked against local dictionaries. UI journey renders all prompts in the Node harness | Independent measurement of difficulty and distractor performance |
+| Q2 | Author comparison for each of the 100 case pairs in contrasts.txt. All numerical answers checked by separate calculations. Original 1,100 revisions unchanged | No independent item signoffs. 1,200 records open. Per-item authoritative factual evidence remains incomplete |
+| Q3 | Incident studies link to GAO, FTC, AWS and Cloudflare primary accounts. Related controls and objective identifiers are available per day | Related reading does not verify every key |
+| M1 / M2 | CI and AI handoff. Two-edition loader tested with a synthetic second pack, alternate namespace and invalid slug | New issuers require custom source checks. Only CISSP ships |
+
+## Reproduction
+
+Run python3 -m unittest -v, python3 quality.py, node journey.js, bash check-install.sh, python3 smoke.py and python3 monitor.py. Inspect GitHub's job summary and compare the tag to the approved SHA. Run python3 quality.py --strict to see the outstanding clearance count. A failing strict result must stay visible in release notes.
+
+For the detailed trace, quality/matrix.csv connects exercise IDs to objective IDs and contextual control readings. Source indices are stable within this release. The official exam pages are scope authorities. Technical controls are practice references. See the primary links in profile.json for individual incident accounts.
+
+## Repair history
+
+During authoring the day 98 follow-up initially targeted a term outside the local set. Validation detected it before publication. The replacement asks about the product roadmap compared with a contractual commitment. An explicit paired-key assertion now runs on every load. Backup and restore tests use disposable data. No production learner data was used.

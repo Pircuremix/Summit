@@ -1,0 +1,100 @@
+1|Integrity|Accountability|Changed content versus attribution to an individual
+2|Protect society|Manage conflicts|Immediate public harm versus a financial interest
+3|Risk owner|Internal auditor|Accept consequences versus provide independent internal assurance
+4|Due care|Risk tolerance|Act on known issues versus specify a limit
+5|Jurisdiction|Contractual duty|Applicable authority versus a negotiated deadline
+6|Industry review|Regulatory inquiry|Voluntary scheme versus statutory powers
+7|Standard|Procedure|Mandatory configuration versus ordered actions
+8|Business impact analysis|Cost-benefit analysis|Time-dependent harm versus lifecycle economics
+9|Mandatory vacation|Job rotation|Required absence versus exchanging assignments
+10|Vulnerability|Impact|Pump weakness versus harm to customers
+11|Annualized loss expectancy|Single loss expectancy|Per year versus per incident
+12|Avoidance|Transfer|Stop the activity versus insure a portion
+13|Compensating control|Detective control|Reason for substitution versus discovery after settlement
+14|Trust boundary|Data flow|Changing assumptions versus movement
+15|Fourth-party risk|Concentration risk|Downstream supplier versus one shared failure dependency
+16|Reporting latency|Completion rate|Elapsed time versus fraction finishing
+17|Data owner|Data steward|Classification authority versus quality coordination
+18|Aggregation|Declassification|Combined sensitivity versus authorized lowering
+19|Handling matrix|Transfer receipt|Required handling versus evidence of handoff
+20|Asset registration|Hardening|Record assets versus reduce functionality
+21|Controller|Processor|Decides purposes versus acts under instructions
+22|Data minimization|Storage limitation|Amount collected versus duration
+23|Legal hold|End of support|Preserve records versus unavailable fixes
+24|Purge|Destroy|Reuse possible versus unusable media
+25|Confidential computing|Tokenization|Protected computation versus surrogate references
+26|CNAPP|DLP|Posture and workload coverage versus content-aware egress
+27|Fail secure|Least privilege|Default on failure versus scope of rights
+28|Complete mediation|Isolation|Check each access versus separate execution spaces
+29|Bell-LaPadula|Clark-Wilson|Multilevel confidentiality versus certified transactions
+30|Tailoring|System authorization|Adjust safeguards versus grant permission to operate
+31|TPM|HSM|Platform measurements versus central signing custody
+32|IaaS|SaaS|Customer patches guest versus consumes finished application
+33|Safety interlock|Model provenance|Independent physical limit versus lineage
+34|Digital signature|Symmetric encryption|Public verification versus shared-key confidentiality
+35|OCSP|RA|Single status query versus enrollment verification
+36|Crypto agility|Split knowledge|Replace algorithms versus divide knowledge
+37|Common-mode failure|Environmental monitoring|One shared cause versus warning about conditions
+38|UPS|Transfer switch|Immediate energy versus selection of source
+39|System disposal|Acceptance testing|Retire dependencies versus prove delivery criteria
+40|Network layer|Data link layer|IP routing versus local frames
+41|Anycast|Multicast|One routed destination versus subscribed group
+42|Jitter|Throughput|Delay variation versus observed bit rate
+43|Control plane|Data plane|Compute paths versus apply entries
+44|Microsegmentation|VRF|Per-workload policy versus separate routing contexts
+45|CDN|SD-WAN|Edge caching versus path selection
+46|Store-and-forward|Traffic shaping|Complete frame validation versus smoothing bursts
+47|802.1X|802.1Q|Port admission versus segment tags
+48|IPS|Passive IDS|Inline blocking versus alerting on copies
+49|Out-of-band management|Redundant power|Independent administration versus independent electrical feeds
+50|TLS|DNSSEC|Web session versus signed resource records
+51|IPsec ESP tunnel with encryption|Split tunneling|What is encapsulated versus which routes enter
+52|Waiting room|Screen sharing restriction|Who enters versus who presents
+53|Authorization|Identity proofing|Permission versus initial identity evidence
+54|Badge revocation|Session termination|Physical credential versus live connection
+55|Knowledge factor|Possession factor|PIN versus assigned device
+56|False rejection rate|False acceptance rate|Genuine denied versus impostor admitted
+57|Managed workload identity|Break-glass account|Routine automated job versus emergency reserve
+58|OAuth 2.0|SCIM|Delegated authorization versus provisioning
+59|Identity provider|Service provider|Issuer versus consumer of assertion
+60|ABAC|RBAC|Contextual conditions versus job bundles
+61|Policy enforcement point|Policy information point|Apply decision versus supply attributes
+62|Privilege creep|Orphan account|Accumulated grants versus missing accountable owner
+63|Just-in-time access|Session recording|Limit duration versus replay actions
+64|Kerberos|RADIUS|Ticket-granting ticket versus Access-Accept
+65|FIDO passkey|Recovery code|Origin binding versus printed fallback
+66|External audit|Self-assessment|Outside assurance versus same operating team
+67|Rules of engagement|Risk register|Test constraints versus ongoing risk tracking
+68|Stratified sampling|Systematic sampling|Within every region versus fixed interval
+69|Observation|Reperformance|Watch versus independently repeat
+70|Operating effectiveness test|Design assessment|Evidence across time versus proposed rules
+71|Branch coverage|Requirements coverage|Decision outcomes versus traceability to obligations
+72|Regression testing|Load testing|Preserve prior behavior versus planned demand
+73|Key risk indicator|Service level agreement|Exposure warning versus signed expectation
+74|Normalization|Median|Common denominator versus middle value
+75|False positive|False negative|Spurious warning versus missed condition
+76|Remediation retest|Owner assignment|Verify resolution versus establish responsibility
+77|SOC 2 Type II|SOC 1|Trust services over time versus financial reporting
+78|Chain of custody|Case timeline|Possession versus event order
+79|SIEM|SOAR|Correlation versus orchestration
+80|Configuration baseline|Change calendar|Approved state versus planned windows
+81|Two-person integrity|Separation of duties|Simultaneous participation versus incompatible roles
+82|Differential backup|Incremental backup|Since full versus since previous backup
+83|Containment|Recovery|Limit harm versus restore service
+84|Anomaly detection|Allowlisting|Departure from baseline versus explicit approval
+85|Business criticality|Maintenance window|Mission importance versus authorized timing
+86|Rollback plan|Post-implementation review|Reverse deployment versus evaluate outcomes
+87|RPO|RTO|Tolerable data loss versus restoration deadline
+88|Hot site|Cold site|Ready infrastructure versus equipped space only
+89|Tabletop exercise|Parallel test|Discussion versus live alternate processing
+90|Life safety|Perimeter security|People in danger versus managing entry after evacuation
+91|Security requirements|Maintenance phase|Specify outcomes versus sustain deployed service
+92|Spiral|Kanban|Risk-led iteration versus flow limits
+93|Independent review|Build reproducibility|Different approver versus identical outputs
+94|Atomicity|Durability|All or none versus persistence after commit
+95|SAST|SCA|Static code analysis versus dependency evaluation
+96|Integration test|Unit test|Interfaces versus isolated logic
+97|SBOM|VEX|Component presence versus vulnerability applicability
+98|Contract clause|Product roadmap|Binding promise versus future direction
+99|Parameterized queries|Input validation|Separate query syntax versus enforce value constraints
+100|Secure error handling|Feature flagging|Protect diagnostics versus selectively enable a feature

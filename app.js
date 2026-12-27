@@ -35,7 +35,7 @@ function editionName(){return edition().date.slice(0,4)}
 const right=e=>bank[e.key].answer===e.value;
 const score=list=>percent(list.filter(right).length,list.length);
 function due(){
-  const completed=events.filter(e=>e.kind==="complete");
+  const completed=[...new Map(events.filter(e=>e.kind==="complete").reverse().map(e=>[e.key,e])).values()];
   return Object.entries(historyById).map(([id,h])=>{
     let streak=0;
     for(let i=h.length-1;i>=0&&right(h[i]);i--)streak++;
@@ -123,17 +123,18 @@ function review(){
   const ids=due();
   show(tag('Spaced retrieval')+'<h1>'+ids.length+' due for review</h1><p>Misses are due immediately. Correct responses move to 1, 3, 7, 14 and 30 days. Completing new study days also advances the schedule.</p>'+
     (ids.length?primary('Review '+Math.min(20,ids.length)+' prompts',()=>begin(ids.slice(0,20),0)):button('Open practice',practice))+
-    '<p></p><h2>Study journal</h2>'+days.filter(d=>notes[d.day]||done.has(d.day)).reverse().map(d=>'<details><summary>Day '+d.day+' · '+d.title+'</summary><p>'+esc(notes[d.day]||'')+'</p><aside>'+d.why+'</aside>'+button('Revisit',()=>lesson(d))+'</details>').join(''));
+    '<p></p><h2>Study journal</h2>'+days.filter(d=>notes[d.day]||done.has(d.day)).reverse().map(d=>'<details><summary>Day '+d.day+' · '+d.title+'</summary><p>'+esc(notes[d.day]||'')+'</p><aside>'+d.why+'<br><b>'+d.contrast+'</b></aside>'+button('Revisit',()=>lesson(d))+'</details>').join(''));
 }
 function pick(){
   const ready=new Set(due());
+  const domainSizes=domains.map((_,i)=>days.filter(d=>d.domain===i+1).length);
   let best, max=-1;
   const kind=mode==='Mixed'?(Math.random()<.5?'Case':'Recall'):mode;
   for(const q of Object.values(bank)){
     if((filter&&q.domain!==filter)||q.kind!==kind||recent.includes(q.id))continue;
     const h=historyById[q.id]||[];
     const priority=(!h.length?4:ready.has(q.id)?right(h.at(-1))?5:10:1)/(1+h.length*.1);
-    const weight=priority*weights[q.domain-1]/days.filter(d=>d.domain===q.domain).length;
+    const weight=priority*weights[q.domain-1]/domainSizes[q.domain-1];
     const value=Math.random()**(1/weight);
     if(value>max){best=q.id;max=value}
   }
@@ -171,7 +172,7 @@ async function finish(){
   if(n&&!done.has(n))await log('complete',n,true);
   start(n?'Course':'Review');
   show('<article>'+tag('Checkpoint complete')+'<h1>'+(n?'Day '+n+' complete':'Review complete')+'</h1><p>'+quiz.hits+' correct in '+quiz.attempts+' attempts. '+done.size+' of 100 days completed.</p>'+
-    (d?'<aside>'+d.why+'</aside><h3>When the answer changes</h3><p>'+bank[n+'.11'].why+'</p><p>Teach it back. Give a different example where '+d.terms[1][0]+' matters and explain how you would verify it.</p>':'')+
+    (d?'<aside>'+d.why+'</aside><h3>When the answer changes</h3><p>'+d.contrast+'</p><p>'+bank[n+'.11'].why+'</p><p>Teach it back. Give a different example where '+d.terms[1][0]+' matters and explain how you would verify it.</p>':'')+
     (data.labs.some(l=>l[0]===n)?button('Try related lab',labPage)+' ':'')+
     (n&&done.size<100?primary('Continue to day '+nextDay().day,()=>lesson(nextDay())):'')+' '+button('Dashboard',home)+'</article>',true);
 }

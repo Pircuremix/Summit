@@ -49,3 +49,12 @@ def add_cases(path,days,bank):
         key=f'{n}.11'
         bank[key]=dict(id=key,day=n,domain=d['domain'],stem=stem,answer=answer,
                        choices={t:terms[t] for t in (answer,original,*others)},kind='Case',why=why)
+
+    pairs=(path/'contrasts.txt').read_text().splitlines()
+    if len(pairs)!=len(days):
+        raise ValueError('Missing case pair')
+    for i,line in enumerate(pairs,1):
+        n,a,b,why=line.split('|')
+        if str(i)!=n or not why.strip() or [a,b]!=[bank[n+'.'+j]['answer'] for j in ('10','11')]:
+            raise ValueError(f'Contradictory case pair at {i}')
+        days[i-1]['contrast']=why

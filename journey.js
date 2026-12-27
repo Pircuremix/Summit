@@ -41,5 +41,31 @@ for(upcoming of [false,true]){
  const ids=examPool(); assert.equal(new Set(ids).size,upcoming?125:100);
  weights.forEach((w,i)=>assert.equal(ids.filter(id=>bank[id].domain===i+1).length,Math.round(w*ids.length/100)));
 }
+for(const d of days){
+ lesson(d,true);
+ assert(main.innerHTML.includes(d.case));
+ assert(main.innerHTML.includes(d.reading));
+ for(const key of ['.10','.11']){
+   begin([d.day+key],d.day);
+   assert(main.innerHTML.includes(bank[d.day+key].stem));
+ }
+}
+for(const q of Object.values(bank)){
+ begin([q.id],0);
+ assert.equal(quiz.options.length,4);
+ assert(quiz.options.includes(q.answer));
+ selection=q.answer;question();
+ assert(main.innerHTML.includes(q.why));
+}
+const resetTime=Date.now();
+const sample=(key,answer,daysAgo)=>({kind:'answer',key,value:answer,at:resetTime-daysAgo*ms});
+events=[sample('1.10','Integrity',0)];
+derive();assert.equal(due().length,0);
+events=[sample('1.10','Integrity',1.1)];
+derive();assert.deepEqual(due(),['1.10']);
+events.push(sample('1.10','Integrity',0));derive();assert.equal(due().length,0);
+events.push(sample('1.10','wrong',0));derive();assert.deepEqual(due(),['1.10']);
+events=days.map(d=>({kind:'complete',key:String(d.day),at:resetTime}));derive();home();
+assert(main.innerHTML.includes('Course complete'));
 console.log('Study journey passed');
 */

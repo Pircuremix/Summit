@@ -12,7 +12,7 @@ Read README, CHANGELOG, sources.json and the current course before making change
 
 ## Teaching and extension
 
-Each day has a decision, a written prediction, contrastive concepts, application, corrective feedback and teach-back. Include worked examples and measurable defensive exercises. Review misses immediately, then space successful retrieval and mix domains. Give XP for first successes, avoid streak penalties. Course rows use objective IDs | title | original case | five term=definition pairs separated by semicolons | rationale. First pair keys the case. Never reorder published rows or pairs without a migration. IDs use day.index, 0–4 forward, 5–9 reverse and 10 case.
+Each day has a decision, a written prediction, contrastive concepts, application, corrective feedback and teach-back. Include worked examples and measurable defensive exercises. Review misses immediately, then space successful retrieval and mix domains. Give XP for first successes, avoid streak penalties. Course rows use objective IDs | title | original case | five term=definition pairs separated by semicolons | rationale. First pair keys the case. Never reorder published rows or pairs without a migration. IDs use day.index, 0–4 forward, 5–9 reverse 10 initial case and 11 transfer case. Keep the paired decision record in contrasts.txt aligned with both cases.
 
 For another certification create a separate course directory, versioned event namespace, domain and effective-date manifests, source registry, independent blueprint tests, stable IDs and labs. Extract the current CISSP constants, dates and UI strings into a loader before enabling the selector. Require the same editorial gates. The present UI serves one course.
 

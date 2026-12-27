@@ -47,7 +47,8 @@ jobs:
           tag="v$(cat VERSION)"
           gh attestation verify summit-linux.tar.gz -R "$GITHUB_REPOSITORY" --source-ref refs/heads/main --deny-self-hosted-runners --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/check.yml"
           if ! gh release view "$tag" >/dev/null 2>&1; then
-            gh release create "$tag" --latest --target "$GITHUB_SHA" --title "Summit $tag for Linux" --notes-file CHANGELOG.md summit-linux.tar.gz SHA256SUMS
+            awk '/^# / && ++n > 1 {exit} {print}' CHANGELOG.md > release-notes.md
+            gh release create "$tag" --latest --target "$GITHUB_SHA" --title "Summit $tag for Linux" --notes-file release-notes.md summit-linux.tar.gz SHA256SUMS
           fi
         env:
           GH_TOKEN: ${{ github.token }}

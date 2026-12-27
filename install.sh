@@ -4,7 +4,7 @@ umask 077
 cd "$(dirname "$0")"
 root="$HOME/.local/opt/summit"
 mkdir -p "$root" "$HOME/.local/bin" "$HOME/.local/share/applications"
-cp launch updater.py summit.py VERSION *.js *.html *.svg *.css pack.py profile.json transfer.txt course.txt workshops.txt sources.json "$root/"
+cp launch updater.py summit.py VERSION *.js *.html *.svg *.css pack.py profile.json transfer.txt course.txt contrasts.txt workshops.txt sources.json "$root/"
 if [ -d courses ]; then cp -R courses "$root/"; fi
 chmod 700 "$root/launch"
 ln -sfn "$root/launch" "$HOME/.local/bin/summit"

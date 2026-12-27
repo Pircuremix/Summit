@@ -1,3 +1,14 @@
+# Summit 1.1.0 · Linux
+
+For installations already on 1.0, launch with an authenticated GitHub CLI for verified updates. Back up progress before upgrading. For a fresh installation follow README.md. Existing records remain valid. The older app cannot interpret new case IDs and lab results. Update synced devices together.
+
+- Adds a second original decision to each day, a worked contrast, 10 total labs and four historical incident studies with primary links.
+- Includes 200 original scenario questions and 1,000 recall prompts derived from 500 concepts. Fixed-length timed sessions now draw entirely from cases.
+- Adds Goals with first-attempt accuracy, delayed recall, daily and weekly activity, domain challenges and targeted remediation.
+- Adds a course pack loader, isolated progress, issuer comparisons, a traceability matrix and automated QA checks. No recurring ChatGPT task is required.
+
+**Educational status** · Supplemental. Strict review has not cleared the 1,200 items. Objective 3.7 requires external study. The software release does not imply independent certification of the study material. See quality/STATUS.md.
+
 # Summit 1.0.0 for Linux
 
 Install with Python 3.12+, tar and a desktop browser. Extract summit-linux.tar.gz, open the summit directory and run sh install.sh. Launch Summit from the application menu. For verified automatic updates install GitHub CLI and sign in with gh auth login. Study data stays outside the program directory.

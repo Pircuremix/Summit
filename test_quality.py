@@ -35,7 +35,7 @@ class Quality(TestCase):
             base=Path(tmp)
             folder=base/'courses'/'demo'
             folder.mkdir(parents=True)
-            for file in ['sources.json','course.txt','workshops.txt','transfer.txt']:
+            for file in ['sources.json','course.txt','workshops.txt','transfer.txt','contrasts.txt']:
                 shutil.copy(s.ROOT/file,folder)
             p=folder/'profile.json'
             p.write_text(json.dumps(dict(s.PROFILE,slug='demo',name='Fixture')))
@@ -84,3 +84,32 @@ class Quality(TestCase):
                 s.save(folder/s.SPACE,dict(v=1,kind='note',key='1',at=1,id='a'*32,value=str(folder)))
             with self.assertRaises(ValueError):
                 s.sync()
+
+    def test_each_answer_choice(self):
+        for key,q in s.BANK.items():
+            day=s.DAYS[q['day']-1]
+            terms=dict(day['terms'])
+            if 5<=int(key.split('.')[1])<=9:
+                terms={v:k for k,v in terms.items()}
+            for choice,meaning in q['choices'].items():
+                self.assertEqual(terms[choice],meaning)
+                self.assertTrue(s.valid(dict(v=1,id='1'*32,at=123,kind='answer',key=key,value=choice)))
+            self.assertFalse(s.valid(dict(v=1,id='1'*32,at=123,kind='answer',key=key,value='invalid')))
+
+    def test_version_rejection(self):
+        with TemporaryDirectory() as tmp,patch.object(updater,'verify'):
+            folder=Path(tmp)
+            (folder/'VERSION').write_text('0.0.1')
+            a=folder/'release.tar.gz'
+            with tarfile.open(a,'w:gz') as f:
+                f.add(folder/'VERSION',arcname='summit/VERSION')
+            with self.assertRaisesRegex(ValueError,'Version mismatch'):
+                updater.stage(a,'v1.0.1',folder)
+
+    def test_long_history(self):
+        with TemporaryDirectory() as tmp,patch.object(s,'DATA',Path(tmp)),patch.object(s,'SYNC',None):
+            for i,(k,q) in enumerate(s.BANK.items(),1):
+                s.save(s.DATA/s.SPACE,dict(v=1,id=f'{i:032x}',kind='answer',key=k,at=i,value=q['answer']))
+            rows=s.sync()
+            self.assertEqual(len(rows),1200)
+            self.assertEqual([r['at'] for r in rows],list(range(1,1201)))
