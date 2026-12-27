@@ -22,6 +22,7 @@ jobs:
       - run: pip install playwright && python3 -m playwright install chromium --with-deps
       - run: python3 smoke.py
       - run: bash check-install.sh
+      - run: command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
       - if: github.event_name != 'pull_request'
         run: python3 monitor.py
   publish:

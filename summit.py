@@ -14,14 +14,14 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 ROOT = Path(__file__).resolve().parent
 DATA = Path(os.environ.get("SUMMIT_HOME", Path.home()/".local/share/summit"))
 SYNC = Path(os.environ["SUMMIT_SYNC"]).expanduser() if os.getenv("SUMMIT_SYNC") else None
-DOMAINS = ["Security and Risk Management", "Asset Security", "Security Architecture and Engineering",
-           "Communication and Network Security", "Identity and Access Management",
-           "Security Assessment and Testing", "Security Operations", "Software Development Security"]
-
+import pack
+COURSE, PROFILE, SOURCES = pack.load(ROOT,os.getenv('SUMMIT_COURSE','cissp'))
+SPACE = PROFILE['slug']+'-v1'
+DOMAINS = PROFILE['editions'][0]['domains']
 
 def course():
     days, bank = [], {}
-    for n, row in enumerate((ROOT/"course.txt").read_text().splitlines(), 1):
+    for n, row in enumerate((COURSE/"course.txt").read_text().splitlines(), 1):
         obj, title, case, raw, why = row.split("|")
         terms = [pair.split("=") for pair in raw.split(";")]
         assert len(terms) == 5 and all(len(p) == 2 and all(p) for p in terms)
@@ -40,25 +40,24 @@ def course():
             bank[key] = dict(id=key, day=n, domain=int(obj[0]), stem=stem, answer=terms[target][side],
                              choices=choices, kind="Case" if i == 10 else "Recall",
                              why=why if i == 10 else " · ".join(terms[target]))
-    for line in (ROOT/"workshops.txt").read_text().splitlines():
+    for line in (COURSE/"workshops.txt").read_text().splitlines():
         day, a, b, c, d = line.split("|")
         days[int(day)-1]["workshop"] = [[a,b],[c,d]]
+    pack.add_cases(COURSE,days,bank)
+    for ed in PROFILE['editions']:
+        for i,w in enumerate(ed['weights'],1):
+            if sum(d['domain']==i for d in days)*6 < round(w*ed['size']/100):
+                raise ValueError('Insufficient items for domain '+str(i))
     return days, bank
 
 
 DAYS, BANK = course()
-LABS = [
-    [11, "Budget hearing", "A $400,000 asset loses 20% per incident. Expect one incident every four years. A $9,000 annual control halves the frequency. What is the net annual saving in dollars?", 1000, "One loss costs $80,000. Annual loss drops from $20,000 to $10,000. Subtract the $9,000 cost."],
-    [74, "Audit desk", "A sample includes 160 on-time reviews, 20 late reviews and 20 missing reviews. What percentage of required reviews were on time?", 80, "Include missing reviews. Divide 160 by all 200 required reviews and multiply by 100."],
-    [82, "Restore drill", "A full backup runs Sunday night and incrementals each subsequent night. Before Friday’s backup the server fails. How many backup sets must you restore for the latest available state?", 5, "Sunday plus Monday, Tuesday, Wednesday and Thursday in sequence. Compare that with just two sets for a differential strategy."],
-    [87, "Recovery clock", "Service stopped at 09:15 and resumed at 11:05. The last recovered transaction is from 08:50. By how many minutes did data loss exceed a 15-minute RPO?", 10, "The gap from 08:50 to 09:15 is 25 minutes, ten beyond the limit. The 110-minute outage is a separate measure."]
-]
-
+LABS = PROFILE['labs']
 
 def valid(e):
     if not isinstance(e, dict) or set(e) != {"v","id","at","kind","key","value"}:
         return False
-    if e["v"] != 1 or not re.fullmatch("[0-9a-f]{32}", str(e["id"])) or not isinstance(e["id"], str):
+    if type(e["v"]) is not int or e["v"] != 1 or not re.fullmatch("[0-9a-f]{32}", str(e["id"])) or not isinstance(e["id"], str):
         return False
     if type(e["at"]) is not int or not 0 < e["at"] < 10**13 or type(e["key"]) is not str:
         return False
@@ -99,11 +98,11 @@ def save(folder, event):
 
 
 def sync():
-    local = DATA/"cissp-v1"
+    local = DATA/SPACE
     events = {}
     folders = [local]
     if SYNC:
-        folders.append(SYNC/"cissp-v1")
+        folders.append(SYNC/SPACE)
     for folder in folders:
         for path in folder.glob("*.json"):
             if path.stat().st_size > 65536:
@@ -148,7 +147,7 @@ class Handler(BaseHTTPRequestHandler):
         elif path=="data":
             try:
                 self.send(dict(days=DAYS,bank=BANK,labs=LABS,domains=DOMAINS,events=sync(),
-                               sources=json.loads((ROOT/"sources.json").read_text()),shared=bool(SYNC),
+                               sources=SOURCES,profile=PROFILE,shared=bool(SYNC),
                                version=(ROOT/"VERSION").read_text().strip()))
             except (ValueError,OSError) as err:
                 self.send(str(err),status=409)
@@ -166,9 +165,9 @@ class Handler(BaseHTTPRequestHandler):
             e = json.loads(self.rfile.read(length))
             if not valid(e):
                 raise ValueError()
-            save(DATA/"cissp-v1",e)
+            save(DATA/SPACE,e)
             if SYNC:
-                save(SYNC/"cissp-v1",e)
+                save(SYNC/SPACE,e)
             self.send(True)
         except (ValueError,OSError,RecursionError):
             self.send("Could not save event",status=409)

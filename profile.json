@@ -1,0 +1,183 @@
+{
+  "slug": "cissp",
+  "name": "CISSP",
+  "editions": [
+    {
+      "date": "2024-04-15",
+      "weights": [
+        16,
+        10,
+        13,
+        13,
+        13,
+        12,
+        13,
+        10
+      ],
+      "domains": [
+        "Security and Risk Management",
+        "Asset Security",
+        "Security Architecture and Engineering",
+        "Communication and Network Security",
+        "Identity and Access Management",
+        "Security Assessment and Testing",
+        "Security Operations",
+        "Software Development Security"
+      ],
+      "size": 100,
+      "minutes": 180
+    },
+    {
+      "date": "2027-04-15",
+      "weights": [
+        13.6,
+        12,
+        12.8,
+        12.8,
+        13.6,
+        11.2,
+        12.8,
+        11.2
+      ],
+      "domains": [
+        "Security Governance and Risk Management",
+        "Asset Security",
+        "Security Architecture and Engineering",
+        "Communication and Network Security",
+        "Identity and Access Management",
+        "Security Assessment and Testing",
+        "Security Operations",
+        "Software Development Security"
+      ],
+      "size": 125,
+      "minutes": 180
+    }
+  ],
+  "labs": [
+    [
+      11,
+      "Budget hearing",
+      "A $400,000 asset loses 20% per incident. Expect one incident every four years. A $9,000 annual control halves the frequency. What is the net annual saving in dollars?",
+      1000,
+      "One loss costs $80,000. Annual loss drops from $20,000 to $10,000. Subtract the $9,000 cost."
+    ],
+    [
+      74,
+      "Audit desk",
+      "A sample includes 160 on-time reviews, 20 late reviews and 20 missing reviews. What percentage of required reviews were on time?",
+      80,
+      "Include missing reviews. Divide 160 by all 200 required reviews and multiply by 100."
+    ],
+    [
+      82,
+      "Restore drill",
+      "A full backup runs Sunday night and incrementals each subsequent night. Before Friday’s backup the server fails. How many backup sets must you restore for the latest available state?",
+      5,
+      "Sunday plus Monday, Tuesday, Wednesday and Thursday in sequence. Compare that with just two sets for a differential strategy."
+    ],
+    [
+      87,
+      "Recovery clock",
+      "Service stopped at 09:15 and resumed at 11:05. The last recovered transaction is from 08:50. By how many minutes did data loss exceed a 15-minute RPO?",
+      10,
+      "The gap from 08:50 to 09:15 is 25 minutes, ten beyond the limit. The 110-minute outage is a separate measure."
+    ],
+    [
+      16,
+      "Reporting funnel",
+      "Of 500 delivered simulations, 150 employees reported and 120 of those reported within ten minutes. What percent of all recipients reported within ten minutes?",
+      24,
+      "Use all 500 deliveries as the denominator. 120 divided by 500 gives 24%. Dividing by 150 would measure timeliness among reporters only."
+    ],
+    [
+      41,
+      "Measure delivery",
+      "A file of 300 decimal megabytes crosses a private link in 12 seconds. Ignoring headers, how many megabits per second of file content arrived?",
+      200,
+      "Convert 300 MB to 2,400 megabits. Divide by 12 seconds. This is useful payload rate, which may fall below total throughput."
+    ],
+    [
+      56,
+      "Match quality",
+      "A biometric trial rejects 12 of 600 genuine attempts and accepts 5 of 1,000 impostor attempts. What is the false rejection rate as a whole percent?",
+      2,
+      "Use genuine attempts for false rejection. 12 divided by 600 gives 2%. The impostor result measures a different error."
+    ],
+    [
+      75,
+      "Alert triage",
+      "Among 100 alerts, 15 were false alarms. Investigators found 15 additional real incidents with no alert. What percent of all real incidents were detected?",
+      85,
+      "85 alerts are true positives. Add 15 missed incidents to obtain 100 actual incidents. Detection sensitivity is 85 divided by 100."
+    ],
+    [
+      89,
+      "Rehearse cutover",
+      "A process tolerates at most 240 minutes of disruption. Detection and declaration take 35 minutes and validation needs 45 more after technical restoration. With sequential tasks, what maximum number of minutes remains for restoration?",
+      160,
+      "240 minus 35 minus 45 leaves 160 minutes. A real plan also allows a safety margin for uncertainty."
+    ],
+    [
+      96,
+      "Trace requirements",
+      "A release has 50 mandatory requirements. Tests ran for 45 of them. Of those, 40 passed. What percent of all requirements have demonstrated passing evidence?",
+      80,
+      "40 divided by 50 gives 80%. Test execution coverage is 90%. Failed and untested conditions both remain unresolved."
+    ]
+  ],
+  "reading": "NIST SP 800-53 · related control",
+  "readingIndex": 8,
+  "format": "Computerized adaptive testing · 3 hours · 100–150 items · multiple choice and advanced formats · 700 of 1,000 scaled points.",
+  "notice": "Outline checked December 27, 2026. Use the official checklist for remaining subtopics, including external objective 3.7. The two tracks share 100 core lessons and have 16 distinct workshops each. Verify registration and eligibility with ISC2.",
+  "history": [
+    [
+      [
+        10,
+        35,
+        79
+      ],
+      "Equifax · 2017",
+      "The GAO reported that an expired certificate interrupted traffic inspection at Equifax. A control can appear deployed long after it stops providing coverage.",
+      "What independent signal would show an inspection gap even when no alerts fire?",
+      "Monitor last successful inspection and expected traffic volume alongside certificate expiry. Give response ownership to a named team.",
+      "https://www.gao.gov/assets/gao-18-559.pdf"
+    ],
+    [
+      [
+        4,
+        22,
+        23
+      ],
+      "Drizly · 2023",
+      "The FTC order required deletion of unnecessary personal data after security failures. Retention decisions affect how many people a later incident can harm.",
+      "How would you verify deletion beyond the primary database?",
+      "Trace exports, analytics and backups. Sample records after restore and check documented exceptions.",
+      "https://www.ftc.gov/news-events/news/press-releases/2023/01/ftc-finalizes-order-online-alcohol-marketplace-security-failures-exposed-personal-data-25-million"
+    ],
+    [
+      [
+        43,
+        86,
+        100
+      ],
+      "Cloudflare · 2019",
+      "Cloudflare documented how a web firewall rule deployed worldwide exhausted CPU resources. The deployment process allowed the fault to spread quickly.",
+      "What would you measure in a pilot before expanding the change?",
+      "Compare latency, CPU and errors with an unchanged group. Define a stop threshold and test rollback before expanding.",
+      "https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/"
+    ],
+    [
+      [
+        7,
+        37,
+        81,
+        88
+      ],
+      "Amazon S3 · 2017",
+      "AWS described how an authorized maintenance action removed far more capacity than intended in its Northern Virginia region.",
+      "What guardrail would address the consequence even when the operator is authorized?",
+      "Place an enforced limit on simultaneous removals and preserve a minimum viable capacity. Exercise recovery from an unusually large loss.",
+      "https://aws.amazon.com/message/41926/"
+    ]
+  ]
+}

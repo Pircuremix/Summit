@@ -14,10 +14,10 @@ class Tests(unittest.TestCase):
     def test_blueprint(self):
         self.assertEqual(sum("workshop" in d for d in s.DAYS),16)
         self.assertEqual(list(collections.Counter(d['domain'] for d in s.DAYS).values()),[16,10,13,13,13,12,13,10])
-        self.assertEqual(len(set(q['stem'] for q in s.BANK.values())),1100)
+        self.assertEqual(len(set(q['stem'] for q in s.BANK.values())),1200)
         for n,day in enumerate(s.DAYS,1):
             self.assertEqual(day['day'],n)
-            for i in range(11):
+            for i in range(12):
                 q=s.BANK[f'{n}.{i}']
                 self.assertEqual(len(q['choices']),4)
                 self.assertIn(q['answer'],q['choices'])
@@ -28,7 +28,7 @@ class Tests(unittest.TestCase):
     def test_keys(self):
         for n,ans in {1:'Integrity',11:'Annualized loss expectancy',24:'Purge',40:'Network layer',53:'Authorization',76:'Remediation retest',82:'Differential backup',87:'RPO',99:'Parameterized queries'}.items():
             self.assertEqual(s.BANK[f'{n}.10']['answer'],ans)
-        self.assertEqual([l[3] for l in s.LABS],[400000*.2*.25*.5-9000,160/200*100,1+4,25-15])
+        self.assertEqual([l[3] for l in s.LABS],[400000*.2*.25*.5-9000,160/200*100,1+4,25-15,120*100/500,300*8/12,12*100/600,85*100/(85+15),240-35-45,40*100/50])
     def test_merge(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(s,'DATA',Path(tmp)/'a'),patch.object(s,'SYNC',Path(tmp)/'b'):
             for i,path in enumerate([s.DATA,s.SYNC]):

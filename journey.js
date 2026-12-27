@@ -23,14 +23,14 @@ await hit('Start lesson');
 $('#note').value='memo';
 await hit('Save & study');
 await hit('Begin checkpoint');
-for(let i=0;i<7;i++){
+for(let i=0;i<8;i++){
  const idx=quiz.options.indexOf(quiz.q.answer);
  await actions[actions.length-4+(i?idx:(idx+1)%4)]();
- await hit(i===6?'Finish':'Next question');
+ await hit(i===7?'Finish':'Next question');
 }
 assert(done.has(1));
-assert.equal(quiz.hits,6);
-assert.equal((await (await fetch('data')).json()).events.length,9);
+assert.equal(quiz.hits,7);
+assert.equal((await (await fetch('data')).json()).events.length,10);
 for(const fn of Object.values(pages))fn();
 for(filter=1;filter<=8;filter++){
  mode='Case';begin(null,0);
