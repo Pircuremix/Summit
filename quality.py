@@ -1,5 +1,7 @@
 """Run integrity checks, export a blind review packet or verify editorial evidence."""
 import argparse
+import csv
+import io
 from collections import Counter
 from hashlib import sha256
 import json
@@ -47,6 +49,18 @@ def check(bank,days,lock,reviews):
     return issues
 
 
+def matrix(days):
+    output=io.StringIO()
+    rows=csv.writer(output,lineterminator="\n")
+    rows.writerow(["Day","Objectives","Topic","Initial","Transfer","Recall range","Related control","Workshop","Lab","History"])
+    for d in days:
+        n=d["day"]
+        rows.writerow([n,d["obj"],d["title"],f"{n}.10",f"{n}.11",f"{n}.0 to {n}.9",d["reading"],
+                       "workshop" in d,any(lab[0]==n for lab in summit.LABS),
+                       ", ".join(h[1] for h in summit.PROFILE["history"] if n in h[0])])
+    return output.getvalue()
+
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--blind',action='store_true')
@@ -63,6 +77,8 @@ def main():
     issues=check(bank,days,json.loads((ROOT/'lock.json').read_text()),reviews)
     objectives=set((ROOT/'objectives.txt').read_text().split())
     covered={obj for d in days for obj in d['obj'].split(',')}
+    if (ROOT/'matrix.csv').read_text()!=matrix(days):
+        issues.append('Stale traceability matrix')
     if covered-objectives:
         issues.append('Unknown objectives')
     missing=objectives-covered

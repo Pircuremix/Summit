@@ -98,5 +98,30 @@
     "IES · Practice, spacing and recall",
     "https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/20072004.pdf",
     ""
+  ],
+  [
+    "Wiley · CISSP Official Study Guide, 10th edition · 2024 outline",
+    "https://www.wiley.com/en-us/shop/general-introductory-computer-science/isc2-cissp-certified-information-systems-security-professional-official-study-guide-10th-edition-p-9781394254699",
+    "12345678"
+  ],
+  [
+    "Wiley · CISSP Official Practice Tests, 4th edition · 2024 outline",
+    "https://www.wiley.com/en-gb/shop/general-introductory-computer-science/isc2-cissp-certified-information-systems-security-professional-official-practice-tests-4th-edition-p-9781394255078",
+    "12345678"
+  ],
+  [
+    "ISC2 · CISSP flash cards",
+    "https://cloud.connect.isc2.org/cissp-flashcards",
+    "12345678"
+  ],
+  [
+    "NIST · Current SP 800-53 control revisions",
+    "https://csrc.nist.gov/news/2025/nist-releases-revision-to-sp-800-53-controls",
+    "12345678"
+  ],
+  [
+    "OWASP · Authentication guidance",
+    "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
+    "58"
   ]
 ]

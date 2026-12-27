@@ -13,7 +13,7 @@ with subprocess.Popen([os.path.expanduser('~/.local/bin/summit'),'--no-browser']
         address=p.stdout.readline().strip()
         assert address.startswith('http://127.0.0.1:')
         with urllib.request.urlopen(address+'data',timeout=5) as r:
-            assert len(json.load(r)['bank'])==1100
+            assert len(json.load(r)['bank'])==1200
     finally:
         p.terminate()
 PY

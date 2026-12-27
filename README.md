@@ -27,7 +27,7 @@ The launcher checks GitHub Releases for newer versions. It requires GitHub CLI v
 
 ## Your first week
 
-Start with Today. Write the decision before reading the distinctions. Complete the case and five recall prompts, retrying every miss. Explain the strongest alternative in your own words. The journal preserves your predictions. Start subsequent sessions with Review. For transfer, ask what changes if the business cannot tolerate an outage. At the end of each week, try ten mixed cases and revisit your two weakest domains. Run the four optional labs when their lessons appear. After day 100, keep reviewing due cards and practice with independent official questions.
+Start with Today. Write the decision before reading the distinctions. Complete the case and five recall prompts, retrying every miss. Explain the strongest alternative in your own words. The journal preserves your predictions. Start subsequent sessions with Review. For transfer, ask what changes if the business cannot tolerate an outage. At the end of each week, try ten mixed cases and revisit your two weakest domains. Run the ten optional labs when their lessons appear. After day 100, keep reviewing due cards and practice with independent official questions.
 
 Choose your target date in Library. April 15, 2027 changes domain labels, weights, timed practice length and 16 paired field exercises. The 100-day core is shared. Both outlines are linked there. Official exam scope takes precedence. Objective 3.7 requires external reading. Subtopic coverage and independent answer review remain incomplete. See sources.json for official books, references and standards. No exam dumps, proprietary books or recalled items are included.
 
@@ -43,4 +43,18 @@ Reload to merge. Each event is a separate immutable JSON file. Back up both stor
 
 ## Quality checks
 
-Run python3 -m unittest -v and node journey.js (Node 20+). For a browser check install Playwright in a development virtual environment, run python3 -m playwright install chromium and python3 smoke.py. Run python3 monitor.py online to check outline markers and review deadlines. See AGENTS.md for promotion rules.
+Run python3 -m unittest -v and node journey.js (Node 20+). For a browser check install Playwright in a development virtual environment, run python3 -m playwright install chromium and python3 smoke.py. Install poppler-utils for pdftotext. Run python3 monitor.py online to check both outlines for dates, weights, listed task IDs, format markers and review deadlines. See AGENTS.md for promotion rules.
+
+## Study evidence
+
+Open Goals to track coverage, first-answer accuracy and correct recall on separate days. Each domain offers a ten-case challenge. Cases and prompts count separately. One day contains two decision scenarios with different best choices, five term pairs and a seven-item checkpoint. An older completion remains credited. The newer scenario can be attempted through Practice or a lesson replay. Timed sets sample cases without replacement and use fixed lengths. Real exams have adaptive stopping and different scoring.
+
+The reading link under an answer identifies the exam objective and a related NIST control for application. This is context, not a quotation or an endorsement of that item's key. Incident summaries link to primary accounts. Reflection highlights terms you used and offers worked reasoning. It does not assign a semantic score to prose.
+
+## Adding a course
+
+Read quality/PLAN.md and quality/PACKS.md. The included course is CISSP. A second trusted pack is selected at launch with SUMMIT_COURSE. No student events are shared between course identities.
+
+## Maintainer checks
+
+Run python3 quality.py to detect unreviewed changes to locked content. Use python3 quality.py --blind to export questions without marked keys and python3 quality.py --strict for editorial clearance. See quality/STATUS.md for limitations. Save a private progress backup before using an older build. Version 1.0 cannot read new .11 answer events or new lab results. Restore a pre-upgrade backup into a separate SUMMIT_HOME and disable folder sync when using 1.0.
