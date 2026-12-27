@@ -229,7 +229,7 @@ export function mount(routes) {
       return;
     if (e.key === '/' && $('#tools button')) {
       e.preventDefault();
-      $('#tools button').click();
+      $('#tools .searchBtn').click();
     } else if (/^[1-4]$/.test(e.key)) {
       document.querySelectorAll('.option')[Number(e.key) - 1]?.click();
     } else if (e.key === 'Enter' && e.target === $('main')) {

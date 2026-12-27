@@ -1,0 +1,9 @@
+{
+  "slug": "cissp",
+  "schema": 1,
+  "version": "1.0.0",
+  "engine": 2,
+  "status": "supplemental",
+  "days": 100,
+  "inputs": ["profile.json","sources.json","course.txt","contrasts.txt","transfer.txt","workshops.txt"]
+}

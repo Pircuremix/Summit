@@ -1,0 +1,35 @@
+name: Approved course publication
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  course:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+      artifact-metadata: write
+    steps:
+      - uses: actions/checkout@v6
+      - run: |
+          python3 -m unittest
+          python3 quality.py --strict
+          command -v pdftotext || sudo apt-get install -y poppler-utils
+          python3 monitor.py
+          python3 - <<'PY'
+          from course_update import MANIFEST, ROOT
+          import json
+          assert MANIFEST['status']=='approved'
+          files={f:(ROOT/f).read_text() for f in MANIFEST['inputs']}
+          (ROOT/'course.json').write_text(json.dumps(dict(manifest=MANIFEST,files=files)))
+          PY
+      - uses: actions/attest@v4
+        with:
+          subject-path: course.json
+      - run: |
+          tag="cissp-$(python3 -c 'from course_update import MANIFEST; print(MANIFEST["version"])')"
+          gh release create "$tag" course.json --target "$GITHUB_SHA" --latest=false --title "$tag" --notes 'Approved CISSP data pack for engine 2'
+        env:
+          GH_TOKEN: ${{ github.token }}

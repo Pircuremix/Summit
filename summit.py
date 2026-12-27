@@ -23,9 +23,11 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 ROOT = Path(__file__).resolve().parent
 DATA = Path(os.environ.get("SUMMIT_HOME", Path.home() / ".local/share/summit"))
 SYNC = Path(os.environ["SUMMIT_SYNC"]).expanduser() if os.getenv("SUMMIT_SYNC") and not SAFE else None
-import pack
+import pack, catalogue, course_update
 
-COURSE, PROFILE, SOURCES = pack.load(ROOT, os.getenv("SUMMIT_COURSE", "cissp"))
+SLUG = os.getenv("SUMMIT_COURSE", "cissp")
+BASE = course_update.active(DATA) if __name__=="__main__" and not SAFE and SLUG=="cissp" else ROOT
+COURSE, PROFILE, SOURCES = pack.load(BASE, SLUG)
 SPACE = PROFILE["slug"] + "-v1"
 DOMAINS = PROFILE["editions"][0]["domains"]
 
@@ -85,6 +87,8 @@ def course():
 
 DAYS, BANK = course()
 LABS = PROFILE["labs"]
+EVIDENCE = ROOT/"quality/reviews.json"
+CATALOGUE = catalogue.describe(BANK,DAYS,json.loads(EVIDENCE.read_text()) if EVIDENCE.exists() and SLUG=="cissp" and BASE==ROOT else {})
 
 
 def valid(e):
@@ -256,7 +260,7 @@ class Handler(BaseHTTPRequestHandler):
                 else:
                     self.send(
                         dict(
-                            apiVersion=1, safe=SAFE, encrypted=transport.encrypted(),
+                            apiVersion=1, catalogue=CATALOGUE, safe=SAFE, encrypted=transport.encrypted(),
                             enhanced=not SAFE and (ROOT/"dist/platform.js").is_file(),
                             days=DAYS,
                             bank=BANK,
