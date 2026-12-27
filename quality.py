@@ -1,0 +1,80 @@
+"""Run integrity checks, export a blind review packet or verify editorial evidence."""
+import argparse
+from collections import Counter
+from hashlib import sha256
+import json
+from pathlib import Path
+import random
+import re
+import summit
+
+ROOT=Path(__file__).resolve().parent/'quality'
+
+
+def digest(obj):
+    return sha256(json.dumps(obj,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+
+
+def reviewed(q,r):
+    return (isinstance(r,dict) and r.get('revision')==digest(q) and r.get('answer')==q['answer']
+            and all(isinstance(r.get(k),str) and r[k].strip() for k in ('reviewer','section','rationale','source'))
+            and r['source'].startswith('https://') and isinstance(r.get('alternatives'),dict)
+            and set(r['alternatives'])==set(q['choices'])-{q['answer']}
+            and all(isinstance(v,str) and v.strip() for v in r['alternatives'].values()))
+
+
+def check(bank,days,lock,reviews):
+    issues=[]
+    seen=set()
+    for key,q in bank.items():
+        stem=re.sub(r'\W+','',q['stem'].casefold())
+        options=q['choices']
+        if not stem or stem in seen:
+            issues.append(key+' duplicate or empty stem')
+        seen.add(stem)
+        if q['id']!=key or q['domain']!=days[q['day']-1]['domain']:
+            issues.append(key+' identity mismatch')
+        if len({s.strip().casefold() for s in options})!=4 or q['answer'] not in options or not all(options.values()) or not q['why'].strip():
+            issues.append(key+' invalid choices or explanation')
+        if lock.get(key)!=digest(q):
+            issues.append(key+' revision changed')
+        if key in reviews and not reviewed(q,reviews[key]):
+            issues.append(key+' invalid or stale review')
+    if set(lock)!=set(bank) or set(reviews)-set(bank):
+        issues.append('unmapped IDs')
+    if len(days)!=100 or len(bank)<1000:
+        issues.append('minimum course size')
+    return issues
+
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument('--blind',action='store_true')
+    p.add_argument('--strict',action='store_true')
+    args=p.parse_args()
+    bank,days=summit.BANK,summit.DAYS
+    if args.blind:
+        for key,q in bank.items():
+            choices=list(q['choices'])
+            random.SystemRandom().shuffle(choices)
+            print(json.dumps(dict(id=key,revision=digest(q),prompt=q['stem'],options=choices)))
+        return
+    reviews=json.loads((ROOT/'reviews.json').read_text())
+    issues=check(bank,days,json.loads((ROOT/'lock.json').read_text()),reviews)
+    objectives=set((ROOT/'objectives.txt').read_text().split())
+    covered={obj for d in days for obj in d['obj'].split(',')}
+    if covered-objectives:
+        issues.append('Unknown objectives')
+    missing=objectives-covered
+    if missing-{'3.7'}:
+        issues.append('Lost objective mapping')
+    pending=sum(not reviewed(q,reviews.get(k)) for k,q in bank.items())
+    print(dict(types=dict(Counter(q['kind'] for q in bank.values())),unmapped=sorted(missing),pending_review=pending,errors=len(issues)))
+    if issues:
+        raise SystemExit('\n'.join(issues[:20]))
+    if args.strict and (pending or missing):
+        raise SystemExit('Editorial clearance withheld')
+
+
+if __name__=='__main__':
+    main()
