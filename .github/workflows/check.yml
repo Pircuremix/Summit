@@ -13,6 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 -m unittest -v
+      - run: node journey.js
       - run: pip install playwright && python3 -m playwright install chromium --with-deps
       - run: python3 smoke.py
       - if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'

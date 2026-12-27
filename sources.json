@@ -1,0 +1,102 @@
+[
+  [
+    "ISC2 · 2024 outline",
+    "https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline",
+    "12345678"
+  ],
+  [
+    "ISC2 · 2027 outline",
+    "https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf",
+    "12345678"
+  ],
+  [
+    "ISC2 · Transition details",
+    "https://www.isc2.org/insights/2026/11/cissp-exam-outline-update",
+    "12345678"
+  ],
+  [
+    "ISC2 · Official books and practice resources",
+    "https://www.isc2.org/certifications/cissp/cissp-self-study-resources",
+    "12345678"
+  ],
+  [
+    "ISC2 · Suggested references",
+    "https://www.isc2.org/certifications/References",
+    "12345678"
+  ],
+  [
+    "ISC2 · Ethics",
+    "https://www.isc2.org/ethics",
+    "1"
+  ],
+  [
+    "NIST SP 800-30 · Risk assessment",
+    "https://csrc.nist.gov/pubs/sp/800/30/r1/final",
+    "1"
+  ],
+  [
+    "NIST SP 800-34 · Contingency planning",
+    "https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final",
+    "17"
+  ],
+  [
+    "NIST SP 800-53 · Security and privacy controls",
+    "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+    "12345678"
+  ],
+  [
+    "NIST SP 800-88 · Media sanitization",
+    "https://csrc.nist.gov/pubs/sp/800/88/r2/final",
+    "2"
+  ],
+  [
+    "ICO · Privacy roles",
+    "https://ico.org.uk/for-organisations/data-protection-fee/data-protection-fee/glossary/",
+    "2"
+  ],
+  [
+    "NIST · Crypto agility",
+    "https://csrc.nist.gov/projects/crypto-agility",
+    "3"
+  ],
+  [
+    "NIST SP 800-207 · Zero trust",
+    "https://csrc.nist.gov/pubs/sp/800/207/final",
+    "345"
+  ],
+  [
+    "NIST SP 800-63B · Authentication",
+    "https://csrc.nist.gov/pubs/sp/800/63/b/4/final",
+    "5"
+  ],
+  [
+    "OpenID Connect · Core",
+    "https://openid.net/specs/openid-connect-core-1_0.html",
+    "5"
+  ],
+  [
+    "NIST SP 800-53A · Assessing controls",
+    "https://csrc.nist.gov/pubs/sp/800/53/a/r5/final",
+    "6"
+  ],
+  [
+    "NIST · Incident response",
+    "https://csrc.nist.gov/Projects/incident-response",
+    "7"
+  ],
+  [
+    "NIST SP 800-218 · Secure development",
+    "https://csrc.nist.gov/pubs/sp/800/218/final",
+    "8"
+  ],
+  [
+    "OWASP · Verification standard",
+    "https://asvs.owasp.org/",
+    "68"
+  ],
+  [
+    "IES · Practice, spacing and recall",
+    "https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/20072004.pdf",
+    ""
+  ]
+]
