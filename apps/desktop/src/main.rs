@@ -3,8 +3,11 @@
 use tauri::{Url, WebviewUrl, WebviewWindowBuilder};
 
 fn local(url: &Url) -> bool {
-    url.scheme() == "http" && url.host_str() == Some("127.0.0.1")
-        && url.port().is_some() && url.username().is_empty() && url.password().is_none()
+    url.scheme() == "http"
+        && url.host_str() == Some("127.0.0.1")
+        && url.port().is_some()
+        && url.username().is_empty()
+        && url.password().is_none()
 }
 
 fn main() {
@@ -16,7 +19,9 @@ fn main() {
         .plugin(tauri_plugin_window_state::Builder::default().build())
         .setup(move |app| {
             WebviewWindowBuilder::new(app, "main", WebviewUrl::External(url))
-                .title("Summit").inner_size(1380., 920.).min_inner_size(740., 530.)
+                .title("Summit")
+                .inner_size(1380., 920.)
+                .min_inner_size(740., 530.)
                 .on_navigation(move |next| next.origin() == origin)
                 .build()?;
             Ok(())

@@ -58,30 +58,31 @@ jobs:
           fi
         env:
           GH_TOKEN: ${{ github.token }}
-  locks:
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
+  native:
+    if: github.event_name != 'push' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            apps/desktop/target
+          key: desktop-v1-${{ runner.os }}-${{ hashFiles('apps/desktop/Cargo.lock') }}
       - run: |
-          npm install --package-lock-only --ignore-scripts --save-exact --no-audit
-          node - <<'JS'
-          const pkg=require('./package.json'), lock=require('./package-lock.json')
-          for(const group of ['dependencies','devDependencies'])
-            for(const name of Object.keys(pkg[group]))
-              lock.packages[''][group][name]=pkg[group][name]=lock.packages['node_modules/'+name].version
-          for(const [path,data] of [['package.json',pkg],['package-lock.json',lock]])
-            require('fs').writeFileSync(path,JSON.stringify(data,null,2)+'\n')
-          JS
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+      - run: |
           cd apps/desktop
-          cargo generate-lockfile
-          cargo fmt
+          cargo test --locked --profile dev
+          cargo build --locked
+          strip target/debug/summit-window
+        env:
+          CARGO_PROFILE_DEV_DEBUG: 0
+          CARGO_PROFILE_DEV_INCREMENTAL: 0
       - uses: actions/upload-artifact@v4
         with:
-          name: locks
-          path: |
-            package*.json
-            apps/desktop/Cargo.lock
-            apps/desktop/src/main.rs
+          name: linux-window
+          path: apps/desktop/target/debug/summit-window
