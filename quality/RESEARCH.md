@@ -15,3 +15,11 @@
 Reviewed the public Wiley chapter 1 excerpt for the Official Study Guide, 10th edition, ISBN 9781394254699, including the distinction between integrity, origin and repudiation. Consulted the publisher contents pages for reading starts across the guide. Reviewed sample Domain 1 exercises in the Official Practice Tests, fourth edition, ISBN 9781394255078, including continuity priorities and assignment of responsibility. These previews are neither complete books nor live exam forms. The practice sample informs the method of asking for decisions under constraints. No proprietary items are imported.
 
 Use each chapter locator as a starting point in the matching print edition. A nearby section can supply background without naming the specific technology on the card. Digital editions may paginate differently. The 2027 track also requires the revised outline. The current study guide cannot establish coverage of all later additions.
+
+## Reproducible checks
+
+CI emits research.json in editorial-evidence. Each assignment binds a lesson revision to its two cases, ten vocabulary prompts, cross-reference, technical locator and guide chapter. A publication can be contextual without supplying a definition for every option. The export intentionally confers no certification.
+
+On a research machine run python3 tools/research.py --check to collect public response status and byte hashes. A day number limits the probe to that lesson and publisher samples. No document or private progress is uploaded. Compare the observations with a retained previous report. HTML hashes can change for cosmetic reasons. Review redirects, unexpected media, revised text or unavailable pages manually. Review important sections even when hashes agree. Check local rules for any compliance example and do not treat summaries as legal advice.
+
+For each new source record the claim, edition, pinpoint, authority, access class, independent reviewer and conflict resolution in the review issue. An authorized reviewer may consult a licensed copy privately. Retain only original notes and bibliographic locators. Use the independent ledger for approved item evidence. Never infer approval from the reading assignments.

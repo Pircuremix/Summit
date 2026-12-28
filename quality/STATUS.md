@@ -41,3 +41,7 @@ The 100 decision exercises, 500 example bindings and 122 teach-back prompts are 
 The first editorial queue has 43 heuristically flagged items. Wording overlaps include the generator and full backup in changed-context cases. Check whether the learner can identify the constraint without those words. Length signals include acronym-heavy alternatives on days 60, 79 and 95. Absolute-word signals include necessary scope restrictions on days 22, 27, 51 and 81. A flag is a review request. Record an actual decision before closing it.
 
 Reference checks covered sources.json entries 5–9, 11–19 and 23 (zero-based), including the ISC2 ethics canons, NIST risk, continuity, control, sanitization, identity, assessment, incident and development publications, OpenID Connect Core, OWASP ASVS and IES learning guidance. Related readings are leads. A reviewer must identify the exact supporting section for each claim.
+
+## Knowledge base 1.2.0 · December 28, 2026
+
+Original notes and worked questions now cover all 100 days. Every one of the 500 concept records links to both recall directions. The reading catalog contains 42 technical and professional references. Print page starts were checked against the Wiley 10th-edition contents. Only the publisher excerpts for the study guide and practice tests were available for direct book review. No full-book or independent verification is implied. The strict gate still requires 1,200 item and 124 scope decisions. Task 3.7 remains external. See RESEARCH.md for the evidence boundary.

@@ -34,6 +34,8 @@ def report():
         items[key] = dict(
             **s.CATALOGUE[key], prompt=q["stem"], key=q["answer"], reason=q["why"],
             decision=d["coach"], contrast=d["contrast"],
+            reading_target=d["knowledge"]["page"], source=d["knowledge"]["reference"],
+            section=d["knowledge"]["section"],
             related_reading=s.SOURCES[s.PROFILE["readingIndex"]][1],
             alternatives={x: examples[x if x in examples else y]
                           for x, y in q["choices"].items() if x != q["answer"]},

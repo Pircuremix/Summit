@@ -1,14 +1,14 @@
-# Summit 2.2.0 · platform state
+# Summit 2.3.0 · platform state
 
 The canonical remote is Pircuremix/Summit. Determine release state from GitHub Releases, tag SHA and the successful publish job. This file describes the source tree. It never grants release or course approval.
 
 | Boundary | Version | Source of truth |
 |---|---|---|
-| Linux software | 2.2.0 | VERSION |
+| Linux software | 2.3.0 | VERSION |
 | Learning engine | 2 | packages/learning-engine/engine.mts |
 | HTTP and event protocol | v1 | summit.py and packages/sync/README.md |
 | SQLite | 1 | packages/storage/migrations.py |
-| Bundled CISSP | 1.1.0 supplemental | courses/cissp/manifest.json |
+| Bundled CISSP | 1.2.0 supplemental | courses/cissp/manifest.json |
 | Item revisions | Per-ID digest | quality/lock.json |
 | Exam dates | 2024-04-15 and 2027-04-15 | profile.json |
 

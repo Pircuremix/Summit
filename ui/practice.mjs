@@ -222,6 +222,7 @@ export function question() {
                 s.options.map((o) => '<p>' + o + ' — ' + q.choices[o] + (d.coach ? '<br>Example · ' + example(q, o) : '') + '</p>').join('') +
                 '</details>' +
                 reading(d) +
+                (d.knowledge ? button('Explore this lesson', () => go('Library', d.day), 'link') : '') +
                 '</aside>' +
                 button(last ? 'Finish' : 'Next question', () => advance(s), 'primary next')
             : '<small>Choose an option or use keys 1–4.</small>') +

@@ -1,4 +1,4 @@
-# Summit 2.2.0 · resume here
+# Summit 2.3.0 · resume here
 
 Start with the live main commit, all open PRs, latest release and workflow runs. Read AGENTS.md, PROJECT_STATE.md and the matching rows in REQUIREMENTS.md. Check git status. Keep unrelated modifications. Never rebuild the whole remote from a stale copy.
 
@@ -23,3 +23,5 @@ For 2.1 and later, edit app.ts, ui/*.mts and packages/learning-engine/*.mts. Run
 Start with quality/EDUCATION.md and quality/STATUS.md. Course 1.1.0 adds coaching.txt and tasks.txt to the attested manifest. Previous item identities and history remain valid. Return to the bundled 2.1 installation for rollback if necessary. Never install 1.1.0 as an independently approved pack. The next editorial work is independent review of all 1,200 items, starting with the flagged queue, plus task-depth review for both editions. Preserve case and recall distinctions.
 
 Check the optional type-in drill and Library objective map on both sides of the outline transition. The warm-up compares normalized course terms only. Keep free text out of the scored event log. Investigate any example marker failure against the live issuer source before changing monitor.py.
+
+For 2.3 resume at quality/RESEARCH.md. The supplemental 1.2.0 pack adds knowledge.txt and readings.json. Verify the 100 assignment records and 500 concept bindings, both issuer windows, wrong-answer reading links and the installer. Recheck every changed reference before filing an independent review. Keep prior event keys untouched. Roll back cached software with SUMMIT_BUNDLED=1.

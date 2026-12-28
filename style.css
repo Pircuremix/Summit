@@ -1009,3 +1009,23 @@ article {
 .recall-lab input { width: 100%; margin: .35rem 0; }
 .recall-lab button { margin-top: .8rem; }
 .decision details { margin-block: .85rem; }
+
+/* Knowledge stays readable at fractional desktop scale and at high text zoom. */
+.kb-layout {
+  display: grid;
+  grid-template-columns: minmax(14rem, 1fr) minmax(0, 2.3fr);
+  align-items: start;
+  gap: var(--gap);
+}
+.kb-list { overflow: auto; max-height: 59vh; padding: .2rem; }
+.kb-list button { display: block; width: 100%; text-align: left; margin: .3rem 0; }
+.kb-list button[aria-current] { background: var(--tint); color: var(--accent); }
+.kb-card { overflow-wrap: anywhere; }
+.kb-card h2 { margin-block: .8rem .4rem; font-size: 1.7rem; }
+.kb-card > b { color: var(--mint); }
+.seminar { border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 1.2rem; }
+.seminar p { max-width: 75ch; line-height: 1.65; }
+@media (max-width: 850px) {
+  .kb-layout { grid-template-columns: minmax(0, 1fr); }
+  .kb-list { max-height: 24vh; }
+}

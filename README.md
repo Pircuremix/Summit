@@ -2,7 +2,7 @@
 
 A local Linux study application for a self-paced 100-day course. Independent of ISC2. Software releases and content review have separate status. The study pack is supplemental and still under editorial review.
 
-## Platform 2.2
+## Platform 2.3
 
 **Upgrading from before the rename** · Close all clients, copy the entire data directory to private storage and use the verified install below once. Old launchers have the former signing identity. Keep synced clients on the same major version. The menu launcher uses the browser by default. Use the release asset for the compiled panels and native window.
 
@@ -86,3 +86,9 @@ Run python3 quality.py to detect unreviewed changes to locked content. Use pytho
 ## Applied study
 
 Use Library → Objective map to pick a task, open a lesson or drill its cases. Use Recall without choices to type five terms and practice any misses. These warm-ups are temporary and unscored. After making a prediction, select **Save & study concepts**. Expand examples, then use **Apply it** to solve a fictional workplace decision. Write your reasoning in Notebook before checking the action and evidence. The edition-specific prompt follows your Library exam date. After a miss, check when your chosen answer would fit. Use **Review** for reverse questions after 24 hours and cases from completed lessons. Insights → Retention separates vocabulary from cases. See [education workflow](quality/EDUCATION.md) for review criteria and limitations.
+
+## Study with the knowledge base
+
+Open **Library → Explore concepts**. Search a term, expanded abbreviation, lesson number such as Day 87, objective or publication. Filter by domain or the last missed direction. Every entry connects to the two vocabulary prompts for that term, the lesson, Notebook and a related decision. A quiz review offers the same reading path. Practice sets still use the original IDs.
+
+After predicting an answer, select **Save & study concepts**. Read the mechanism, answer the changed assumption aloud and compare with the worked response. Follow the reading trail for the relevant standard and a print-page starting point in the Official Study Guide, 10th edition. Under **Study with the official books**, open the public publisher samples in a browser. The app does not bundle proprietary publications. Use the effective issuer outline for the exam date. Page assignments are based on the contents, not full-book verification. See [source workflow](quality/RESEARCH.md).
