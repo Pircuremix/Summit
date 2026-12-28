@@ -66,7 +66,7 @@ jobs:
       - if: github.event_name != 'pull_request'
         run: python3 monitor.py
   publish:
-    needs: [check, native, compatibility]
+    needs: [check, native, compatibility, dependency-review]
     if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     concurrency: summit-release
@@ -159,13 +159,28 @@ jobs:
       - run: python3 -m unittest -q && bash check-install.sh
 
   dependency-review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: python3 tools/dependencies.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dependency-report
+          path: dependency-report.json
+  markdown-lock:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/dependency-review-action@v4
+      - run: |
+          npm install --save-exact --ignore-scripts --package-lock-only markdown-it
+          npm install --save-dev --save-exact --ignore-scripts --package-lock-only @types/markdown-it
+      - uses: actions/upload-artifact@v4
         with:
-          fail-on-severity: high
-          license-check: false
+          name: markdown-lock
+          path: package*.json
