@@ -18,12 +18,14 @@ fn main() {
     tauri::Builder::default()
         .plugin(tauri_plugin_window_state::Builder::default().build())
         .setup(move |app| {
-            WebviewWindowBuilder::new(app, "main", WebviewUrl::External(url))
+            let window = WebviewWindowBuilder::new(app, "main", WebviewUrl::External(url))
                 .title("Summit")
                 .inner_size(1380., 920.)
                 .min_inner_size(740., 530.)
                 .on_navigation(move |next| next.origin() == origin)
                 .build()?;
+            window.show()?;
+            window.set_focus()?;
             Ok(())
         })
         .run(tauri::generate_context!())
