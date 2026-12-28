@@ -137,7 +137,7 @@ The fingerprint is the first 16 hex digits of SHA-256 for drift detection. Relea
 | [.github/workflows/check.yml](../.github/workflows/check.yml) | `e43abaf53a3b966b` |
 | [.github/workflows/course.yml](../.github/workflows/course.yml) | `38dfd02c59aaf15a` |
 | [journey.js](../journey.js) | `96577bb38d6c1034` |
-| [smoke.py](../smoke.py) | `88e192cf9df11b38` |
+| [smoke.py](../smoke.py) | `3ee8e12632bdfc59` |
 | [test_quality.py](../test_quality.py) | `ed9366fd812e467b` |
 | [test_storage.py](../test_storage.py) | `5671d0b28fb052b9` |
 | [test_summit.py](../test_summit.py) | `43806ab5b1016b0e` |
