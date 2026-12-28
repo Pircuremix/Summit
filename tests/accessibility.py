@@ -31,6 +31,11 @@ with tempfile.TemporaryDirectory() as tmp, summit.server() as server, sync_playw
         report[name]=page.evaluate("""async ()=>(await axe.run(document)).violations.map(v=>({
              rule:v.id,impact:v.impact,targets:v.nodes.slice(0,5).map(n=>n.target)}))""")
         print(name,[v["rule"] for v in report[name] if v["impact"] in ("critical","serious")])
+    page.get_by_role("button",name="Today",exact=True).click()
+    page.get_by_role("button",name="Start adaptive tutor").click()
+    page.locator(".tutor h1").wait_for()
+    report["Tutor"]=page.evaluate("""async ()=>(await axe.run(document)).violations.map(v=>({
+        rule:v.id,impact:v.impact,targets:v.nodes.slice(0,5).map(n=>n.target)}))""")
     Path("screens").mkdir(exist_ok=True)
     Path("screens/accessibility.json").write_text(json.dumps(report,indent=2))
     browser.close()

@@ -28,7 +28,10 @@ interface Timing { uid:string; opened:number; options:string[] }
 export interface Exam extends Timing {
   type:'exam'; ids:string[]; results:Result[]; end:number;
 }
+export type Step = {key:string; phase:'mix'|'review'|'contrast'|'concept'|'retry'};
+export type Tutor = {phase:Step['phase'];pending:Step[];previous?:string};
 export interface Round {
+  tutor?:Tutor;
   type:'study'; uid:string; advanced:boolean; queue:string[]|null; day:number;
   filter:number; mode:string; attempts:number; hits:number; recent:string[];
 }

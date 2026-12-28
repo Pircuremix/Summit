@@ -88,11 +88,41 @@ class Store:
                 or not 0 <= session["filter"] <= max(item["domain"] for item in self.bank.values())
             ):
                 raise ValueError("Invalid practice state")
+            if "tutor" in session:
+                self.validate_tutor(session)
             for values in (session["queue"], session["recent"]):
                 if values is not None and (
                     not isinstance(values, list) or any(k not in self.bank for k in values)
                 ):
                     raise ValueError("Unknown question")
+
+    def validate_tutor(self, session):
+        tutor = session["tutor"]
+        if (not isinstance(tutor, dict) or set(tutor) - {"phase", "pending", "previous"}
+                or tutor.get("phase") not in ("mix", "review", "contrast", "concept", "retry")
+                or session["queue"] is not None or session["mode"] != "Mixed"
+                or session["day"] or session["filter"] or session.get("advanced")
+                or not session.get("uid") or len(session["recent"]) > 5
+                or ("previous" in tutor and tutor["previous"] not in self.bank)):
+            raise ValueError("Invalid tutor state")
+        pending = tutor.get("pending")
+        if not isinstance(pending, list) or len(pending) > 12:
+            raise ValueError("Invalid tutor plan")
+        seen = set()
+        day = self.bank[session["key"]]["day"]
+        for step in pending:
+            if (not isinstance(step, dict) or set(step) != {"key", "phase"}
+                    or step["phase"] not in ("contrast", "concept", "retry")
+                    or not isinstance(step["key"], str) or step["key"] in seen
+                    or self.bank.get(step["key"], {}).get("day") != day):
+                raise ValueError("Invalid tutor step")
+            seen.add(step["key"])
+        if session["selection"] is not None:
+            if (session["selection"] == self.bank[session["key"]]["answer"]
+                    or not pending or pending[-1] != {"key": session["key"], "phase": "retry"}):
+                raise ValueError("Invalid retry target")
+        elif session["key"] in seen:
+            raise ValueError("Duplicate tutor target")
 
     def validate_state(self, state):
         if not isinstance(state, dict) or set(state) - {

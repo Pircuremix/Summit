@@ -1,7 +1,7 @@
 import { model as m, correct, score, localDate, dayMs, due, nextLesson, percent, } from './model.mjs';
 import { button, primary, row, tag, heading, start, show, bar, go } from './core.mjs';
 import { icon } from './icons.mjs';
-import { begin, shuffle, resumeBanner } from './practice.mjs';
+import { begin, shuffle, resumeBanner, tutorButton } from './practice.mjs';
 import { lesson } from './study.mjs';
 function dateAgo(offset) {
     const d = new Date();
@@ -83,7 +83,7 @@ export function home() {
         : m.notes[d.day]
             ? 'Resume lesson'
             : 'Start lesson';
-    show(row('<h1>Study overview</h1>', '<span class="date">' + icon('Calendar') + date + '</span>') +
+    show(row('<h1>Study overview</h1>', row('<span class="date">' + icon('Calendar') + date + '</span>', tutorButton())) +
         resumeBanner() +
         (m.state.widgets === false
             ? ''

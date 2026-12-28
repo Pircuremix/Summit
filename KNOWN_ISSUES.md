@@ -16,3 +16,5 @@
 - Academy 1.4 · See quality/ACADEMY.md for the distinction between generated exercises, authored cases, lexical matches and approvals. Journal markers are editable. Temporary drills reset on leaving the page. The reserved assessment is visible to someone inspecting the public source. No secret test or pass prediction is provided.
 
 - The 205 research links cover topic areas and may use different terminology. Passage-level review and independent review of the 100 incident discussions remain open.
+
+- The adaptive tutor uses local model estimates and hand-set teaching priorities. Transfer and difficulty remain uncalibrated. Plans are device-local. A prior build treats the tutor as ordinary mixed practice.

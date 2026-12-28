@@ -46,3 +46,5 @@ For book updates follow quality/BOOKS.md. Run tools/book_check.py only against a
 Follow quality/ACADEMY.md for all educational changes. Review the 20-outcome table, preserve withheld items, regenerate chapter candidates only from authorized sources and track independent approval separately.
 
 For the CISSP incident library, preserve one unique linked record per day. Read each original finding and separate source facts from the learner's hypothetical response. Verify filtering, notebook routing, audience and acceptance test. Run tests/test_clinic.py through unittest and tools/review.py. Confirm that each term has a guide candidate or a research lead. Record source section and exceptions separately before approving a claim. Recheck quality/STATUS.md after changes to cues.
+
+The adaptive tutor uses packages/learning-engine/tutor.mts and persisted Mixed study sessions. Verify the flow with docs/education/adaptive-tutor.md. Never include reserved items or equate a same-session retry with delayed mastery.

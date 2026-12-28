@@ -117,3 +117,49 @@ assert.equal(firstAttempts(m.days, trials).size,100);
 assert.ok([...firstAttempts(m.days,[...trials,...trials.map(e=>({...e,value:e.value.replace(/\] \d /,'] 0 ')}))]).values()].every(a=>a.hit));
 assert.equal(firstAttempts(m.days,[{...trials[0],key:'2'}]).size,0);
 console.log('Academy range, session spacing, held-out answers and 4,000 generated exercise checks passed');
+
+import {fit, repair, recommendNext, advanceTutor} from '../packages/learning-engine/tutor.mjs';
+initialize({...payload,events:[]});
+for(const q of m.items){
+  for(const chosen of Object.keys(q.choices).filter(x=>x!==q.answer)){
+    const plan=repair(m,q,chosen,[]);
+    assert.deepEqual(plan.map(x=>x.phase),['contrast','concept','retry']);
+    assert.equal(plan[2].key,q.id);
+    assert.equal(new Set(plan.map(x=>x.key)).size,3);
+    for(const [step,value] of [[plan[0],chosen],[plan[1],q.answer]]){
+      const pair=m.days[q.day-1].terms.find(t=>t.includes(value));
+      assert.ok(pair.includes(m.bank[step.key].answer));
+    }
+  }
+}
+let outstanding=[{key:'1.10',phase:'mix'}];
+for(let i=0;i<200;i++){
+  const q=m.bank[outstanding.shift().key];
+  const choice=Object.keys(q.choices).filter(o=>o!==q.answer)[i%3];
+  outstanding=repair(m,q,choice,outstanding);
+  assert.ok(outstanding.length<=12);
+  assert.equal(new Set(outstanding.map(step=>step.key)).size,outstanding.length);
+  assert.equal(outstanding.at(-1).key,q.id);
+}
+assert.equal(advanceTutor(m,{pending:outstanding},[]).key,outstanding[0].key);
+const studyItem=m.bank['1.0'];
+const recentWin=win(studyItem.id,'win',now);
+const recentMiss={...recentWin,value:'miss'};
+assert.ok(fit(m,[recentWin],now)(m.bank['1.5'])>.5);
+assert.ok(fit(m,[recentMiss],now)(m.bank['1.5'])<.5);
+assert.ok(fit(m,[recentWin],now+90*day)(studyItem)<fit(m,[recentWin],now)(studyItem));
+assert.equal(recommendNext(m,['1.10'],now).key,'1.10');
+for(const future of [false,true]){
+  m.future=future;
+  m.answers=[];
+  const domains=new Set();
+  for(let i=0;i<100;i++){
+    const {key}=recommendNext(m,[],now);
+    assert.ok(!m.answers.slice(-16).some(e=>e.key===key));
+    assert.ok(m.bank[key] && !key.includes('final'));
+    domains.add(m.bank[key].domain);
+    m.answers.push(win(key,'answer'+i,now));
+  }
+  assert.equal(domains.size,8);
+}
+console.log('Tutor checked all 3,600 wrong choices, nested misses, learning direction and both editions');

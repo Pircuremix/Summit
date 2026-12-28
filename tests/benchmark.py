@@ -42,6 +42,8 @@ with tempfile.TemporaryDirectory() as tmp, summit.server() as srv, sync_playwrig
         await begin(null);
         const {question}=await import('./ui/practice.mjs');
         await measure('renderQuestion',()=>question());
+        const {recommendNext}=await import('./packages/learning-engine/tutor.mjs');
+        await measure('tutorSelection',()=>recommendNext(model.model,model.due(),Date.now()));
         return timing;
     }""")
     print(json.dumps(report))
