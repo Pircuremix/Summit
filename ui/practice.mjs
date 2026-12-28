@@ -1,3 +1,5 @@
+import { drillLink } from './drills.mjs';
+import { diagnosis } from './academy.mjs';
 import { example, feedback } from './coaching.mjs';
 import { mixedCases } from '../packages/learning-engine/engine.mjs';
 import { model as m, save, record, edition, correct, due } from './model.mjs';
@@ -86,7 +88,7 @@ export function practice() {
         stars.length +
         ' saved questions</h2><p>Use the bookmark on a practice question to add it here.</p>' +
         (stars.length ? button('Practice saved', () => begin(shuffle([...stars]))) : '') +
-        '</article></div></div>');
+        '</article></div></div>' + drillLink());
 }
 function custom() {
     const filter = +$('#domain').value, mode = $('#mode').value, limit = +$('#length').value;
@@ -217,7 +219,7 @@ export function question() {
                 (selected !== q.answer
                     ? '<p>Your choice · ' + selected + ' — ' + q.choices[selected] + '</p>'
                     : '') +
-                feedback(q, selected) +
+                feedback(q, selected) + diagnosis(d, q.id, selected) +
                 '<details><summary>Compare all options</summary>' +
                 s.options.map((o) => '<p>' + o + ' — ' + q.choices[o] + (d.coach ? '<br>Example · ' + example(q, o) : '') + '</p>').join('') +
                 '</details>' +

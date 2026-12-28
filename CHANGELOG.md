@@ -1,3 +1,10 @@
+# Summit 2.5.0 · Guided seminars and reserved assessment
+
+- Course adds 100 guided seminars and hospital practicum assignments. Notebook carries rollout choices forward. All lessons link to one of 14 incident reports.
+- Review adds 3,000 generated flashcards, longer spaced retrieval, diagnosis and 100 reserved cases. Practice adds 4,000 temporary example exercises. The original 1,200 questions keep their IDs.
+- The 1.4.0 pack remains supplemental. Independent decisions pending for 1,300 items and 124 scope reviews. Objective 3.7 stays external. See quality/ACADEMY.md for count definitions and open targets.
+- Back up progress before updating. Reserved responses and practicum choices append to personal journal history.
+
 # Summit 2.4.0 · Personal book labs for Linux
 
 - Adds 100 original teach-back exercises with worked answers, checked guide headings and companion reading directions.

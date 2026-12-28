@@ -1,3 +1,4 @@
+import { lecture, projectBrief, cardLink, readiness, studyTools, closingPlan } from './academy.mjs';
 import { bookDashboard } from './books.mjs';
 import { knowledgePage, seminar } from './knowledge.mjs';
 import { application, recallLab, objectiveMap } from './coaching.mjs';
@@ -139,7 +140,9 @@ export function lesson(d, reveal = false) {
             : '') +
         prompt +
         recallLab(d, ids => begin(ids)) +
-        (reveal ? concepts + application(d) : '') +
+        (reveal ? lecture(d, day => lesson(day)) + cardLink(d, ids => begin(ids)) +
+            concepts + application(d) + projectBrief(d) : '') +
+        closingPlan(n, ids => begin(ids)) +
         historyLesson(n) +
         (field
             ? '<article>' +
@@ -175,6 +178,7 @@ export function review() {
         '<h3>Mixed decisions</h3><p>One case per completed lesson, cycling across domains. Revisit misses first.</p>' +
         (cases.length ? button('Practice ' + cases.length + ' cases', () => begin(cases)) : 'Complete your first checkpoint to begin.') +
         '</article>' +
+        studyTools(ids => begin(ids)) + readiness() +
         '<h2 class="subhead">Study journal</h2>' +
         (m.days
             .filter((d) => m.notes[d.day] || m.done.has(d.day))

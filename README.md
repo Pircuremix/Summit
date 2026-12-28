@@ -2,7 +2,9 @@
 
 A local Linux study application for a self-paced 100-day course. Independent of ISC2. Software releases and content review have separate status. The study pack is supplemental and still under editorial review.
 
-## Platform 2.4
+## Platform 2.5
+
+[Teaching guide and progress on the 20 educational goals](quality/ACADEMY.md). Open Course for guided seminars, Notebook for hospital decisions, Practice for example sets and Review for flashcards and the reserved assessment. Save the latter for day 99. Its first choices are recorded in journal history.
 
 Open **Library → Book labs** for the optional [personal reading plan](quality/BOOKS.md). Log the total correct from both chapter ranges in Notebook. A new score appends one line to the editable journal. The latest valid line counts. Editing, restoring or merging notes affects the displayed result. No book files are needed to use Summit’s original course.
 

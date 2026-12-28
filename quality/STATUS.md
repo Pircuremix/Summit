@@ -48,3 +48,7 @@ Original notes and worked questions now cover all 100 days. Every one of the 500
 
 ## Personal editions · 1.3.0
 See [BOOKS.md](BOOKS.md) for the private edition assessment. All 100 Wiley print headings matched. Full 10e and 4e structure checks and 100 original debriefs add no independent signoff. No claims of complete 2027 coverage.
+
+## Guided course 1.4.0 · 2026-12-28
+
+See [ACADEMY.md](ACADEMY.md). 100 additional reserved items have no independent approval. The original 1,200 and 124 scope rows remain pending. Reviewed the issuer transition, both outlines and exam-day guidance. Reading locations and vocabulary are structural evidence only.

@@ -178,6 +178,183 @@
       "What guardrail would address the consequence even when the operator is authorized?",
       "Place an enforced limit on simultaneous removals and preserve a minimum viable capacity. Exercise recovery from an unusually large loss.",
       "https://aws.amazon.com/message/41926/"
+    ],
+    [
+      [
+        1,
+        2,
+        6,
+        8,
+        9,
+        12,
+        16,
+        85,
+        90
+      ],
+      "NHS · 2017",
+      "The UK National Audit Office examined disruption to health services during WannaCry and the need to follow up on critical alerts.",
+      "How could trustees check whether a technical warning translated into protection for patients?",
+      "Trace a critical notice through assignment, exception handling and verification. Include a fallback for clinical work when updates need downtime.",
+      "https://www.nao.org.uk/wp-content/uploads/2017/10/Investigation-WannaCry-cyber-attack-and-the-NHS-Summary.pdf"
+    ],
+    [
+      [
+        5,
+        17,
+        18,
+        19,
+        21,
+        25,
+        26,
+        52
+      ],
+      "GoodRx · 2023",
+      "The FTC alleged that GoodRx shared sensitive health information with advertising platforms contrary to promises to users.",
+      "How would a privacy lead verify a promise about data sharing before approving a release?",
+      "Compare disclosed purposes with actual outgoing fields, recipients and contract terms. Pause undocumented transfers pending review.",
+      "https://consumer.ftc.gov/consumer-alerts/2023/02/goodrxs-not-so-good-privacy-practices-come-light"
+    ],
+    [
+      [
+        3,
+        14,
+        15,
+        27,
+        30,
+        32,
+        36,
+        39,
+        44,
+        45
+      ],
+      "Cloudflare · June 2025",
+      "Cloudflare traced a broad interruption to storage supporting Workers KV, a dependency of multiple services.",
+      "Could two individually redundant services still fail together?",
+      "Map shared dependencies down to the storage layer. Exercise a failure there and measure which critical paths remain usable.",
+      "https://blog.cloudflare.com/cloudflare-service-outage-june-12-2025/"
+    ],
+    [
+      [
+        38,
+        40,
+        41,
+        42,
+        46,
+        47,
+        49,
+        50,
+        51
+      ],
+      "Meta · October 2021",
+      "Meta reported that backbone configuration changes disrupted communication and impaired internal recovery tools.",
+      "How could operators coordinate when the production path is unavailable?",
+      "Exercise independent management access, communications and authentication. Verify the path without relying on the failed service.",
+      "https://engineering.fb.com/2021/10/04/networking-traffic/outage/"
+    ],
+    [
+      [
+        28,
+        31,
+        34,
+        48,
+        53,
+        54,
+        55,
+        57,
+        58,
+        59,
+        64,
+        65
+      ],
+      "Okta · October 2023",
+      "Okta reported unauthorized access to its support case environment and distinguished that system from its production identity service.",
+      "Which boundaries should a customer verify before giving diagnostic material to support?",
+      "Determine what the files contain, remove unnecessary sensitive material, limit support access and review its expiry and history.",
+      "https://sec.okta.com/articles/2023/10/tracking-unauthorized-access-oktas-support-system/"
+    ],
+    [
+      [
+        11,
+        13,
+        66,
+        67,
+        68,
+        69,
+        70,
+        73,
+        74,
+        75,
+        76,
+        77
+      ],
+      "Uber · 2018",
+      "The FTC settlement addressed allegations about privacy representations and gaps in ongoing oversight of employee access.",
+      "What sample would expose gaps invisible during a scheduled demonstration?",
+      "Draw from the full review period and compare actual access, alerts, follow-up and authorized exceptions across teams.",
+      "https://www.ftc.gov/news-events/news/press-releases/2018/10/federal-trade-commission-gives-final-approval-settlement-uber"
+    ],
+    [
+      [
+        33,
+        71,
+        72,
+        91,
+        92,
+        93,
+        95,
+        96,
+        97,
+        98,
+        99
+      ],
+      "Google Cloud · June 2025",
+      "Google described how a policy change reached multiple regions and exposed missing error handling in a service dependency.",
+      "How would you test a configuration update with the same care as a code release?",
+      "Validate representative and unexpected values in isolation. Limit initial distribution and verify a stop mechanism before expanding.",
+      "https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW"
+    ],
+    [
+      [
+        20,
+        24,
+        29,
+        80,
+        83,
+        84,
+        89
+      ],
+      "Atlassian · April 2022",
+      "Atlassian reported an outage involving hundreds of cloud customers and a phased effort to restore affected sites.",
+      "How should recovery staff decide that a customer is ready to resume work?",
+      "Reconcile the intended site, identity configuration and current data with an authorized contact. Test one real business workflow.",
+      "https://www.atlassian.com/blog/how-we-build/april-2022-outage-update"
+    ],
+    [
+      [
+        78,
+        82,
+        87,
+        94
+      ],
+      "GitLab · January 2017",
+      "GitLab described a database outage in which some recent changes were lost while repository content was unavailable without the same data loss.",
+      "Why keep separate evidence for service restoration and recovery point?",
+      "Test both the time of the first usable transaction and the timestamp of the latest consistent record for each data class.",
+      "https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/"
+    ],
+    [
+      [
+        56,
+        60,
+        61,
+        62,
+        63
+      ],
+      "Ring · 2023",
+      "The FTC complaint alleged that employees and contractors had broad access to private video beyond what individual duties required.",
+      "How would you detect a valid identity exercising excessive access?",
+      "Compare each grant with active assignments and review actual use. Test denial after a transfer and retain an independent audit trail.",
+      "https://search.ftc.gov/system/files/ftc_gov/pdf/complaint_ring.pdf"
     ]
   ]
 }

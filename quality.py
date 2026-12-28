@@ -99,10 +99,15 @@ def main():
     if missing-{'3.7'}:
         issues.append('Lost objective mapping')
     pending=sum(not reviewed(q,reviews.get(k)) for k,q in bank.items())
-    print(dict(types=dict(Counter(q['kind'] for q in bank.values())),unmapped=sorted(missing),pending_review=pending,scope_reviews_open=outstanding,errors=len(issues)))
+    extra = {d["final"]["id"]: d["final"] for d in days}
+    evidence = json.loads((ROOT/"final-reviews.json").read_text())
+    if set(evidence)-set(extra) or any(not reviewed(extra[k],v) for k,v in evidence.items()):
+        issues.append('Invalid reserved evidence')
+    reserve_open = sum(not reviewed(q,evidence.get(k)) for k,q in extra.items())
+    print(dict(reserved_pending=reserve_open,types=dict(Counter(q['kind'] for q in bank.values())),unmapped=sorted(missing),pending_review=pending,scope_reviews_open=outstanding,errors=len(issues)))
     if issues:
         raise SystemExit('\n'.join(issues[:20]))
-    if args.strict and (pending or missing or outstanding):
+    if args.strict and (pending or missing or outstanding or reserve_open):
         raise SystemExit('Editorial clearance withheld')
 
 

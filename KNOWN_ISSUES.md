@@ -12,3 +12,5 @@
 - Knowledge 1.2.0 · Publisher excerpts provide only limited access. The reading catalog maps topics to context, not independent validation of each claim. External sites may require a normal browser or a licensed copy. The in-app teaching cards work offline. Use authoritative local advice for jurisdiction-dependent decisions.
 
 - Book labs 1.3.0 · Scores are optional self-reports derived from the latest matching journal line. A manual edit or sync conflict can change the result. Preserve journal backups. Full books remain external. See quality/BOOKS.md.
+
+- Academy 1.4 · See quality/ACADEMY.md for the distinction between generated exercises, authored cases, lexical matches and approvals. Journal markers are editable. Temporary drills reset on leaving the page. The reserved assessment is visible to someone inspecting the public source. No secret test or pass prediction is provided.

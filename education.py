@@ -174,6 +174,27 @@ def book_plan(days, records):
             )
 
 
+def reserved(days, bank):
+    """Keep the capstone outside all routine selection and replay paths."""
+    seen = {q["stem"].casefold() for q in bank.values()}
+    for d in days:
+        n = d["day"]
+        b = d["knowledge"]["books"]
+        q = b.pop("final")
+        answer = q["answer"]
+        terms = dict(d["terms"])
+        if (answer not in terms or answer in {bank[f"{n}.10"]["answer"], bank[f"{n}.11"]["answer"]}
+                or not q["stem"].endswith("?") or q["stem"].casefold() in seen
+                or len(q["why"]) < 35 or not b["artifact"].strip()):
+            raise ValueError(f"Invalid reserved case {n}")
+        seen.add(q["stem"].casefold())
+        others = sorted(set(terms) - {answer}, key=lambda t: revision([n, t]))[:3]
+        options = {k: terms[k] for k in sorted([*others, answer])}
+        d["final"] = dict(**q, choices=options, id=f"final.{n}", day=n,
+                          domain=d["domain"], kind="Case")
+        d["finalCode"] = revision(d["final"])[:16]
+
+
 def knowledge(folder, days, bank, profile):
     """Resolve reading references at load time. Never fetch web content at study time."""
     from bisect import bisect_right
@@ -232,5 +253,6 @@ def knowledge(folder, days, bank, profile):
         )
     if profile["slug"] == "cissp":
         book_plan(days, library["companion"])
+        reserved(days, bank)
     if used != set(refs):
         raise ValueError("Unmapped publication")
