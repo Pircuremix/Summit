@@ -1,3 +1,10 @@
+# Summit 2.4.0 · Personal book labs for Linux
+
+- Adds 100 original teach-back exercises with worked answers, checked guide headings and companion reading directions.
+- Maps all 420 guide review and 807 domain questions by reference. Keeps the assessment and four mixed practice forms separate. Open Library for the plan and Notebook to log scores.
+- Keeps copies and publisher banks outside Summit. Original practice IDs, sync and event formats remain unchanged. Book results use editable journal lines.
+- CISSP 1.3.0 remains supplemental with 1,200 independent item and 124 scope reviews outstanding. Objective 3.7 remains external. Back up before upgrading.
+
 # Summit 2.3.0 · Knowledge base for Linux
 
 - Explore 500 definitions and examples from Library. Search by acronym, objective, domain, day or reference. Practice either direction and return to a related lesson.

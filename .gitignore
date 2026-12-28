@@ -18,3 +18,7 @@ summit-linux.tar.gz
 SHA256SUMS
 tmp*/
 test-*/
+
+# Personal reading copies
+*.[eE][pP][uU][bB]
+*.[pP][dD][fF]

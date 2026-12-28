@@ -1,4 +1,4 @@
-# Summit 2.3.0 · resume here
+# Summit 2.4.0 · resume here
 
 Start with the live main commit, all open PRs, latest release and workflow runs. Read AGENTS.md, PROJECT_STATE.md and the matching rows in REQUIREMENTS.md. Check git status. Keep unrelated modifications. Never rebuild the whole remote from a stale copy.
 
@@ -25,3 +25,5 @@ Start with quality/EDUCATION.md and quality/STATUS.md. Course 1.1.0 adds coachin
 Check the optional type-in drill and Library objective map on both sides of the outline transition. The warm-up compares normalized course terms only. Keep free text out of the scored event log. Investigate any example marker failure against the live issuer source before changing monitor.py.
 
 For 2.3 resume at quality/RESEARCH.md. The supplemental 1.2.0 pack adds knowledge.txt and readings.json. Verify the 100 assignment records and 500 concept bindings, both issuer windows, wrong-answer reading links and the installer. Recheck every changed reference before filing an independent review. Keep prior event keys untouched. Roll back cached software with SUMMIT_BUNDLED=1.
+
+For 2.4 read quality/BOOKS.md and rerun both the range tests and private edition check when copies are available. Review journal parsing, browser navigation, future exam dates and the optional course fallback. Revert software by verified prior build and preserve journal history. No event migration.

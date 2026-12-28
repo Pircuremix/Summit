@@ -23,3 +23,7 @@ CI emits research.json in editorial-evidence. Each assignment binds a lesson rev
 On a research machine run python3 tools/research.py --check to collect public response status and byte hashes. A day number limits the probe to that lesson and publisher samples. No document or private progress is uploaded. Compare the observations with a retained previous report. HTML hashes can change for cosmetic reasons. Review redirects, unexpected media, revised text or unavailable pages manually. Review important sections even when hashes agree. Check local rules for any compliance example and do not treat summaries as legal advice.
 
 For each new source record the claim, edition, pinpoint, authority, access class, independent reviewer and conflict resolution in the review issue. An authorized reviewer may consult a licensed copy privately. Retain only original notes and bibliographic locators. Use the independent ledger for approved item evidence. Never infer approval from the reading assignments.
+
+## Personal editions · 1.3.0
+
+Read [BOOKS.md](BOOKS.md) for the subsequent full-edition structure check and limits. The new review targets supersede the earlier contents-only assignments. Confirm changes against the private copies locally before revising locators. Do not treat question counts as evidence of validity.

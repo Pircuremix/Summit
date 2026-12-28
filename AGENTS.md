@@ -40,3 +40,5 @@ Read quality/EDUCATION.md before authoring. Keep coaching.txt aligned with perma
 ## Research and teaching notes
 
 Read quality/RESEARCH.md before touching a publication, term or teaching note. Run tools/research.py, reconcile the whole trace, inspect source changes against applicable editions and identify affected review records. Keep the authenticated pack manifest, installer and revision checks in sync. Write original explanations. Never use an excerpt or contents page to certify a whole book. Confirm browser access to external readings separately from the optional native shell.
+
+For book updates follow quality/BOOKS.md. Run tools/book_check.py only against authorized local editions. Only metadata, original teaching material and range arithmetic belong in releases. Never stage publisher files.

@@ -1,3 +1,4 @@
+import {bookLesson} from './books.mjs';
 import type { Toggle, Entry, Edit } from './schema';
 import {
   model as m,
@@ -257,7 +258,7 @@ export function notebook(number = nextLesson().day) {
         await save({}, [record('highlight', number, '')]);
         notebook(number);
       }) +
-      '</article><article><label for="journal">Personal notes</label><textarea maxlength="3000" id="journal">' +
+      '</article><article>'+bookLesson(d.knowledge?.books,true)+'<label for="journal">Personal notes</label><textarea maxlength="3000" id="journal">' +
       esc(note) +
       '</textarea>' +
       '<small>## Heading · **bold** · *italic* · - list</small><div id="preview">' +

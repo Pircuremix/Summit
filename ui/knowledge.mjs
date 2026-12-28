@@ -1,3 +1,4 @@
+import { bookLesson } from './books.mjs';
 import { model as m, correct, edition } from './model.mjs';
 import { button, primary, esc, tag, go, link, start, show, $, heading } from './core.mjs';
 import { begin } from './practice.mjs';
@@ -10,7 +11,7 @@ function entries(day) {
 export function readings(k) {
     return '<details><summary>Reading trail · Chapter ' + k.chapter + ' · p. ' + k.page + '</summary>' +
         '<p><b>Official Study Guide · 10th edition</b><br>Start at print page ' + k.page +
-        '. This is a reading target from the ' + link(['publisher’s contents', k.contents]) +
+        (k.books ? ' · ' + esc(k.books.heading) : '') + '. See the ' + link(['publisher’s contents', k.contents]) +
         '. Full chapters require book access.</p><p><b>Technical context</b><br>' +
         link([k.reference.title, k.reference.url]) + ' · ' + esc(k.section) + '</p>' +
         '<small>Source check · ' + esc(k.accessed) + ' · Independent item review pending</small></details>';
@@ -24,7 +25,8 @@ export function seminar(day) {
         '<h3>Change one assumption</h3><p>' + esc(k.prompt) + '</p>' +
         '<details><summary>Compare your reasoning</summary><p>' + esc(k.response) + '</p>' +
         button('Connect to day ' + k.related + ' · ' + esc(related.title), () => go('Library', k.related), 'link') +
-        '</details>' + readings(k) + '</section>';
+        '</details>' + readings(k) + (k.books ? '<p><small>Second reading · Destination CISSP (2024) · Objective ' + esc(day.obj) +
+        ' · What would change your decision?</small></p>' : '') + bookLesson(k.books) + '</section>';
 }
 function normalize(text) {
     return text.toLowerCase().normalize('NFKC').replace(/[^a-z0-9.]+/g, ' ').trim();
@@ -41,7 +43,7 @@ export function searchIndex() {
         const k = day.knowledge;
         return { entry, title: normalize(term), alias: normalize(alias), text: normalize([
                 term, alias, definition, example, day.title, 'day ' + day.day, day.obj,
-                k.reference.title, k.section, 'chapter ' + k.chapter,
+                k.reference.title, k.section, k.books?.heading, 'chapter ' + k.chapter,
             ].join(' ')) };
     });
 }

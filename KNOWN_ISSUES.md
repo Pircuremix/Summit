@@ -10,3 +10,5 @@
 - Education 1.1.0 · Decision writing is self-assessed. Opposite-form review requires an untried counterpart and a correct response at least 24 hours old. It does not replace the existing due queue. Independent signoff is outstanding on 124 edition/task rows, including external objective 3.7. Example cues and references cannot independently verify the answer key.
 
 - Knowledge 1.2.0 · Publisher excerpts provide only limited access. The reading catalog maps topics to context, not independent validation of each claim. External sites may require a normal browser or a licensed copy. The in-app teaching cards work offline. Use authoritative local advice for jurisdiction-dependent decisions.
+
+- Book labs 1.3.0 · Scores are optional self-reports derived from the latest matching journal line. A manual edit or sync conflict can change the result. Preserve journal backups. Full books remain external. See quality/BOOKS.md.
