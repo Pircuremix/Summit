@@ -43,7 +43,7 @@ def active(root):
     return ROOT
 
 
-def install(archive, root):
+def verify(archive):
     subprocess.run(
         [
             "gh",
@@ -61,11 +61,26 @@ def install(archive, root):
         check=True,
         timeout=60,
     )
-    if archive.stat().st_size > 8000000:
+
+
+def install(archive, root):
+    # Verify the exact bytes we will parse, even if a download path is replaced.
+    with archive.open("rb") as source:
+        raw = source.read(8000001)
+    if len(raw) > 8000000:
         raise ValueError("Oversized course")
-    data = json.loads(archive.read_bytes())
+    with tempfile.TemporaryDirectory() as tmp:
+        snapshot = Path(tmp) / "course.json"
+        snapshot.write_bytes(raw)
+        verify(snapshot)
+    data = json.loads(raw)
     src = active(root)
     validate(data, MANIFEST if src == ROOT else json.loads((src / "manifest.json").read_text()))
+    _activate(data, root)
+
+
+def _activate(data, root):
+    """Stage a verified, validated envelope and atomically select compatible data."""
     manifest = data["manifest"]
     packs = root / "packs"
     packs.mkdir(mode=0o700, parents=True, exist_ok=True)

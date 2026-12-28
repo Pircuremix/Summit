@@ -1,0 +1,3 @@
+app.js linguist-generated=true
+ui/*.mjs linguist-generated=true
+packages/learning-engine/*.mjs linguist-generated=true

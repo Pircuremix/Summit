@@ -6,7 +6,7 @@ The application is eligible for a software update when the required CI jobs pass
 
 | Evidence | Observed | Still open |
 | --- | --- | --- |
-| L1 / L2 | Per-user launcher smoke and Chromium journey on Linux with 2259 × 1271 CSS viewport at 1.7 device scale. Negative checks cover rejected signature, unsafe paths and version mismatch. | Physical CachyOS / NVIDIA / KDE, Wayland fractional scaling, a live update between two end-user installations |
+| L1 / L2 | Per-user launcher smoke and Chromium journey on Linux with 2259 × 1271 CSS viewport at 1.7 device scale. Negative checks cover rejected signature, unsafe paths and version mismatch. | Headless Weston is a separate CI probe. Physical CachyOS / NVIDIA / KDE, Wayland fractional scaling, a live update between two end-user installations |
 | S1 | Replay 1,200 events, merge, deduplicate, reject collisions, restore from replica | Production use across heterogeneous devices, independent mobile client |
 | E1 | ISC2 outlines effective 2024-04-15 and 2027-04-15, linked in sources.json. Live job compares expected IDs, domain weights, dates and selected exam markers against HTML and PDF | Detect every subtopic or wording change, including additions. Verify online before scheduling an exam |
 | E2 / E3 | 100 core days across eight domains. 61 numbered objective tags out of 62. Ten worked numerical labs. Sixteen field exercises per edition. Timed sets of 100 or 125 with exact practice weights. | External 3.7. Objective tags do not establish depth across every example. Written reflections are self-assessed |

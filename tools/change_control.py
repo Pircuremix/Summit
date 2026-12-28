@@ -15,7 +15,7 @@ def require(files, docs, why):
 
 if __name__=="__main__":
     files=changes(sys.argv[1])
-    runtime=any(p.endswith((".py",".js",".mjs",".ts",".tsx",".rs",".html",".css",".sh",".toml"))
+    runtime=any(p.endswith((".py",".js",".mjs",".mts",".ts",".tsx",".rs",".html",".css",".sh",".toml"))
                 and not p.startswith(("tests/","test_","tools/")) for p in files)
     course=bool(files.intersection({"course.txt","transfer.txt","contrasts.txt","workshops.txt","profile.json","sources.json"}))
     if runtime or course or "VERSION" in files:

@@ -73,6 +73,7 @@ async function main() {
     }
     for (const q of m.items) {
       m.state.session = {
+        type: "study",
         key: q.id,
         options: Object.keys(q.choices),
         selection: q.answer,

@@ -2,8 +2,9 @@
   "name": "summit-platform",
   "private": true,
   "scripts": {
-    "check": "tsc --noEmit && vitest run && vite build",
-    "build": "vite build"
+    "client": "tsc -p tsconfig.client.json",
+    "check": "npm run client && git diff --exit-code -- app.js ui/*.mjs packages/learning-engine/*.mjs && tsc --noEmit && vitest run && vite build",
+    "build": "npm run client && vite build"
   },
   "dependencies": {
     "@radix-ui/react-tabs": "1.2.8",

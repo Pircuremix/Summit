@@ -1,4 +1,4 @@
-# Summit 2.0.0 · resume here
+# Summit 2.1.0 · resume here
 
 Start with the live main commit, all open PRs, latest release and workflow runs. Read AGENTS.md, PROJECT_STATE.md and the matching rows in REQUIREMENTS.md. Check git status. Keep unrelated modifications. Never rebuild the whole remote from a stale copy.
 
@@ -15,3 +15,5 @@ Next work follows ROADMAP.md. Preserve the one-time bootstrap migration and the 
 Exercise the slash shortcut after adding command buttons. Queue route changes during notebook writes. Cap same-session review credit. Use an RGBA icon, restore window state and verify the optimized binary under a virtual display. The release workflow validates the downloaded asset byte for byte against the tested archive on first publication. Inspect all current workflow results before reporting completion.
 
 GitHub dependency graph support was unavailable on the renamed repository. Keep the independent OSV gate on both public lockfiles and the npm production audit. Never submit local user data to a dependency service. Recovery merges replay history. Keep both old and current journal text in the conflict fixture.
+
+For 2.1 and later, edit app.ts, ui/*.mts and packages/learning-engine/*.mts. Run npm run client and stage the emitted counterparts too. Review changes to ui/schema.d.ts against the Python API and tests/client-contract.ts against the panel boundary. Verify the Weston dashboard probe and the independent course rehearsal on main. A successful rehearsal confers no course approval.

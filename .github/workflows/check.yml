@@ -129,7 +129,7 @@ jobs:
           key: desktop-v2-${{ runner.os }}-${{ hashFiles('apps/desktop/Cargo.lock') }}
       - run: |
           sudo apt-get update
-          sudo apt-get install -y xvfb xdotool x11-utils libwebkit2gtk-4.1-dev librsvg2-bin libappindicator3-dev librsvg2-dev patchelf
+          sudo apt-get install -y weston xvfb xdotool x11-utils libwebkit2gtk-4.1-dev librsvg2-bin libappindicator3-dev librsvg2-dev patchelf
       - run: |
           cd apps/desktop
           mkdir -p icons
@@ -141,6 +141,7 @@ jobs:
           CARGO_PROFILE_DEV_DEBUG: 0
           CARGO_PROFILE_DEV_INCREMENTAL: 'false'
       - run: dbus-run-session -- xvfb-run -a bash infrastructure/desktop-smoke.sh
+      - run: dbus-run-session -- python3 tests/wayland.py
       - uses: actions/upload-artifact@v4
         with:
           name: linux-window
@@ -170,18 +171,3 @@ jobs:
         with:
           name: dependency-report
           path: dependency-report.json
-  compiler:
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-      - run: |
-          npm ci --ignore-scripts
-          tar czf compiler.tar.gz node_modules/typescript node_modules/@typescript/typescript-linux-x64
-      - uses: actions/upload-artifact@v4
-        with:
-          path: compiler.tar.gz
-          name: compiler
-          retention-days: 1

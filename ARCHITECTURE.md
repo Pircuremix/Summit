@@ -5,7 +5,7 @@ The installed launch script applies a private umask. updater.py selects a verifi
 | Boundary | Responsibility |
 |---|---|
 | apps/desktop | Rust, Tauri and local window geometry. No shell command IPC |
-| app.js and ui | Router, shared controls, keyboard, study and practice. ui/model.mjs is the only learner state owner |
+| app.ts and ui | Router, shared controls, keyboard, study and practice. ui/model.mts is the only learner state owner |
 | packages/ui and apps/content-studio | React panels loaded on demand with Vite, Radix, Lucide, ECharts and Zod. Zustand stores reporting range only |
 | packages/analytics | Pure functions over answer and rating events |
 | packages/learning-engine | Concept grouping, recommendations, prerequisites and interval adjustment |
