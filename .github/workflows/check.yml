@@ -170,3 +170,18 @@ jobs:
         with:
           name: dependency-report
           path: dependency-report.json
+  compiler:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: |
+          npm ci --ignore-scripts
+          tar czf compiler.tar.gz node_modules/typescript node_modules/@typescript/typescript-linux-x64
+      - uses: actions/upload-artifact@v4
+        with:
+          path: compiler.tar.gz
+          name: compiler
+          retention-days: 1
