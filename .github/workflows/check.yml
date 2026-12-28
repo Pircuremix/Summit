@@ -26,13 +26,19 @@ jobs:
       - run: npm audit --omit=dev --audit-level=high
       - run: |
           python3 tools/audit.py > evidence.json
-          python3 quality.py --blind > blind.jsonl
+          python3 tools/review.py > teaching.json
+          python3 tools/review.py --blind > blind.jsonl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unkeyed-assignments
+          path: blind.jsonl
+          retention-days: 14
       - uses: actions/upload-artifact@v4
         with:
           name: editorial-evidence
           path: |
             evidence.json
-            blind.jsonl
+            teaching.json
           retention-days: 14
       - uses: actions/upload-artifact@v4
         with:

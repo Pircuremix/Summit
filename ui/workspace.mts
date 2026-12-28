@@ -232,7 +232,10 @@ export function notebook(number = nextLesson().day) {
       esc(d.why) +
       '</p><p>' +
       esc(d.contrast) +
-      '</p></section>' +
+      '</p>' + (d.coach ? '<h3>Decision journal</h3><p>'+esc(d.coach.prompt)+
+        '</p><p>Write your constraint, action and verification evidence in the journal.</p>'+
+        '<details><summary>Compare your response</summary><p>'+esc(d.coach.action)+'</p><p>'+
+        esc(d.coach.evidence)+'</p></details>' : '')+'</section>' +
       button('Highlight selected text', async () => {
         const sel = window.getSelection();
         if (

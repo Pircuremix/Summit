@@ -1,3 +1,5 @@
+import {example, feedback} from './coaching.mjs';
+import {mixedCases} from '../packages/learning-engine/engine.mjs';
 import type { Study, Round, Exam, Question, Day } from './schema';
 import { model as m, save, record, edition, correct, due } from './model.mjs';
 import {
@@ -269,8 +271,9 @@ export function question() {
           (selected !== q.answer
             ? '<p>Your choice · ' + selected + ' — ' + q.choices[selected] + '</p>'
             : '') +
+          feedback(q, selected) +
           '<details><summary>Compare all options</summary>' +
-          s.options.map((o) => '<p>' + o + ' — ' + q.choices[o] + '</p>').join('') +
+          s.options.map((o) => '<p>' + o + ' — ' + q.choices[o] + (d.coach ? '<br>Example · '+example(q,o) : '') + '</p>').join('') +
           '</details>' +
           reading(d) +
           '</aside>' +
@@ -335,6 +338,9 @@ async function finish(s:Round) {
           d.terms[1][0] +
           ' matters and explain how to verify it.</p>'
         : '') +
+      (d?.coach ? button('Apply in Notebook',()=>go('Notebook',day)) : '')+
+      (d && (m.done.size%7===0 || m.done.size===m.days.length)
+        ? button('Cumulative case review',()=>begin(mixedCases(m))) : '')+
       (m.labs.some((l) => l[0] === day) ? button('Try related lab', () => go('Labs')) : '') +
       primary('Dashboard', () => go('Today')) +
       '</article>',
@@ -417,6 +423,7 @@ async function report() {
             q.answer +
             ' · ' +
             q.why +
+            feedback(q,e.value) +
             '</aside></details>'
           );
         })

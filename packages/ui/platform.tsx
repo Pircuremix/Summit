@@ -52,6 +52,10 @@ function Insights({ m, nodes, train }: Props) {
   });
   const sample = m.answers.filter((e) => !days || key(new Date(e.at)) >= dates[91 - days]);
   const stats = summary(m, sample);
+  const first = new Map<string, boolean>();
+  for (const e of sample) {
+    if (!first.has(e.key)) first.set(e.key, e.value === m.bank[e.key].answer);
+  }
   const sessions = [...stats.sessions.values()].reverse();
   const domains = m.domains.map((name, i) => {
     const group = nodes.filter((n) => n.domain === i + 1);
@@ -210,6 +214,13 @@ function Insights({ m, nodes, train }: Props) {
                 {b.days}+ days · {b.hits}/{b.total} correct · {rate(b.hits, b.total)}
               </p>
             ))}
+            <h2>First attempts in this period</h2>
+            {['Recall', 'Case'].map(kind => {
+              const rows = [...first].filter(([id]) => m.bank[id].kind === kind);
+              const wins = rows.filter(([,hit]) => hit).length;
+              return <p key={kind}>{kind} · {wins}/{rows.length} correct · {rate(wins,rows.length)}</p>;
+            })}
+            <p>One attempt per item. A vocabulary score alone cannot establish applied judgment.</p>
             <h2>Concepts to revisit · All time</h2>
             {nodes
               .filter((n) => n.rank === 'Revisit' || n.rank === 'Refresh')

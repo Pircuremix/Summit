@@ -1,3 +1,5 @@
+import {application} from './coaching.mjs';
+import {mixedCases, oppositeForms} from '../packages/learning-engine/engine.mjs';
 import type { Day } from './schema';
 import { model as m, save, record, due, edition, localDate, load, restore } from './model.mjs';
 import {
@@ -64,7 +66,7 @@ export function course() {
         .join(''),
   );
   const index = m.days.map((d) =>
-    [d.title, d.obj, 'day ' + d.day, d.case, ...d.terms.flat()].join(' ').toLowerCase(),
+    [d.title, d.obj, 'day ' + d.day, d.case, ...d.terms.flat(),d.coach?.prompt,...Object.values(d.tasks ?? {}).map(pair=>pair[+m.future])].join(' ').toLowerCase(),
   );
   function update() {
     const term = $<HTMLInputElement>('#find').value.trim().toLowerCase();
@@ -143,7 +145,8 @@ export function lesson(d:Day, reveal = false) {
     '<p>' +
     (mentioned.length ? 'You named ' + mentioned.join(', ') + '. ' : '') +
     'Recall each definition, then reveal it to check your reasoning.</p>' +
-    d.terms.map(([t, v]) => '<details><summary>' + t + '</summary>' + v + '</details>').join('') +
+    d.terms.map(([t, v]) => '<details><summary>' + t + '</summary>' + v +
+      (d.coach ? '<p>Example · '+esc(d.coach.examples[t])+'</p>' : '') + '</details>').join('') +
     '<details><summary>Compare your decision</summary><b>' +
     m.bank[n + '.10'].answer +
     '</b><p>' +
@@ -179,7 +182,7 @@ export function lesson(d:Day, reveal = false) {
           '</details></details>'
         : '') +
       prompt +
-      (reveal ? concepts : '') +
+      (reveal ? concepts + application(d) : '') +
       historyLesson(n) +
       (field
         ? '<article>' +
@@ -205,15 +208,23 @@ export function lesson(d:Day, reveal = false) {
 export function review() {
   start('Review');
   const ids = due();
+  const reverse = oppositeForms(m);
+  const cases = mixedCases(m);
   show(
     heading(
       'Spaced retrieval',
       ids.length + ' due for review',
-      'Misses return immediately. Correct responses move to 1, 3, 7, 14 and 30 days. New lessons also advance reviews.',
+      'Misses return immediately. Correct responses earn longer intervals. Confidence, practice spacing and new lessons affect timing.',
     ) +
       (ids.length
         ? primary('Review ' + Math.min(20, ids.length) + ' prompts', () => begin(ids.slice(0, 20)))
         : button('Open practice', () => go('Practice'))) +
+      '<article><h2>Try a different form</h2><p>'+reverse.length+
+      ' concepts ready for the reverse question after at least 24 hours. This queue focuses on forms you have never tried.</p>'+
+      (reverse.length ? button('Reverse recall',()=>begin(reverse.slice(0,20))) : '')+
+      '<h3>Mixed decisions</h3><p>One case per completed lesson, cycling across domains. Revisit misses first.</p>'+
+      (cases.length ? button('Practice '+cases.length+' cases',()=>begin(cases)) : 'Complete your first checkpoint to begin.')+
+      '</article>'+
       '<h2 class="subhead">Study journal</h2>' +
       (m.days
         .filter((d) => m.notes[d.day] || m.done.has(d.day))

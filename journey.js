@@ -70,6 +70,7 @@ async function main() {
       lesson(day, true);
       assert(nodes.main.innerHTML.includes(day.case));
       assert(nodes.main.innerHTML.includes(day.reading));
+      assert(nodes.main.innerHTML.includes(day.coach.prompt));
     }
     for (const q of m.items) {
       m.state.session = {
@@ -81,9 +82,24 @@ async function main() {
       };
       question();
       assert(nodes.main.innerHTML.includes(q.why));
+      const {example} = await import('./ui/coaching.mjs');
+      for(const option of Object.keys(q.choices)){
+        const cue=example(q,option);
+        assert(cue && nodes.main.innerHTML.includes(cue));
+      }
+      m.state.session.selection=Object.keys(q.choices).find(o=>o!==q.answer);
+      question();
+      assert(nodes.main.innerHTML.includes('When your choice would fit'));
     }
     for (const date of ['2027-04-14', '2027-04-15']) {
       initialize({ ...payload, events: [record('exam', 'date', date)] });
+      for(const day of m.days){
+        lesson(day,true);
+        for(const pair of Object.values(day.tasks)){
+          assert(nodes.main.innerHTML.includes(pair[+m.future]));
+          assert(nodes.main.innerHTML.includes(pair[2]));
+        }
+      }
       const ids = examPool();
       assert.equal(new Set(ids).size, date.endsWith('15') ? 125 : 100);
       edition().weights.forEach((w, i) =>

@@ -30,3 +30,11 @@ A day teaches a decision, rehearses vocabulary in both directions, tests transfe
 ## Learning research
 
 The IES practice guide in sources.json, recommendations 1, 2, 5 and 7, informs distributed practice, worked examples, retrieval quizzes and explanatory questioning. Timing and mastery cutoffs in Summit are product heuristics. Evaluate them against delayed alternate-form accuracy and scenario performance in a consented study before making efficacy claims.
+
+## Current tooling and evidence fields
+
+Use python3 tools/review.py --blind to create the shuffled solver packet without sequential IDs. The code is the question digest. CI publishes it in unkeyed-assignments. Keep the keyed teaching.json in editorial-evidence separate. The legacy quality.py --blind output includes IDs and is for compatibility testing. Map solver codes back through the revision field in teaching.json. Use the priority list to allocate review workload. Case and vocabulary items need different evaluation even when they use the same concept.
+
+Each quality/reviews.json entry keyed by stable item ID needs the fields from PLAN.md plus lesson_revision, blind_answer, ambiguity and decision. Decision must be approved and the initial answer must match. An incorrect initial answer requires investigation and a fresh independent solution. Keep the dispute record in the issue. Distinct rejection reasons are required. Never copy a generic rejection to every alternative.
+
+For quality/scope-reviews.json use the exact effective-date/task key in teaching.json. Record revision, source, reviewer, section, subtopics, instruction, retrieval, application, feedback, exceptions, gaps and decision. Cite the official section and map each example to evidence. Describe any exclusions explicitly. Gaps is an array. Only a mapped row with empty gaps and an approved decision may count. Until resolved, keep open findings on the issue and omit approvals. The machine checks field presence and revisions. It cannot establish reviewer qualifications or factual truth.

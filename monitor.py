@@ -58,7 +58,7 @@ def main():
             issues.append(f"{ed['date']} issuer comparison failed {exc}")
     if 'April 15, 2027' not in fetch(sources[2][1]):
         issues.append('Transition announcement changed')
-    if (date.today()-date(2026,12,27)).days>30:
+    if (date.today()-date(2026,12,28)).days>30:
         issues.append('Monthly source review overdue')
     if date.today()>=date(2027,4,15):
         issues.append('Rebaseline for new exam')

@@ -28,7 +28,9 @@ def describe(bank, days, reviews):
         result[key] = dict(
             revision=rev,
             flags=flags,
-            status="Evidence filed" if review.get("revision") == rev else "Pending review",
+            lesson_revision=digest(day),
+            status="Evidence filed" if (review.get("revision") == rev and
+                    review.get("lesson_revision") == digest(day)) else "Pending review",
             objective=day["obj"],
             control=day["reading"],
             day=q["day"],

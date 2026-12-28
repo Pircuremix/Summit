@@ -17,7 +17,7 @@ if __name__=="__main__":
     files=changes(sys.argv[1])
     runtime=any(p.endswith((".py",".js",".mjs",".mts",".ts",".tsx",".rs",".html",".css",".sh",".toml"))
                 and not p.startswith(("tests/","test_","tools/")) for p in files)
-    course=bool(files.intersection({"course.txt","transfer.txt","contrasts.txt","workshops.txt","profile.json","sources.json"}))
+    course=bool(files.intersection({"coaching.txt","tasks.txt","course.txt","transfer.txt","contrasts.txt","workshops.txt","profile.json","sources.json"}))
     if runtime or course or "VERSION" in files:
         require(files,["HANDOFF.md","CHANGELOG.md"],"Document the update and recovery impact")
     if "VERSION" in files:

@@ -7,7 +7,7 @@ export function Studio({ m }: { m: Model }) {
     d = m.days[q.day - 1],
     meta = m.catalogue[id];
   const matches = m.items.filter((i) =>
-    [i.id, i.stem, i.answer, m.days[i.day - 1].obj]
+    [i.id, i.stem, i.answer, m.days[i.day - 1].obj, m.days[i.day - 1].reading, ...m.catalogue[i.id].flags]
       .join(' ')
       .toLowerCase()
       .includes(query.toLowerCase()),
@@ -45,6 +45,7 @@ export function Studio({ m }: { m: Model }) {
                 {k}
               </summary>
               <p>{v}</p>
+              {d.coach && <p>Example · {d.coach.examples[k] ?? d.coach.examples[v]}</p>}
             </details>
           ))}
           <aside>{q.why}</aside>
@@ -52,6 +53,9 @@ export function Studio({ m }: { m: Model }) {
           <small>
             Revision {meta?.revision.slice(0, 12)} · {meta?.status || 'Unreviewed'}
           </small>
+          {d.coach && <details><summary>Application and evidence</summary>
+            <p>{d.coach.prompt}</p><p>{d.coach.action}</p><p>{d.coach.evidence}</p>
+          </details>}
           {meta?.flags.map((f) => <p key={f}>{f}</p>)}
         </article>
       </div>

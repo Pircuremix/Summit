@@ -47,6 +47,15 @@ def exercise(page, url):
     click("Resume lesson")
     assert page.input_value("#note") == "<test> integrity"
     click("Save & study")
+    page.locator(".decision summary").first.click()
+    visible(s.DAYS[0]["coach"]["action"])
+    page.locator(".decision").scroll_into_view_if_needed()
+    snapshot("decision")
+    click("Write in Notebook")
+    visible(s.DAYS[0]["coach"]["prompt"])
+    click("Today")
+    click("Resume lesson")
+    click("Save & study")
     click("Begin checkpoint")
     for i in range(8):
         page.wait_for_selector(".option:enabled")
@@ -63,6 +72,7 @@ def exercise(page, url):
             click("Resume session")
             page.locator(".wrong").wait_for()
             assert page.locator("article h2").inner_text() == stem
+            page.get_by_text("When your choice would fit", exact=True).wait_for()
             snapshot("feedback")
         click("Next question" if i < 7 else "Finish")
     visible("Day 1 complete")

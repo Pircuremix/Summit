@@ -4,7 +4,7 @@ umask 077
 cd "$(dirname "$0")"
 root="$HOME/.local/opt/summit"
 mkdir -p "$root" "$HOME/.local/bin" "$HOME/.local/share/applications"
-cp launch catalogue.py course_update.py recover.py storage.py updater.py summit.py VERSION *.js *.html *.svg *.css pack.py profile.json transfer.txt course.txt contrasts.txt workshops.txt sources.json "$root/"
+cp launch education.py coaching.txt tasks.txt catalogue.py course_update.py recover.py storage.py updater.py summit.py VERSION *.js *.html *.svg *.css pack.py profile.json transfer.txt course.txt contrasts.txt workshops.txt sources.json "$root/"
 if [ -d courses ]; then cp -R courses "$root/"; fi
 cp -R packages ui "$root/"
 mkdir -p "$root/quality"
