@@ -66,10 +66,24 @@ async function main() {
       settings,
     ])
       render();
+    const {searchIndex,findEntries}=await import('./ui/knowledge.mjs');
+    const concepts=searchIndex();
+    assert.equal(concepts.length,500);
+    assert.equal(findEntries(concepts,'recovery point objective')[0].entry.term,'RPO');
+    assert.equal(findEntries(concepts,'RPO',2).length,0);
+    assert.equal(findEntries(concepts,'',0,true).length,0);
+    for(const {entry} of concepts) {
+      assert.equal(findEntries(concepts,entry.term)[0].entry.term,entry.term);
+      assert.equal(m.bank[entry.ids[0]].answer,entry.term);
+      assert.equal(m.bank[entry.ids[1]].answer,entry.definition);
+    }
     for (const day of m.days) {
+      assert.equal(findEntries(concepts,'day '+day.day).length,5);
       lesson(day, true);
       assert(nodes.main.innerHTML.includes(day.case));
       assert(nodes.main.innerHTML.includes(day.reading));
+      for(const x of ['theory','prompt','response'])
+        assert(nodes.main.innerHTML.includes(day.knowledge[x]), day.day+' '+x);
       assert(nodes.main.innerHTML.includes(day.coach.prompt));
       const {normalizeTerm}=await import('./ui/coaching.mjs');
       assert.equal(new Set(day.terms.map(([term])=>normalizeTerm(term))).size,5);

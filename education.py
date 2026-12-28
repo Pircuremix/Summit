@@ -135,3 +135,63 @@ def lab_check(labs):
     }
     if len(labs) != len(expected) or {r[0]: r[3] for r in labs} != expected:
         raise ValueError("Review numerical lab calculations")
+
+
+def knowledge(folder, days, bank, profile):
+    """Resolve reading references at load time. Never fetch web content at study time."""
+    from bisect import bisect_right
+    from datetime import date
+    from urllib.parse import urlsplit
+
+    path = folder / "knowledge.txt"
+    if profile["slug"] != "cissp" and not path.exists():
+        return
+    library = json.loads((folder / "readings.json").read_text())
+    date.fromisoformat(library["accessed"])
+    guide, practice = library["guide"], library["practice"]
+    starts = guide["starts"]
+    if (len(starts) != 21 or sorted(set(starts)) != starts or starts[0] != 1
+            or (guide["isbn"], guide["edition"]) != ("9781394254699", 10)
+            or (practice["isbn"], practice["edition"]) != ("9781394255078", 4)):
+        raise ValueError("Review edition and pagination")
+    refs = library["references"]
+    links = [guide["contents"], guide["preview"], practice["preview"]]
+    if any(urlsplit(url).hostname != "catalogimages.wiley.com" for url in links):
+        raise ValueError("Unexpected publisher host")
+    for url in links + [r["url"] for r in refs.values()]:
+        parsed = urlsplit(url)
+        if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
+            raise ValueError("Invalid reading URL")
+    rows = path.read_text().splitlines()
+    if len(rows) != len(days):
+        raise ValueError("Incomplete knowledge library")
+    aliases = library["aliases"]
+    known = {term for day in days for term, _ in day["terms"]}
+    if set(aliases) - known:
+        raise ValueError("Dangling alias")
+    seen, used = set(), set()
+    for d, row in zip(days, rows):
+        n, page, ref, section, related, theory, prompt, response = row.split("|")
+        page, related = int(page), int(related)
+        if (n != str(d["day"]) or not 1 <= related <= len(days) or related == int(n)
+                or not 1 <= page <= 1100 or ref not in refs or not section.strip()
+                or min(len(theory), len(response)) < 60 or not prompt.endswith("?")
+                or len(prompt) < 40 or prompt in seen or theory in seen or response in seen):
+            raise ValueError("Invalid teaching record " + n)
+        seen.update((theory, prompt, response))
+        used.add(ref)
+        terms = []
+        for i in range(5):
+            front, back = f"{n}.{i}", f"{n}.{i+5}"
+            term = bank[front]["answer"]
+            if bank[back]["answer"] != dict(d["terms"])[term]:
+                raise ValueError("Invalid knowledge binding " + front)
+            terms.append(dict(term=term, alias=aliases.get(term, ""), ids=[front, back]))
+        d["knowledge"] = dict(
+            terms=terms, theory=theory, prompt=prompt, response=response, related=related,
+            section=section, reference=refs[ref], chapter=bisect_right(starts,page),
+            page=page, accessed=library["accessed"], contents=guide["contents"],
+            sample=guide["preview"], practice=practice["preview"],
+        )
+    if used != set(refs):
+        raise ValueError("Unmapped publication")

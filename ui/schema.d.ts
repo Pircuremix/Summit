@@ -1,5 +1,12 @@
 export type Term = [string, string];
+export interface Knowledge {
+  terms:{term:string;alias:string;ids:string[]}[];
+  theory:string; prompt:string; response:string; related:number;
+  reference:{title:string;url:string}; section:string; chapter:number; page:number;
+  accessed:string; contents:string; sample:string; practice:string;
+}
 export interface Day {
+  knowledge?:Knowledge;
   coach?:{prompt:string;action:string;evidence:string;examples:Record<string,string>};
   tasks?:Record<string,[string,string,string]>;
   day: number; domain: number; obj: string; title: string; terms: Term[];

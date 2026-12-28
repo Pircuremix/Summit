@@ -1,0 +1,295 @@
+{
+  "accessed": "2026-12-28",
+  "guide": {
+    "isbn": "9781394254699",
+    "edition": 10,
+    "contents": "https://catalogimages.wiley.com/images/db/pdf/9781394254699.toc.pdf",
+    "preview": "https://catalogimages.wiley.com/images/db/pdf/9781394254699.excerpt.pdf",
+    "starts": [
+      1,
+      49,
+      121,
+      151,
+      189,
+      227,
+      271,
+      317,
+      359,
+      443,
+      491,
+      581,
+      641,
+      681,
+      727,
+      769,
+      809,
+      869,
+      919,
+      951,
+      1005
+    ]
+  },
+  "practice": {
+    "isbn": "9781394255078",
+    "edition": 4,
+    "preview": "https://catalogimages.wiley.com/images/db/pdf/9781394255078.excerpt.pdf"
+  },
+  "references": {
+    "5": {
+      "title": "ISC2 Code of Ethics",
+      "url": "https://www.isc2.org/ethics"
+    },
+    "6": {
+      "title": "NIST SP 800-30 Rev. 1",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-30r1.pdf"
+    },
+    "7": {
+      "title": "NIST SP 800-34 Rev. 1",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-34r1.pdf"
+    },
+    "9": {
+      "title": "NIST SP 800-88 Rev. 2",
+      "url": "https://csrc.nist.gov/pubs/sp/800/88/r2/final"
+    },
+    "11": {
+      "title": "NIST · Crypto agility",
+      "url": "https://csrc.nist.gov/projects/crypto-agility"
+    },
+    "12": {
+      "title": "NIST SP 800-207",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf"
+    },
+    "15": {
+      "title": "NIST SP 800-53A Rev. 5",
+      "url": "https://csrc.nist.gov/pubs/sp/800/53/a/r5/final"
+    },
+    "17": {
+      "title": "NIST SP 800-218 v1.1",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf"
+    },
+    "28": {
+      "title": "RFC 4786",
+      "url": "https://www.rfc-editor.org/rfc/rfc4786"
+    },
+    "29": {
+      "title": "RFC 3550",
+      "url": "https://www.rfc-editor.org/rfc/rfc3550"
+    },
+    "31": {
+      "title": "RFC 8446",
+      "url": "https://www.rfc-editor.org/rfc/rfc8446"
+    },
+    "32": {
+      "title": "RFC 6749",
+      "url": "https://www.rfc-editor.org/rfc/rfc6749"
+    },
+    "33": {
+      "title": "RFC 4120",
+      "url": "https://www.rfc-editor.org/rfc/rfc4120"
+    },
+    "35": {
+      "title": "RFC 6960",
+      "url": "https://www.rfc-editor.org/rfc/rfc6960"
+    },
+    "36": {
+      "title": "RFC 1122",
+      "url": "https://www.rfc-editor.org/rfc/rfc1122"
+    },
+    "37": {
+      "title": "RFC 2475",
+      "url": "https://www.rfc-editor.org/rfc/rfc2475"
+    },
+    "38": {
+      "title": "RFC 7426",
+      "url": "https://www.rfc-editor.org/rfc/rfc7426"
+    },
+    "39": {
+      "title": "RFC 3748",
+      "url": "https://www.rfc-editor.org/rfc/rfc3748"
+    },
+    "40": {
+      "title": "RFC 4303",
+      "url": "https://www.rfc-editor.org/rfc/rfc4303"
+    },
+    "41": {
+      "title": "PostgreSQL · Transactions",
+      "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html"
+    },
+    "42": {
+      "title": "OWASP · Query Parameterization",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Query_Parameterization_Cheat_Sheet.html"
+    },
+    "43": {
+      "title": "OWASP · Error Handling",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html"
+    },
+    "44": {
+      "title": "NIST SP 800-145",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf"
+    },
+    "45": {
+      "title": "NIST SP 800-82 Rev. 3",
+      "url": "https://csrc.nist.gov/pubs/sp/800/82/r3/final"
+    },
+    "46": {
+      "title": "NIST SP 800-161 Rev. 1 Update 1",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-161r1-upd1.pdf"
+    },
+    "47": {
+      "title": "NIST SP 800-50 Rev. 1",
+      "url": "https://csrc.nist.gov/pubs/sp/800/50/r1/final"
+    },
+    "48": {
+      "title": "NIST SP 800-40 Rev. 4",
+      "url": "https://csrc.nist.gov/pubs/sp/800/40/r4/final"
+    },
+    "49": {
+      "title": "NIST SP 800-86",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-86.pdf"
+    },
+    "50": {
+      "title": "NIST SP 800-128",
+      "url": "https://csrc.nist.gov/pubs/sp/800/128/upd1/final"
+    },
+    "51": {
+      "title": "NIST SP 800-61 Rev. 3",
+      "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+    },
+    "52": {
+      "title": "NIST SP 800-137",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-137.pdf"
+    },
+    "63": {
+      "title": "RFC 4949",
+      "url": "https://www.rfc-editor.org/rfc/rfc4949"
+    },
+    "70": {
+      "title": "NIST SP 800-63A-4",
+      "url": "https://pages.nist.gov/800-63-4/sp800-63a.html"
+    },
+    "72": {
+      "title": "NIST SP 800-162",
+      "url": "https://csrc.nist.gov/pubs/sp/800/162/upd2/final"
+    },
+    "73": {
+      "title": "NIST SP 800-37 Rev. 2",
+      "url": "https://csrc.nist.gov/pubs/sp/800/37/r2/final"
+    },
+    "74": {
+      "title": "NIST SP 800-53B",
+      "url": "https://csrc.nist.gov/pubs/sp/800/53/b/upd1/final"
+    },
+    "76": {
+      "title": "NIST CSF 2.0",
+      "url": "https://www.nist.gov/cyberframework"
+    },
+    "79": {
+      "title": "AICPA · Illustrative SOC 2 report",
+      "url": "https://www.aicpa-cima.com/resources/download/illustrative-soc-2-r-report-with-description-and-assertion"
+    },
+    "81": {
+      "title": "NIST SP 800-53 Rev. 5",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf"
+    },
+    "82": {
+      "title": "NIST SP 800-63B-4",
+      "url": "https://pages.nist.gov/800-63-4/sp800-63b.html"
+    },
+    "83": {
+      "title": "NIST SP 800-63C-4",
+      "url": "https://pages.nist.gov/800-63-4/sp800-63c.html"
+    },
+    "84": {
+      "title": "RFC 9111",
+      "url": "https://www.rfc-editor.org/rfc/rfc9111"
+    }
+  },
+  "aliases": {
+    "CSPM": "Cloud security posture management",
+    "CNAPP": "Cloud-native application protection platform",
+    "CASB": "Cloud access security broker",
+    "DRM": "Digital rights management",
+    "DLP": "Data loss prevention",
+    "TPM": "Trusted platform module",
+    "HSM": "Hardware security module",
+    "MMU": "Memory management unit",
+    "IOMMU": "Input/output memory management unit",
+    "SaaS": "Software as a service",
+    "IaaS": "Infrastructure as a service",
+    "PaaS": "Platform as a service",
+    "FaaS": "Function as a service",
+    "CA": "Certification authority",
+    "RA": "Registration authority",
+    "OCSP": "Online Certificate Status Protocol",
+    "CSR": "Certificate signing request",
+    "CRL": "Certificate revocation list",
+    "HVAC": "Heating, ventilation and air conditioning",
+    "UPS": "Uninterruptible power supply",
+    "VLAN": "Virtual local area network",
+    "VRF": "Virtual routing and forwarding",
+    "SD-WAN": "Software-defined wide area network",
+    "VPN": "Virtual private network",
+    "NAT": "Network address translation",
+    "CDN": "Content delivery network",
+    "VPC": "Virtual private cloud",
+    "Passive IDS": "Passive intrusion detection system",
+    "DNS resolver": "Domain Name System resolver",
+    "IPS": "Intrusion prevention system",
+    "SSH": "Secure Shell",
+    "SRTP": "Secure Real-time Transport Protocol",
+    "DNSSEC": "Domain Name System Security Extensions",
+    "SFTP": "SSH File Transfer Protocol",
+    "TLS": "Transport Layer Security",
+    "IPsec ESP tunnel with encryption": "Internet Protocol Security · Encapsulating Security Payload in encrypted tunnel mode",
+    "IPsec ESP transport": "Internet Protocol Security · Encapsulating Security Payload in transport mode",
+    "IPsec AH": "Internet Protocol Security · Authentication Header",
+    "OpenID Connect": "OIDC · Identity layer built on OAuth 2.0",
+    "SAML": "Security Assertion Markup Language",
+    "LDAP": "Lightweight Directory Access Protocol",
+    "SCIM": "System for Cross-domain Identity Management",
+    "MAC": "Mandatory access control in an authorization model",
+    "DAC": "Discretionary access control",
+    "ABAC": "Attribute-based access control",
+    "RBAC": "Role-based access control",
+    "RADIUS": "Remote Authentication Dial In User Service",
+    "TACACS+": "Terminal Access Controller Access-Control System Plus",
+    "TOTP": "Time-based one-time password",
+    "WebAuthn": "Web Authentication",
+    "SMS code": "Short Message Service code",
+    "FIDO passkey": "Fast Identity Online · passkey credential",
+    "SOC 2 Type II": "System and Organization Controls 2 · type 2 report",
+    "SOC 2 Type I": "System and Organization Controls 2 · type 1 report",
+    "SOC 3": "System and Organization Controls 3",
+    "SOC 1": "System and Organization Controls 1",
+    "EDR": "Endpoint detection and response",
+    "NTP": "Network Time Protocol",
+    "SIEM": "Security information and event management",
+    "SOAR": "Security orchestration, automation and response",
+    "MTTR": "Mean time to repair in this exercise",
+    "RPO": "Recovery point objective",
+    "RTO": "Recovery time objective",
+    "MTD": "Maximum tolerable downtime",
+    "MTBF": "Mean time between failures",
+    "DevSecOps": "Development, security and operations",
+    "DAST": "Dynamic application security testing",
+    "IAST": "Interactive application security testing",
+    "SCA": "Software composition analysis",
+    "SAST": "Static application security testing",
+    "SBOM": "Software bill of materials",
+    "VEX": "Vulnerability Exploitability eXchange",
+    "Annualized loss expectancy": "ALE",
+    "Annualized rate of occurrence": "ARO",
+    "Exposure factor": "EF",
+    "Single loss expectancy": "SLE",
+    "Asset value": "AV",
+    "Business impact analysis": "BIA",
+    "Key performance indicator": "KPI",
+    "Key risk indicator": "KRI",
+    "Service level agreement": "SLA",
+    "Message authentication code": "MAC in an authenticity context",
+    "Single sign-on": "SSO",
+    "False acceptance rate": "FAR",
+    "False rejection rate": "FRR",
+    "Equal error rate": "EER"
+  }
+}

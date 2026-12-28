@@ -36,3 +36,7 @@ Change TypeScript sources first. Run npm run client with the locked compiler and
 ## Education changes from 2.2 onward
 
 Read quality/EDUCATION.md before authoring. Keep coaching.txt aligned with permanent forward IDs in course.txt. Update tasks.txt for each affected objective in both windows. Run python3 tools/review.py and inspect the keyed report privately. Give a solver only the separately shuffled unkeyed-assignments artifact. Review the per-task revision and lesson revision as well as each question hash. Never write generated approvals. Every new feature must survive a real question miss, a resumed session, both exam dates, a second course without the extension and a packaged update. Do not mark 3.7 taught by adding a link.
+
+## Research and teaching notes
+
+Read quality/RESEARCH.md before touching a publication, term or teaching note. Run tools/research.py, reconcile the whole trace, inspect source changes against applicable editions and identify affected review records. Keep the authenticated pack manifest, installer and revision checks in sync. Write original explanations. Never use an excerpt or contents page to certify a whole book. Confirm browser access to external readings separately from the optional native shell.

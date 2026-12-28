@@ -1,3 +1,4 @@
+import {knowledgePage, seminar} from './knowledge.mjs';
 import {application, recallLab, objectiveMap} from './coaching.mjs';
 import {mixedCases, oppositeForms} from '../packages/learning-engine/engine.mjs';
 import type { Day } from './schema';
@@ -142,6 +143,7 @@ export function lesson(d:Day, reveal = false) {
   const concepts =
     '<article>' +
     tag('02 · Distinguish') +
+    seminar(d) +
     '<p>' +
     (mentioned.length ? 'You named ' + mentioned.join(', ') + '. ' : '') +
     'Recall each definition, then reveal it to check your reasoning.</p>' +
@@ -295,7 +297,9 @@ export function labs() {
   );
 }
 
-export function library() {
+export function library(initial?:number) {
+  const guide=m.days[0]?.knowledge;
+  if (initial && guide) return knowledgePage(lesson,initial);
   start('Library');
   const date = new Date(edition().date + 'T00:00:00').toLocaleDateString('en-US', {
     month: 'long',
@@ -304,6 +308,15 @@ export function library() {
   });
   show(
     heading('Reference desk', 'Exam & resources') +
+      (guide ? '<article>'+tag('Knowledge base')+'<h2>Concept explorer</h2>'+
+        '<p>Find definitions, examples, book pages and targeted practice across the course.</p>'+
+        primary('Explore concepts',()=>knowledgePage(lesson))+
+        '<details><summary>Study with the official books</summary>'+
+        '<p>'+link(['Study Guide · 10th edition · Chapter 1 sample',guide.sample])+
+        ' · Read the security properties discussion. Explain how trustworthy origin differs from unchanged content.</p>'+
+        '<p>'+link(['Official Practice Tests · 4th edition · Domain 1 sample',guide.practice])+
+        ' · Attempt the continuity decisions privately. Identify the responsible role and the constraint before choosing an answer.</p>'+
+        '<p>Public publisher excerpts only. For full chapters use a licensed copy. Check the exam-date outline for later changes.</p></details></article>' : '')+
       '<article><label for="date">Target exam date</label><input type="date" id="date" value="' +
       esc(m.exam || localDate()) +
       '"> ' +

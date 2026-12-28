@@ -1,3 +1,11 @@
+# Summit 2.3.0 · Knowledge base for Linux
+
+- Explore 500 definitions and examples from Library. Search by acronym, objective, domain, day or reference. Practice either direction and return to a related lesson.
+- Adds 100 original teaching notes, changed-assumption questions and worked responses, with links to the matching lesson, 42 references and guide reading targets.
+- Adds the source workflow, reviewer export, optional public link checks and regression tests. Existing progress and question identities are unchanged.
+- CISSP 1.2.0 remains supplemental. Full licensed books were unavailable. Independent review remains open for all 1,200 questions and 124 scope decisions. Objective 3.7 remains external.
+- Use the verified README installation once for launchers from before the rename. Back up progress first.
+
 # Summit 2.2.0 · Applied practice for Linux
 
 - Adds 100 fictional decision exercises with evidence checks and 500 concept examples. Each of the 1,200 questions now has applied feedback. Review missed choices in checkpoints, practice and rehearsal reports.

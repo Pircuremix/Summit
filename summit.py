@@ -86,6 +86,7 @@ def course():
     pack.add_cases(COURSE, days, bank)
     education.attach(COURSE, days, bank, PROFILE)
     education.tasks(COURSE, days, PROFILE)
+    education.knowledge(COURSE, days, bank, PROFILE)
     for ed in PROFILE["editions"]:
         for i, w in enumerate(ed["weights"], 1):
             if sum(d["domain"] == i for d in days) * 6 < round(w * ed["size"] / 100):

@@ -27,6 +27,7 @@ jobs:
       - run: |
           python3 tools/audit.py > evidence.json
           python3 tools/review.py > teaching.json
+          python3 tools/research.py > research.json
           python3 tools/review.py --blind > blind.jsonl
       - uses: actions/upload-artifact@v4
         with:
@@ -39,6 +40,7 @@ jobs:
           path: |
             evidence.json
             teaching.json
+            research.json
           retention-days: 14
       - uses: actions/upload-artifact@v4
         with:
