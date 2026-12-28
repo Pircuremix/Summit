@@ -1,3 +1,5 @@
+import {graph} from '../packages/learning-engine/engine.mjs';
+import {trace,levels} from '../packages/learning-engine/evidence.mjs';
 import type { Day, Entry } from './schema';
 import { model as m, save, record, correct, edition, percent, dayMs } from './model.mjs';
 import { start, show, button, primary, tag, heading, bar, go, esc, $ } from './core.mjs';
@@ -22,6 +24,7 @@ const questions = [
   ['BEST','Identify the decision owner and the business objective. Which choice satisfies all stated constraints with defensible residual risk?'],
   ['MOST appropriate','Check mandate, scope and timing. What would make a technically sound option exceed this actor’s authority?'],
   ['MOST effective','Name the measurable outcome. Which option most directly changes that outcome, and how would you test it?'],
+  ['LEAST','Restate the question in positive terms. Identify the three options that fit and defend why the remaining one is the exception.'],
   ['PRIMARY','Separate the intended purpose from useful side effects. What would justify funding the control in the first place?'],
   ['GREATEST concern','Compare harm, likelihood and dependencies. Consider safety and binding obligations before convenience.'],
 ];
@@ -229,6 +232,28 @@ function finalTest() {
     })).join('')+'</div></article>'+button('Pause assessment',()=>go('Review')),true);
 }
 
+export function evidencePanel() {
+  const now=Date.now();
+  const records=graph(m,now).map(node=>({node,...trace(m,node.history,now)}));
+  const groups=levels.map((level,index)=>level+' · '+records.filter(r=>r.level===index).length);
+  const gaps=records.filter(r=>r.mixups>=2 && r.level<2);
+  const schedule=records.filter(r=>r.due);
+  const urgent=gaps[0]??schedule[0]??records.find(r=>r.level<3);
+  const roadmap=m.days.map(d=>{
+    const rows=records.filter(r=>r.node.day===d.day);
+    const active=rows.filter(r=>r.level>=3).length;
+    const delayed=rows.filter(r=>r.delays>0).length;
+    return '<p>Day '+d.day+' · '+esc(d.title)+' · '+active+'/'+rows.length+
+      ' distinguished or higher · '+delayed+' delayed · '+(m.done.has(d.day)?'checkpoint done':'checkpoint open')+'</p>';
+  }).join('');
+  return '<article>'+tag('Learning evidence')+'<h2>What has stuck?</h2><p>'+groups.join(' · ')+
+    '</p><p>'+schedule.length+' model reviews due · '+gaps.length+' repeated confusions needing attention.</p>'+
+    (urgent ? '<p>Suggested focus · '+esc(urgent.node.term)+' · Day '+urgent.node.day+'</p>'+
+      button('Study the suggested topic',()=>go('Library',urgent.node.day)) : '')+
+    '<details><summary>Learning evidence by day</summary><p>All modes contribute. Recognition requires a correct response. Distinction uses different question forms. Application also needs a correct first encounter with a case outside a same-day retry. Retention and proficiency require one and two delayed successes. A miss resets the sequence. Overdue evidence can fall back. Some terms have no direct case. Checkpoints and written work are separate.</p>'+
+    roadmap+'</details></article>';
+}
+
 export function readiness() {
   if (!m.days[0]?.final) return '';
   const list=[...firstAttempts(m.days,m.events).values()];
@@ -247,7 +272,7 @@ export function readiness() {
       const set=list.filter(x=>x.day.domain===i+1);
       return '<p>'+esc(name)+' · '+scoreText(set)+(set.filter(x=>x.hit).length<set.length*.8?' · Revisit':'')+'</p>';
     }).join('') : '<p>'+list.length+' of '+m.days.length+' first attempts recorded. Answers remain hidden until completion.</p>';
-  return '<article>'+tag('Graduation evidence · '+edition().date.slice(0,4))+
+  return evidencePanel()+'<article>'+tag('Graduation evidence · '+edition().date.slice(0,4))+
     '<h2>Readiness and reserved assessment</h2><p>'+m.done.size+' checkpoints · '+artifacts+
     ' rollout decisions · '+late.length+' delayed rechecks · '+percent(late.filter(correct).length,late.length)+' correct</p>'+
     '<p>Delayed rechecks use each item’s first retry at least one day after initial practice. Aim for 85% retention and 85% on fresh cases, with 80% in every domain. These study targets do not predict an exam result.</p>'+

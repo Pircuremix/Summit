@@ -1,3 +1,4 @@
+import { trace, estimate, probability } from './evidence.mjs';
 import { day } from './engine.mjs';
 // The display order changes on every launch. Resolve both directions by meaning.
 function forms(m, q, choice) {
@@ -25,6 +26,10 @@ export function repair(m, q, chosen, pending) {
         wrong.reverse();
     include(wrong, 'contrast');
     include(target, 'concept');
+    if (misses && !pending.length) {
+        // Try a different decision before returning to a repeatedly missed item.
+        include([q.day + '.10', q.day + '.11'], 'concept');
+    }
     steps.push({ key: q.id, phase: 'retry' });
     return steps;
 }
@@ -60,6 +65,21 @@ export function recommendNext(m, due, now, latest) {
     if (latest)
         events.push(latest);
     const predict = fit(m, events, now);
+    const { ability } = estimate(m, events.slice(-60));
+    const byConcept = new Map();
+    for (const event of events) {
+        const q = m.bank[event.key], key = forms(m, q, q.answer)[0];
+        if (!byConcept.has(key))
+            byConcept.set(key, []);
+        byConcept.get(key).push(event);
+    }
+    const evidence = new Map([...byConcept].map(([key, h]) => [key, trace(m, h, now)]));
+    const foundations = new Set();
+    for (const [key, state] of evidence) {
+        if (state.errors >= 2 && state.level < 2)
+            for (const parent of m.days[m.bank[key].day - 1].parents ?? [])
+                foundations.add(parent);
+    }
     const recent = events.slice(-80);
     const blocked = new Set(recent.slice(-16).map(e => e.key));
     const lessons = new Set(recent.slice(-3).map(e => m.bank[e.key].day));
@@ -80,12 +100,17 @@ export function recommendNext(m, due, now, latest) {
         const deficit = (recent.length + 1) * weights[domain] / 100 - counts[domain];
         const last = m.history[q.id]?.at(-1);
         const missed = last && last.value !== q.answer;
-        const review = ready.has(q.id);
+        const state = evidence.get(forms(m, q, q.answer)[0]);
+        const review = ready.has(q.id) || !!state?.due;
+        const practice = state ? (1 - state.belief) * .75 + (1 - state.retention) +
+            (state.level < 2 && state.mixups > 1 ? 1 : 0) : 0;
+        const foundation = foundations.has(q.day) && q.kind === 'Recall' && (!state || state.level < 3);
+        const chance = probability(ability, q);
         const need = missed ? (m.ratings[last.id]?.confidence === 'high' ? 6 : 4) : review ? 2.8 : !last ? 1.8 : 0;
         const p = predict(q);
         // Prefer productive challenge and uncertain concepts over mastered material.
         const challenge = 4 * p * (1 - p) - 2 * Math.abs(p - .65);
-        const score = need + challenge + Math.max(-2, Math.min(2, deficit * .55)) +
+        const score = need + challenge + practice + (foundation ? 1.5 : 0) + 2 * chance * (1 - chance) + Math.max(-2, Math.min(2, deficit * .55)) +
             (preferCase === (q.kind === 'Case') ? 1.65 : 0) +
             (m.done.has(q.day) && review ? .4 : 0) -
             (blocked.has(q.id) ? 20 : 0) - (lessons.has(q.day) ? 2 : 0);

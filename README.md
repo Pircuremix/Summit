@@ -1,3 +1,9 @@
+<img src="summit.svg" width="88" alt="Summit">
+
+[Start here without chat history](docs/START.md) · [All screens](docs/PRODUCT.md) · [Decision memory](docs/MEMORY.md) · [File register](docs/INVENTORY.md)
+
+For direct tutor startup use `env SUMMIT_TUTOR=1 ~/.local/bin/summit`. Review shows evidence for each day. Practice includes an experimental adaptive timed rehearsal with unused routine prompts. See [model boundaries](docs/education/MODELS.md).
+
 # Summit • CISSP
 
 A local Linux study application for a self-paced 100-day course. Independent of ISC2. Software releases and content review have separate status. The study pack is supplemental and still under editorial review.
@@ -8,7 +14,7 @@ Select **Start adaptive tutor** on Today, Practice or Review. Click an answer or
 
 Each answer contributes to normal statistics, goals, spaced review and first-success XP. Lesson checkpoints and reserved assessment results stay separate. The model trains locally from your history. Practice uses Summit's original questions. It cannot reproduce the issuer's proprietary CAT, scoring or live items. For forward-only practice choose the timed rehearsal. See [model and verification](docs/education/adaptive-tutor.md).
 
-## Platform 2.7
+## Platform 2.8
 
 [Teaching guide and progress on the 20 educational goals](quality/ACADEMY.md). Open Course for guided seminars, Notebook for hospital decisions, Practice for example sets and Review for flashcards and the reserved assessment. Save the latter for day 99. Its first choices are recorded in journal history.
 

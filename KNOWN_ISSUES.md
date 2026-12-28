@@ -18,3 +18,5 @@
 - The 205 research links cover topic areas and may use different terminology. Passage-level review and independent review of the 100 incident discussions remain open.
 
 - The adaptive tutor uses local model estimates and hand-set teaching priorities. Transfer and difficulty remain uncalibrated. Plans are device-local. A prior build treats the tutor as ordinary mixed practice.
+
+- The 2.8 timer uses provisional item offsets and a routine pool that can run out. Unanswered items may have been seen in Studio. The 500 concepts do not all have dedicated case evidence. Repository checks cannot authenticate expertise or force remote branch protections.

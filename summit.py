@@ -274,7 +274,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = self.route()
-        if path in ("", "app.js", "style.css", "peak.svg") or (
+        if path in ("", "app.js", "style.css", "peak.svg", "summit.svg") or (
             path
             and re.fullmatch(
                 r"(?:ui|packages/(?:learning-engine|analytics))/[a-z-]+[.]mjs|dist/platform[.]js",
@@ -282,7 +282,7 @@ class Handler(BaseHTTPRequestHandler):
             )
             and (ROOT / path).is_file()
         ):
-            kind = {"": "text/html", "style.css": "text/css", "peak.svg": "image/svg+xml"}
+            kind = {"": "text/html", "style.css": "text/css", "peak.svg": "image/svg+xml", "summit.svg": "image/svg+xml"}
             self.send(
                 (ROOT / (path or "index.html")).read_text(), kind.get(path, "text/javascript")
             )
@@ -317,6 +317,7 @@ class Handler(BaseHTTPRequestHandler):
                             catalogue=CATALOGUE,
                             safe=SAFE,
                             encrypted=transport.encrypted(),
+                            tutorStartup=not SAFE and os.getenv("SUMMIT_TUTOR") == "1",
                             enhanced=not SAFE and (ROOT / "dist/platform.js").is_file(),
                             days=DAYS,
                             bank=BANK,
@@ -395,11 +396,34 @@ def server(port=0):
     return srv
 
 
+def upgrade_menu(home):
+    """Only upgrade an unchanged legacy Summit launcher owned by this account."""
+    entry = home / ".local/share/applications/summit.desktop"
+    root = home / ".local/opt/summit"
+    if not entry.is_file() or entry.is_symlink() or not (root / "launch").is_file():
+        return
+    body = entry.read_text()
+    if ('Exec="' + str(root / "launch") + '"' not in body.splitlines()
+            or "Icon=education-other" not in body.splitlines()
+            or "Name=Summit" not in body.splitlines()):
+        return
+    for path, data in [(root/"summit.svg", (ROOT/"summit.svg").read_text()),
+                       (entry, body.replace("Icon=education-other\n", "Icon="+str(root/"summit.svg")+"\n"))]:
+        with tempfile.NamedTemporaryFile(mode="w", dir=path.parent, delete=False) as tmp:
+            tmp.write(data)
+        os.replace(tmp.name, path)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--no-browser", action="store_true")
     args = parser.parse_args()
     os.umask(0o077)
+    if not SAFE and (ROOT == Path.home()/".local/opt/summit" or ROOT.parent.name=="releases"):
+        try:
+            upgrade_menu(Path.home())
+        except (OSError, UnicodeError):
+            pass  # Optional desktop integration cannot block study.
     try:
         store = storage.Store(DATA, SPACE, valid, BANK)
         with store.transaction() as db:

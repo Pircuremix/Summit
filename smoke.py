@@ -295,6 +295,20 @@ def exercise(page, url):
     page.wait_for_selector('[data-phase="mix"],[data-phase="review"]')
     assert page.locator(".tutor h1").inner_text() != original
     assert "3 / 4 correct" in page.inner_text("main")
+    click("Pause")
+    click("Review")
+    visible("What has stuck?")
+    click("Practice")
+    click("Start adaptive rehearsal")
+    visible("Question 1 · Adaptive")
+    page.locator(".option").first.click()
+    visible("Question 2 · Adaptive")
+    order = page.locator(".option span").all_text_contents()
+    page.reload()
+    visible("Question 2 · Adaptive")
+    assert order == page.locator(".option span").all_text_contents()
+    click("End and score")
+    visible("Practice report")
     assert not page.locator("#error").text_content()
 
 

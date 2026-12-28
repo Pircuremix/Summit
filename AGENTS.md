@@ -1,4 +1,6 @@
 # Summit maintainer handoff
+
+Start every session with [the recovery guide](docs/START.md) and [project memory](docs/MEMORY.md). Every PR must append the five named fields and update the affected handbook chapters, handoff and changelog. Stage intended files before running python3 tools/handbook.py --write. Stage the register and check the complete committed range against main. Never edit evidence to make CI pass. Read docs/education/ACADEMIC.md and docs/education/MODELS.md before changing learning logic.
 Read [quality/PLAN.md](quality/PLAN.md) first. Run python3 quality.py and python3 quality.py --strict separately. Report outstanding evidence with exact counts.
 For application work also read [quality/APPLICATION.md](quality/APPLICATION.md) and follow its verification map.
 

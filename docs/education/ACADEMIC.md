@@ -1,0 +1,40 @@
+# Editorial operating procedure
+
+Read the [teaching plan](../../quality/EDUCATION.md), [evidence register](../../quality/STATUS.md), [book plan](../../quality/BOOKS.md) and [pack format](../../quality/PACKS.md). Separate factual accuracy, curriculum coverage, instructional usefulness and statistical validity. A correct key alone establishes none of the other three.
+
+## From an authority to a learner decision
+
+1. Compare [issuer scope](https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline), [transition](https://www.isc2.org/insights/2026/11/cissp-exam-outline-update), [CAT rules](https://www.isc2.org/certifications/computerized-adaptive-testing), [certification](https://www.isc2.org/certifications/cissp) and [test day](https://www.isc2.org/exams/exam-day). Route by exam date. Current dates are 2024-04-15 and 2027-04-15. Compare objectives and examples manually after python3 monitor.py. Network checks only detect selected drift.
+2. Record the claim, scope, edition, governing authority, section, exceptions and access date. Use issuer documents for exam scope, governing standards or regulators for technical and legal claims, and lawful editions of teaching materials for explanations. Do not publish paid text or recalled questions. The 2026-12-28 book inventory has 295 provisional literal or alias matches, plus 205 research leads. Neither count is a factual approval.
+3. Run python3 tools/impact.py with a URL fragment before and after changing a source. Save the union of dependent scope rows, lessons, terms and ordinary and reserved IDs for review. The reverse index is conservative at lesson granularity. It identifies candidates, including linked lessons. It cannot identify a changed passage at an unchanged URL automatically. Invalidate affected approvals and re-read the passage. Use python3 tools/audit.py day-12 for an example ID lookup.
+4. Define an observable decision with the actor, constraints, relevant time and authority. Draft an original scenario and a counterfactual. Give each distractor a function such as wrong actor, wrong sequence, excessive cost, or a valid response to different facts. Record what would make each one correct. Protect stable IDs and historical choice text.
+5. Run python3 tools/review.py --blind for shuffled unkeyed tasks. A qualified independent solver receives only the blind packet. Record reasoning before comparing with python3 tools/review.py. A disagreement or two defensible options blocks approval. Withdraw a disputed live prompt through a tested pack revision preserving historical interpretation. There is no automatic live quarantine. Do not silently change scoring history.
+6. Check all alternate choices, wording, semantic overlap, numeric recomputation, accessibility and transfer to unfamiliar situations. Record evidence in quality/reviews.json, quality/final-reviews.json and quality/scope-reviews.json using quality.reviewed and education.signed_scope. A filled field is not authentication of a reviewer. Independently verify identity and competence in the PR.
+7. Run both quality commands and publish the counts. Only a clean strict gate plus independent evidence, approved manifest and publication checks allow course approval. Current practice is supplemental. Objective 3.7 remains external.
+
+## Next 20 outcomes
+
+| # | Delivery and remaining proof |
+|---|---|
+| 1 | Bayesian concept estimates in evidence.mts. Fit parameters against independent data before claiming predictive accuracy |
+| 2 | Decaying memory estimates and spaced queues. Compare against fixed spacing |
+| 3 | Repeated substitutions and confident misses in Expedition and Review. Validate diagnoses |
+| 4 | Contrast, retrieval, alternate decision and retry. Expand instructor-specific interventions |
+| 5 | Experimental one-parameter difficulty model. Item calibration and discrimination estimates remain open |
+| 6 | 1,200 routine questions. Target 5,000 independently authored and reviewed. Generated drills excluded |
+| 7 | Blind and keyed pipelines, flags, revision checks and review ledgers. Approval outstanding |
+| 8 | Management cases, decision owner and acceptance tests. Additional management bank needed |
+| 9 | Distractor examples and contrast feedback. Individual rationale verification remains open |
+| 10 | Eight qualifier prompts in seminars. Add independent paired qualifier items |
+| 11 | 500 concepts. Target 2,500 meaningful entries after extending the five-term format |
+| 12 | 100 changed-context cases and seminar counterfactuals. Test generalization |
+| 13 | Earlier lesson prioritization after repeated misses. Curate finer prerequisite edges |
+| 14 | Plain language, manager, operator and auditor perspectives. Expand executive and examiner explanations |
+| 15 | Seven levels with delayed evidence. Case coverage is incomplete |
+| 16 | 100–150 adaptive routine rehearsal and separate 100 reserved cases. Target 500 independently reviewed reserved items |
+| 17 | Domain results, delayed rechecks, recent gaps and challenge progress. No passing estimate |
+| 18 | Tutor evidence across 100 days. Preserve checkpoints and written work. Automatic workload planning remains open |
+| 19 | Single-question view, keyboard, pause, optional direct launch. Physical usability review remains open |
+| 20 | Source impact, documentation gates and synthetic runs. Independent educational outcome studies remain open |
+
+Before expanding counts, migrate fixed loader, item IDs, cross-links, event validation, exam quotas, pack schema, installer and update tests together. Never inflate counts with permutations. Follow [learning research guidance](https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/20072004.pdf) and [testing standards](https://www.testingstandards.net/) as starting references. Validate any proposed score interpretation with its intended population.

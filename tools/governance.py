@@ -40,3 +40,5 @@ def check(root):
 
 if __name__ == "__main__":
     check(Path(__file__).resolve().parents[1])
+    import handbook
+    handbook.validate(handbook.ci_base())
