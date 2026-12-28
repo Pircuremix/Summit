@@ -1,3 +1,4 @@
+import {projectBrief} from './academy.mjs';
 import {bookLesson} from './books.mjs';
 import type { Toggle, Entry, Edit } from './schema';
 import {
@@ -277,7 +278,7 @@ export function notebook(number = nextLesson().day) {
             await save({},[record('journal',number,e.value)]);
             notebook(number);
           })).join('')+
-      '</details></article></div><article><h2>Glossary</h2>' +
+      '</details></article></div>'+projectBrief(d,true)+'<article><h2>Glossary</h2>' +
       '<input id="term" type="search" aria-label="Find concept" placeholder="Search the glossary"><section id="matches"></section></article>',
   );
   const field = $<HTMLTextAreaElement>('#journal');

@@ -43,10 +43,28 @@ def inspect(book, counts, isbn):
     return headings
 
 
+def vocabulary(guide):
+    """Locate vocabulary for private reading. A hit is never a verified definition."""
+    words = {}
+    for i in range(1,22):
+        chapter = read(guide, f"c{i:02}")
+        # Exclude end-of-chapter questions and suppress all book text in output.
+        chapter = re.split(r'<h2[^>]*>Review Questions', chapter, 1)[0]
+        text = unescape(re.sub(r'<[^>]+>', ' ', chapter))
+        words[i] = " " + re.sub(r"[^a-z0-9]+", " ", text.casefold()) + " "
+    for day in summit.DAYS:
+        for t in day["knowledge"]["terms"]:
+            keys = [" " + re.sub(r"[^a-z0-9]+", " ", x.casefold()).strip() + " "
+                    for x in (t["term"], t["alias"]) if x]
+            found = [i for i, text in words.items() if any(k in text for k in keys)]
+            yield t["ids"][0], found
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("guide", type=Path)
     parser.add_argument("practice", type=Path)
+    parser.add_argument("--locators", action="store_true", help="Emit IDs and candidate chapters only")
     args = parser.parse_args()
     with ZipFile(args.guide) as guide, ZipFile(args.practice) as practice:
         headings = inspect(guide, [20]*21, "9781394254699")
@@ -57,6 +75,10 @@ def main():
             k = d["knowledge"]
             require((k["chapter"], k["page"], k["books"]["heading"]) in headings,
                     f"Check guide locator for day {d['day']}")
+        if args.locators:
+            import json
+            print(json.dumps(dict(vocabulary(guide))))
+            return
     print("Matched 100 print headings, assessment format and chapter counts. No answer certification.")
 
 

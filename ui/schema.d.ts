@@ -1,7 +1,7 @@
 export type Term = [string, string];
 export type BookSet = [number, number, number];
 export interface BookPlan {
-  day:number; heading:string; question:string; answer:string;
+  day:number; artifact?:string; heading:string; question:string; answer:string;
   review:BookSet[]; domainSet:BookSet; total:number;
 }
 export interface Knowledge {
@@ -12,7 +12,7 @@ export interface Knowledge {
   accessed:string; contents:string; sample:string; practice:string;
 }
 export interface Day {
-  knowledge?:Knowledge;
+  knowledge?:Knowledge; final?:Question; finalCode?:string;
   coach?:{prompt:string;action:string;evidence:string;examples:Record<string,string>};
   tasks?:Record<string,[string,string,string]>;
   day: number; domain: number; obj: string; title: string; terms: Term[];

@@ -57,7 +57,7 @@ for(let test=0;test<500;test++){
   const count=1+seed%40;
   const list=Array.from({length:count},(_,i)=>win(a,'k'+i,i*(seed%3)*day));
   const delay=reviewDelay(list,{},m.bank[a].answer);
-  assert.ok(delay>0 && delay<=30);
+  assert.ok(delay>0 && delay<=90);
   assert.ok(reviewDelay(list,{[list.at(-1).id]:{confidence:'low'}},m.bank[a].answer)<=delay);
   list.at(-1).value=wrong;
   assert.equal(reviewDelay(list,{},m.bank[a].answer),0);
@@ -92,3 +92,28 @@ assert.equal(bookScore(plan,'notes\n[Books 1] 1/12\n[Books 1] 12/12'),12);
 for (const entry of ['[Books 1] 13/12','[Books 2] 9/12','[Books 1] 9/10','[Books 1] -1/12','9/12']) {
   assert.equal(bookScore(plan,entry),null);
 }
+
+import {cards,firstAttempts,compare} from '../ui/academy.mjs';
+import {exercises} from '../ui/drills.mjs';
+assert.deepEqual([1,2,3,4,5,6,7,8].map(n=>interval(n)),[1,3,7,14,30,60,90,90]);
+const streak=Array.from({length:7},(_,i)=>win(a,'streak'+i,day*i));
+assert.equal(reviewDelay(streak,{},m.bank[a].answer),90);
+assert.equal(reviewDelay(streak.map(e=>({...e,at:day})),{},m.bank[a].answer),1);
+assert.equal(cards({...m.days[0],coach:undefined}).length,0);
+const all=m.days.flatMap(exercises);
+assert.equal(all.length,4000);
+assert.equal(new Set(all.map(x=>x.id)).size,4000);
+assert.equal(new Set(all.map(x=>x.cue)).size,4000);
+for(const x of all) assert.ok(x.options.has(x.answer) && x.options.size>=5);
+assert.equal(m.days.flatMap(cards).length,3000);
+const trials=[];
+for(const d of m.days) {
+  assert.equal((compare(d).match(/Check the distinction/g)||[]).length,10);
+  assert.equal(cards(d).length,30);
+  const i=Object.keys(d.final.choices).indexOf(d.final.answer);
+  trials.push({kind:'journal',key:String(d.day),value:'[Final '+d.finalCode+'] '+i+' high 4200'});
+}
+assert.equal(firstAttempts(m.days, trials).size,100);
+assert.ok([...firstAttempts(m.days,[...trials,...trials.map(e=>({...e,value:e.value.replace(/\] \d /,'] 0 ')}))]).values()].every(a=>a.hit));
+assert.equal(firstAttempts(m.days,[{...trials[0],key:'2'}]).size,0);
+console.log('Academy range, session spacing, held-out answers and 4,000 generated exercise checks passed');

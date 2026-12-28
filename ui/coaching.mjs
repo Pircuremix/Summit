@@ -94,6 +94,12 @@ export function objectiveMap(open, train) {
                     const complete = days.filter(d => m.done.has(d.day)).length;
                     const keys = days.flatMap(d => [d.day + '.10', d.day + '.11']);
                     return '<section><h3>' + esc(id) + ' · ' + complete + '/' + days.length + ' lessons</h3>' +
+                        '<p>Introduced · ' + days.length + ' lessons · Applied cases · ' + keys.length +
+                        ' · Both directions correct after a delay · ' + days.flatMap(d => d.knowledge?.terms ?? []).filter(t => {
+                        const [a, b] = t.ids.map(k => m.history[k]?.at(-1));
+                        return a && b && m.bank[a.key].answer === a.value && m.bank[b.key].answer === b.value &&
+                            Math.abs(a.at - b.at) >= 86400000;
+                    }).length + ' of ' + (days.length * 5) + ' concepts · Independent review pending</p>' +
                         '<p>' + esc(days[0].tasks[id][+m.future]) + '</p>' +
                         days.map(d => button('Day ' + d.day + ' · ' + esc(d.title), () => open(d), 'link')).join(' ') +
                         button('Practice ' + esc(id) + ' cases', () => train(keys)) + '</section>';

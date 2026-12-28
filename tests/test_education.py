@@ -67,3 +67,27 @@ class Education(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "immutable"):
             monitor.topic_markers(common, s.PROFILE["editions"][1])
         monitor.topic_markers(common + " post-quantum immutable shift left", s.PROFILE["editions"][1])
+
+
+class Academy(unittest.TestCase):
+    def test_capstone(self):
+        report = review.report()
+        self.assertEqual(len(report["reserved"]), 100)
+        self.assertEqual(len(report["concepts"]), 500)
+        self.assertEqual(len(list(review.packet(include_final=True))),1300)
+        for d in s.DAYS:
+            q = d["final"]
+            self.assertNotIn(q["id"], s.BANK)
+            self.assertEqual(len(q["choices"]),4)
+            self.assertIn(q["answer"],q["choices"])
+            self.assertTrue(any(d["day"] in h[0] for h in s.PROFILE["history"]))
+            for i in (10,11):
+                self.assertNotEqual(q["answer"],s.BANK[f"{d['day']}.{i}"]["answer"])
+
+    def test_forbid_rehearsed_target(self):
+        days = deepcopy(s.DAYS)
+        for d in days:
+            d["knowledge"]["books"]["final"]=d.pop("final")
+        days[0]["knowledge"]["books"]["final"]["answer"]=s.BANK["1.10"]["answer"]
+        with self.assertRaisesRegex(ValueError,"Invalid reserved case"):
+            education.reserved(days,s.BANK)

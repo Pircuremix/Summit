@@ -1029,3 +1029,8 @@ article {
   .kb-layout { grid-template-columns: minmax(0, 1fr); }
   .kb-list { max-height: 24vh; }
 }
+
+.reserve-options {display:grid; gap:.65rem; margin-block:1rem}
+.reserve-options button {text-align:left; white-space:normal; height:auto; padding:1rem; line-height:1.5; overflow-wrap:anywhere}
+.ward {border-inline-start:4px solid var(--accent,currentColor)}
+.ward button {margin:.35rem .5rem .35rem 0}

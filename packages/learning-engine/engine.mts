@@ -3,7 +3,7 @@ import type { Model, Concept, Answer, Pair } from '../../ui/schema';
 export const day = 86400000;
 export function interval(streak:number, confidence?:string) {
   if (!streak) return 0;
-  const base = [0, 1, 3, 7, 14, 30][Math.min(5, streak)];
+  const base = [0, 1, 3, 7, 14, 30, 60, 90][Math.min(7, streak)];
   return confidence === 'low' ? Math.max(0.25, base / 2) : base;
 }
 
@@ -86,18 +86,18 @@ export function recommend(nodes:Concept[], count = 5) {
 // Same-session retries provide weaker retention evidence than independent recalls.
 export function reviewDelay(history:Answer[], ratings:Model["ratings"], answer:string) {
   if (!history.length) return 0;
-  let streak = 0, spaced = 0;
-  for (let i=history.length-1; i>=0 && streak<5; i--) {
-    if (history[i].value!==answer) break;
-    if (i && streak<4 && history[i-1].value===answer && history[i].at-history[i-1].at>=day) spaced++;
-    streak++;
-  }
   const latest=history.at(-1)!;
-  const level=ratings[latest.id]?.confidence;
-  const delay=interval(streak,level);
-  if (!delay || streak<3) return delay;
-  const independent=(spaced+1)/streak;
-  return Math.max(.25,Math.round(delay*(.5+.5*independent)*4)/4);
+  if (latest.value!==answer) return 0;
+  let streak=1, anchor=latest.at;
+  for (let i=history.length-2; i>=0 && streak<7; i--) {
+    const previous=history[i];
+    if (previous.value!==answer) break;
+    if (anchor-previous.at>=day) {
+      streak++;
+      anchor=previous.at;
+    }
+  }
+  return interval(streak,ratings[latest.id]?.confidence);
 }
 
 // Find recurrent concept substitutions, combining forward, reverse and case forms.

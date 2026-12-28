@@ -90,7 +90,8 @@ export function due(now = Date.now()) {
         }
         const overdue = Math.max(lessons, (now - last.at) / dayMs) - interval;
         if (overdue >= 0)
-            result.push({ id, overdue });
+            result.push({ id, overdue: overdue +
+                    (!correct(last) && model.ratings[last.id]?.confidence === 'high' ? 100 : 0) });
     }
     return result.sort((a, b) => b.overdue - a.overdue).map((x) => x.id);
 }
