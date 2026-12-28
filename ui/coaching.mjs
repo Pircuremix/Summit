@@ -31,3 +31,72 @@ export function feedback(q, selected) {
     return '<p><b>Example of the answer</b> · ' + best + '.</p>' + contrast +
         (q.id === q.day + '.11' ? '<p>' + esc(d.contrast) + '</p>' : '');
 }
+// This optional unscored drill never writes a guessed answer into the learner ledger.
+export function normalizeTerm(value) {
+    return value.normalize('NFKC').trim().toLowerCase().replace(/[\s‐‑–—-]+/gu, ' ');
+}
+export function recallLab(d, train) {
+    const coach = d.coach;
+    if (!coach)
+        return '';
+    const rows = d.terms.map(([term, meaning], i) => {
+        const id = 'recall-' + i;
+        return '<label for="' + id + '">' + esc(coach.examples[term]) + '</label>' +
+            '<input autocomplete="off" spellcheck="false" maxlength="160" id="' + id +
+            '" aria-describedby="' + id + '-result"><p id="' + id + '-result" hidden>' +
+            '<strong></strong> · ' + esc(term) + ' — ' + esc(meaning) + '</p>';
+    });
+    let revisit = [];
+    function check() {
+        const missed = [];
+        d.terms.forEach(([term], i) => {
+            const input = document.querySelector('#recall-' + i);
+            const result = document.querySelector('#recall-' + i + '-result');
+            const match = normalizeTerm(input.value) === normalizeTerm(term);
+            result.hidden = false;
+            result.querySelector('strong').textContent = match ? 'Matched' : 'Compare';
+            if (!match) {
+                const q = m.items.find(q => q.day === d.day && q.kind === 'Recall' && q.answer === term);
+                if (q)
+                    missed.push(q.id);
+            }
+        });
+        revisit = missed;
+        document.querySelector('#recall-summary').textContent =
+            (d.terms.length - missed.length) + ' of ' + d.terms.length + ' terms matched. Compare equivalent wording yourself.';
+        document.querySelector('#recall-train').hidden = !missed.length;
+    }
+    return '<details class="recall-lab"><summary>Recall without choices · 5 examples</summary>' +
+        '<p>Type the course term for each example. This warm-up is temporary and unscored. Check before leaving the lesson.</p>' +
+        rows.join('') + button('Check terms', check) +
+        '<p role="status" id="recall-summary"></p><div id="recall-train" hidden>' +
+        button('Practice unmatched terms', () => train([...revisit])) + '</div></details>';
+}
+export function objectiveMap(open, train) {
+    const groups = new Map();
+    for (const day of m.days) {
+        for (const id of Object.keys(day.tasks ?? {})) {
+            const group = groups.get(id) ?? [];
+            group.push(day);
+            groups.set(id, group);
+        }
+    }
+    if (!groups.size)
+        return '';
+    const rows = [...groups].sort(([a], [b]) => a.localeCompare(b, 'en', { numeric: true }));
+    return '<article><h2>Objective map</h2><p>' + groups.size +
+        ' mapped tasks · ' + edition().date.slice(0, 4) +
+        ' outline. Counts show checkpoint completion, not demonstrated mastery. Check the official outline for gaps.</p>' +
+        m.domains.map((name, i) => {
+            const tasks = rows.filter(([id]) => id.startsWith((i + 1) + '.'));
+            return '<details><summary>' + esc(name) + ' · ' + edition().weights[i] + '%</summary>' +
+                tasks.map(([id, days]) => {
+                    const complete = days.filter(d => m.done.has(d.day)).length;
+                    const keys = days.flatMap(d => [d.day + '.10', d.day + '.11']);
+                    return '<section><h3>' + esc(id) + ' · ' + complete + '/' + days.length + ' lessons</h3>' +
+                        '<p>' + esc(days[0].tasks[id][+m.future]) + '</p>' +
+                        days.map(d => button('Day ' + d.day + ' · ' + esc(d.title), () => open(d), 'link')).join(' ') +
+                        button('Practice ' + esc(id) + ' cases', () => train(keys)) + '</section>';
+                }).join('') + '</details>';
+        }).join('') + '</article>';
+}

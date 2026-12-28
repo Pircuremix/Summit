@@ -46,6 +46,16 @@ def exercise(page, url):
     page.reload()
     click("Resume lesson")
     assert page.input_value("#note") == "<test> integrity"
+    page.locator(".recall-lab summary").click()
+    page.fill("#recall-0", s.DAYS[0]["terms"][0][0].upper())
+    click("Check terms")
+    assert "1 of 5" in page.inner_text("#recall-summary")
+    assert page.locator("#recall-train").is_visible()
+    for i, (term, _) in enumerate(s.DAYS[0]["terms"]):
+        page.fill(f"#recall-{i}", term)
+    click("Check terms")
+    assert "5 of 5" in page.inner_text("#recall-summary")
+    assert not page.locator("#recall-train").is_visible()
     click("Save & study")
     page.locator(".decision summary").first.click()
     visible(s.DAYS[0]["coach"]["action"])

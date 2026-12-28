@@ -1,4 +1,4 @@
-import { application } from './coaching.mjs';
+import { application, recallLab, objectiveMap } from './coaching.mjs';
 import { mixedCases, oppositeForms } from '../packages/learning-engine/engine.mjs';
 import { model as m, save, record, due, edition, localDate, load, restore } from './model.mjs';
 import { start, show, go, button, primary, heading, tag, row, bar, link, esc, $, bindDraft, } from './core.mjs';
@@ -135,6 +135,7 @@ export function lesson(d, reveal = false) {
                 '</details></details>'
             : '') +
         prompt +
+        recallLab(d, ids => begin(ids)) +
         (reveal ? concepts + application(d) : '') +
         historyLesson(n) +
         (field
@@ -250,6 +251,7 @@ export function library() {
         ' Practice percentages do not convert to a scaled score.</p><p>' +
         m.profile.notice +
         '</p></article>' +
+        objectiveMap(lesson, ids => begin(ids)) +
         '<article><h2>Source shelf</h2><p>Open online for official materials and further reading.</p>' +
         m.sources.map((s) => '<div class="line">' + link(s) + '</div>').join('') +
         '</article>', true);

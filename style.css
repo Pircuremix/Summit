@@ -998,3 +998,14 @@ article {
 #preview table{border-collapse:collapse}
 #preview td,#preview th{border:1px solid var(--line);padding:.45rem}
 #preview pre{white-space:pre-wrap}
+
+.recall-lab {
+  margin-block: 1rem;
+  padding: 1rem;
+  border: 1px solid currentColor;
+  border-radius: .8rem;
+}
+.recall-lab label { display: block; margin-top: 1rem; }
+.recall-lab input { width: 100%; margin: .35rem 0; }
+.recall-lab button { margin-top: .8rem; }
+.decision details { margin-block: .85rem; }

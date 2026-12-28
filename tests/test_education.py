@@ -59,3 +59,11 @@ class Education(unittest.TestCase):
         for change in (dict(status="external"), dict(revision="stale"), dict(source="stale")):
             self.assertFalse(education.signed_scope(dict(row, **change), record))
         self.assertFalse(education.signed_scope(row, dict(record, gaps=["missing"])))
+
+    def test_future_example_drift(self):
+        import monitor
+        common = "Business impact, data lifecycle, security models, software-defined, authentication, security operations"
+        monitor.topic_markers(common, s.PROFILE["editions"][0])
+        with self.assertRaisesRegex(ValueError, "immutable"):
+            monitor.topic_markers(common, s.PROFILE["editions"][1])
+        monitor.topic_markers(common + " post-quantum immutable shift left", s.PROFILE["editions"][1])

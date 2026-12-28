@@ -21,3 +21,5 @@ For 2.1 and later, edit app.ts, ui/*.mts and packages/learning-engine/*.mts. Run
 ## Education handoff
 
 Start with quality/EDUCATION.md and quality/STATUS.md. Course 1.1.0 adds coaching.txt and tasks.txt to the attested manifest. Previous item identities and history remain valid. Return to the bundled 2.1 installation for rollback if necessary. Never install 1.1.0 as an independently approved pack. The next editorial work is independent review of all 1,200 items, starting with the flagged queue, plus task-depth review for both editions. Preserve case and recall distinctions.
+
+Check the optional type-in drill and Library objective map on both sides of the outline transition. The warm-up compares normalized course terms only. Keep free text out of the scored event log. Investigate any example marker failure against the live issuer source before changing monitor.py.

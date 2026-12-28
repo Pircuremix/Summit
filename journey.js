@@ -71,6 +71,9 @@ async function main() {
       assert(nodes.main.innerHTML.includes(day.case));
       assert(nodes.main.innerHTML.includes(day.reading));
       assert(nodes.main.innerHTML.includes(day.coach.prompt));
+      const {normalizeTerm}=await import('./ui/coaching.mjs');
+      assert.equal(new Set(day.terms.map(([term])=>normalizeTerm(term))).size,5);
+      assert(nodes.main.innerHTML.includes('Recall without choices'));
     }
     for (const q of m.items) {
       m.state.session = {
@@ -100,6 +103,8 @@ async function main() {
           assert(nodes.main.innerHTML.includes(pair[2]));
         }
       }
+      library();
+      assert.equal((nodes.main.innerHTML.match(/Practice [1-8]\.\d+ cases/g)||[]).length,61);
       const ids = examPool();
       assert.equal(new Set(ids).size, date.endsWith('15') ? 125 : 100);
       edition().weights.forEach((w, i) =>

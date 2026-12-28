@@ -47,12 +47,26 @@ def compare(text,ed):
             raise ValueError('Review domain weight '+name+' '+str(w))
 
 
+def topic_markers(text, ed):
+    # Sample changes at the example level as well as checking the task numbers.
+    expected = ["business impact", "data lifecycle", "security models",
+                "software defined", "authentication", "security operations"]
+    if ed["date"] == "2027-04-15":
+        expected.extend(["post quantum", "immutable", "shift left"])
+    flat = re.sub(r"[^a-z0-9]+", " ", text.lower())
+    missing = [term for term in expected if term not in flat]
+    if missing:
+        raise ValueError("Review outline examples " + str(missing))
+
+
 def main():
     sources=json.loads((ROOT/'sources.json').read_text())
     issues=[]
     for i,ed in enumerate(PROFILE['editions']):
         try:
-            compare(fetch(sources[i][1],i==1),ed)
+            text=fetch(sources[i][1],i==1)
+            compare(text,ed)
+            topic_markers(text,ed)
             print(ed['date'],'exam markers, weights and listed objectives verified')
         except (OSError,ValueError,subprocess.SubprocessError) as exc:
             issues.append(f"{ed['date']} issuer comparison failed {exc}")
