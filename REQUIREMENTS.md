@@ -68,14 +68,14 @@ Integrated means a code path exists. Partial means the scope or evidence remains
 | S62 | Integration | journey.js | Integrated |
 | S63 | End-to-end | smoke.py | Integrated |
 | S64 | Visual regression | tests/visual.py | Integrated |
-| S65 | Accessibility | smoke.py | Partial |
-| S66 | Performance | journey.js | Partial |
+| S65 | Accessibility | tests/accessibility.py | Integrated |
+| S66 | Performance | tests/benchmark.py | Integrated |
 | S67 | Stress | tests/load.mjs | Integrated |
-| S68 | Soak | tests/soak.py | Partial |
+| S68 | Soak | tests/soak.py | Integrated |
 | S69 | Fault injection | test_storage.py | Integrated |
 | S70 | Migration | tests/test_platform.py | Integrated |
 | S71 | Property testing | tests/engine.mjs | Integrated |
 | S72 | Mutation | tests/mutate.py | Integrated |
 | S73 | Linux compatibility | infrastructure/desktop-smoke.sh | Partial |
-| S74 | Dependency audit | .github/workflows/check.yml | Partial |
+| S74 | Dependency audit | .github/workflows/check.yml | Integrated |
 | S75 | Release verification | infrastructure/verify.sh | Integrated |

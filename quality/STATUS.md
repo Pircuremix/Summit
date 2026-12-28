@@ -25,3 +25,9 @@ For the detailed trace, quality/matrix.csv connects exercise IDs to objective ID
 ## Repair history
 
 During authoring the day 98 follow-up initially targeted a term outside the local set. Validation detected it before publication. The replacement asks about the product roadmap compared with a contractual commitment. An explicit paired-key assertion now runs on every load. Backup and restore tests use disposable data. No production learner data was used.
+
+## Platform 2.0 evidence
+
+The release candidate exercised both Linux launch paths under automation, including Tauri on Xvfb and Chromium at 1.7 device scale. Two isolated launchers exchanged journal revisions, studied offline and converged after restart. A synthetic 150-second SQLite run completed 40,200 commits and restored an identical snapshot. The benchmark fixture indexes one million events across 100,000 keys separately from the browser tests. These tests do not measure the user's hardware. The CI artifacts include per-route accessibility results, performance data and synthetic screenshots.
+
+Three deliberate storage and updater mutations were rejected. The scheduler regression suite evaluates 500 generated histories. Compatible content activation, stale version rejection and item identity protection use a synthetic approval fixture with the verification boundary mocked. No approved course was signed or published. The E2 and Q2 findings above remain open.

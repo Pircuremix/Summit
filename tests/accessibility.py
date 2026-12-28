@@ -35,4 +35,4 @@ with tempfile.TemporaryDirectory() as tmp, summit.server() as server, sync_playw
     Path("screens/accessibility.json").write_text(json.dumps(report,indent=2))
     browser.close()
     server.shutdown()
-    assert not any(v["impact"] in ("critical","serious") for rows in report.values() for v in rows),report
+    assert not any(v["impact"] in ("critical","serious","moderate") for rows in report.values() for v in rows),report

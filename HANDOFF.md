@@ -9,3 +9,7 @@ Start with the live main commit, all open PRs, latest release and workflow runs.
 5. Merge only the tested SHA. Follow RELEASE.md through the published asset. Attach the workflow URL, verified hash, remaining limitations and next concrete action to the PR. An interrupted release resumes at the first missing proof. Never republish a tag.
 
 Next work follows ROADMAP.md. Preserve the one-time bootstrap migration and the original course event IDs. No recurring ChatGPT task is required.
+
+## Baseline regressions
+
+Exercise the slash shortcut after adding command buttons. Queue route changes during notebook writes. Cap same-session review credit. Use an RGBA icon, restore window state and verify the optimized binary under a virtual display. The release workflow validates the downloaded asset byte for byte against the tested archive on first publication. Inspect all current workflow results before reporting completion.

@@ -41,6 +41,7 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y age imagemagick
       - run: pip install jsonschema==4.25.1 && python3 tools/contracts.py
       - run: python3 tools/governance.py && python3 tests/mutate.py && python3 tests/soak.py
+      - run: python3 tests/replicas.py
       - run: node tests/engine.mjs && node tests/load.mjs
       - run: python3 -m unittest -v
       - run: python3 quality.py
@@ -93,13 +94,22 @@ jobs:
       - run: |
           tag="v$(cat VERSION)"
           gh attestation verify summit-linux.tar.gz -R "$GITHUB_REPOSITORY" --source-ref refs/heads/main --deny-self-hosted-runners --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/check.yml"
+          published=false
           if ! gh release view "$tag" >/dev/null 2>&1; then
             awk '/^# / && ++n > 1 {exit} {print}' CHANGELOG.md > release-notes.md
             gh release create "$tag" --latest --target "$GITHUB_SHA" --title "Summit $tag for Linux" --notes-file release-notes.md summit-linux.tar.gz SHA256SUMS
+            published=true
           fi
           mkdir -p verify
           gh release download "$tag" --dir verify -p summit-linux.tar.gz -p SHA256SUMS
+          if [ "$published" = true ]; then
+            cmp summit-linux.tar.gz verify/summit-linux.tar.gz
+            cmp SHA256SUMS verify/SHA256SUMS
+            (cd verify && bash ../infrastructure/verify.sh)
+          fi
           cd verify
+          echo "## Published asset verification for $tag" >> "$GITHUB_STEP_SUMMARY"
+          cat SHA256SUMS >> "$GITHUB_STEP_SUMMARY"
           sha256sum -c SHA256SUMS
           gh attestation verify summit-linux.tar.gz -R "$GITHUB_REPOSITORY" --source-ref refs/heads/main --deny-self-hosted-runners --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/check.yml"
         env:
@@ -147,3 +157,15 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python3 -m unittest -q && bash check-install.sh
+
+  dependency-review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/dependency-review-action@v4
+        with:
+          fail-on-severity: high
+          license-check: false

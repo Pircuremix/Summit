@@ -306,6 +306,10 @@ class Handler(BaseHTTPRequestHandler):
                     self.send(
                         dict(
                             apiVersion=1,
+                            courseVersion=(course_update.MANIFEST if BASE==ROOT and SLUG=="cissp"
+                                else json.loads((COURSE/"manifest.json").read_text())
+                                if (COURSE/"manifest.json").exists() else {}).get("version","local"),
+                            dbVersion=storage.migrations.VERSION,
                             catalogue=CATALOGUE,
                             safe=SAFE,
                             encrypted=transport.encrypted(),
