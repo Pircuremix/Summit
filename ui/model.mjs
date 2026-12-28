@@ -1,3 +1,4 @@
+import { reviewDelay } from '../packages/learning-engine/engine.mjs';
 // Shared, append-only learner model. A write becomes visible after server acknowledgement.
 export const dayMs = 86_400_000;
 export const model = {};
@@ -15,6 +16,15 @@ function apply(e) {
   const m = model;
   const n = Number(e.key);
   switch (e.kind) {
+    case 'rating':
+      m.ratings[e.value.answer] = e.value;
+      break;
+    case 'journal':
+      m.journal[n] = e.value;
+      break;
+    case 'highlight':
+      m.highlights[n] = e.value;
+      break;
     case 'note':
       m.notes[n] = e.value;
       break;
@@ -52,6 +62,9 @@ export function initialize(payload) {
   Object.assign(model, payload, {
     state: { ...defaults, ...payload.state },
     notes: {},
+    ratings: {},
+    journal: {},
+    highlights: {},
     history: {},
     activity: {},
     answers: [],
@@ -71,9 +84,7 @@ export function due(now = Date.now()) {
   const result = [];
   for (const [id, h] of Object.entries(model.history)) {
     const last = h.at(-1);
-    let streak = 0;
-    for (let i = h.length - 1; i >= 0 && streak < 5 && correct(h[i]); i--) streak++;
-    const interval = [0, 1, 3, 7, 14, 30][streak];
+    const interval = reviewDelay(h, model.ratings, model.bank[id].answer);
     let lessons = 0;
     for (const e of model.completed) {
       if (e.at > last.at && +e.key !== model.bank[id].day) lessons++;
@@ -95,7 +106,7 @@ export function record(kind, key, value) {
   };
 }
 
-async function request(path, payload) {
+export async function request(path, payload) {
   const options = payload
     ? {
         method: 'POST',
@@ -103,7 +114,7 @@ async function request(path, payload) {
         body: JSON.stringify(payload),
       }
     : {};
-  const response = await fetch(path, options);
+  const response = await fetch('api/v1/' + path, options);
   const body = await response.json();
   if (!response.ok) throw new Error(body);
   return body;
@@ -118,6 +129,22 @@ export async function restore(archive) {
   await load();
 }
 
+let poll;
+function checkMirror(revision, retries = 4) {
+  clearTimeout(poll);
+  poll = setTimeout(async () => {
+    try {
+      const status = await request('pending');
+      if (revision !== model.revision) return;
+      model.pending = status.pending;
+      if (!saving) notify('');
+      if (status.pending && retries) checkMirror(revision, retries - 1);
+    } catch {
+      model.pending = true;
+    }
+  }, 1200);
+}
+
 let tail = Promise.resolve();
 let saving = 0;
 export function save(patch = {}, events = []) {
@@ -127,6 +154,7 @@ export function save(patch = {}, events = []) {
     const state = { ...model.state, ...patch };
     const result = await request('commit', { revision: model.revision, state, events });
     Object.assign(model, result, { state });
+    if (result.queued) checkMirror(result.revision);
     for (const e of events) {
       model.events.push(e);
       apply(e);

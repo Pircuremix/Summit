@@ -1,3 +1,12 @@
+# Summit 2.0.0 · Linux platform
+
+**One-time migration** · The repository is now Pircuremix/Summit. Close Summit, back up the complete data directory and reinstall from the verified archive using README.md. The old launcher trusts the previous repository. Upgrade every synced device together. Earlier builds cannot read new rating, journal and highlight events. Keep a separate pre-upgrade backup.
+
+- Adds an optional native Linux window, Insights, Studio, Expedition, Notebook, Timer and Recovery. The browser remains the default.
+- Adds concept review, confidence, response timing, quests, session reports, bookmarks, a command palette, private snapshots and optional encrypted exchange.
+- Adds the platform register, AI handoff, independent course publication gate, migration and resilience tests and archive verification.
+- See KNOWN_ISSUES.md for test limits and partial features. The educational baseline remains supplemental with 1,200 reviews open and objective 3.7 external.
+
 # Summit 1.2.0 · Linux study workspace
 
 - Redesigned Today, course navigation, lessons and feedback. Includes dark and light themes, text scaling, keyboard shortcuts and search.

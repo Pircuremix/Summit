@@ -21,7 +21,7 @@ export function course() {
   show(
     heading(
       'Study plan',
-      '100-day course',
+      m.days.length + '-day course',
       'Move at your own pace. Search any concept or objective.',
     ) +
       '<div class="filters"><input type="search" id="find" aria-label="Search lessons" placeholder="Search lessons, terms or objectives…">' +
@@ -122,6 +122,12 @@ export function lesson(d, reveal = false) {
   const prompt =
     '<article>' +
     tag('01 · Predict') +
+    ((d.parents || []).length ? '<details><summary>Foundations · '+
+      d.parents.filter(n=>!m.done.has(n)).length+' unfinished</summary>'+
+      d.parents.map(n=>button('Day '+n+' · '+esc(m.days[n-1].title)+(m.done.has(n)?' ✓':''),
+        ()=>lesson(m.days[n-1]),'link')).join('')+'</details>' : '') +
+    button('Open notebook', () => go('Notebook', d.day), 'link') +
+    (m.highlights[n] ? '<p><mark>' + esc(m.highlights[n]) + '</mark></p>' : '') +
     '<h2>' +
     d.case +
     '</h2><p>Decide what matters most. Explain your choice and what would change it.</p>' +
@@ -357,6 +363,7 @@ export function settings() {
       select('theme', 'Appearance', [
         ['dark', 'Night'],
         ['light', 'Daylight'],
+        ['contrast', 'High contrast'],
       ]) +
       select(
         'scale',
@@ -395,7 +402,9 @@ export function settings() {
       button('Merge backup', importFile) +
       '<p role="status" id="restored"></p>' +
       '<p>Folder sync shares answers, notes, labs and completed days on reload. Preferences, bookmarks and live sessions stay on this device. Set SUMMIT_SYNC to a private synced folder before launch.</p></article>' +
-      '<article><h2>Keyboard</h2><p><kbd>/</kbd> Find a lesson · <kbd>1–4</kbd> Choose an answer · <kbd>Enter</kbd> Next question after feedback</p></article>',
+      '<article><h2>Versions</h2><p>Summit '+esc(m.version)+' · '+esc(m.profile.name)+' '+esc(m.courseVersion)+
+      ' · Outline '+esc(edition().date)+' · Engine 2 · Database '+m.dbVersion+' · API '+m.apiVersion+'</p></article>'+
+      '<article><h2>Keyboard</h2><p><kbd>Ctrl K</kbd> Actions and navigation shortcuts · <kbd>/</kbd> Find a lesson · <kbd>1–4</kbd> Choose an answer · <kbd>Enter</kbd> Next question after feedback</p></article>',
     true,
   );
 }

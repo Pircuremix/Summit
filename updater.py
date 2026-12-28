@@ -5,13 +5,14 @@ import os
 from pathlib import Path
 import re
 import shutil
+import sqlite3
 import subprocess
 import sys
 import tarfile
 import tempfile
 from urllib.request import urlopen
 
-REPO = 'Pircuremix/cissp-studying'
+REPO = 'Pircuremix/Summit'
 BASE = Path(__file__).resolve().parent
 CACHE = Path(os.environ.get('XDG_DATA_HOME',Path.home()/'.local/share'))/'summit/releases'
 
@@ -40,7 +41,10 @@ def stage(archive,tag,folder):
     app=folder/'summit'
     if 'v'+'.'.join(map(str,version(app)))!=tag:
         raise ValueError('Version mismatch')
-    subprocess.run([sys.executable,'-m','unittest','-q'],cwd=app,timeout=60,check=True)
+    with tempfile.TemporaryDirectory() as isolated:
+        subprocess.run([sys.executable,"-m","unittest","-q"],cwd=app,timeout=60,check=True,
+                       env={**os.environ,"SUMMIT_HOME":isolated,"SUMMIT_SYNC":"","SUMMIT_COURSE":"cissp",
+                            "SUMMIT_AGE_KEY":"","SUMMIT_AGE_RECIPIENTS":""})
     return app
 
 
@@ -62,12 +66,18 @@ def update(active):
         archive.write_bytes(blob)
         candidate=stage(archive,tag,folder)
         dest=CACHE/tag
+        from packages.storage.recovery import rotate
+        root=Path(os.environ.get("SUMMIT_HOME",Path.home()/".local/share/summit"))
+        for db in root.glob("*-v1.sqlite3"):
+            rotate(db,upgrade=True)
         candidate.rename(dest)
         print('Installed verified Summit',tag,flush=True)
         return dest
 
 
 def main():
+    if os.getenv("SUMMIT_SAFE")=="1":
+        os.environ["SUMMIT_OFFLINE"]="1"
     CACHE.mkdir(parents=True,exist_ok=True,mode=0o700)
     active=BASE
     if os.getenv('SUMMIT_BUNDLED')!='1':
@@ -79,7 +89,7 @@ def main():
             if os.getenv('SUMMIT_OFFLINE')!='1':
                 try:
                     active=update(active)
-                except (ValueError,OSError,KeyError,subprocess.SubprocessError,tarfile.TarError) as exc:
+                except (ValueError,OSError,KeyError,sqlite3.Error,subprocess.SubprocessError,tarfile.TarError) as exc:
                     print('Update skipped. Using installed build.',exc,flush=True)
     os.execv(sys.executable,[sys.executable,str(active/'summit.py'),*sys.argv[1:]])
 

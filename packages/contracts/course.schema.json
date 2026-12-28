@@ -1,0 +1,13 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema",
+ "type":"object","additionalProperties":false,
+ "required":["slug","schema","version","engine","status","days","inputs"],
+ "properties":{
+   "slug":{"type":"string","pattern":"^[a-z][a-z0-9-]{0,39}$"},
+   "version":{"type":"string","pattern":"^[0-9]+[.][0-9]+[.][0-9]+$"},
+   "schema":{"const":1},"engine":{"const":2},
+   "status":{"enum":["supplemental","approved"]},
+   "days":{"type":"integer","minimum":1},
+   "inputs":{"type":"array","uniqueItems":true,"items":{"type":"string","pattern":"^[a-z]+[.](txt|json)$"}}
+ }
+}

@@ -4,6 +4,8 @@ from contextlib import contextmanager
 import json
 from pathlib import Path
 import sqlite3
+import re
+from packages.storage import migrations
 
 
 class Conflict(ValueError):
@@ -21,17 +23,7 @@ class Store:
         self.bank = bank
         root.mkdir(mode=0o700, parents=True, exist_ok=True)
         self.path = root / (space + ".sqlite3")
-        with self.transaction() as db:
-            db.executescript("""
-                CREATE TABLE IF NOT EXISTS events (
-                    id TEXT PRIMARY KEY, body TEXT NOT NULL, pending INTEGER NOT NULL
-                );
-                CREATE TABLE IF NOT EXISTS state (
-                    id INTEGER PRIMARY KEY, revision INTEGER NOT NULL, body TEXT NOT NULL
-                );
-                INSERT OR IGNORE INTO state VALUES (1, 0, '{}');
-                CREATE INDEX IF NOT EXISTS pending ON events(pending);
-            """)
+        migrations.migrate(self.path)
 
     @contextmanager
     def transaction(self):
@@ -52,6 +44,10 @@ class Store:
             return
         if not isinstance(session, dict) or session.get("type") not in ("study", "exam"):
             raise ValueError("Unknown session")
+        if "uid" in session and not re.fullmatch("[a-f0-9]{32}",session["uid"]):
+            raise ValueError("Invalid session ID")
+        if type(session.get("opened",0)) is not int or type(session.get("advanced",False)) is not bool:
+            raise ValueError("Invalid session metadata")
         if session["type"] == "exam":
             ids = session["ids"]
             if (
@@ -83,7 +79,7 @@ class Store:
                 or sorted(session["options"]) != sorted(q["choices"])
                 or session["selection"] not in [None, *q["choices"]]
                 or type(session["day"]) is not int
-                or not 0 <= session["day"] <= 100
+                or not 0 <= session["day"] <= max(q["day"] for q in self.bank.values())
                 or any(
                     type(session[k]) is not int or session[k] < 0
                     for k in ("attempts", "hits", "filter")
@@ -101,6 +97,9 @@ class Store:
     def validate_state(self, state):
         if not isinstance(state, dict) or set(state) - {
             "session",
+            "widgets", "weekly", "plan", "summary", "hotkeys",
+            "alerts",
+            "focus",
             "stars",
             "theme",
             "scale",
@@ -108,11 +107,13 @@ class Store:
         }:
             raise ValueError("Invalid preferences")
         if (
-            state.get("theme", "dark") not in ("light", "dark")
+            state.get("theme", "dark") not in ("light", "dark", "contrast")
             or state.get("scale", 100) not in (100, 110, 125)
             or state.get("target", 10) not in (5, 10, 20, 30, 50)
         ):
             raise ValueError("Invalid setting")
+        if any(type(state.get(k, True)) is not bool for k in ("focus", "alerts", "widgets", "weekly", "plan", "summary", "hotkeys")):
+            raise ValueError("Invalid switch")
         stars = state.get("stars", [])
         if (
             not isinstance(stars, list)

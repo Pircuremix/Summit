@@ -6,3 +6,15 @@ __pycache__/
 
 screens/
 *.sqlite3*
+node_modules/
+target/
+dist/
+gen/schemas/
+*.sqlite*
+*.tmp
+*.log
+native/
+summit-linux.tar.gz
+SHA256SUMS
+tmp*/
+test-*/

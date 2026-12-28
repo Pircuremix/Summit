@@ -1,0 +1,20 @@
+# Verification matrix
+
+Install jsonschema 4.25.1 in a development environment and run python3 tools/contracts.py. PRs also run tools/change_control.py with the merge base. Use disposable directories and clean environment variables. Never point automated runs at a student's database. Use Python 3.12+, Node 24, npm, Chromium, age, Poppler and the Linux native dependencies installed by check.yml.
+
+| Requirements | Commands and checks |
+|---|---|
+| S01–10 | python3 tools/governance.py, npm ci --ignore-scripts, npm run check, npm audit --omit=dev --audit-level=high, bash check-install.sh |
+| S11–20 | node tests/engine.mjs and node journey.js. Check all 500 concept pairs, 1,200 items, both dates, overdue, high-confidence error and delayed success |
+| S21–30 | python3 quality.py, python3 quality.py --strict, python3 monitor.py, python3 tools/audit.py day-1. Inspect the exact missing reviews and source changes |
+| S31–50 | python3 smoke.py after installing Playwright Chromium. Review desktop-screens, ratings, navigation, keyboard, notebook, chart and backup behavior |
+| S51–60 | python3 -m unittest -v. Include age-keygen. Verify rejected collisions, offline restore, corrupt snapshots, schema refusal, redaction and retained event IDs |
+| S61–75 | python3 tests/mutate.py, python3 tests/soak.py, node tests/load.mjs and all native, compatibility and package jobs in .github/workflows/check.yml |
+
+Run the sustained test with SUMMIT_SOAK_SECONDS=3600 before changing persistence internals. CI runs a shorter smoke interval. The scheduling harness also tests 500 deterministic history variants. The mutation harness first requires a passing baseline and then kills three isolated regressions. The hero comparison catches nondeterminism on reload. Run python3 tests/visual.py with ImageMagick to compare six regional color baselines. Inspect changed screenshots before updating via python3 tests/visual.py screens --record and explain any visual change in the PR. Inspect the full screenshots for design drift. Run python3 tests/replicas.py to verify two live clients across an offline restart. Run python3 tests/accessibility.py to visit primary routes by keyboard and gate moderate, serious and critical axe findings. Run python3 tests/benchmark.py to record median and p95 navigation, search, save and question rendering. See the JSON reports in desktop-screens. Screen-reader, keyboard and contrast review on all routes remain separate.
+
+Targets on reference hardware are under 2 s cold and 1 s warm startup, 100 ms navigation and question changes, 150 ms search, 100 ms local save, 1% idle CPU and 300 MiB typical memory. Record hardware, dataset, median and p95 over 30 trials. Synthetic indexing at one million events and 100,000 keys measures a different workload. Report the measured value and avoid claiming a target without evidence.
+
+The dependency-review job submits public npm and crates.io package names and versions from both lockfiles to OSV. It blocks the build on any reported advisory or unavailable result. Review the dependency-report artifact and update the affected package before retrying. The production npm audit runs again during release. The read-only checks upload the dependency index and blind question packet as editorial-evidence. The live course signing gate remains separate from these reports.
+
+The release path also validates a real package install after downloading the published asset. The course fixture replaces only the external attestation call in a temporary test. An independent live signed course remains gated on editorial approval.

@@ -1,0 +1,17 @@
+# Summit 2.0.0 · resume here
+
+Start with the live main commit, all open PRs, latest release and workflow runs. Read AGENTS.md, PROJECT_STATE.md and the matching rows in REQUIREMENTS.md. Check git status. Keep unrelated modifications. Never rebuild the whole remote from a stale copy.
+
+1. Identify the user outcome, S number, threat to learner records and measurable exit criterion. Write these in the PR before implementation.
+2. Reproduce on disposable data, record the failing check, isolate cause and write a regression test. Record any intentional change to behavior in an ADR.
+3. Run the full TESTING.md matrix and inspect screenshots. Reconcile content and software status independently. Escalate missing authority or evidence explicitly.
+4. Set VERSION, Tauri and Cargo versions including Cargo.lock together for software releases. Update PROJECT_STATE, HANDOFF, KNOWN_ISSUES, CHANGELOG and requirement evidence. Course-only changes follow COURSE_DEVELOPMENT.
+5. Merge only the tested SHA. Follow RELEASE.md through the published asset. Attach the workflow URL, verified hash, remaining limitations and next concrete action to the PR. An interrupted release resumes at the first missing proof. Never republish a tag.
+
+Next work follows ROADMAP.md. Preserve the one-time bootstrap migration and the original course event IDs. No recurring ChatGPT task is required.
+
+## Baseline regressions
+
+Exercise the slash shortcut after adding command buttons. Queue route changes during notebook writes. Cap same-session review credit. Use an RGBA icon, restore window state and verify the optimized binary under a virtual display. The release workflow validates the downloaded asset byte for byte against the tested archive on first publication. Inspect all current workflow results before reporting completion.
+
+GitHub dependency graph support was unavailable on the renamed repository. Keep the independent OSV gate on both public lockfiles and the npm production audit. Never submit local user data to a dependency service. Recovery merges replay history. Keep both old and current journal text in the conflict fixture.
