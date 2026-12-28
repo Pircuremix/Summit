@@ -10,27 +10,27 @@ Integrated means a code path exists. Partial means the scope or evidence remains
 | S04 | Central state | ui/model.mjs | Integrated |
 | S05 | SQL migration | packages/storage/migrations.py | Integrated |
 | S06 | API version | summit.py | Integrated |
-| S07 | Background jobs | summit.py | Partial |
+| S07 | Background jobs | packages/sync/outbox.py | Integrated |
 | S08 | Dependency locks | package-lock.json | Integrated |
 | S09 | Error handling | ui/core.mjs | Integrated |
 | S10 | Feature switches | summit.py | Integrated |
 | S11 | Knowledge graph | packages/learning-engine/engine.mjs | Partial |
 | S12 | Concept mastery | packages/learning-engine/engine.mjs | Integrated |
 | S13 | Confidence | ui/practice.mjs | Integrated |
-| S14 | Adaptive difficulty | ui/practice.mjs | Partial |
-| S15 | Spaced reviews | ui/model.mjs | Partial |
-| S16 | Misconceptions | packages/learning-engine/engine.mjs | Partial |
-| S17 | Remediation | ui/workspace.mjs | Partial |
+| S14 | Adaptive difficulty | ui/practice.mjs | Integrated |
+| S15 | Spaced reviews | ui/model.mjs | Integrated |
+| S16 | Misconceptions | packages/learning-engine/engine.mjs | Integrated |
+| S17 | Remediation | ui/workspace.mjs | Integrated |
 | S18 | Prerequisites | packages/learning-engine/engine.mjs | Partial |
 | S19 | Recommendations | packages/learning-engine/engine.mjs | Integrated |
 | S20 | Forgetting | packages/learning-engine/engine.mjs | Integrated |
-| S21 | Content schema | packages/contracts/course.schema.json | Partial |
+| S21 | Content schema | packages/contracts/course.schema.json | Integrated |
 | S22 | Stable identifiers | quality/lock.json | Integrated |
 | S23 | Citation registry | sources.json | Integrated |
 | S24 | Revision history | catalogue.py | Integrated |
 | S25 | Dependency impact | tools/audit.py | Integrated |
 | S26 | Duplicate detection | quality.py | Integrated |
-| S27 | Distractor checks | catalogue.py | Partial |
+| S27 | Distractor checks | catalogue.py | Integrated |
 | S28 | Content studio | apps/content-studio/Studio.tsx | Integrated |
 | S29 | Editorial gates | quality.py | Integrated |
 | S30 | Independent course updates | .github/workflows/course.yml | Partial |
@@ -46,14 +46,14 @@ Integrated means a code path exists. Partial means the scope or evidence remains
 | S40 | New Game+ | ui/practice.mjs | Integrated |
 | S41 | Command palette | ui/core.mjs | Integrated |
 | S42 | Focus mode | ui/core.mjs | Integrated |
-| S43 | Dashboard controls | ui/workspace.mjs | Partial |
+| S43 | Dashboard controls | ui/workspace.mjs | Integrated |
 | S44 | Activity calendar | packages/ui/platform.tsx | Integrated |
 | S45 | Markdown notebook | ui/workspace.mjs | Partial |
-| S46 | Highlights | ui/workspace.mjs | Partial |
+| S46 | Highlights | ui/workspace.mjs | Integrated |
 | S47 | Glossary | ui/workspace.mjs | Integrated |
 | S48 | Split reading | ui/workspace.mjs | Integrated |
 | S49 | Timer | ui/workspace.mjs | Integrated |
-| S50 | Shortcuts | ui/core.mjs | Partial |
+| S50 | Shortcuts | ui/core.mjs | Integrated |
 | S51 | Rolling backups | packages/storage/recovery.py | Integrated |
 | S52 | Upgrade snapshot | updater.py | Integrated |
 | S53 | Integrity checks | summit.py | Integrated |
@@ -74,7 +74,7 @@ Integrated means a code path exists. Partial means the scope or evidence remains
 | S68 | Soak | tests/soak.py | Partial |
 | S69 | Fault injection | test_storage.py | Integrated |
 | S70 | Migration | tests/test_platform.py | Integrated |
-| S71 | Property testing | tests/engine.mjs | Partial |
+| S71 | Property testing | tests/engine.mjs | Integrated |
 | S72 | Mutation | tests/mutate.py | Integrated |
 | S73 | Linux compatibility | infrastructure/desktop-smoke.sh | Partial |
 | S74 | Dependency audit | .github/workflows/check.yml | Partial |

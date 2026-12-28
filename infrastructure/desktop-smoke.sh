@@ -13,7 +13,7 @@ cleanup() {
 }
 trap cleanup EXIT
 for i in {1..50}; do [[ -s "$tmp/launch" ]] && break; sleep .1; done
-apps/desktop/target/debug/summit-window "$(head -1 "$tmp/launch")" &
+apps/desktop/target/release/summit-window "$(head -1 "$tmp/launch")" &
 window=$!
 for i in {1..40}; do
   kill -0 "$window"

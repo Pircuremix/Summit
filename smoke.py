@@ -25,18 +25,18 @@ def exercise(page, url):
     page.set_viewport_size({"width": 1440, "height": 980})
     snapshot("laptop")
     # Stable geometry and deterministic pixels across reload, excluding date.
-    box=page.locator(".hero").bounding_box()
+    box = page.locator(".hero").bounding_box()
     assert 600 < box["width"] < 950 and box["height"] > 260, box
-    baseline=page.locator(".hero").screenshot(animations="disabled")
+    baseline = page.locator(".hero").screenshot(animations="disabled")
     page.reload()
     visible("Study overview")
-    assert baseline==page.locator(".hero").screenshot(animations="disabled")
-    axe=Path("node_modules/axe-core/axe.min.js")
+    assert baseline == page.locator(".hero").screenshot(animations="disabled")
+    axe = Path("node_modules/axe-core/axe.min.js")
     if axe.is_file():
-        page.evaluate(axe.read_text()+"\n;void 0")
-        violations=page.evaluate("""async () => (await axe.run(document)).violations
+        page.evaluate(axe.read_text() + "\n;void 0")
+        violations = page.evaluate("""async () => (await axe.run(document)).violations
           .filter(v=>v.impact==='critical'||v.impact==='serious').map(v=>[v.id,v.nodes.map(n=>n.target)])""")
-        assert not violations,violations
+        assert not violations, violations
     page.set_viewport_size({"width": 390, "height": 844})
     snapshot("narrow")
     page.set_viewport_size({"width": 1440, "height": 980})
@@ -54,6 +54,8 @@ def exercise(page, url):
         q = next(item for item in s.BANK.values() if item["stem"] == stem)
         options = page.locator(".option span").all_text_contents()
         idx = options.index(q["answer"])
+        if not i:
+            page.select_option("#confidence","high")
         page.keyboard.press(str(idx + 1 if i else (idx + 1) % 4 + 1))
         if not i:
             page.locator(".wrong").wait_for()
@@ -133,7 +135,19 @@ def exercise(page, url):
     page.keyboard.press("Enter")
     visible("Summit collection")
     snapshot("expedition")
+    visible("Common mix-ups")
+    click("Dashboard statistics")
+    page.get_by_role("button",name="Dashboard statistics · Off").wait_for()
+    page.keyboard.press("t")
+    visible("Study overview")
+    assert not page.locator(".stats").is_visible()
     click("Notebook")
+    page.locator("#text p").first.evaluate("""p => {
+        const r=document.createRange(); r.selectNodeContents(p);
+        const s=window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    }""")
+    click("Highlight selected text")
+    page.locator("mark").filter(has_text=s.DAYS[1]["case"]).wait_for()
     page.fill("#journal", "**check** <script>")
     click("Save notes")
     assert page.locator("#preview b").inner_text() == "check"
@@ -151,11 +165,11 @@ def exercise(page, url):
         click("Insights")
         visible("Study calendar")
         snapshot("insights")
-        page.get_by_role("tab",name="Retention").click()
+        page.get_by_role("tab", name="Retention").click()
         visible("Recall by gap since last try")
         click("Studio")
         visible("Content studio")
-        page.fill("#query","Integrity")
+        page.fill("#query", "Integrity")
         snapshot("studio")
 
     assert not page.locator("#error").text_content()

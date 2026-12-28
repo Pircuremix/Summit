@@ -100,13 +100,30 @@ export function home() {
     month: 'long',
     day: 'numeric',
   });
-  const label = complete ? 'Revisit day '+m.days.length : m.notes[d.day] ? 'Resume lesson' : 'Start lesson';
+  const label = complete
+    ? 'Revisit day ' + m.days.length
+    : m.notes[d.day]
+      ? 'Resume lesson'
+      : 'Start lesson';
   show(
     row('<h1>Study overview</h1>', '<span class="date">' + icon('Calendar') + date + '</span>') +
       resumeBanner() +
-      (m.state.widgets===false ? '' : '<div class="expedition">'+row('<b>Level '+(1+Math.floor(m.xp/250))+'</b> · '+(250-m.xp%250)+' XP to next level',button('View quests',()=>go('Expedition'),'link'))+'</div>') +
+      (m.state.widgets === false
+        ? ''
+        : '<div class="expedition">' +
+          row(
+            '<b>Level ' +
+              (1 + Math.floor(m.xp / 250)) +
+              '</b> · ' +
+              (250 - (m.xp % 250)) +
+              ' XP to next level',
+            button('View quests', () => go('Expedition'), 'link'),
+          ) +
+          '</div>') +
       '<div class="overview"><section class="hero">' +
-      tag('Day ' + String(d.day).padStart(2, '0') + ' / '+m.days.length+'  ·  Domain ' + d.domain) +
+      tag(
+        'Day ' + String(d.day).padStart(2, '0') + ' / ' + m.days.length + '  ·  Domain ' + d.domain,
+      ) +
       '<h2>' +
       (complete ? 'Course complete' : d.title) +
       '</h2><p>' +
@@ -114,7 +131,7 @@ export function home() {
       '</p>' +
       primary(label + ' ' + icon('Arrow'), () => lesson(d)) +
       '<div class="track">' +
-      row('<b>Course progress</b>', m.done.size + '%') +
+      row('<b>Course progress</b>', percent(m.done.size, m.days.length)) +
       bar(m.done.size, m.days.length) +
       '</div></section>' +
       '<article class="goal">' +
@@ -135,7 +152,7 @@ export function home() {
       ' day streak</div></article></div>' +
       '<div class="stats">' +
       [
-        ['Course', 'Days complete', m.done.size + ' / '+m.days.length],
+        ['Course', 'Days complete', m.done.size + ' / ' + m.days.length],
         ['Review', 'Due for review', ready.length],
         ['Target', 'Last 50 accuracy', score(m.answers.slice(-50))],
       ]
@@ -151,7 +168,7 @@ export function home() {
         )
         .join('') +
       '</div>' +
-      '<div class="split"><article>' +
+      '<div class="split overview-panels"><article>' +
       row(
         '<h2>Study plan</h2>',
         button('All days', () => go('Course'), 'link'),

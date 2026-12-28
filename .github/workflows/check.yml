@@ -12,16 +12,34 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - if: github.event_name == 'pull_request'
+        run: python3 tools/change_control.py "$BASE"
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
       - uses: actions/setup-node@v6
         with:
           node-version: 24
       - run: npm ci --ignore-scripts && npm run check
       - run: npm audit --omit=dev --audit-level=high
+      - run: |
+          python3 tools/audit.py > evidence.json
+          python3 quality.py --blind > blind.jsonl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: editorial-evidence
+          path: |
+            evidence.json
+            blind.jsonl
+          retention-days: 14
       - uses: actions/upload-artifact@v4
         with:
           name: platform
           path: dist/platform.js
       - run: sudo apt-get update && sudo apt-get install -y age
+      - run: pip install jsonschema==4.25.1 && python3 tools/contracts.py
       - run: python3 tools/governance.py && python3 tests/mutate.py && python3 tests/soak.py
       - run: node tests/engine.mjs && node tests/load.mjs
       - run: python3 -m unittest -v
@@ -95,7 +113,7 @@ jobs:
           path: |
             ~/.cargo/registry
             apps/desktop/target
-          key: desktop-v1-${{ runner.os }}-${{ hashFiles('apps/desktop/Cargo.lock') }}
+          key: desktop-v2-${{ runner.os }}-${{ hashFiles('apps/desktop/Cargo.lock') }}
       - run: |
           sudo apt-get update
           sudo apt-get install -y xvfb xdotool x11-utils libwebkit2gtk-4.1-dev librsvg2-bin libappindicator3-dev librsvg2-dev patchelf
@@ -104,8 +122,8 @@ jobs:
           mkdir -p icons
           rsvg-convert -w 128 -h 128 logo.svg -o icons/icon.png
           cargo test --locked --profile dev
-          cargo build --locked
-          strip target/debug/summit-window
+          cargo build --locked --release
+          strip target/release/summit-window
         env:
           CARGO_PROFILE_DEV_DEBUG: 0
           CARGO_PROFILE_DEV_INCREMENTAL: 'false'
@@ -113,7 +131,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: linux-window
-          path: apps/desktop/target/debug/summit-window
+          path: apps/desktop/target/release/summit-window
 
   compatibility:
     runs-on: ubuntu-24.04
@@ -126,21 +144,3 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python3 -m unittest -q && bash check-install.sh
-  style-preview:
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-      - run: |
-          mkdir formatted
-          git ls-files '*.py' '*.tsx' '*.ts' '*.mjs' 'app.js' 'style.css' | while read -r file; do cp --parents "$file" formatted; done
-          cd formatted
-          npx --yes prettier@3.5.3 --write --single-quote --print-width 100 '**/*.{tsx,ts,mjs,js,css}'
-          python3 -m pip install ruff==0.11.10
-          ruff format --line-length 100 .
-      - uses: actions/upload-artifact@v4
-        with:
-          name: formatted
-          path: formatted

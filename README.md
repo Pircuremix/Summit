@@ -7,7 +7,7 @@ A local Linux study application for a self-paced 100-day course. Independent of 
 **Upgrading from before the rename** · Close all clients, copy the entire data directory to private storage and use the verified install below once. Old launchers have the former signing identity. Keep synced clients on the same major version. The menu launcher uses the browser by default. Use the release asset for the compiled panels and native window.
 
 - Open **Expedition** for daily practice, trophies, review priorities and XP notifications. Use **Insights** for session reports, domain mastery, confidence and retention. Studio contains answer keys.
-- Press Ctrl+K for actions and focus mode, / for lessons, 1–4 to answer and Enter to continue. Open **Notebook** for a split lesson, selected passage, personal notes and glossary.
+- Press Ctrl+K or ? for actions and focus mode, / for lessons, 1–4 to answer and Enter to continue. Letter shortcuts are listed in Actions and can be disabled in Expedition. Open **Notebook** for a split lesson, selected passage, personal notes and glossary.
 - For the optional Linux desktop window install WebKitGTK 4.1 and run `env SUMMIT_NATIVE=1 ~/.local/bin/summit`. For a conservative browser launch use `env SUMMIT_SAFE=1 ~/.local/bin/summit`. The native shell is experimental.
 - Recovery provides snapshot creation and non-destructive merge. For full restoration see [RECOVERY.md](RECOVERY.md).
 - For optional encrypted exchange use a **new** private SUMMIT_SYNC directory, install age and set SUMMIT_AGE_KEY to the private identity file and SUMMIT_AGE_RECIPIENTS to the space-separated age1 public recipients of every device, including this one. Set both on every device. Back up keys separately. Existing plaintext folders are not converted.

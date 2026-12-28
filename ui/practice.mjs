@@ -27,7 +27,7 @@ export function shuffle(list) {
 export function pick(filter, mode, recent) {
   const ready = new Set(due());
   const recentHits = m.answers.slice(-12).filter(correct).length;
-  const challenge = recentHits >= 9 ? .75 : recentHits < 5 ? .25 : .5;
+  const challenge = recentHits >= 9 ? 0.75 : recentHits < 5 ? 0.25 : 0.5;
   const kind = mode === 'Mixed' ? (Math.random() < challenge ? 'Case' : 'Recall') : mode;
   let best,
     max = -1;
@@ -35,16 +35,18 @@ export function pick(filter, mode, recent) {
     if (q.kind !== kind || recent.includes(q.id)) continue;
     const h = m.history[q.id] || [];
     const priority = !h.length ? 4 : ready.has(q.id) ? (correct(h.at(-1)) ? 5 : 10) : 1;
-    const misconception = h.length && !correct(h.at(-1)) && m.ratings[h.at(-1).id]?.confidence==='high';
-    const weight = (misconception ? 2 : 1) *
-      (priority * edition().weights[q.domain - 1]) /
+    const misconception =
+      h.length && !correct(h.at(-1)) && m.ratings[h.at(-1).id]?.confidence === 'high';
+    const weight =
+      ((misconception ? 2 : 1) * (priority * edition().weights[q.domain - 1])) /
       (m.domainItems[q.domain - 1].length * (1 + h.length * 0.1));
-    const value = Math.random() ** (1 / weight);
+    const value = weight / -Math.log(Math.max(Number.MIN_VALUE, Math.random()));
     if (value > max) {
       best = q.id;
       max = value;
     }
   }
+  if (!best && mode === 'Mixed') return pick(filter,kind === "Case" ? "Recall" : "Case",recent);
   return best;
 }
 
@@ -135,13 +137,24 @@ function canReplace() {
 
 export async function begin(queue, day = 0, filter = 0, mode = 'Mixed', advanced = false) {
   if (!canReplace()) return;
-  await advance({ type: 'study', advanced, uid:sessionId(), queue, day, filter, mode, attempts: 0, hits: 0, recent: [] });
+  await advance({
+    type: 'study',
+    advanced,
+    uid: sessionId(),
+    queue,
+    day,
+    filter,
+    mode,
+    attempts: 0,
+    hits: 0,
+    recent: [],
+  });
 }
 
 async function advance(previous) {
   const s = structuredClone(previous);
   if (s.queue && !s.queue.length) return finish(s);
-  s.key = s.queue ? s.queue.shift() : pick(s.filter, s.mode, s.recent);
+  s.key = s.queue ? s.queue.shift() : pick(s.filter, s.mode, s.recent) || pick(s.filter,s.mode,[]);
   s.recent = [...s.recent.slice(-4), s.key];
   s.options = shuffle(Object.keys(m.bank[s.key].choices));
   s.selection = null;
@@ -173,11 +186,16 @@ function sessionId() {
   return crypto.randomUUID().replaceAll('-', '');
 }
 
-function response(session, key, value, confidence='unrated') {
-  const answer = record('answer',key,value);
-  const ms = Math.min(86400000,Math.max(0,Date.now() - (session.opened || Date.now())));
-  const rating = record('rating',key,{answer:answer.id,confidence,ms,session:session.uid || answer.id});
-  return [answer,rating];
+function response(session, key, value, confidence = 'unrated') {
+  const answer = record('answer', key, value);
+  const ms = Math.min(86400000, Math.max(0, Date.now() - (session.opened || Date.now())));
+  const rating = record('rating', key, {
+    answer: answer.id,
+    confidence,
+    ms,
+    session: session.uid || answer.id,
+  });
+  return [answer, rating];
 }
 
 export function question() {
@@ -198,7 +216,7 @@ export function question() {
     next.attempts++;
     if (value === q.answer) next.hits++;
     else if (next.queue) next.queue.push(s.key);
-    await save({ session: next }, response(s,s.key,value,$('#confidence').value || 'unrated'));
+    await save({ session: next }, response(s, s.key, value, $('#confidence').value || 'unrated'));
     question();
   }
   const last = s.queue && !s.queue.length;
@@ -233,7 +251,9 @@ export function question() {
       '<h2>' +
       q.stem +
       '</h2>' +
-      (selected ? '' : '<label class="certainty">Confidence<select id="confidence"><option value="unrated">Skip rating</option><option value="low">Guessing</option><option value="medium">Somewhat sure</option><option value="high">Confident</option></select></label>') +
+      (selected
+        ? ''
+        : '<label class="certainty">Confidence<select id="confidence"><option value="unrated">Skip rating</option><option value="low">Guessing</option><option value="medium">Somewhat sure</option><option value="high">Confident</option></select></label>') +
       (s.advanced ? '<p id="decision"></p>' : '') +
       options(s.options, selected, q, answer) +
       (selected
@@ -261,10 +281,15 @@ export function question() {
       '</small>',
     true,
   );
-  if(s.advanced) ticker(()=>{
-    const left=Math.ceil((s.opened+60000-Date.now())/1000);
-    $('#decision').textContent=selected?'Decision recorded':left>0?left+'s left':'Over time · finish your decision';
-  });
+  if (s.advanced)
+    ticker(() => {
+      const left = Math.ceil((s.opened + 60000 - Date.now()) / 1000);
+      $('#decision').textContent = selected
+        ? 'Decision recorded'
+        : left > 0
+          ? left + 's left'
+          : 'Over time · finish your decision';
+    });
 }
 
 export function reading(d) {
@@ -293,7 +318,9 @@ async function finish(s) {
           s.attempts +
           ' attempts. ' +
           m.done.size +
-          ' of '+m.days.length+' days completed.',
+          ' of ' +
+          m.days.length +
+          ' days completed.',
       ) +
       (d
         ? '<aside>' +
@@ -316,7 +343,9 @@ async function finish(s) {
 async function beginExam() {
   if (!canReplace()) return;
   const session = {
-    type: 'exam', uid:sessionId(), opened:Date.now(),
+    type: 'exam',
+    uid: sessionId(),
+    opened: Date.now(),
     ids: examPool(),
     results: [],
     end: Date.now() + edition().minutes * 60000,
@@ -405,7 +434,10 @@ function examQuestion() {
       const results = [...s.results, { key: q.id, value }];
       const next = m.bank[s.ids[results.length]];
       const order = next ? shuffle(Object.keys(next.choices)) : [];
-      await save({ session: { ...s, results, options: order, opened:Date.now() } }, response(s,q.id,value));
+      await save(
+        { session: { ...s, results, options: order, opened: Date.now() } },
+        response(s, q.id, value),
+      );
     } finally {
       answering = false;
     }

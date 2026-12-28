@@ -15,8 +15,12 @@ mount({
   Goals: goals,
   Library: library,
   Settings: settings,
-  Expedition: expedition, Insights: insights, Notebook: notebook,
-  Timer: timerPage, Recovery: recovery, Studio: studio,
+  Expedition: expedition,
+  Insights: insights,
+  Notebook: notebook,
+  Timer: timerPage,
+  Recovery: recovery,
+  Studio: studio,
 });
 
 try {

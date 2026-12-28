@@ -15,18 +15,23 @@ import storage
 import subprocess
 import tempfile
 from packages.storage import recovery
-from packages.sync import transport
+from packages.sync import transport, outbox
+
 SAFE = os.getenv("SUMMIT_SAFE") == "1"
 
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 ROOT = Path(__file__).resolve().parent
 DATA = Path(os.environ.get("SUMMIT_HOME", Path.home() / ".local/share/summit"))
-SYNC = Path(os.environ["SUMMIT_SYNC"]).expanduser() if os.getenv("SUMMIT_SYNC") and not SAFE else None
+SYNC = (
+    Path(os.environ["SUMMIT_SYNC"]).expanduser() if os.getenv("SUMMIT_SYNC") and not SAFE else None
+)
 import pack, catalogue, course_update
 
 SLUG = os.getenv("SUMMIT_COURSE", "cissp")
-BASE = course_update.active(DATA) if __name__=="__main__" and not SAFE and SLUG=="cissp" else ROOT
+BASE = (
+    course_update.active(DATA) if __name__ == "__main__" and not SAFE and SLUG == "cissp" else ROOT
+)
 COURSE, PROFILE, SOURCES = pack.load(BASE, SLUG)
 SPACE = PROFILE["slug"] + "-v1"
 DOMAINS = PROFILE["editions"][0]["domains"]
@@ -87,8 +92,14 @@ def course():
 
 DAYS, BANK = course()
 LABS = PROFILE["labs"]
-EVIDENCE = ROOT/"quality/reviews.json"
-CATALOGUE = catalogue.describe(BANK,DAYS,json.loads(EVIDENCE.read_text()) if EVIDENCE.exists() and SLUG=="cissp" and BASE==ROOT else {})
+EVIDENCE = ROOT / "quality/reviews.json"
+CATALOGUE = catalogue.describe(
+    BANK,
+    DAYS,
+    json.loads(EVIDENCE.read_text())
+    if EVIDENCE.exists() and SLUG == "cissp" and BASE == ROOT
+    else {},
+)
 
 
 def valid(e):
@@ -108,12 +119,20 @@ def valid(e):
         case "answer":
             return k in BANK and isinstance(v, str) and v in BANK[k]["choices"]
         case "rating":
-            return (k in BANK and isinstance(v,dict) and set(v)=={"answer","confidence","ms","session"}
-                    and all(isinstance(v[f],str) and re.fullmatch("[0-9a-f]{32}",v[f]) for f in ("answer","session"))
-                    and type(v["ms"]) is int and 0 <= v["ms"] <= 86400000
-                    and v["confidence"] in ("low","medium","high","unrated"))
+            return (
+                k in BANK
+                and isinstance(v, dict)
+                and set(v) == {"answer", "confidence", "ms", "session"}
+                and all(
+                    isinstance(v[f], str) and re.fullmatch("[0-9a-f]{32}", v[f])
+                    for f in ("answer", "session")
+                )
+                and type(v["ms"]) is int
+                and 0 <= v["ms"] <= 86400000
+                and v["confidence"] in ("low", "medium", "high", "unrated")
+            )
         case "journal" | "highlight":
-            return k in DAY_IDS and isinstance(v,str) and len(v)<=3000
+            return k in DAY_IDS and isinstance(v, str) and len(v) <= 3000
         case "note":
             return k in DAY_IDS and isinstance(v, str) and len(v) <= 3000
         case "complete":
@@ -170,7 +189,7 @@ def sync():
     if SYNC:
         folders.append(SYNC / SPACE)
     for folder in folders:
-        for path in folder.glob("*"+suffix(folder)):
+        for path in folder.glob("*" + suffix(folder)):
             if path.stat().st_size > 65536:
                 raise ValueError("Oversized event")
             e = transport.read(path)
@@ -243,25 +262,45 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = self.route()
         if path in ("", "app.js", "style.css", "peak.svg") or (
-            path and re.fullmatch(r"(?:ui|packages/(?:learning-engine|analytics))/[a-z-]+[.]mjs|dist/platform[.]js", path) and (ROOT / path).is_file()
+            path
+            and re.fullmatch(
+                r"(?:ui|packages/(?:learning-engine|analytics))/[a-z-]+[.]mjs|dist/platform[.]js",
+                path,
+            )
+            and (ROOT / path).is_file()
         ):
             kind = {"": "text/html", "style.css": "text/css", "peak.svg": "image/svg+xml"}
             self.send(
                 (ROOT / (path or "index.html")).read_text(), kind.get(path, "text/javascript")
             )
+        elif path == "pending":
+            worker = getattr(self.server, "worker", None)
+            try:
+                self.send({"pending": bool(worker and worker.pending())})
+            except sqlite3.Error:
+                self.send({"pending": True})
         elif path in ("data", "backup", "snapshots"):
             try:
                 store = storage.Store(DATA, SPACE, valid, BANK)
                 if path == "snapshots":
-                    self.send([dict(name=p.name, size=p.stat().st_size, at=int(p.stat().st_mtime*1000))
-                               for p in recovery.list_backups(store.path)])
+                    self.send(
+                        [
+                            dict(
+                                name=p.name, size=p.stat().st_size, at=int(p.stat().st_mtime * 1000)
+                            )
+                            for p in recovery.list_backups(store.path)
+                        ]
+                    )
                 elif path == "backup":
                     self.send(dict(format="summit-backup-1", **store.snapshot()))
                 else:
                     self.send(
                         dict(
-                            apiVersion=1, catalogue=CATALOGUE, safe=SAFE, encrypted=transport.encrypted(),
-                            enhanced=not SAFE and (ROOT/"dist/platform.js").is_file(),
+                            apiVersion=1,
+                            catalogue=CATALOGUE,
+                            safe=SAFE,
+                            encrypted=transport.encrypted(),
+                            enhanced=not SAFE and (ROOT / "dist/platform.js").is_file(),
                             days=DAYS,
                             bank=BANK,
                             labs=LABS,
@@ -293,18 +332,27 @@ class Handler(BaseHTTPRequestHandler):
             store = storage.Store(DATA, SPACE, valid, BANK)
             if self.route() == "snapshot":
                 recovery.rotate(store.path)
-                return self.send({"ok":True})
+                return self.send({"ok": True})
             if self.route() == "recover":
-                src = next(p for p in recovery.list_backups(store.path) if p.name == payload["name"])
+                src = next(
+                    p for p in recovery.list_backups(store.path) if p.name == payload["name"]
+                )
                 with tempfile.TemporaryDirectory(dir=DATA) as tmp:
-                    recovery.copy_checked(src, Path(tmp)/store.path.name)
+                    recovery.copy_checked(src, Path(tmp) / store.path.name)
                     previous = storage.Store(Path(tmp), SPACE, valid, BANK).snapshot()
-                    revision = store.restore(payload["revision"],dict(format="summit-backup-1",**previous))
+                    revision = store.restore(
+                        payload["revision"], dict(format="summit-backup-1", **previous)
+                    )
             elif self.route() == "restore":
                 revision = store.restore(payload["revision"], payload["archive"])
             else:
                 revision = store.commit(payload["revision"], payload["state"], payload["events"])
-            self.send(dict(revision=revision, pending=store.flush(mirror)))
+            worker = getattr(self.server, "worker", None)
+            if worker:
+                worker.wake.set()
+                self.send(dict(revision=revision, pending=True, queued=True))
+            else:
+                self.send(dict(revision=revision, pending=store.flush(mirror)))
         except storage.Conflict as err:
             self.send(str(err), status=409)
         except (
@@ -315,9 +363,10 @@ class Handler(BaseHTTPRequestHandler):
             KeyError,
             AttributeError,
             sqlite3.Error,
-            OverflowError, StopIteration,
+            OverflowError,
+            StopIteration,
         ) as exc:
-            recovery.diagnostic(DATA,"commit",exc)
+            recovery.diagnostic(DATA, "commit", exc)
             self.send("Save refused. Check available disk space and the file format.", status=422)
 
 
@@ -340,22 +389,34 @@ if __name__ == "__main__":
             recovery.check(db)
         recovery.rotate(store.path)
     except (ValueError, OSError, sqlite3.Error) as exc:
-        recovery.diagnostic(DATA, "startup",exc)
+        recovery.diagnostic(DATA, "startup", exc)
         raise SystemExit("Startup check failed. Keep the data folder and run python3 recover.py.")
     with server() as srv:
+        if SYNC:
+            srv.worker = outbox.Outbox(store, mirror)
+            srv.worker.thread.start()
         print(srv.url, flush=True)
+
         def open_window():
-            if not SAFE and os.getenv("SUMMIT_NATIVE") == "1" and (ROOT/"summit-window").is_file():
+            if (
+                not SAFE
+                and os.getenv("SUMMIT_NATIVE") == "1"
+                and (ROOT / "summit-window").is_file()
+            ):
                 try:
-                    if subprocess.run([ROOT/"summit-window",srv.url]).returncode == 0:
+                    if subprocess.run([ROOT / "summit-window", srv.url]).returncode == 0:
                         srv.shutdown()
                         return
                 except OSError as exc:
-                    recovery.diagnostic(DATA,"native",exc)
+                    recovery.diagnostic(DATA, "native", exc)
             webbrowser.open(srv.url)
+
         if not args.no_browser:
             threading.Timer(0.25, open_window).start()
         try:
             srv.serve_forever()
         except KeyboardInterrupt:
             pass
+        finally:
+            if SYNC:
+                srv.worker.close()

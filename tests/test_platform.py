@@ -25,16 +25,16 @@ class Platform(TestCase):
         self.root = Path(folder.name)
 
     def store(self):
-        return storage.Store(self.root,s.SPACE,s.valid,s.BANK)
+        return storage.Store(self.root, s.SPACE, s.valid, s.BANK)
 
     def test_legacy_upgrade_and_newer_refusal(self):
         store = self.store()
-        store.commit(0,{},[note(1)])
+        store.commit(0, {}, [note(1)])
         with store.transaction() as db:
             db.execute("DROP TABLE migrations")
             db.execute("PRAGMA user_version=0")
-        self.assertEqual(self.store().snapshot()["events"],[note(1)])
-        self.assertEqual(len(recovery.list_backups(store.path)),1)
+        self.assertEqual(self.store().snapshot()["events"], [note(1)])
+        self.assertEqual(len(recovery.list_backups(store.path)), 1)
         with store.transaction() as db:
             db.execute("PRAGMA user_version=999")
         with self.assertRaises(ValueError):
@@ -42,66 +42,107 @@ class Platform(TestCase):
 
     def test_rotation_and_offline_restore(self):
         store = self.store()
-        store.commit(0,{},[note(1)])
+        store.commit(0, {}, [note(1)])
         for i in range(16):
-            recovery.rotate(store.path,now=datetime(2026,1,1,tzinfo=timezone.utc)+timedelta(days=i))
-        snapshots=recovery.list_backups(store.path)
-        self.assertEqual(sum(p.name.startswith("daily") for p in snapshots),14)
-        self.assertEqual(sum(p.name.startswith("session") for p in snapshots),10)
-        dest=self.root/"recovered"
-        recovery.recover(store.path,snapshots[0].name,dest)
-        restored=storage.Store(dest,s.SPACE,s.valid,s.BANK)
-        self.assertEqual(restored.snapshot(),store.snapshot())
+            recovery.rotate(
+                store.path, now=datetime(2026, 1, 1, tzinfo=timezone.utc) + timedelta(days=i)
+            )
+        snapshots = recovery.list_backups(store.path)
+        self.assertEqual(sum(p.name.startswith("daily") for p in snapshots), 14)
+        self.assertEqual(sum(p.name.startswith("session") for p in snapshots), 10)
+        dest = self.root / "recovered"
+        recovery.recover(store.path, snapshots[0].name, dest)
+        restored = storage.Store(dest, s.SPACE, s.valid, s.BANK)
+        self.assertEqual(restored.snapshot(), store.snapshot())
         with self.assertRaises(FileExistsError):
-            recovery.recover(store.path,snapshots[0].name,dest)
+            recovery.recover(store.path, snapshots[0].name, dest)
         with self.assertRaises(ValueError):
-            recovery.recover(store.path,"../private",self.root/"unknown")
+            recovery.recover(store.path, "../private", self.root / "unknown")
 
     def test_corrupt_snapshot_preserves_previous(self):
-        store=self.store()
+        store = self.store()
         recovery.rotate(store.path)
-        original=recovery.list_backups(store.path)
+        original = recovery.list_backups(store.path)
         store.path.write_bytes(b"bad database")
         with self.assertRaises(sqlite3.DatabaseError):
             recovery.rotate(store.path)
-        self.assertEqual(recovery.list_backups(store.path),original)
+        self.assertEqual(recovery.list_backups(store.path), original)
 
     def test_course_manifest_and_impact(self):
-        base=course_update.MANIFEST
-        data=dict(manifest=dict(base,version="1.0.1",status="approved"),files={k:"" for k in base["inputs"]})
-        course_update.validate(data,base)
-        data["files"]["../unlisted"]=""
+        base = course_update.MANIFEST
+        data = dict(
+            manifest=dict(base, version="1.0.1", status="approved"),
+            files={k: "" for k in base["inputs"]},
+        )
+        course_update.validate(data, base)
+        data["files"]["../unlisted"] = ""
         with self.assertRaises(ValueError):
-            course_update.validate(data,base)
-        self.assertEqual(len(catalogue.dependencies(s.CATALOGUE)["day-1"]),12)
-        self.assertEqual({k:i["revision"] for k,i in s.CATALOGUE.items()},
-                         json.loads((s.ROOT/"quality/lock.json").read_text()))
+            course_update.validate(data, base)
+        self.assertEqual(len(catalogue.dependencies(s.CATALOGUE)["day-1"]), 12)
+        self.assertEqual(
+            {k: i["revision"] for k, i in s.CATALOGUE.items()},
+            json.loads((s.ROOT / "quality/lock.json").read_text()),
+        )
 
     def test_new_records(self):
-        rating=dict(note(2),kind="rating",key="1.10",value=dict(answer="a"*32,confidence="high",ms=1200,session="b"*32))
+        rating = dict(
+            note(2),
+            kind="rating",
+            key="1.10",
+            value=dict(answer="a" * 32, confidence="high", ms=1200, session="b" * 32),
+        )
         self.assertTrue(s.valid(rating))
-        self.assertFalse(s.valid(dict(rating,value=dict(rating["value"],ms=-1))))
-        for kind in ("journal","highlight"):
-            self.assertTrue(s.valid(dict(note(3),kind=kind)))
-            self.assertFalse(s.valid(dict(note(3),kind=kind,value="a"*3001)))
+        self.assertFalse(s.valid(dict(rating, value=dict(rating["value"], ms=-1))))
+        for kind in ("journal", "highlight"):
+            self.assertTrue(s.valid(dict(note(3), kind=kind)))
+            self.assertFalse(s.valid(dict(note(3), kind=kind, value="a" * 3001)))
 
     def test_encryption_never_silently_falls_back(self):
-        with patch.dict(os.environ,{"SUMMIT_AGE_KEY":"missing","SUMMIT_AGE_RECIPIENTS":""}),patch.object(s,"SYNC",self.root):
+        with (
+            patch.dict(os.environ, {"SUMMIT_AGE_KEY": "missing", "SUMMIT_AGE_RECIPIENTS": ""}),
+            patch.object(s, "SYNC", self.root),
+        ):
             with self.assertRaises(ValueError):
-                s.save(self.root/s.SPACE,note(1))
+                s.save(self.root / s.SPACE, note(1))
             self.assertFalse(list(self.root.rglob("*.json")))
 
-    @skipUnless(shutil.which("age-keygen"),"CI installs age")
+    @skipUnless(shutil.which("age-keygen"), "CI installs age")
     def test_encrypted_exchange(self):
-        key=self.root/"id"
-        subprocess.run(["age-keygen","-o",key],check=True,capture_output=True)
-        recipient=subprocess.check_output(["age-keygen","-y",key],text=True).strip()
-        with patch.dict(os.environ,{"SUMMIT_AGE_KEY":str(key),"SUMMIT_AGE_RECIPIENTS":recipient}),patch.object(s,"SYNC",self.root):
-            s.save(self.root/s.SPACE,note(1,"private note"))
-            path=next(self.root.rglob("*.age"))
-            self.assertNotIn(b"private note",path.read_bytes())
-            self.assertEqual(transport.read(path),note(1,"private note"))
+        key = self.root / "id"
+        subprocess.run(["age-keygen", "-o", key], check=True, capture_output=True)
+        recipient = subprocess.check_output(["age-keygen", "-y", key], text=True).strip()
+        with (
+            patch.dict(
+                os.environ, {"SUMMIT_AGE_KEY": str(key), "SUMMIT_AGE_RECIPIENTS": recipient}
+            ),
+            patch.object(s, "SYNC", self.root),
+        ):
+            s.save(self.root / s.SPACE, note(1, "private note"))
+            path = next(self.root.rglob("*.age"))
+            self.assertNotIn(b"private note", path.read_bytes())
+            self.assertEqual(transport.read(path), note(1, "private note"))
 
     def test_log_redaction(self):
-        recovery.diagnostic(self.root,"store",OSError("private note"))
-        self.assertNotIn("private note",(self.root/"diagnostics.jsonl").read_text())
+        recovery.diagnostic(self.root, "store", OSError("private note"))
+        self.assertNotIn("private note", (self.root / "diagnostics.jsonl").read_text())
+
+    def test_outbox_concurrent_commit(self):
+        from packages.sync.outbox import Outbox
+        from threading import Event
+        entered, release, delivered = Event(), Event(), Event()
+        def blocked(e):
+            entered.set()
+            release.wait(3)
+            if e["id"]==note(2)["id"]:
+                delivered.set()
+        store=self.store()
+        store.commit(0,{},[note(1)])
+        worker=Outbox(store,blocked)
+        worker.thread.start()
+        self.addCleanup(worker.close)
+        worker.wake.set()
+        self.assertTrue(entered.wait(3))
+        store.commit(1,{},[note(2)])
+        self.assertTrue(worker.pending())
+        release.set()
+        self.assertTrue(delivered.wait(3))

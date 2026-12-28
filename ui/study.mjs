@@ -21,7 +21,7 @@ export function course() {
   show(
     heading(
       'Study plan',
-      m.days.length+'-day course',
+      m.days.length + '-day course',
       'Move at your own pace. Search any concept or objective.',
     ) +
       '<div class="filters"><input type="search" id="find" aria-label="Search lessons" placeholder="Search lessons, terms or objectives…">' +
@@ -122,8 +122,8 @@ export function lesson(d, reveal = false) {
   const prompt =
     '<article>' +
     tag('01 · Predict') +
-    button('Open notebook',()=>go('Notebook',d.day),'link') +
-    (m.highlights[n] ? '<p><mark>'+esc(m.highlights[n])+'</mark></p>' : '') +
+    button('Open notebook', () => go('Notebook', d.day), 'link') +
+    (m.highlights[n] ? '<p><mark>' + esc(m.highlights[n]) + '</mark></p>' : '') +
     '<h2>' +
     d.case +
     '</h2><p>Decide what matters most. Explain your choice and what would change it.</p>' +
@@ -358,7 +358,8 @@ export function settings() {
       '<article><h2>Reading & goals</h2>' +
       select('theme', 'Appearance', [
         ['dark', 'Night'],
-        ['light', 'Daylight'], ['contrast','High contrast'],
+        ['light', 'Daylight'],
+        ['contrast', 'High contrast'],
       ]) +
       select(
         'scale',

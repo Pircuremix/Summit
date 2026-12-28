@@ -1,4 +1,5 @@
 """Private snapshot rotation and offline recovery. Never overwrite a live database."""
+
 import json
 import os
 import sqlite3
@@ -18,7 +19,10 @@ def diagnostic(root, code, error):
         if path.exists() and path.stat().st_size > 100_000:
             path.replace(path.with_suffix(".previous"))
         with path.open("a") as log:
-            print(json.dumps(dict(at=int(time.time()), code=code, error=type(error).__name__)), file=log)
+            print(
+                json.dumps(dict(at=int(time.time()), code=code, error=type(error).__name__)),
+                file=log,
+            )
     except OSError:
         pass
 
@@ -34,12 +38,15 @@ def directory(path):
 
 
 def list_backups(path):
-    return sorted((p for p in directory(path).glob("*.sqlite3") if not p.is_symlink()),
-                  key=lambda p: p.stat().st_mtime_ns, reverse=True)
+    return sorted(
+        (p for p in directory(path).glob("*.sqlite3") if not p.is_symlink()),
+        key=lambda p: p.stat().st_mtime_ns,
+        reverse=True,
+    )
 
 
 def copy_checked(path, target):
-    with closing(sqlite3.connect(path.resolve().as_uri()+"?mode=ro", uri=True)) as src:
+    with closing(sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)) as src:
         with closing(sqlite3.connect(target)) as dst:
             src.backup(dst)
             check(dst)
@@ -49,22 +56,29 @@ def rotate(path, upgrade=False, now=None):
     if not path.is_file() or not path.stat().st_size:
         return
     now = now or datetime.now(timezone.utc)
-    stamps = {"upgrade": str(time.time_ns())} if upgrade else {
-        "session": str(time.time_ns()), "daily": now.strftime("%Y-%m-%d"),
-        "weekly": now.strftime("%G-%V"), "monthly": now.strftime("%Y-%m")}
+    stamps = (
+        {"upgrade": str(time.time_ns())}
+        if upgrade
+        else {
+            "session": str(time.time_ns()),
+            "daily": now.strftime("%Y-%m-%d"),
+            "weekly": now.strftime("%G-%V"),
+            "monthly": now.strftime("%Y-%m"),
+        }
+    )
     folder = directory(path)
     folder.mkdir(mode=0o700, parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=folder) as temp:
-        image = Path(temp)/"image"
+        image = Path(temp) / "image"
         copy_checked(path, image)
         os.chmod(image, 0o600)
-        for key,stamp in stamps.items():
+        for key, stamp in stamps.items():
             try:
-                os.link(image, folder/f"{key}-{stamp}.sqlite3")
+                os.link(image, folder / f"{key}-{stamp}.sqlite3")
             except FileExistsError:
                 continue
-            old = sorted(folder.glob(key+"-*.sqlite3"), reverse=True)
-            for expired in old[POLICY[key]:]:
+            old = sorted(folder.glob(key + "-*.sqlite3"), reverse=True)
+            for expired in old[POLICY[key] :]:
                 expired.unlink(missing_ok=True)
 
 

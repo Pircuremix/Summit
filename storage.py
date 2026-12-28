@@ -4,6 +4,7 @@ from contextlib import contextmanager
 import json
 from pathlib import Path
 import sqlite3
+import re
 from packages.storage import migrations
 
 
@@ -43,6 +44,10 @@ class Store:
             return
         if not isinstance(session, dict) or session.get("type") not in ("study", "exam"):
             raise ValueError("Unknown session")
+        if "uid" in session and not re.fullmatch("[a-f0-9]{32}",session["uid"]):
+            raise ValueError("Invalid session ID")
+        if type(session.get("opened",0)) is not int or type(session.get("advanced",False)) is not bool:
+            raise ValueError("Invalid session metadata")
         if session["type"] == "exam":
             ids = session["ids"]
             if (
@@ -74,7 +79,7 @@ class Store:
                 or sorted(session["options"]) != sorted(q["choices"])
                 or session["selection"] not in [None, *q["choices"]]
                 or type(session["day"]) is not int
-                or not 0 <= session["day"] <= max(q['day'] for q in self.bank.values())
+                or not 0 <= session["day"] <= max(q["day"] for q in self.bank.values())
                 or any(
                     type(session[k]) is not int or session[k] < 0
                     for k in ("attempts", "hits", "filter")
@@ -91,7 +96,10 @@ class Store:
 
     def validate_state(self, state):
         if not isinstance(state, dict) or set(state) - {
-            "session", "widgets", "alerts", "focus",
+            "session",
+            "widgets", "weekly", "plan", "summary", "hotkeys",
+            "alerts",
+            "focus",
             "stars",
             "theme",
             "scale",
@@ -104,7 +112,7 @@ class Store:
             or state.get("target", 10) not in (5, 10, 20, 30, 50)
         ):
             raise ValueError("Invalid setting")
-        if any(type(state.get(k, True)) is not bool for k in ("focus", "alerts", "widgets")):
+        if any(type(state.get(k, True)) is not bool for k in ("focus", "alerts", "widgets", "weekly", "plan", "summary", "hotkeys")):
             raise ValueError("Invalid switch")
         stars = state.get("stars", [])
         if (

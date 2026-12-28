@@ -1,31 +1,64 @@
 import assert from 'node:assert/strict';
-import {execFileSync} from 'node:child_process';
-import {graph,interval,recommend,day} from '../packages/learning-engine/engine.mjs';
-import {initialize,model as m} from '../ui/model.mjs';
-const payload=JSON.parse(execFileSync('python3',['-c',`import summit as s,json
-print(json.dumps(dict(days=s.DAYS,bank=s.BANK,profile=s.PROFILE,domains=s.DOMAINS,events=[])))`],{maxBuffer:4000000}));
+import { execFileSync } from 'node:child_process';
+import { graph, interval, recommend, day } from '../packages/learning-engine/engine.mjs';
+import { initialize, model as m } from '../ui/model.mjs';
+const payload = JSON.parse(
+  execFileSync(
+    'python3',
+    [
+      '-c',
+      `import summit as s,json
+print(json.dumps(dict(days=s.DAYS,bank=s.BANK,profile=s.PROFILE,domains=s.DOMAINS,events=[])))`,
+    ],
+    { maxBuffer: 4000000 },
+  ),
+);
 initialize(payload);
-const nodes=graph(m);
-assert.equal(nodes.length,500);
-assert.equal(new Set(nodes.flatMap(n=>n.keys)).size,1200);
+const nodes = graph(m);
+assert.equal(nodes.length, 500);
+assert.equal(new Set(nodes.flatMap((n) => n.keys)).size, 1200);
 for (const n of nodes) {
-  assert.equal(n.prerequisites.length,2);
+  assert.equal(n.prerequisites.length, 2);
   assert.ok(n.keys.includes(recommend([n])[0]));
 }
-for(let streak=1;streak<100;streak++){
-  assert.ok(interval(streak,'high')>=interval(streak-1,'high'));
-  assert.ok(interval(streak,'low')<=interval(streak,'high'));
+for (let streak = 1; streak < 100; streak++) {
+  assert.ok(interval(streak, 'high') >= interval(streak - 1, 'high'));
+  assert.ok(interval(streak, 'low') <= interval(streak, 'high'));
 }
-const now=Date.now();
-const [a,b]=nodes[0].keys;
-const win=(key,id,at)=>({id,at,key,kind:'answer',value:m.bank[key].answer});
-const events=[win(a,'a',now-day),win(b,'b',now)];
-initialize({...payload,events});
-const status=(t)=>graph(m,t).find(n=>n.keys.includes(a));
-assert.equal(status(now).rank,'Mastered');
-assert.equal(status(now+day*31).rank,'Refresh');
-initialize({...payload,events:[...events,{...win(a,'c',now),value:'miss'},{kind:'rating',value:{answer:'c',confidence:'high'}}]});
-assert.equal(status(now).confused,1);
-assert.equal(status(now).rank,'Revisit');
+const now = Date.now();
+const [a, b] = nodes[0].keys;
+const win = (key, id, at) => ({ id, at, key, kind: 'answer', value: m.bank[key].answer });
+const events = [win(a, 'a', now - day), win(b, 'b', now)];
+initialize({ ...payload, events });
+const status = (t) => graph(m, t).find((n) => n.keys.includes(a));
+assert.equal(status(now).rank, 'Mastered');
+assert.equal(status(now + day * 31).rank, 'Refresh');
+initialize({
+  ...payload,
+  events: [
+    ...events,
+    { ...win(a, 'c', now), value: 'miss' },
+    { kind: 'rating', value: { answer: 'c', confidence: 'high' } },
+  ],
+});
+assert.equal(status(now).confused, 1);
+assert.equal(status(now).rank, 'Revisit');
 assert.ok(status(now).prerequisites.includes(recommend(graph(m))[0]));
 console.log('Graph, delayed retrieval and scheduling invariants passed');
+import {confusions,remediate,reviewDelay} from '../packages/learning-engine/engine.mjs';
+const wrong=Object.keys(m.bank[a].choices).find(v=>v!==m.bank[a].answer);
+initialize({...payload,events:[1,2].map(at=>({...win(a,'miss'+at,at),value:wrong}))});
+const pair=confusions(m)[0];
+assert.equal(pair.count,2);
+assert.equal(new Set(remediate(m,pair)).size,4);
+let seed=42;
+for(let test=0;test<500;test++){
+  seed=(seed*1664525+1013904223)>>>0;
+  const count=1+seed%40;
+  const list=Array.from({length:count},(_,i)=>win(a,'k'+i,i*(seed%3)*day));
+  const delay=reviewDelay(list,{},m.bank[a].answer);
+  assert.ok(delay>0 && delay<=30);
+  assert.ok(reviewDelay(list,{[list.at(-1).id]:{confidence:'low'}},m.bank[a].answer)<=delay);
+  list.at(-1).value=wrong;
+  assert.equal(reviewDelay(list,{},m.bank[a].answer),0);
+}

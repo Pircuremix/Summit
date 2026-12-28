@@ -1,6 +1,6 @@
 # Verification matrix
 
-Use disposable directories and clean environment variables. Never point automated runs at a student's database. Use Python 3.12+, Node 24, npm, Chromium, age, Poppler and the Linux native dependencies installed by check.yml.
+Install jsonschema 4.25.1 in a development environment and run python3 tools/contracts.py. PRs also run tools/change_control.py with the merge base. Use disposable directories and clean environment variables. Never point automated runs at a student's database. Use Python 3.12+, Node 24, npm, Chromium, age, Poppler and the Linux native dependencies installed by check.yml.
 
 | Requirements | Commands and checks |
 |---|---|
@@ -11,6 +11,6 @@ Use disposable directories and clean environment variables. Never point automate
 | S51–60 | python3 -m unittest -v. Include age-keygen. Verify rejected collisions, offline restore, corrupt snapshots, schema refusal, redaction and retained event IDs |
 | S61–75 | python3 tests/mutate.py, python3 tests/soak.py, node tests/load.mjs and all native, compatibility and package jobs in .github/workflows/check.yml |
 
-Run the sustained test with SUMMIT_SOAK_SECONDS=3600 before changing persistence internals. CI runs a shorter smoke interval. The mutation harness first requires a passing baseline and then kills three isolated regressions. The hero comparison catches nondeterminism on reload. Inspect the full screenshots for design drift. Axe checks serious and critical problems on Today. Screen-reader, keyboard and contrast review on all routes remain separate.
+Run the sustained test with SUMMIT_SOAK_SECONDS=3600 before changing persistence internals. CI runs a shorter smoke interval. The scheduling harness also tests 500 deterministic history variants. The mutation harness first requires a passing baseline and then kills three isolated regressions. The hero comparison catches nondeterminism on reload. Inspect the full screenshots for design drift. Axe checks serious and critical problems on Today. Screen-reader, keyboard and contrast review on all routes remain separate.
 
 Targets on reference hardware are under 2 s cold and 1 s warm startup, 100 ms navigation and question changes, 150 ms search, 100 ms local save, 1% idle CPU and 300 MiB typical memory. Record hardware, dataset, median and p95 over 30 trials. Synthetic indexing at one million events and 100,000 keys measures a different workload. Report the measured value and avoid claiming a target without evidence.
