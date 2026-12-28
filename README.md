@@ -2,6 +2,18 @@
 
 A local Linux study application for a self-paced 100-day course. Independent of ISC2. Software releases and content review have separate status. The study pack is supplemental and still under editorial review.
 
+## Platform 2.0
+
+**Upgrading from before the rename** · Close all clients, copy the entire data directory to private storage and use the verified install below once. Old launchers have the former signing identity. Keep synced clients on the same major version. The menu launcher uses the browser by default. Use the release asset for the compiled panels and native window.
+
+- Open **Expedition** for daily practice, trophies, review priorities and XP notifications. Use **Insights** for session reports, domain mastery, confidence and retention. Studio contains answer keys.
+- Press Ctrl+K for actions and focus mode, / for lessons, 1–4 to answer and Enter to continue. Open **Notebook** for a split lesson, selected passage, personal notes and glossary.
+- For the optional Linux desktop window install WebKitGTK 4.1 and run `env SUMMIT_NATIVE=1 ~/.local/bin/summit`. For a conservative browser launch use `env SUMMIT_SAFE=1 ~/.local/bin/summit`. The native shell is experimental.
+- Recovery provides snapshot creation and non-destructive merge. For full restoration see [RECOVERY.md](RECOVERY.md).
+- For optional encrypted exchange use a **new** private SUMMIT_SYNC directory, install age and set SUMMIT_AGE_KEY to the private identity file and SUMMIT_AGE_RECIPIENTS to the space-separated age1 public recipients of every device, including this one. Set both on every device. Back up keys separately. Existing plaintext folders are not converted.
+
+[Requirements](REQUIREMENTS.md) · [Architecture](ARCHITECTURE.md) · [Quality](QUALITY.md) · [AI handoff](HANDOFF.md) · [Limitations](KNOWN_ISSUES.md)
+
 ## CachyOS / KDE Wayland
 
 Requires Python 3.12+, tar and a default browser. Install the GitHub CLI for verified updates. Launches a private local server and opens the browser at the desktop scale. Keep its terminal open during study. Ctrl+C ends the server. No Python dependencies are required at runtime.
@@ -41,7 +53,7 @@ Choose your target date in Library. April 15, 2027 changes domain labels, weight
 
 ## Local data and sync
 
-Before upgrading, close Summit and copy the entire ~/.local/share/summit directory (or SUMMIT_HOME) to private storage. Summit 1.2 imports existing events on launch. It stores progress and session state in cissp-v1.sqlite3 and mirrors events to cissp-v1/*.json. Both formats are plaintext. Never sync a live database.
+Before upgrading, close Summit and copy the entire ~/.local/share/summit directory (or SUMMIT_HOME) to private storage. Summit imports existing events on launch. It stores progress and session state in cissp-v1.sqlite3 and mirrors events to cissp-v1/*.json. Both formats are plaintext. Never sync a live database.
 
 Use Settings → Export backup for a portable JSON copy. Merge backup accepts up to 64 MB for the same course. It combines records and bookmarks. An existing local session and preferences take priority. On a fresh installation, restore before starting work to recover those settings and the session. Conflicting record IDs abort the merge. Wait for the saved indicator before closing. A sync warning means the local database may be ahead of the folder. Check permissions, space, hard-link support and damaged JSON files, then reload. Keep a copy of any damaged files for diagnosis.
 
@@ -55,7 +67,7 @@ Reload to merge. Each event is a separate immutable JSON file. Back up both stor
 
 ## Quality checks
 
-Run python3 -m unittest -v and node journey.js (Node 20+). For a browser check install Playwright in a development virtual environment, run python3 -m playwright install chromium and python3 smoke.py. Install poppler-utils for pdftotext. Run python3 monitor.py online to check both outlines for dates, weights, listed task IDs, format markers and review deadlines. See AGENTS.md for promotion rules.
+See TESTING.md. Run npm ci --ignore-scripts and npm run check with Node 24 before browser tests. Run python3 -m unittest -v and node journey.js. For a browser check install Playwright in a development virtual environment, run python3 -m playwright install chromium and python3 smoke.py. Install poppler-utils for pdftotext. Run python3 monitor.py online to check both outlines for dates, weights, listed task IDs, format markers and review deadlines. See AGENTS.md for promotion rules.
 
 ## Study evidence
 

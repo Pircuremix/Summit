@@ -1,0 +1,16 @@
+# Verification matrix
+
+Use disposable directories and clean environment variables. Never point automated runs at a student's database. Use Python 3.12+, Node 24, npm, Chromium, age, Poppler and the Linux native dependencies installed by check.yml.
+
+| Requirements | Commands and checks |
+|---|---|
+| S01–10 | python3 tools/governance.py, npm ci --ignore-scripts, npm run check, npm audit --omit=dev --audit-level=high, bash check-install.sh |
+| S11–20 | node tests/engine.mjs and node journey.js. Check all 500 concept pairs, 1,200 items, both dates, overdue, high-confidence error and delayed success |
+| S21–30 | python3 quality.py, python3 quality.py --strict, python3 monitor.py, python3 tools/audit.py day-1. Inspect the exact missing reviews and source changes |
+| S31–50 | python3 smoke.py after installing Playwright Chromium. Review desktop-screens, ratings, navigation, keyboard, notebook, chart and backup behavior |
+| S51–60 | python3 -m unittest -v. Include age-keygen. Verify rejected collisions, offline restore, corrupt snapshots, schema refusal, redaction and retained event IDs |
+| S61–75 | python3 tests/mutate.py, python3 tests/soak.py, node tests/load.mjs and all native, compatibility and package jobs in .github/workflows/check.yml |
+
+Run the sustained test with SUMMIT_SOAK_SECONDS=3600 before changing persistence internals. CI runs a shorter smoke interval. The mutation harness first requires a passing baseline and then kills three isolated regressions. The hero comparison catches nondeterminism on reload. Inspect the full screenshots for design drift. Axe checks serious and critical problems on Today. Screen-reader, keyboard and contrast review on all routes remain separate.
+
+Targets on reference hardware are under 2 s cold and 1 s warm startup, 100 ms navigation and question changes, 150 ms search, 100 ms local save, 1% idle CPU and 300 MiB typical memory. Record hardware, dataset, median and p95 over 30 trials. Synthetic indexing at one million events and 100,000 keys measures a different workload. Report the measured value and avoid claiming a target without evidence.

@@ -22,6 +22,7 @@ jobs:
           name: platform
           path: dist/platform.js
       - run: sudo apt-get update && sudo apt-get install -y age
+      - run: python3 tools/governance.py && python3 tests/mutate.py && python3 tests/soak.py
       - run: node tests/engine.mjs && node tests/load.mjs
       - run: python3 -m unittest -v
       - run: python3 quality.py
@@ -125,3 +126,21 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python3 -m unittest -q && bash check-install.sh
+  style-preview:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: |
+          mkdir formatted
+          git ls-files '*.py' '*.tsx' '*.ts' '*.mjs' 'app.js' 'style.css' | while read -r file; do cp --parents "$file" formatted; done
+          cd formatted
+          npx --yes prettier@3.5.3 --write --single-quote --print-width 100 '**/*.{tsx,ts,mjs,js,css}'
+          python3 -m pip install ruff==0.11.10
+          ruff format --line-length 100 .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: formatted
+          path: formatted

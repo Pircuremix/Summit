@@ -1,81 +1,81 @@
 # Summit platform register
 
-Each row needs a repeatable check and a limitation statement before closure. See TESTING.md for the release matrix.
+Integrated means a code path exists. Partial means the scope or evidence remains limited. Prototype means opt-in. No row implies external certification. See TESTING.md for the release matrix.
 
 | ID | Capability | Evidence | State |
 |---|---|---|---|
-| S01 | Modular application | Pending | Open |
-| S02 | TypeScript frontend | Pending | Open |
-| S03 | UI library | Pending | Open |
-| S04 | Central state | Pending | Open |
-| S05 | SQL migration | Pending | Open |
-| S06 | API version | Pending | Open |
-| S07 | Background jobs | Pending | Open |
-| S08 | Dependency locks | Pending | Open |
-| S09 | Error handling | Pending | Open |
-| S10 | Feature switches | Pending | Open |
-| S11 | Knowledge graph | Pending | Open |
-| S12 | Concept mastery | Pending | Open |
-| S13 | Confidence | Pending | Open |
-| S14 | Adaptive difficulty | Pending | Open |
-| S15 | Spaced reviews | Pending | Open |
-| S16 | Misconceptions | Pending | Open |
-| S17 | Remediation | Pending | Open |
-| S18 | Prerequisites | Pending | Open |
-| S19 | Recommendations | Pending | Open |
-| S20 | Forgetting | Pending | Open |
-| S21 | Content schema | Pending | Open |
-| S22 | Stable identifiers | Pending | Open |
-| S23 | Citation registry | Pending | Open |
-| S24 | Revision history | Pending | Open |
-| S25 | Dependency impact | Pending | Open |
-| S26 | Duplicate detection | Pending | Open |
-| S27 | Distractor checks | Pending | Open |
-| S28 | Content studio | Pending | Open |
-| S29 | Editorial gates | Pending | Open |
-| S30 | Independent course updates | Pending | Open |
-| S31 | Collection | Pending | Open |
-| S32 | Levels | Pending | Open |
-| S33 | Daily quests | Pending | Open |
-| S34 | Weekly challenges | Pending | Open |
-| S35 | Domain trophies | Pending | Open |
-| S36 | Ranks | Pending | Open |
-| S37 | Completion tracking | Pending | Open |
-| S38 | Records | Pending | Open |
-| S39 | Notifications | Pending | Open |
-| S40 | New Game+ | Pending | Open |
-| S41 | Command palette | Pending | Open |
-| S42 | Focus mode | Pending | Open |
-| S43 | Dashboard controls | Pending | Open |
-| S44 | Activity calendar | Pending | Open |
-| S45 | Markdown notebook | Pending | Open |
-| S46 | Highlights | Pending | Open |
-| S47 | Glossary | Pending | Open |
-| S48 | Split reading | Pending | Open |
-| S49 | Timer | Pending | Open |
-| S50 | Shortcuts | Pending | Open |
-| S51 | Rolling backups | Pending | Open |
-| S52 | Upgrade snapshot | Pending | Open |
-| S53 | Integrity checks | Pending | Open |
-| S54 | Atomic writes | Pending | Open |
-| S55 | Safe mode | Pending | Open |
-| S56 | Rollback | Pending | Open |
-| S57 | Diagnostic log | Pending | Open |
-| S58 | Crash recovery | Pending | Open |
-| S59 | Sync conflicts | Pending | Open |
-| S60 | Recovery center | Pending | Open |
-| S61 | Unit | Pending | Open |
-| S62 | Integration | Pending | Open |
-| S63 | End-to-end | Pending | Open |
-| S64 | Visual regression | Pending | Open |
-| S65 | Accessibility | Pending | Open |
-| S66 | Performance | Pending | Open |
-| S67 | Stress | Pending | Open |
-| S68 | Soak | Pending | Open |
-| S69 | Fault injection | Pending | Open |
-| S70 | Migration | Pending | Open |
-| S71 | Property testing | Pending | Open |
-| S72 | Mutation | Pending | Open |
-| S73 | Linux compatibility | Pending | Open |
-| S74 | Dependency audit | Pending | Open |
-| S75 | Release verification | Pending | Open |
+| S01 | Modular application | app.js | Integrated |
+| S02 | TypeScript frontend | packages/ui/platform.tsx | Partial |
+| S03 | UI library | ui/core.mjs | Integrated |
+| S04 | Central state | ui/model.mjs | Integrated |
+| S05 | SQL migration | packages/storage/migrations.py | Integrated |
+| S06 | API version | summit.py | Integrated |
+| S07 | Background jobs | summit.py | Partial |
+| S08 | Dependency locks | package-lock.json | Integrated |
+| S09 | Error handling | ui/core.mjs | Integrated |
+| S10 | Feature switches | summit.py | Integrated |
+| S11 | Knowledge graph | packages/learning-engine/engine.mjs | Partial |
+| S12 | Concept mastery | packages/learning-engine/engine.mjs | Integrated |
+| S13 | Confidence | ui/practice.mjs | Integrated |
+| S14 | Adaptive difficulty | ui/practice.mjs | Partial |
+| S15 | Spaced reviews | ui/model.mjs | Partial |
+| S16 | Misconceptions | packages/learning-engine/engine.mjs | Partial |
+| S17 | Remediation | ui/workspace.mjs | Partial |
+| S18 | Prerequisites | packages/learning-engine/engine.mjs | Partial |
+| S19 | Recommendations | packages/learning-engine/engine.mjs | Integrated |
+| S20 | Forgetting | packages/learning-engine/engine.mjs | Integrated |
+| S21 | Content schema | packages/contracts/course.schema.json | Partial |
+| S22 | Stable identifiers | quality/lock.json | Integrated |
+| S23 | Citation registry | sources.json | Integrated |
+| S24 | Revision history | catalogue.py | Integrated |
+| S25 | Dependency impact | tools/audit.py | Integrated |
+| S26 | Duplicate detection | quality.py | Integrated |
+| S27 | Distractor checks | catalogue.py | Partial |
+| S28 | Content studio | apps/content-studio/Studio.tsx | Integrated |
+| S29 | Editorial gates | quality.py | Integrated |
+| S30 | Independent course updates | .github/workflows/course.yml | Partial |
+| S31 | Collection | ui/workspace.mjs | Partial |
+| S32 | Levels | ui/stats.mjs | Integrated |
+| S33 | Daily quests | ui/workspace.mjs | Integrated |
+| S34 | Weekly challenges | ui/workspace.mjs | Integrated |
+| S35 | Domain trophies | ui/workspace.mjs | Integrated |
+| S36 | Ranks | ui/workspace.mjs | Integrated |
+| S37 | Completion tracking | ui/stats.mjs | Integrated |
+| S38 | Records | ui/workspace.mjs | Integrated |
+| S39 | Notifications | ui/core.mjs | Integrated |
+| S40 | New Game+ | ui/practice.mjs | Integrated |
+| S41 | Command palette | ui/core.mjs | Integrated |
+| S42 | Focus mode | ui/core.mjs | Integrated |
+| S43 | Dashboard controls | ui/workspace.mjs | Partial |
+| S44 | Activity calendar | packages/ui/platform.tsx | Integrated |
+| S45 | Markdown notebook | ui/workspace.mjs | Partial |
+| S46 | Highlights | ui/workspace.mjs | Partial |
+| S47 | Glossary | ui/workspace.mjs | Integrated |
+| S48 | Split reading | ui/workspace.mjs | Integrated |
+| S49 | Timer | ui/workspace.mjs | Integrated |
+| S50 | Shortcuts | ui/core.mjs | Partial |
+| S51 | Rolling backups | packages/storage/recovery.py | Integrated |
+| S52 | Upgrade snapshot | updater.py | Integrated |
+| S53 | Integrity checks | summit.py | Integrated |
+| S54 | Atomic writes | storage.py | Integrated |
+| S55 | Safe mode | summit.py | Integrated |
+| S56 | Rollback | updater.py | Integrated |
+| S57 | Diagnostic log | packages/storage/recovery.py | Integrated |
+| S58 | Crash recovery | ui/practice.mjs | Integrated |
+| S59 | Sync conflicts | packages/sync/README.md | Partial |
+| S60 | Recovery center | recover.py | Integrated |
+| S61 | Unit | tests/test_platform.py | Integrated |
+| S62 | Integration | journey.js | Integrated |
+| S63 | End-to-end | smoke.py | Integrated |
+| S64 | Visual regression | smoke.py | Partial |
+| S65 | Accessibility | smoke.py | Partial |
+| S66 | Performance | journey.js | Partial |
+| S67 | Stress | tests/load.mjs | Integrated |
+| S68 | Soak | tests/soak.py | Partial |
+| S69 | Fault injection | test_storage.py | Integrated |
+| S70 | Migration | tests/test_platform.py | Integrated |
+| S71 | Property testing | tests/engine.mjs | Partial |
+| S72 | Mutation | tests/mutate.py | Integrated |
+| S73 | Linux compatibility | infrastructure/desktop-smoke.sh | Partial |
+| S74 | Dependency audit | .github/workflows/check.yml | Partial |
+| S75 | Release verification | infrastructure/verify.sh | Integrated |
