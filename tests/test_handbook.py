@@ -10,6 +10,7 @@ class Handbook(TestCase):
         body = (handbook.ROOT/handbook.LOG).read_text()
         old = body[:body.rindex("## ")]
         handbook.require_entry(old, body)
+        handbook.require_entry("", body)
         for bad in (old, body.replace("**Evidence**", "evidence"), "changed"+body):
             with self.assertRaises(ValueError):
                 handbook.require_entry(old, bad)

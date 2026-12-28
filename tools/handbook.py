@@ -58,6 +58,8 @@ def require_entry(old, current):
     if not current.startswith(old):
         raise ValueError("Project memory is append-only. Correct errors with a superseding entry.")
     addition = current[len(old):].strip()
+    if not old and current.startswith("# Project decision memory"):
+        addition = current[current.index("## "):].strip()
     if not re.match(r"^## [0-9]+\.[0-9]+\.[0-9]+ · .+", addition):
         raise ValueError("Append a versioned change record to " + LOG)
     for entry in re.split(r"\n## ", addition):

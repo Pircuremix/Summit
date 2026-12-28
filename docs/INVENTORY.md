@@ -157,7 +157,7 @@ The fingerprint is the first 16 hex digits of SHA-256 for drift detection. Relea
 | [tests/students.mjs](../tests/students.mjs) | `343c8df5a4a22ca8` |
 | [tests/test_clinic.py](../tests/test_clinic.py) | `d47dcbb38a5173d5` |
 | [tests/test_education.py](../tests/test_education.py) | `0314e17d96ca658e` |
-| [tests/test_handbook.py](../tests/test_handbook.py) | `84f2d6a8699aa546` |
+| [tests/test_handbook.py](../tests/test_handbook.py) | `0796e7af03d8143c` |
 | [tests/test_knowledge.py](../tests/test_knowledge.py) | `1184044cdc35e796` |
 | [tests/test_platform.py](../tests/test_platform.py) | `91441b6ee9f69e97` |
 | [tests/upgrade.py](../tests/upgrade.py) | `88d8d34c7f084cb3` |
@@ -169,7 +169,7 @@ The fingerprint is the first 16 hex digits of SHA-256 for drift detection. Relea
 | [tools/contracts.py](../tools/contracts.py) | `343fbd1a394aa1c8` |
 | [tools/dependencies.py](../tools/dependencies.py) | `61bb5e051fa9f1cd` |
 | [tools/governance.py](../tools/governance.py) | `8492d3f2866a35e3` |
-| [tools/handbook.py](../tools/handbook.py) | `8e6e83c4a975f6d8` |
+| [tools/handbook.py](../tools/handbook.py) | `40ba65cab84cf067` |
 | [tools/impact.py](../tools/impact.py) | `dfa3f548de8795d9` |
 | [tools/research.py](../tools/research.py) | `3c15cfcff3598991` |
 | [tools/review.py](../tools/review.py) | `eebad30d0cefd5d0` |
