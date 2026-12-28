@@ -180,7 +180,7 @@ export function expedition() {
   );
 }
 
-function markdown(text) {
+function simplePreview(text) {
   return esc(text)
     .replace(/^#{1,3} (.+)$/gm, '<strong>$1</strong>')
     .replace(/^&gt; (.+)$/gm, '<q>$1</q>')
@@ -203,6 +203,7 @@ if (typeof window !== 'undefined')
 export function notebook(number = nextLesson().day) {
   start('Notebook');
   const d = m.days[number - 1];
+  let markdown = simplePreview;
   const note = m.journal[number] || '';
   const quote = m.highlights[number] || '';
   show(
@@ -255,9 +256,9 @@ export function notebook(number = nextLesson().day) {
       '</article><article><label for="journal">Personal notes</label><textarea maxlength="3000" id="journal">' +
       esc(note) +
       '</textarea>' +
-      '<small>## Heading · **bold** · *italic* · - list</small><p id="preview">' +
+      '<small>## Heading · **bold** · *italic* · - list</small><div id="preview">' +
       markdown(note) +
-      '</p>' +
+      '</div>' +
       primary('Save notes', async () => {
         await flushJournal();
         $('#journalStatus').textContent = 'Saved';
@@ -275,6 +276,13 @@ export function notebook(number = nextLesson().day) {
       '<input id="term" type="search" aria-label="Find concept" placeholder="Search the glossary"><section id="matches"></section></article>',
   );
   const field = $('#journal');
+  if (m.enhanced) {
+    import('../dist/platform.js').then(module => {
+      if (!field.isConnected) return;
+      markdown = module.markdown;
+      $('#preview').innerHTML = markdown(field.value);
+    }).catch(notice);
+  }
   let pending, writing;
   async function flushJournal() {
     clearTimeout(pending);

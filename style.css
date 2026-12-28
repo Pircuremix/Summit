@@ -993,3 +993,8 @@ article {
   nav .eyebrow{margin-top:.75rem}
   #course{padding-block:.5rem}
 }
+#preview strong{display:inline;padding:0;font:inherit;font-weight:750;letter-spacing:normal}
+#preview{overflow:auto}
+#preview table{border-collapse:collapse}
+#preview td,#preview th{border:1px solid var(--line);padding:.45rem}
+#preview pre{white-space:pre-wrap}

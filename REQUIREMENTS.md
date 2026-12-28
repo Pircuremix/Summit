@@ -48,7 +48,7 @@ Integrated means a code path exists. Partial means the scope or evidence remains
 | S42 | Focus mode | ui/core.mjs | Integrated |
 | S43 | Dashboard controls | ui/workspace.mjs | Integrated |
 | S44 | Activity calendar | packages/ui/platform.tsx | Integrated |
-| S45 | Markdown notebook | ui/workspace.mjs | Partial |
+| S45 | Markdown notebook | ui/workspace.mjs | Integrated |
 | S46 | Highlights | ui/workspace.mjs | Integrated |
 | S47 | Glossary | ui/workspace.mjs | Integrated |
 | S48 | Split reading | ui/workspace.mjs | Integrated |

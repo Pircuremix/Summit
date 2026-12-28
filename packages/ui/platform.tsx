@@ -259,3 +259,4 @@ export function render(
   );
   return () => root.unmount();
 }
+export { markdown } from './markdown';

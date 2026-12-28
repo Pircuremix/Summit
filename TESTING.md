@@ -15,4 +15,6 @@ Run the sustained test with SUMMIT_SOAK_SECONDS=3600 before changing persistence
 
 Targets on reference hardware are under 2 s cold and 1 s warm startup, 100 ms navigation and question changes, 150 ms search, 100 ms local save, 1% idle CPU and 300 MiB typical memory. Record hardware, dataset, median and p95 over 30 trials. Synthetic indexing at one million events and 100,000 keys measures a different workload. Report the measured value and avoid claiming a target without evidence.
 
-The dependency-review job checks newly introduced dependencies on PRs. The production npm audit runs again during release. The read-only checks upload the dependency index and blind question packet as editorial-evidence. The live course signing gate remains separate from these reports.
+The dependency-review job submits public npm and crates.io package names and versions from both lockfiles to OSV. It blocks the build on any reported advisory or unavailable result. Review the dependency-report artifact and update the affected package before retrying. The production npm audit runs again during release. The read-only checks upload the dependency index and blind question packet as editorial-evidence. The live course signing gate remains separate from these reports.
+
+The release path also validates a real package install after downloading the published asset. The course fixture replaces only the external attestation call in a temporary test. An independent live signed course remains gated on editorial approval.

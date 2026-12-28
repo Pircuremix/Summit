@@ -150,7 +150,7 @@ def exercise(page, url):
     page.locator("mark").filter(has_text=s.DAYS[1]["case"]).wait_for()
     page.fill("#journal", "**check** <script>")
     click("Save notes")
-    assert page.locator("#preview b").inner_text() == "check"
+    assert page.locator("#preview strong, #preview b").inner_text() == "check"
     visible("Saved")
     click("Recovery")
     click("Take snapshot")

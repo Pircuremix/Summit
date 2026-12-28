@@ -170,17 +170,3 @@ jobs:
         with:
           name: dependency-report
           path: dependency-report.json
-  markdown-lock:
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-      - run: |
-          npm install --save-exact --ignore-scripts --package-lock-only markdown-it
-          npm install --save-dev --save-exact --ignore-scripts --package-lock-only @types/markdown-it
-      - uses: actions/upload-artifact@v4
-        with:
-          name: markdown-lock
-          path: package*.json
