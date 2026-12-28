@@ -984,3 +984,12 @@ article {
 .hide-plan .overview-panels article:first-child,
 .hide-summary .overview + .stats {display:none}
 .hide-weekly .overview-panels, .hide-plan .overview-panels {grid-template-columns:1fr}
+.medal{display:inline-grid;place-items:center;min-width:2.25rem;aspect-ratio:1;border:2px solid currentColor;border-radius:50%;background:var(--surface)}
+.tier-gold{color:#d99222}.tier-silver{color:#91a4bf}.tier-bronze{color:#bf7c54}.tier-locked{color:var(--muted)}
+.palette button kbd{margin-left:auto}
+@media(min-width:64.01rem) and (max-height:65rem){
+  header{padding-block:1rem}
+  nav button{min-height:2rem;padding-block:.45rem;margin-block:.08rem}
+  nav .eyebrow{margin-top:.75rem}
+  #course{padding-block:.5rem}
+}

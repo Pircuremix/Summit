@@ -146,3 +146,12 @@ class Platform(TestCase):
         self.assertTrue(worker.pending())
         release.set()
         self.assertTrue(delivered.wait(3))
+
+    def test_learning_paths_are_reachable(self):
+        reachable=set()
+        for d in s.DAYS:
+            self.assertTrue(set(d["parents"])<=reachable)
+            if d["day"]>1:
+                self.assertTrue(d["parents"])
+            reachable.add(d["day"])
+        self.assertEqual(len(reachable),100)

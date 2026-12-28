@@ -14,14 +14,14 @@ Integrated means a code path exists. Partial means the scope or evidence remains
 | S08 | Dependency locks | package-lock.json | Integrated |
 | S09 | Error handling | ui/core.mjs | Integrated |
 | S10 | Feature switches | summit.py | Integrated |
-| S11 | Knowledge graph | packages/learning-engine/engine.mjs | Partial |
+| S11 | Knowledge graph | packages/learning-engine/engine.mjs | Integrated |
 | S12 | Concept mastery | packages/learning-engine/engine.mjs | Integrated |
 | S13 | Confidence | ui/practice.mjs | Integrated |
 | S14 | Adaptive difficulty | ui/practice.mjs | Integrated |
 | S15 | Spaced reviews | ui/model.mjs | Integrated |
 | S16 | Misconceptions | packages/learning-engine/engine.mjs | Integrated |
 | S17 | Remediation | ui/workspace.mjs | Integrated |
-| S18 | Prerequisites | packages/learning-engine/engine.mjs | Partial |
+| S18 | Prerequisites | packages/learning-engine/engine.mjs | Integrated |
 | S19 | Recommendations | packages/learning-engine/engine.mjs | Integrated |
 | S20 | Forgetting | packages/learning-engine/engine.mjs | Integrated |
 | S21 | Content schema | packages/contracts/course.schema.json | Integrated |
@@ -34,7 +34,7 @@ Integrated means a code path exists. Partial means the scope or evidence remains
 | S28 | Content studio | apps/content-studio/Studio.tsx | Integrated |
 | S29 | Editorial gates | quality.py | Integrated |
 | S30 | Independent course updates | .github/workflows/course.yml | Partial |
-| S31 | Collection | ui/workspace.mjs | Partial |
+| S31 | Collection | ui/workspace.mjs | Integrated |
 | S32 | Levels | ui/stats.mjs | Integrated |
 | S33 | Daily quests | ui/workspace.mjs | Integrated |
 | S34 | Weekly challenges | ui/workspace.mjs | Integrated |
@@ -62,12 +62,12 @@ Integrated means a code path exists. Partial means the scope or evidence remains
 | S56 | Rollback | updater.py | Integrated |
 | S57 | Diagnostic log | packages/storage/recovery.py | Integrated |
 | S58 | Crash recovery | ui/practice.mjs | Integrated |
-| S59 | Sync conflicts | packages/sync/README.md | Partial |
+| S59 | Sync conflicts | packages/sync/README.md | Integrated |
 | S60 | Recovery center | recover.py | Integrated |
 | S61 | Unit | tests/test_platform.py | Integrated |
 | S62 | Integration | journey.js | Integrated |
 | S63 | End-to-end | smoke.py | Integrated |
-| S64 | Visual regression | smoke.py | Partial |
+| S64 | Visual regression | tests/visual.py | Integrated |
 | S65 | Accessibility | smoke.py | Partial |
 | S66 | Performance | journey.js | Partial |
 | S67 | Stress | tests/load.mjs | Integrated |

@@ -122,6 +122,10 @@ export function lesson(d, reveal = false) {
   const prompt =
     '<article>' +
     tag('01 · Predict') +
+    ((d.parents || []).length ? '<details><summary>Foundations · '+
+      d.parents.filter(n=>!m.done.has(n)).length+' unfinished</summary>'+
+      d.parents.map(n=>button('Day '+n+' · '+esc(m.days[n-1].title)+(m.done.has(n)?' ✓':''),
+        ()=>lesson(m.days[n-1]),'link')).join('')+'</details>' : '') +
     button('Open notebook', () => go('Notebook', d.day), 'link') +
     (m.highlights[n] ? '<p><mark>' + esc(m.highlights[n]) + '</mark></p>' : '') +
     '<h2>' +

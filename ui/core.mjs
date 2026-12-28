@@ -93,7 +93,7 @@ export function start(page, locked = false) {
         .join('');
   $('#tools').innerHTML = locked
     ? 'Timed rehearsal'
-    : button('⌘ Actions', palette, 'link') +
+    : button('Actions · Ctrl K', palette, 'link') +
       button(icon('Search') + 'Find a lesson <kbd>/</kbd>', search, 'searchBtn');
   $('footer').textContent =
     'Summit ' + m.version + '   ·   Independent ' + m.profile.name + ' study';

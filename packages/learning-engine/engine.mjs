@@ -21,6 +21,7 @@ export function graph(model, now = Date.now()) {
         day: q.day,
         domain: q.domain,
         keys: [],
+        foundations: model.days[q.day-1].parents || [],
         related: new Set(),
         history: [],
       });

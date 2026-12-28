@@ -92,6 +92,15 @@ def course():
 
 DAYS, BANK = course()
 LABS = PROFILE["labs"]
+links = ROOT / "courses" / SLUG / "paths.json"
+if links.exists():
+    prerequisites = json.loads(links.read_text())
+    if len(prerequisites) != len(DAYS):
+        raise ValueError("Every day needs a prerequisite list")
+    for lesson, parents in zip(DAYS, prerequisites):
+        if not isinstance(parents,list) or any(type(n)!=int or not 1<=n<lesson["day"] for n in parents):
+            raise ValueError("Invalid or circular prerequisite")
+        lesson["parents"] = parents
 EVIDENCE = ROOT / "quality/reviews.json"
 CATALOGUE = catalogue.describe(
     BANK,

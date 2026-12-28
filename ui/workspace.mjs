@@ -40,6 +40,16 @@ function toggle(key, title, defaultValue = false) {
   );
 }
 
+function trail() {
+  const target=nextLesson();
+  const connected=m.days.filter(d=>d.parents?.includes(target.day));
+  const days=[...(target.parents || []).map(n=>m.days[n-1]),...connected];
+  if (!days.length) return '';
+  return '<article><h2>Connected lessons</h2><p>Day '+target.day+' · '+esc(target.title)+'</p>'+
+    days.map(d=>row('<small>'+(d.day<target.day?'Foundation':'Builds on this')+'</small>',
+      button('Day '+d.day+' · '+esc(d.title),()=>lesson(d),'link'))).join('')+'</article>';
+}
+
 function comparisons() {
   const pairs=confusions(m).filter(p=>p.high || p.count>1).slice(0,5);
   if (!pairs.length) return '';
@@ -93,7 +103,9 @@ export function expedition() {
           const pool = nodes.filter((n) => n.domain === i + 1);
           const n = pool.filter((x) => x.rank === 'Mastered').length;
           return button(
-            icon('Goals') +
+            '<span class="medal tier-'+(n===pool.length?'gold':n>=pool.length/2?'silver':n?'bronze':'locked')+'">'+
+              icon(['Goals','Library','Course','Review','Saved','Statistics','Settings','Practice'][i] || 'Star')+
+            '</span>' +
               ' ' +
               name +
               '<small>' +
@@ -131,7 +143,7 @@ export function expedition() {
         ? primary('New Game+ · Timed cases', () => begin(cases.slice(0, 30), 0, 0, 'Case', true))
         : '<small>Finish every lesson to unlock New Game+ with 30 cases and a 60-second decision clock per case.</small>') +
       '</article>' +
-      comparisons() +
+      comparisons() + trail() +
       '<article><h2>Next review</h2><p>' +
       trouble.length +
       ' concepts to revisit. Start with the missing definition before the related case.</p>' +
@@ -170,7 +182,10 @@ export function expedition() {
 
 function markdown(text) {
   return esc(text)
-    .replace(/^## (.+)$/gm, '<strong>$1</strong>')
+    .replace(/^#{1,3} (.+)$/gm, '<strong>$1</strong>')
+    .replace(/^&gt; (.+)$/gm, '<q>$1</q>')
+    .replace(/\x60([^\x60\n]+)\x60/g, '<code>$1</code>')
+    .replace(/~~([^~\n]+)~~/g, '<del>$1</del>')
     .replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>')
     .replace(/\*([^*\n]+)\*/g, '<em>$1</em>')
     .replace(/^- /gm, '• ')
@@ -320,6 +335,26 @@ export function notebook(number = nextLesson().day) {
   filter();
 }
 
+function versionHistory() {
+  const groups=new Map();
+  for (const e of m.events) {
+    if(!['note','highlight','journal','exam'].includes(e.kind)) continue;
+    const key=e.kind+' · '+e.key;
+    if(!groups.has(key)) groups.set(key,[]);
+    groups.get(key).push(e);
+  }
+  const changed=[...groups].filter(([,versions])=>versions.length>1);
+  if(!changed.length) return '';
+  return '<article><h2>Resolve edits</h2><p>The newest timestamp wins. Promote an older version by saving it as a new edit.</p>'+
+    changed.map(([key,versions])=>'<details><summary>'+esc(key)+' · '+versions.length+' versions</summary>'+
+      versions.slice().reverse().map((e,i)=>'<p>'+new Date(e.at).toLocaleString()+' · '+esc(e.value)+'</p>'+
+        (i?button('Use this edit',async()=>{
+          if(!confirm('Promote this version and retain the other edits?'))return;
+          await save({},[record(e.kind,e.key,e.value)]);
+          await recovery();
+        }):'<small>Current</small>')).join('')+'</details>').join('')+'</article>';
+}
+
 export async function recovery() {
   start('Recovery');
   const list = await request('snapshots');
@@ -360,7 +395,7 @@ export async function recovery() {
             '</div>',
         )
         .join('') +
-      '</article>',
+      '</article>' + versionHistory(),
   );
 }
 
