@@ -2,7 +2,7 @@
 
 A local Linux study application for a self-paced 100-day course. Independent of ISC2. Software releases and content review have separate status. The study pack is supplemental and still under editorial review.
 
-## Platform 2.1
+## Platform 2.2
 
 **Upgrading from before the rename** · Close all clients, copy the entire data directory to private storage and use the verified install below once. Old launchers have the former signing identity. Keep synced clients on the same major version. The menu launcher uses the browser by default. Use the release asset for the compiled panels and native window.
 
@@ -49,7 +49,7 @@ See the [20 application acceptance criteria and architecture](quality/APPLICATIO
 
 Start with Today. Write the decision before reading the distinctions. Complete the case and five recall prompts, retrying every miss. Explain the strongest alternative in your own words. The journal preserves your predictions. Start subsequent sessions with Review. For transfer, ask what changes if the business cannot tolerate an outage. At the end of each week, try ten mixed cases and revisit your two weakest domains. Run the ten optional labs when their lessons appear. After day 100, keep reviewing due cards and practice with independent official questions.
 
-Choose your target date in Library. April 15, 2027 changes domain labels, weights, timed practice length and 16 paired field exercises. The 100-day core is shared. Both outlines are linked there. Official exam scope takes precedence. Objective 3.7 requires external reading. Subtopic coverage and independent answer review remain incomplete. See sources.json for official books, references and standards. No exam dumps, proprietary books or recalled items are included.
+Choose your target date in Library. April 15, 2027 changes domain labels, weights, timed practice length and 16 paired field exercises. Each of the 61 mapped tasks has a prompt for each edition. The 100-day core is shared. Both outlines are linked there. Official exam scope takes precedence. Objective 3.7 requires external reading. Subtopic coverage and independent answer review remain incomplete. See sources.json for official books, references and standards. No exam dumps, proprietary books or recalled items are included.
 
 ## Local data and sync
 
@@ -82,3 +82,7 @@ Read quality/PLAN.md and quality/PACKS.md. The included course is CISSP. A secon
 ## Maintainer checks
 
 Run python3 quality.py to detect unreviewed changes to locked content. Use python3 quality.py --blind to export questions without marked keys and python3 quality.py --strict for editorial clearance. See quality/STATUS.md for limitations. Save a private progress backup before using an older build. Version 1.0 cannot read new .11 answer events or new lab results. Restore a pre-upgrade backup into a separate SUMMIT_HOME and disable folder sync when using 1.0.
+
+## Applied study
+
+Use Library → Objective map to pick a task, open a lesson or drill its cases. Use Recall without choices to type five terms and practice any misses. These warm-ups are temporary and unscored. After making a prediction, select **Save & study concepts**. Expand examples, then use **Apply it** to solve a fictional workplace decision. Write your reasoning in Notebook before checking the action and evidence. The edition-specific prompt follows your Library exam date. After a miss, check when your chosen answer would fit. Use **Review** for reverse questions after 24 hours and cases from completed lessons. Insights → Retention separates vocabulary from cases. See [education workflow](quality/EDUCATION.md) for review criteria and limitations.

@@ -1,5 +1,7 @@
 export type Term = [string, string];
 export interface Day {
+  coach?:{prompt:string;action:string;evidence:string;examples:Record<string,string>};
+  tasks?:Record<string,[string,string,string]>;
   day: number; domain: number; obj: string; title: string; terms: Term[];
   why: string; case: string; workshop: Term[]; reading: string; contrast: string; parents: number[];
 }

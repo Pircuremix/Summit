@@ -9,6 +9,7 @@ from pathlib import Path
 import random
 import re
 import summit
+import education
 
 ROOT=Path(__file__).resolve().parent/'quality'
 
@@ -22,7 +23,11 @@ def reviewed(q,r):
             and all(isinstance(r.get(k),str) and r[k].strip() for k in ('reviewer','section','rationale','source'))
             and r['source'].startswith('https://') and isinstance(r.get('alternatives'),dict)
             and set(r['alternatives'])==set(q['choices'])-{q['answer']}
-            and all(isinstance(v,str) and v.strip() for v in r['alternatives'].values()))
+            and all(isinstance(v,str) and v.strip() for v in r['alternatives'].values())
+            and len({v.strip().casefold() for v in r['alternatives'].values()})==3
+            and r.get('blind_answer')==q['answer'] and r.get('decision')=='approved'
+            and isinstance(r.get('ambiguity'),str) and bool(r['ambiguity'].strip())
+            and r.get('lesson_revision')==education.revision(summit.DAYS[q['day']-1]))
 
 
 def check(bank,days,lock,reviews):
@@ -82,13 +87,22 @@ def main():
     if covered-objectives:
         issues.append('Unknown objectives')
     missing=objectives-covered
+    education.audit(days,bank)
+    education.lab_check(summit.LABS)
+    assignments=education.scope(days,bank,summit.PROFILE,summit.SOURCES,objectives)
+    ledger=json.loads((ROOT/'scope-reviews.json').read_text())
+    if set(ledger)-set(assignments) or any(
+        not education.signed_scope(assignments[k],r) for k,r in ledger.items()
+    ):
+        issues.append('Invalid or stale edition evidence')
+    outstanding=sum(not education.signed_scope(row,ledger.get(k)) for k,row in assignments.items())
     if missing-{'3.7'}:
         issues.append('Lost objective mapping')
     pending=sum(not reviewed(q,reviews.get(k)) for k,q in bank.items())
-    print(dict(types=dict(Counter(q['kind'] for q in bank.values())),unmapped=sorted(missing),pending_review=pending,errors=len(issues)))
+    print(dict(types=dict(Counter(q['kind'] for q in bank.values())),unmapped=sorted(missing),pending_review=pending,scope_reviews_open=outstanding,errors=len(issues)))
     if issues:
         raise SystemExit('\n'.join(issues[:20]))
-    if args.strict and (pending or missing):
+    if args.strict and (pending or missing or outstanding):
         raise SystemExit('Editorial clearance withheld')
 
 

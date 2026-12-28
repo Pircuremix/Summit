@@ -1,3 +1,13 @@
+# Summit 2.2.0 · Applied practice for Linux
+
+- Adds 100 fictional decision exercises with evidence checks and 500 concept examples. Each of the 1,200 questions now has applied feedback. Review missed choices in checkpoints, practice and rehearsal reports.
+- Adds type-in recall with targeted practice and a Library objective map. The outline monitor checks selected examples for drift.
+- Opens delayed reverse recall and mixed decision sets in Review. Checkpoint summaries offer a cumulative review every seven completed lessons. Insights separates vocabulary and case results.
+- Repairs incorrect follow-up selection when displayed terms differ from stored item order. Existing progress, keys, options and IDs are preserved.
+- Adds 122 exam-date prompts, 61 worked explanations, separate reviewer packets, lab checks and edition-specific editorial gates.
+- Bundled CISSP 1.1.0 is supplemental. Independent reviews are open for 1,200 items and 124 edition/task combinations. Objective 3.7 remains external. Use official materials alongside Summit.
+- Use the verified installation in README.md once if coming from before the repository rename. Back up the data directory first.
+
 # Summit 2.1.0 · Linux
 
 - Migrates the full browser client and learning engine to strict TypeScript. Includes compiled browser modules for offline launch.

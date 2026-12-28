@@ -7,13 +7,22 @@ export function interval(streak:number, confidence?:string) {
   return confidence === 'low' ? Math.max(0.25, base / 2) : base;
 }
 
+// Display order is shuffled. Persisted question positions are immutable.
+function recallKey(model:Model, day:number, term:string) {
+  for (let i=0; i<5; i++) {
+    const key = day + '.' + i;
+    if (model.bank[key]?.answer === term) return key;
+  }
+  throw new Error('Missing recall pair on day ' + day);
+}
+
 export function graph(model:Model, now = Date.now()) {
   const nodes = new Map<string,Concept>();
   const byQuestion = new Map<string,Concept>();
   for (const q of model.items) {
     const terms = model.days[q.day - 1].terms;
     const [term, meaning] = terms.find((t) => t.includes(q.answer))!;
-    const id = q.day + '.' + terms.findIndex((t) => t[0] === term);
+    const id = recallKey(model, q.day, term);
     if (!nodes.has(id))
       nodes.set(id, {
         id,
@@ -111,8 +120,46 @@ export function confusions(model:Model) {
 }
 
 export function remediate(model:Model, entry:Pair) {
-  const terms=model.days[entry.day-1].terms;
-  const recalls=[entry.expected,entry.chosen].map(term=>entry.day+'.'+terms.indexOf(term));
+  const recalls=[entry.expected,entry.chosen].map(([term])=>recallKey(model,entry.day,term));
   const cases=['10','11'].map(index=>entry.day+'.'+index);
   return [...recalls,...cases];
+}
+
+// Revisit the opposite direction only after a delay. Never displace an unresolved miss.
+export function oppositeForms(model:Model, now=Date.now()) {
+  const candidates:{key:string; at:number}[]=[];
+  for (const d of model.days) {
+    for (let i=0; i<5; i++) {
+      const keys=[d.day+'.'+i, d.day+'.'+(i+5)];
+      const attempts=keys.map(key=>model.history[key]?.at(-1));
+      const from=attempts[0] ? 0 : 1;
+      const last=attempts[from];
+      if (!last || attempts[1-from] || now-last.at<day) continue;
+      if (last.value===model.bank[last.key].answer)
+        candidates.push({key:keys[1-from], at:last.at});
+    }
+  }
+  return candidates.sort((a,b)=>a.at-b.at).map(x=>x.key);
+}
+
+// One case per completed day, alternating domains. Prioritize misses, then older attempts.
+export function mixedCases(model:Model, limit=10) {
+  const buckets=model.domains.map(()=>[] as string[]);
+  const priority=(key:string)=>{
+    const e=model.history[key]?.at(-1);
+    return e ? (e.value===model.bank[key].answer ? e.at : e.at-1e13) : 0;
+  };
+  for (const n of model.done) {
+    const keys=[n+'.10',n+'.11'];
+    const key=keys.sort((a,b)=>priority(a)-priority(b))[0];
+    buckets[model.bank[key].domain-1].push(key);
+  }
+  for (const group of buckets) group.sort((a,b)=>priority(a)-priority(b));
+  const result:string[]=[];
+  while (result.length<limit && buckets.some(group=>group.length)) {
+    for (const group of buckets) {
+      if (group.length && result.length<limit) result.push(group.shift()!);
+    }
+  }
+  return result;
 }

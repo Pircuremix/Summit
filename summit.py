@@ -27,6 +27,7 @@ SYNC = (
     Path(os.environ["SUMMIT_SYNC"]).expanduser() if os.getenv("SUMMIT_SYNC") and not SAFE else None
 )
 import pack, catalogue, course_update
+import education
 
 SLUG = os.getenv("SUMMIT_COURSE", "cissp")
 BASE = (
@@ -83,6 +84,8 @@ def course():
         day, a, b, c, d = line.split("|")
         days[int(day) - 1]["workshop"] = [[a, b], [c, d]]
     pack.add_cases(COURSE, days, bank)
+    education.attach(COURSE, days, bank, PROFILE)
+    education.tasks(COURSE, days, PROFILE)
     for ed in PROFILE["editions"]:
         for i, w in enumerate(ed["weights"], 1):
             if sum(d["domain"] == i for d in days) * 6 < round(w * ed["size"] / 100):

@@ -32,3 +32,7 @@ Read PROJECT_STATE.md, HANDOFF.md, REQUIREMENTS.md and the latest release checks
 ## Browser build and independent evidence
 
 Change TypeScript sources first. Run npm run client with the locked compiler and stage emitted JS. Run npm run check from a clean checkout. Never fix generated files by hand. Check the native Wayland probe and X11 logs separately. On main also inspect the course workflow rehearsal. Confirm the test pack fails production validation and changed bytes fail verification. No test-only status may be promoted. Keep hardware and editorial exceptions in the register until direct evidence is attached.
+
+## Education changes from 2.2 onward
+
+Read quality/EDUCATION.md before authoring. Keep coaching.txt aligned with permanent forward IDs in course.txt. Update tasks.txt for each affected objective in both windows. Run python3 tools/review.py and inspect the keyed report privately. Give a solver only the separately shuffled unkeyed-assignments artifact. Review the per-task revision and lesson revision as well as each question hash. Never write generated approvals. Every new feature must survive a real question miss, a resumed session, both exam dates, a second course without the extension and a packaged update. Do not mark 3.7 taught by adding a link.

@@ -46,6 +46,25 @@ def exercise(page, url):
     page.reload()
     click("Resume lesson")
     assert page.input_value("#note") == "<test> integrity"
+    page.locator(".recall-lab summary").click()
+    page.fill("#recall-0", s.DAYS[0]["terms"][0][0].upper())
+    click("Check terms")
+    assert "1 of 5" in page.inner_text("#recall-summary")
+    assert page.locator("#recall-train").is_visible()
+    for i, (term, _) in enumerate(s.DAYS[0]["terms"]):
+        page.fill(f"#recall-{i}", term)
+    click("Check terms")
+    assert "5 of 5" in page.inner_text("#recall-summary")
+    assert not page.locator("#recall-train").is_visible()
+    click("Save & study")
+    page.locator(".decision summary").first.click()
+    visible(s.DAYS[0]["coach"]["action"])
+    page.locator(".decision").scroll_into_view_if_needed()
+    snapshot("decision")
+    click("Write in Notebook")
+    visible(s.DAYS[0]["coach"]["prompt"])
+    click("Today")
+    click("Resume lesson")
     click("Save & study")
     click("Begin checkpoint")
     for i in range(8):
@@ -63,6 +82,7 @@ def exercise(page, url):
             click("Resume session")
             page.locator(".wrong").wait_for()
             assert page.locator("article h2").inner_text() == stem
+            page.get_by_text("When your choice would fit", exact=True).wait_for()
             snapshot("feedback")
         click("Next question" if i < 7 else "Finish")
     visible("Day 1 complete")

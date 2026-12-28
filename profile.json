@@ -106,7 +106,7 @@
     [
       75,
       "Alert triage",
-      "Among 100 alerts, 15 were false alarms. Investigators found 15 additional real incidents with no alert. What percent of all real incidents were detected?",
+      "Each of 100 alerts refers to a different event. Of these, 15 were false alarms. Investigators found 15 additional real incidents with no alert. What percent of all real incidents were detected?",
       85,
       "85 alerts are true positives. Add 15 missed incidents to obtain 100 actual incidents. Detection sensitivity is 85 divided by 100."
     ],
@@ -128,7 +128,7 @@
   "reading": "NIST SP 800-53 · related control",
   "readingIndex": 8,
   "format": "Computerized adaptive testing · 3 hours · 100–150 items · multiple choice and advanced formats · 700 of 1,000 scaled points.",
-  "notice": "Outline checked December 27, 2026. Use the official checklist for remaining subtopics, including external objective 3.7. The two tracks share 100 core lessons and have 16 distinct workshops each. Verify registration and eligibility with ISC2.",
+  "notice": "Outline checked December 28, 2026. Use the official checklist for remaining subtopics, including external objective 3.7. The two tracks share 100 core lessons with applied decisions and have 16 distinct workshops each. Verify registration and eligibility with ISC2.",
   "history": [
     [
       [

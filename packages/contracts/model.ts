@@ -24,7 +24,9 @@ export type Model = {
   items: Question[];
   bank: Record<string, Question>;
   answers: Answer[];
-  days: { obj: string; reading: string; title: string }[];
+  days: { obj: string; reading: string; title: string;
+    coach?: {examples:Record<string,string>; prompt:string; action:string; evidence:string}
+  }[];
   domains: string[];
   activity: Record<string, number>;
   ratings: Record<string, { confidence: string; ms: number; session: string }>;

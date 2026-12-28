@@ -62,3 +62,25 @@ for(let test=0;test<500;test++){
   list.at(-1).value=wrong;
   assert.equal(reviewDelay(list,{},m.bank[a].answer),0);
 }
+
+// A displayed term's position is unrelated to the immutable bank ID.
+for (const node of nodes) {
+  const terms=m.days[node.day-1].terms;
+  const expected=terms.find(t=>t[0]===node.term);
+  assert.equal(m.bank[node.id].answer,node.term);
+  for(const chosen of terms.filter(t=>t!==expected)){
+    const ids=remediate(m,{day:node.day,expected,chosen});
+    assert.deepEqual(ids.slice(0,2).map(k=>m.bank[k].answer),[expected[0],chosen[0]]);
+  }
+}
+import {oppositeForms,mixedCases} from '../packages/learning-engine/engine.mjs';
+initialize({...payload,events:[win('1.0','one',now-day),win('2.6','two',now-day),
+  win('3.0','three',now-5), {...win('4.2','four',now-day),value: 'wrong'}]});
+assert.deepEqual(oppositeForms(m,now),['1.5','2.1']);
+initialize({...payload,events:[...m.days.map(d=>({kind:'complete',key:String(d.day)})),
+  {...win('2.11','miss',now),value:'wrong'}]});
+const mix=mixedCases(m);
+assert.equal(mix.length,10);
+assert.equal(mix[0],'2.11');
+assert.equal(new Set(mix.slice(0,8).map(k=>m.bank[k].domain)).size,8);
+console.log('500 stable concept IDs, 2,000 directed repairs, delayed reversals and case mix passed');
