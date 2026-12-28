@@ -1,0 +1,7 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "module": "ESNext", "moduleResolution": "Bundler",
+    "strict": true, "types": [], "noEmitOnError": true, "rootDir": "."
+  },
+  "include": ["app.ts", "ui/*.mts", "ui/*.d.ts", "packages/learning-engine/*.mts"]
+}

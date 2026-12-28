@@ -1,10 +1,13 @@
 name: Approved course publication
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
 permissions:
   contents: read
 jobs:
   course:
-    if: github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -34,5 +37,25 @@ jobs:
       - run: |
           tag="cissp-$(python3 -c 'from course_update import MANIFEST; print(MANIFEST["version"])')"
           gh release create "$tag" course.json --target "$GITHUB_SHA" --latest=false --title "$tag" --notes 'Approved CISSP data pack for engine 2'
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  rehearsal:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+      artifact-metadata: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: python3 tests/course_rehearsal.py prepare
+      - uses: actions/attest@v4
+        with:
+          subject-path: rehearsal.json
+      - run: python3 tests/course_rehearsal.py verify
         env:
           GH_TOKEN: ${{ github.token }}

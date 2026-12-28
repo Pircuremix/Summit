@@ -91,6 +91,15 @@ jobs:
       - uses: actions/attest@v4
         with:
           subject-path: summit-linux.tar.gz
+      - uses: actions/checkout@v6
+        with:
+          ref: b7a15d8bc7c0ea251d9f9194fc8a530ca09a8c1d
+          path: baseline
+          persist-credentials: false
+      - run: python3 tests/upgrade.py baseline
+        timeout-minutes: 4
+        env:
+          GH_TOKEN: ${{ github.token }}
       - run: |
           tag="v$(cat VERSION)"
           gh attestation verify summit-linux.tar.gz -R "$GITHUB_REPOSITORY" --source-ref refs/heads/main --deny-self-hosted-runners --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/check.yml"
@@ -111,6 +120,7 @@ jobs:
           echo "## Published asset verification for $tag" >> "$GITHUB_STEP_SUMMARY"
           cat SHA256SUMS >> "$GITHUB_STEP_SUMMARY"
           sha256sum -c SHA256SUMS
+          sha256sum summit-linux.tar.gz
           gh attestation verify summit-linux.tar.gz -R "$GITHUB_REPOSITORY" --source-ref refs/heads/main --deny-self-hosted-runners --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/check.yml"
         env:
           GH_TOKEN: ${{ github.token }}
@@ -129,7 +139,7 @@ jobs:
           key: desktop-v2-${{ runner.os }}-${{ hashFiles('apps/desktop/Cargo.lock') }}
       - run: |
           sudo apt-get update
-          sudo apt-get install -y xvfb xdotool x11-utils libwebkit2gtk-4.1-dev librsvg2-bin libappindicator3-dev librsvg2-dev patchelf
+          sudo apt-get install -y weston xvfb xdotool x11-utils libwebkit2gtk-4.1-dev librsvg2-bin libappindicator3-dev librsvg2-dev patchelf
       - run: |
           cd apps/desktop
           mkdir -p icons
@@ -141,6 +151,7 @@ jobs:
           CARGO_PROFILE_DEV_DEBUG: 0
           CARGO_PROFILE_DEV_INCREMENTAL: 'false'
       - run: dbus-run-session -- xvfb-run -a bash infrastructure/desktop-smoke.sh
+      - run: dbus-run-session -- python3 tests/wayland.py
       - uses: actions/upload-artifact@v4
         with:
           name: linux-window

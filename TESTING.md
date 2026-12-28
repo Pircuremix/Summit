@@ -18,3 +18,9 @@ Targets on reference hardware are under 2 s cold and 1 s warm startup, 100 ms na
 The dependency-review job submits public npm and crates.io package names and versions from both lockfiles to OSV. It blocks the build on any reported advisory or unavailable result. Review the dependency-report artifact and update the affected package before retrying. The production npm audit runs again during release. The read-only checks upload the dependency index and blind question packet as editorial-evidence. The live course signing gate remains separate from these reports.
 
 The release path also validates a real package install after downloading the published asset. The course fixture replaces only the external attestation call in a temporary test. An independent live signed course remains gated on editorial approval.
+
+Run npm run client to emit the browser modules. CI regenerates them and compares against Git before testing. tests/client-contract.ts checks panel compatibility. The native job runs dbus-run-session -- python3 tests/wayland.py with Weston and no DISPLAY. A temporary server adds a one-time DOM probe to the served entry point. The probe requires the overview heading, lesson title and navigation. It does not simulate KDE, graphics drivers or monitor changes.
+
+On main the course workflow signs a rehearsal envelope. Validate its provenance, refuse its unapproved status and reject a modified copy. Exercise staging and rollback only in a disposable root. Never publish the rehearsal file.
+
+Before publication tests/upgrade.py installs the pinned 2.0.0 tree into a disposable home. The update discovery and download responses are provided locally because the release is still private. The installed launcher verifies the actual archive through gh and tests it before activation. A note and the daily target must survive offline restart, bundled rollback and reactivation. Update the baseline when the data compatibility boundary changes.

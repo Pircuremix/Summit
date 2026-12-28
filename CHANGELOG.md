@@ -1,3 +1,11 @@
+# Summit 2.1.0 · Linux
+
+- Migrates the full browser client and learning engine to strict TypeScript. Includes compiled browser modules for offline launch.
+- Checks native dashboard rendering on headless Wayland alongside X11. Physical KDE and NVIDIA scaling remain unverified.
+- Checks signed upgrades from 2.0.0 with an isolated profile, including offline restart and bundled rollback.
+- Exercises independent course signing and rejection without publishing test content. CISSP stays supplemental with 1,200 independent reviews open and objective 3.7 external.
+- Existing 2.0 records and settings require no migration. For installations predating the repository rename, back up all data and follow the verified reinstall instructions in README.md once.
+
 # Summit 2.0.0 · Linux platform
 
 **One-time migration** · The repository is now Pircuremix/Summit. Close Summit, back up the complete data directory and reinstall from the verified archive using README.md. The old launcher trusts the previous repository. Upgrade every synced device together. Earlier builds cannot read new rating, journal and highlight events. Keep a separate pre-upgrade backup.

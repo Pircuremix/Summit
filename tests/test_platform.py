@@ -180,3 +180,8 @@ class Platform(TestCase):
             with self.assertRaisesRegex(ValueError,"Item migration"):
                 course_update.install(candidate,self.root)
             self.assertEqual(course_update.active(self.root),selected)
+            candidate.write_bytes(b"x" * 8000001)
+            verify.reset_mock()
+            with self.assertRaisesRegex(ValueError, "Oversized"):
+                course_update.install(candidate, self.root)
+            verify.assert_not_called()
