@@ -35,6 +35,13 @@ def attach(folder, days, bank, profile):
         d["coach"] = dict(examples=examples, prompt=prompt, action=action, evidence=evidence)
 
 
+def recall_cue(meaning):
+    # Preserve the reverse option text stored in existing learner histories.
+    if meaning == "Delivery to all hosts in a broadcast domain":
+        return "Delivery addressed to every station on a local segment"
+    return meaning
+
+
 def audit(days, bank):
     """Cross-check all four choices and link every paired question to its evidence."""
     seen = set()
@@ -61,7 +68,7 @@ def audit(days, bank):
             if i < 10:
                 partner = bank[f"{n}.{(i+5)%10}"]
                 if lookup[q["answer"]] != partner["answer"] or not q["stem"].endswith(
-                    partner["answer"] + ("?" if i >= 5 else "")
+                    partner["answer"] + "?" if i >= 5 else recall_cue(partner["answer"])
                 ):
                     raise ValueError(f"Recall mismatch {key}")
         if bank[f"{n}.10"]["answer"] == bank[f"{n}.11"]["answer"]:
@@ -195,6 +202,28 @@ def reserved(days, bank):
         d["finalCode"] = revision(d["final"])[:16]
 
 
+def check_clinic(history, records):
+    from urllib.parse import urlsplit
+
+    if len(history) != 100 or len(records) != 100:
+        raise ValueError("Missing clinic material")
+    for i, (case, item) in enumerate(zip(history, records), 1):
+        ids, name, account, prompt, response, url = case
+        source = urlsplit(url)
+        model = item["worked"]
+        if (ids != [i] or item["day"] != i or not name.strip()
+                or source.scheme != "https" or not source.hostname or source.username
+                or min(len(account), len(prompt), len(response)) < 40
+                or not model["owner"].strip() or min(len(model["decision"]), len(model["test"])) < 30):
+            raise ValueError(f"Invalid clinic entry {i}")
+    for values in ([row[col] for row in history] for col in range(1, 6)):
+        if len(set(values)) != len(values):
+            raise ValueError("Repeated incident material")
+    for field in ("decision", "test"):
+        if len({item["worked"][field] for item in records}) != 100:
+            raise ValueError("Repeated worked example")
+
+
 def knowledge(folder, days, bank, profile):
     """Resolve reading references at load time. Never fetch web content at study time."""
     from bisect import bisect_right
@@ -205,6 +234,7 @@ def knowledge(folder, days, bank, profile):
     if profile["slug"] != "cissp" and not path.exists():
         return
     library = json.loads((folder / "readings.json").read_text())
+    research = dict(library.get("research", {}))
     date.fromisoformat(library["accessed"])
     guide, practice = library["guide"], library["practice"]
     starts = guide["starts"]
@@ -244,7 +274,15 @@ def knowledge(folder, days, bank, profile):
             term = bank[front]["answer"]
             if bank[back]["answer"] != dict(d["terms"])[term]:
                 raise ValueError("Invalid knowledge binding " + front)
-            terms.append(dict(term=term, alias=aliases.get(term, ""), ids=[front, back]))
+            entry = dict(term=term, alias=aliases.get(term, ""), ids=[front, back])
+            if front in research:
+                lead = research.pop(front)
+                source = urlsplit(lead["url"])
+                if (lead["term"] != term or source.scheme != "https"
+                        or not source.hostname or source.username):
+                    raise ValueError("Invalid research lead " + front)
+                entry["research"] = dict(title=source.hostname, url=lead["url"])
+            terms.append(entry)
         d["knowledge"] = dict(
             terms=terms, theory=theory, prompt=prompt, response=response, related=related,
             section=section, reference=refs[ref], chapter=bisect_right(starts,page),
@@ -252,7 +290,10 @@ def knowledge(folder, days, bank, profile):
             sample=guide["preview"], practice=practice["preview"],
         )
     if profile["slug"] == "cissp":
+        check_clinic(profile["history"], library["companion"])
         book_plan(days, library["companion"])
         reserved(days, bank)
+    if research:
+        raise ValueError("Unmapped research lead")
     if used != set(refs):
         raise ValueError("Unmapped publication")

@@ -1,7 +1,7 @@
 {
   "slug": "cissp",
   "schema": 1,
-  "version": "1.4.0",
+  "version": "1.5.0",
   "engine": 2,
   "status": "supplemental",
   "days": 100,

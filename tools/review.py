@@ -53,7 +53,10 @@ def report():
                 example=d["coach"]["examples"][t["term"]], alias=t["alias"], ids=t["ids"],
                 topic=d["obj"], day=d["day"], revision=education.revision(d),
                 chapters=chapters, guide_heading=k["books"]["heading"], technical=k["reference"],
-                section=k["section"], next_step="Read in context" if chapters else "Locate alternate authority")
+                section=k["section"], research=t.get("research"),
+                next_step="Read in context" if chapters else "Check terminology against research lead")
+            if bool(chapters) == bool(t.get("research")):
+                raise ValueError("Review changed vocabulary routing " + id)
     if set(candidates)!=set(concepts):
         raise ValueError("Stale vocabulary index")
     reserved = {}
@@ -69,6 +72,8 @@ def report():
             practice=[f"{d['day']}.{i}" for i in range(12)], reserved=d["final"]["id"],
             demonstration=d["coach"]["action"], artifact=d["knowledge"]["books"]["artifact"],
             required_evidence=d["coach"]["evidence"], guide_page=d["knowledge"]["page"],
+            worked=d["knowledge"]["books"]["worked"],
+            incident_sources=[h[5] for h in s.PROFILE["history"] if d["day"] in h[0]],
             incidents=[h[1] for h in s.PROFILE["history"] if d["day"] in h[0]]) for d in linked]
     return dict(concepts=concepts, tasks=tasks, reserved=reserved, items=items, priority=sorted(
         items, key=lambda k: (-len(items[k]["flags"]), s.BANK[k]["kind"] != "Case", k)

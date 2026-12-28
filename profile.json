@@ -132,64 +132,77 @@
   "history": [
     [
       [
-        10,
-        35,
-        79
+        1
       ],
-      "Equifax · 2017",
-      "The GAO reported that an expired certificate interrupted traffic inspection at Equifax. A control can appear deployed long after it stops providing coverage.",
-      "What independent signal would show an inspection gap even when no alerts fire?",
-      "Monitor last successful inspection and expected traffic volume alongside certificate expiry. Give response ownership to a named team.",
-      "https://www.gao.gov/assets/gao-18-559.pdf"
+      "Philips iSite PACS",
+      "An FDA recall notice describes medical images that could appear reversed on display.",
+      "Why might an intact file still be clinically unsafe?",
+      "The renderer can change meaning. Have clinicians verify orientation against known reference images at each viewing station before accepting the correction.",
+      "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfres/res.cfm?id=67399"
     ],
     [
       [
-        4,
-        22,
-        23
+        2
       ],
-      "Drizly · 2023",
-      "The FTC order required deletion of unnecessary personal data after security failures. Retention decisions affect how many people a later incident can harm.",
-      "How would you verify deletion beyond the primary database?",
-      "Trace exports, analytics and backups. Sample records after restore and check documented exceptions.",
-      "https://www.ftc.gov/news-events/news/press-releases/2023/01/ftc-finalizes-order-online-alcohol-marketplace-security-failures-exposed-personal-data-25-million"
+      "Knight Capital",
+      "The SEC charged Knight over market access controls following a software deployment that disrupted trading.",
+      "What should an operator do with credible evidence that orders are unintended?",
+      "Invoke authorized emergency controls to limit ongoing harm. Preserve the order trail and escalate promptly instead of waiting for a full explanation.",
+      "https://www.sec.gov/newsroom/press-releases/2013-222"
     ],
     [
       [
-        43,
-        86,
-        100
+        3
       ],
-      "Cloudflare · 2019",
-      "Cloudflare documented how a web firewall rule deployed worldwide exhausted CPU resources. The deployment process allowed the fault to spread quickly.",
-      "What would you measure in a pilot before expanding the change?",
-      "Compare latency, CPU and errors with an unchanged group. Define a stop threshold and test rollback before expanding.",
-      "https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/"
+      "Yahoo and Altaba",
+      "The SEC reached a settlement over delayed disclosure of a major breach to investors.",
+      "Can the technical response team alone decide what investors must be told?",
+      "Escalate documented impact and uncertainty to authorized disclosure decision makers. Assign deadlines and keep a dated record of their reasoning.",
+      "https://www.sec.gov/newsroom/press-releases/2018-71"
     ],
     [
       [
-        7,
-        37,
-        81,
-        88
+        4
       ],
-      "Amazon S3 · 2017",
-      "AWS described how an authorized maintenance action removed far more capacity than intended in its Northern Virginia region.",
-      "What guardrail would address the consequence even when the operator is authorized?",
-      "Place an enforced limit on simultaneous removals and preserve a minimum viable capacity. Exercise recovery from an unusually large loss.",
-      "https://aws.amazon.com/message/41926/"
+      "Facebook privacy governance",
+      "The FTC’s 2019 order required changes to oversight of privacy at board level.",
+      "How could a committee tell whether a remediation promise survived the next quarter?",
+      "Assign an accountable executive, a date and an independent evidence source. Follow up on unresolved exceptions in the next review.",
+      "https://www.ftc.gov/system/files/attachments/press-releases/ftc-imposes-5-billion-penalty-sweeping-new-privacy-restrictions-facebook/2019_order_fact_sheet_facebook.pdf#page=1"
     ],
     [
       [
-        1,
-        2,
-        6,
-        8,
-        9,
-        12,
-        16,
-        85,
-        90
+        5
+      ],
+      "Meta Ireland transfers",
+      "Ireland’s Data Protection Commission examined transfers of personal data from the EU to the US.",
+      "Would a region selector alone establish compliance for a new service?",
+      "Map onward transfers, remote access and receiving entities. Have counsel assess the current transfer basis for each route and record changes.",
+      "https://www.dataprotection.ie/en/news-media/press-releases/Data-Protection-Commission-announces-conclusion-of-inquiry-into-Meta-Ireland"
+    ],
+    [
+      [
+        6
+      ],
+      "SolarWinds customer disclosures",
+      "The SEC charged four companies over disclosures concerning the impact of the SolarWinds compromise.",
+      "What belongs in a parallel regulatory inquiry that incident containment alone cannot provide?",
+      "Preserve what was known at each disclosure date, who reviewed it and the evidence available. Separate verified facts from later discoveries.",
+      "https://www.sec.gov/newsroom/press-releases/2024-174"
+    ],
+    [
+      [
+        7
+      ],
+      "Marriott and Starwood",
+      "An FTC order required a comprehensive security program following multiple breaches.",
+      "How do you turn a general instruction to secure acquired systems into an auditable requirement?",
+      "Set a mandatory inventory deadline and named owner. Document the reconciliation procedure and escalate assets without evidence of review.",
+      "https://www.ftc.gov/news-events/news/press-releases/2024/12/ftc-finalizes-order-marriott-starwood-requiring-them-implement-robust-data-security-program-address"
+    ],
+    [
+      [
+        8
       ],
       "NHS · 2017",
       "The UK National Audit Office examined disruption to health services during WannaCry and the need to follow up on critical alerts.",
@@ -199,129 +212,117 @@
     ],
     [
       [
-        5,
-        17,
-        18,
-        19,
-        21,
-        25,
-        26,
-        52
+        9
       ],
-      "GoodRx · 2023",
-      "The FTC alleged that GoodRx shared sensitive health information with advertising platforms contrary to promises to users.",
-      "How would a privacy lead verify a promise about data sharing before approving a release?",
-      "Compare disclosed purposes with actual outgoing fields, recipients and contract terms. Pause undocumented transfers pending review.",
-      "https://consumer.ftc.gov/consumer-alerts/2023/02/goodrxs-not-so-good-privacy-practices-come-light"
+      "Montefiore employee access",
+      "HHS described an employee’s inappropriate access to patient information reported by Montefiore.",
+      "What continuing check would a successful background screening miss?",
+      "Compare actual patient lookups with assigned care relationships. Independently investigate unexplained access and revisit permissions when duties change.",
+      "https://www.hhs.gov/sites/default/files/breach-report-to-congress-2023.pdf#page=27"
     ],
     [
       [
-        3,
-        14,
-        15,
-        27,
-        30,
-        32,
-        36,
-        39,
-        44,
-        45
+        10
       ],
-      "Cloudflare · June 2025",
-      "Cloudflare traced a broad interruption to storage supporting Workers KV, a dependency of multiple services.",
-      "Could two individually redundant services still fail together?",
-      "Map shared dependencies down to the storage layer. Exercise a failure there and measure which critical paths remain usable.",
-      "https://blog.cloudflare.com/cloudflare-service-outage-june-12-2025/"
+      "Equifax · 2017",
+      "The GAO reported that an expired certificate interrupted traffic inspection at Equifax. A control can appear deployed long after it stops providing coverage.",
+      "What independent signal would show an inspection gap even when no alerts fire?",
+      "Monitor last successful inspection and expected traffic volume alongside certificate expiry. Give response ownership to a named team.",
+      "https://www.gao.gov/assets/gao-18-559.pdf"
     ],
     [
       [
-        38,
-        40,
-        41,
-        42,
-        46,
-        47,
-        49,
-        50,
-        51
+        11
       ],
-      "Meta · October 2021",
-      "Meta reported that backbone configuration changes disrupted communication and impaired internal recovery tools.",
-      "How could operators coordinate when the production path is unavailable?",
-      "Exercise independent management access, communications and authentication. Verify the path without relying on the failed service.",
-      "https://engineering.fb.com/2021/10/04/networking-traffic/outage/"
+      "Pearson disclosure settlement",
+      "Pearson agreed to pay $1 million to settle SEC charges concerning breach disclosures.",
+      "Can that payment alone become an annual expected loss for another firm?",
+      "A settlement is one consequence in one event. Estimate the local loss distribution and frequency separately, including response costs and uncertainty.",
+      "https://www.sec.gov/enforcement-litigation/administrative-proceedings/33-10963-s"
     ],
     [
       [
-        28,
-        31,
-        34,
-        48,
-        53,
-        54,
-        55,
-        57,
-        58,
-        59,
-        64,
-        65
+        12
       ],
-      "Okta · October 2023",
-      "Okta reported unauthorized access to its support case environment and distinguished that system from its production identity service.",
-      "Which boundaries should a customer verify before giving diagnostic material to support?",
-      "Determine what the files contain, remove unnecessary sensitive material, limit support access and review its expiry and history.",
-      "https://sec.okta.com/articles/2023/10/tracking-unauthorized-access-oktas-support-system/"
+      "Chegg",
+      "The FTC ordered changes after repeated security incidents exposed sensitive education data.",
+      "What treatment removes exposure associated with an unnecessary field?",
+      "Stop collection and dispose of existing copies under approved rules. Securing retained copies reduces risk but leaves a continuing exposure.",
+      "https://www.ftc.gov/news-events/news/press-releases/2023/01/ftc-finalizes-order-ed-tech-provider-chegg-lax-security-exposed-student-data"
     ],
     [
       [
-        11,
-        13,
-        66,
-        67,
-        68,
-        69,
-        70,
-        73,
-        74,
-        75,
-        76,
-        77
+        13
       ],
-      "Uber · 2018",
-      "The FTC settlement addressed allegations about privacy representations and gaps in ongoing oversight of employee access.",
-      "What sample would expose gaps invisible during a scheduled demonstration?",
-      "Draw from the full review period and compare actual access, alerts, follow-up and authorized exceptions across teams.",
-      "https://www.ftc.gov/news-events/news/press-releases/2018/10/federal-trade-commission-gives-final-approval-settlement-uber"
+      "CafePress",
+      "The FTC alleged that CafePress failed to secure personal information and mishandled its response to a breach.",
+      "What should supplement a control intended to stop unauthorized changes?",
+      "Independently reconcile changes against approved work and route anomalies to responders. Test whether the alert leads to correction.",
+      "https://www.ftc.gov/news-events/news/press-releases/2022/03/ftc-takes-action-against-cafepress-data-breach-cover"
     ],
     [
       [
-        33,
-        71,
-        72,
-        91,
-        92,
-        93,
-        95,
-        96,
-        97,
-        98,
-        99
+        14
       ],
-      "Google Cloud · June 2025",
-      "Google described how a policy change reached multiple regions and exposed missing error handling in a service dependency.",
-      "How would you test a configuration update with the same care as a code release?",
-      "Validate representative and unexpected values in isolation. Limit initial distribution and verify a stop mechanism before expanding.",
-      "https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW"
+      "BetterHelp tracking",
+      "The FTC discussed disclosures to advertising platforms in its analysis of health services and tracking pixels.",
+      "Where should a data-flow diagram represent a browser sending information directly to an advertiser?",
+      "Draw the client-to-advertiser flow across a trust boundary. A server-only diagram would omit the recipient, fields and purpose.",
+      "https://www.ftc.gov/policy/advocacy-research/tech-at-ftc/2023/03/lurking-beneath-surface-hidden-impacts-pixel-tracking"
     ],
     [
       [
-        20,
-        24,
-        29,
-        80,
-        83,
-        84,
-        89
+        15
+      ],
+      "GMR Transcription",
+      "The FTC alleged that customer transcripts became publicly searchable amid inadequate safeguards for outsourced work.",
+      "Which assurance question reaches past the prime contractor?",
+      "Ask who stores intermediate files, which downstream parties can read them and how deletion is verified. Sample a completed job across the chain.",
+      "https://www.ftc.gov/news-events/news/press-releases/2014/08/ftc-approves-final-order-case-against-gmr-transcription-services"
+    ],
+    [
+      [
+        16
+      ],
+      "InfoTrax",
+      "The FTC alleged that basic protections for consumer information were missing and approved a settlement.",
+      "How could a manager distinguish knowledge of a safeguard from consistent use?",
+      "Give staff an unfamiliar configuration example, then sample live change records for the same check. Compare performance with training completion.",
+      "https://www.ftc.gov/news-events/news/press-releases/2020/01/ftc-finalizes-settlement-utah-company-its-former-ceo-over-allegations-they-failed-safeguard-consumer"
+    ],
+    [
+      [
+        17
+      ],
+      "1Health.io",
+      "The FTC settled allegations concerning genetic data security, deletion promises and privacy changes.",
+      "Why might a research identifier understate the sensitivity of the connected data?",
+      "Classify by the harm of linkage, longevity and the effects on relatives. A short identifier can lead to information that individuals cannot change.",
+      "https://www.ftc.gov/news-events/news/press-releases/2023/09/ftc-finalizes-order-1healthio-over-charges-it-failed-protect-privacy-security-dna-data-unfairly"
+    ],
+    [
+      [
+        18
+      ],
+      "X-Mode and Outlogic",
+      "The FTC restricted sharing of sensitive location data by a data broker and its successor.",
+      "What new fact could a series of individually ordinary coordinates reveal?",
+      "Repeated visits can suggest a relationship with a clinic. Assess the combined history and restrict precision, retention and downstream use.",
+      "https://www.ftc.gov/news-events/news/press-releases/2024/01/ftc-order-prohibits-data-broker-x-mode-social-outlogic-selling-sensitive-location-data"
+    ],
+    [
+      [
+        19
+      ],
+      "Filefax",
+      "HHS described an investigation into disposal of paper medical records by a storage provider.",
+      "What should a facility require when boxes leave secure storage?",
+      "Reconcile sealed containers against a transfer manifest, verify the receiving party and obtain destruction evidence for every authorized batch.",
+      "https://www.hhs.gov/sites/default/files/hipaa-compliance-report-to-congress-2018.pdf#page=14"
+    ],
+    [
+      [
+        20
       ],
       "Atlassian · April 2022",
       "Atlassian reported an outage involving hundreds of cloud customers and a phased effort to restore affected sites.",
@@ -331,10 +332,617 @@
     ],
     [
       [
-        78,
-        82,
-        87,
-        94
+        21
+      ],
+      "GoodRx · 2023",
+      "The FTC alleged that GoodRx shared sensitive health information with advertising platforms contrary to promises to users.",
+      "How would a privacy lead verify a promise about data sharing before approving a release?",
+      "Compare disclosed purposes with actual outgoing fields, recipients and contract terms. Pause undocumented transfers pending review.",
+      "https://consumer.ftc.gov/consumer-alerts/2023/02/goodrxs-not-so-good-privacy-practices-come-light"
+    ],
+    [
+      [
+        22
+      ],
+      "Drizly · 2023",
+      "The FTC order required deletion of unnecessary personal data after security failures. Retention decisions affect how many people a later incident can harm.",
+      "How would you verify deletion beyond the primary database?",
+      "Trace exports, analytics and backups. Sample records after restore and check documented exceptions.",
+      "https://www.ftc.gov/news-events/news/press-releases/2023/01/ftc-finalizes-order-online-alcohol-marketplace-security-failures-exposed-personal-data-25-million"
+    ],
+    [
+      [
+        23
+      ],
+      "Alexa voice records",
+      "US authorities challenged the retention of children’s voice recordings and Amazon’s handling of deletion requests.",
+      "How can a team honor a narrow preservation obligation without freezing all deletion?",
+      "Document the precise records in scope, segregate them and continue approved deletion elsewhere. Recheck the exception at release.",
+      "https://consumer.ftc.gov/consumer-alerts/2023/05/ftc-says-amazon-didnt-protect-alexa-users-or-childrens-privacy"
+    ],
+    [
+      [
+        24
+      ],
+      "Morgan Stanley Smith Barney",
+      "The SEC charged the firm over failures in disposal of devices containing customer information.",
+      "Why is a contractor invoice weak evidence of sanitization?",
+      "An invoice can document payment without identifying each device. Reconcile serial numbers, approved methods, verification and custody before release.",
+      "https://www.sec.gov/newsroom/press-releases/2022-168"
+    ],
+    [
+      [
+        25
+      ],
+      "Lifespan",
+      "HHS described a settlement involving a stolen unencrypted laptop containing health information.",
+      "What distinction matters when choosing a safeguard for a lost device?",
+      "Full-disk protection addresses data at rest. Assess an already unlocked device separately and consider session expiry and remote access revocation.",
+      "https://www.hhs.gov/sites/default/files/breach-report-to-congress-2020.pdf#page=28"
+    ],
+    [
+      [
+        26
+      ],
+      "Ascension Data and Analytics",
+      "The FTC’s mortgage analytics settlement required stronger security and oversight of service providers.",
+      "Which evidence would show who actually restricts access to a cloud document store?",
+      "Map the provider’s service obligations against customer settings. Test an unauthorized role with synthetic records and retain a dated policy snapshot.",
+      "https://www.ftc.gov/news-events/news/press-releases/2021/12/ftc-finalizes-order-mortgage-analytics-firm-requiring-it-strengthen-security-safeguards-increase"
+    ],
+    [
+      [
+        27
+      ],
+      "Cloudflare · October 2023",
+      "Cloudflare reported that several services were unavailable for 37 minutes during one incident.",
+      "Should a clinic admit every user when a shared authorization service fails?",
+      "Separate emergency care from routine access. Use a limited audited fallback for authorized emergencies and deny unverified routine requests.",
+      "https://blog.cloudflare.com/cloudflare-incident-on-october-30-2023/"
+    ],
+    [
+      [
+        28
+      ],
+      "Avast browsing information",
+      "The FTC finalized restrictions on selling or licensing browsing information for advertising.",
+      "Why does approving collection at installation leave a separate control problem?",
+      "Each later export has a recipient and purpose. Check both at the time of release and test that withdrawn permission stops subsequent transfers.",
+      "https://www.ftc.gov/news-events/news/press-releases/2024/06/ftc-finalizes-order-avast-banning-it-selling-or-licensing-web-browsing-data-advertising-requiring-it"
+    ],
+    [
+      [
+        29
+      ],
+      "Everalbum",
+      "An FTC settlement addressed facial recognition practices involving users’ photographs.",
+      "How could a system preserve the distinction between storage consent and model-training consent?",
+      "Model the two purposes as separate permissions. Require a valid purpose-specific decision before each training job and log the eligible dataset.",
+      "https://www.ftc.gov/news-events/news/press-releases/2021/05/ftc-finalizes-settlement-photo-app-developer-related-misuse-facial-recognition-technology"
+    ],
+    [
+      [
+        30
+      ],
+      "D-Link",
+      "D-Link agreed to security improvements for connected products in an FTC settlement.",
+      "How would you adapt a workstation update requirement to an appliance without an administrator console?",
+      "Keep the update objective. Require a supported delivery mechanism, evidence of installed versions and a defined action for unsupported units.",
+      "https://www.ftc.gov/news-events/news/press-releases/2019/07/d-link-agrees-make-security-enhancements-settle-ftc-litigation"
+    ],
+    [
+      [
+        31
+      ],
+      "Microsoft Storm-0558",
+      "Microsoft described a customer email incident involving a signing key and misplaced trust in issued credentials.",
+      "What should a relying service verify beyond the presence of a valid signature?",
+      "Check the authorized issuer, intended service and applicable trust boundary. Test that unrelated credentials are rejected and retirement takes effect.",
+      "https://www.microsoft.com/en-us/msrc/blog/2023/07/microsoft-mitigates-china-based-threat-actor-storm-0558-targeting-of-customer-email/"
+    ],
+    [
+      [
+        32
+      ],
+      "Cloudflare · June 2025",
+      "Cloudflare traced a broad interruption to storage supporting Workers KV, a dependency of multiple services.",
+      "Could two individually redundant services still fail together?",
+      "Map shared dependencies down to the storage layer. Exercise a failure there and measure which critical paths remain usable.",
+      "https://blog.cloudflare.com/cloudflare-service-outage-june-12-2025/"
+    ],
+    [
+      [
+        33
+      ],
+      "Tempe automated vehicle crash",
+      "The NTSB investigated a fatal collision involving a developmental automated driving system and a pedestrian.",
+      "Why is specifying a human fallback insufficient by itself?",
+      "Define what the person can observe, how much time remains and whether intervention is realistic. Test safe behavior when supervision fails.",
+      "https://www.ntsb.gov/investigations/Pages/HWY18MH010.aspx"
+    ],
+    [
+      [
+        34
+      ],
+      "Lenovo preinstalled software",
+      "The FTC charged Lenovo over preinstalled software that interfered with protections for secure web communications.",
+      "What should an enterprise verify before approving a vendor image?",
+      "Inspect trust settings and require explicit authority for any component mediating protected traffic. Verify normal certificate validation on a representative build.",
+      "https://www.ftc.gov/news-events/news/press-releases/2017/09/lenovo-settles-ftc-charges-it-harmed-consumers-preinstalled-software-its-laptops-compromised-online"
+    ],
+    [
+      [
+        35
+      ],
+      "Let’s Encrypt CAA recheck",
+      "The certificate authority reported that a recheck could repeat one domain while missing other names on a request.",
+      "What test would detect an apparently correct count with incomplete coverage?",
+      "Compare the set of distinct required names with the set actually checked. Test a request where only one name has a different authorization.",
+      "https://community.letsencrypt.org/t/2020-02-29-caa-rechecking-bug/114591"
+    ],
+    [
+      [
+        36
+      ],
+      "Chrome and Symantec trust transition",
+      "Google announced phased changes to Chrome’s trust in certificates from the Symantec infrastructure.",
+      "How do you minimize disruption when a trust decision changes before certificate expiry?",
+      "Inventory affected services, replace in stages and test representative clients before each milestone. Track completion by successful validation.",
+      "https://security.googleblog.com/2017/09/chromes-plan-to-distrust-symantec.html"
+    ],
+    [
+      [
+        37
+      ],
+      "AWS US East storm",
+      "AWS reported service disruption during a large electrical storm in 2012.",
+      "What should planners verify before treating a second facility as independent?",
+      "Trace substations, distribution routes and regional hazards. Two contracts or addresses can still depend on the same physical infrastructure.",
+      "https://aws.amazon.com/tw/message/67457/"
+    ],
+    [
+      [
+        38
+      ],
+      "Google Cloud London cooling failure",
+      "A cooling failure affected part of a London zone during July 2022.",
+      "Why can a working generator still leave equipment unavailable?",
+      "Electrical power alone cannot remove heat. Measure remaining cooling capacity under load and rehearse controlled workload relocation.",
+      "https://status.cloud.google.com/incidents/XVq5om2XEDSqLtJZUvcH"
+    ],
+    [
+      [
+        39
+      ],
+      "TRENDnet cameras",
+      "The FTC settled allegations that private camera feeds became publicly available.",
+      "When a connected product retires, what should be verified beyond switching it off?",
+      "Remove cloud associations, delegated access and support credentials. Confirm remote access ends and retained recordings have an owner.",
+      "https://www.ftc.gov/news-events/news/press-releases/2014/02/ftc-approves-final-order-settling-charges-against-trendnet-inc"
+    ],
+    [
+      [
+        40
+      ],
+      "Meta · October 2021",
+      "Meta reported that backbone configuration changes disrupted communication and impaired internal recovery tools.",
+      "How could operators coordinate when the production path is unavailable?",
+      "Exercise independent management access, communications and authentication. Verify the path without relying on the failed service.",
+      "https://engineering.fb.com/2021/10/04/networking-traffic/outage/"
+    ],
+    [
+      [
+        41
+      ],
+      "Verizon route leak",
+      "Cloudflare described widespread reachability problems during a routing leak in June 2019.",
+      "Why might a service with many healthy locations still disappear for one provider’s users?",
+      "Routing determines which path users actually take. Compare reachability across independent networks alongside local server health.",
+      "https://blog.cloudflare.com/how-verizon-and-a-bgp-optimizer-knocked-large-parts-of-the-internet-offline-today/"
+    ],
+    [
+      [
+        42
+      ],
+      "AT&T Mobility outage",
+      "The FCC investigated a nationwide wireless outage in February 2024 that affected calling.",
+      "Could normal latency on completed calls conceal severe service degradation?",
+      "Yes. Report failed call setup attempts and completion rates alongside quality for successful calls. Include emergency access in the assessment.",
+      "https://docs.fcc.gov/public/attachments/DOC-404150A1.pdf#page=3"
+    ],
+    [
+      [
+        43
+      ],
+      "Cloudflare · 2019",
+      "Cloudflare documented how a web firewall rule deployed worldwide exhausted CPU resources. The deployment process allowed the fault to spread quickly.",
+      "What would you measure in a pilot before expanding the change?",
+      "Compare latency, CPU and errors with an unchanged group. Define a stop threshold and test rollback before expanding.",
+      "https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/"
+    ],
+    [
+      [
+        44
+      ],
+      "Wyndham hotels",
+      "The FTC settled allegations concerning protection of payment data across a hotel network.",
+      "What would show that one property’s system cannot freely reach another property’s records?",
+      "Document allowed cross-property flows. Use authorized negative tests with synthetic accounts and inspect enforcement logs at both ends.",
+      "https://www.ftc.gov/news-events/news/press-releases/2015/12/wyndham-settles-ftc-charges-it-unfairly-placed-consumers-payment-card-information-risk"
+    ],
+    [
+      [
+        45
+      ],
+      "Fastly · June 2021",
+      "Fastly traced a global interruption to a software defect triggered by a valid configuration change.",
+      "What do you test before relying on an origin server as a fallback for edge delivery?",
+      "Model uncached traffic and test origin capacity at peak demand. Prioritize essential transactions and define how to limit nonessential load.",
+      "https://www.fastly.com/blog/summary-of-june-8-outage"
+    ],
+    [
+      [
+        46
+      ],
+      "Cloudflare · July 2020",
+      "A backbone configuration error disrupted traffic across Cloudflare’s network.",
+      "Which measurements help separate local frame problems from a wider path issue?",
+      "Compare local frame errors and interface health with route changes and end-to-end reachability. Avoid replacing working switches on symptoms alone.",
+      "https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/"
+    ],
+    [
+      [
+        47
+      ],
+      "TJX",
+      "The FTC announced a settlement over alleged retail data security deficiencies including protection of wireless access.",
+      "What further decision is necessary after a retail terminal joins the network?",
+      "Limit each enrolled device to its required destinations. Verify a general-purpose device cannot access payment resources by joining the same network.",
+      "https://www.ftc.gov/news-events/news/press-releases/2008/03/agency-announces-settlement-separate-actions-against-retailer-tjx-data-brokers-reed-elsevier-seisint"
+    ],
+    [
+      [
+        48
+      ],
+      "GoDaddy hosting",
+      "An FTC order addressed security failures affecting a hosting provider and its customers.",
+      "How should a control owner decide where monitoring belongs in a shared service?",
+      "Map provider administration and customer boundaries separately. Verify visibility of sensitive changes across both while preserving tenant separation.",
+      "https://www.ftc.gov/news-events/news/press-releases/2025/05/ftc-finalizes-order-godaddy-over-data-security-failures"
+    ],
+    [
+      [
+        49
+      ],
+      "AWS US East · December 2021",
+      "AWS reported disruption involving its internal network and congestion that complicated service operations.",
+      "What is the strongest test of emergency administration independence?",
+      "Exercise alternate access while the normal management path is unavailable. Include identity, name resolution, communications and the ability to reverse a change.",
+      "https://aws.amazon.com/message/12721/"
+    ],
+    [
+      [
+        50
+      ],
+      "Fandango and Credit Karma",
+      "The FTC challenged mobile apps that failed to validate secure connections appropriately.",
+      "What negative test should accompany a successful connection test?",
+      "In an authorized test environment present a service identity that does not match the intended endpoint. Verify refusal before transferring any private data.",
+      "https://www.ftc.gov/news-events/news/press-releases/2014/03/fandango-credit-karma-settle-ftc-charges-they-deceived-consumers-failing-securely-transmit-sensitive"
+    ],
+    [
+      [
+        51
+      ],
+      "Cloudflare resolver · July 2025",
+      "Cloudflare documented loss of access to its public resolver service on affected addresses.",
+      "How could a healthy site tunnel still leave applications apparently offline?",
+      "A required name lookup can fail outside the tunnel. Test application resolution separately from path health and verify approved alternatives.",
+      "https://blog.cloudflare.com/cloudflare-1-1-1-1-incident-on-july-14-2025/"
+    ],
+    [
+      [
+        52
+      ],
+      "Zoom meeting protections",
+      "The FTC announced a settlement concerning representations about protection of online meetings.",
+      "Which questions should a buyer ask before allowing a sensitive session?",
+      "Identify who can join, who can access content, where recordings go and how exceptions are enforced. Validate the selected meeting mode.",
+      "https://www.ftc.gov/news-events/news/press-releases/2020/11/ftc-requires-zoom-enhance-its-security-practices-part-settlement"
+    ],
+    [
+      [
+        53
+      ],
+      "Twitter administration · 2010",
+      "The FTC alleged that unauthorized parties obtained administrative control of Twitter systems.",
+      "What remains to check after successfully identifying a support agent?",
+      "Authorize the specific operation against the ticket and role. Independently record sensitive actions and investigate unusual scope.",
+      "https://www.ftc.gov/news-events/news/press-releases/2010/06/twitter-settles-charges-it-failed-protect-consumers-personal-information-company-will-establish"
+    ],
+    [
+      [
+        54
+      ],
+      "Pagosa Springs Medical Center",
+      "HHS reported that a former employee retained access to electronic health information.",
+      "Why might closing the network login leave access intact?",
+      "A hosted service may maintain its own account. Reconcile the termination roster against each service and verify that prior sessions have ended.",
+      "https://www.hhs.gov/hipaa/for-professionals/compliance-enforcement/agreements/pagosasprings/index.html"
+    ],
+    [
+      [
+        55
+      ],
+      "Twitter contact data · 2022",
+      "A federal settlement concerned contact details supplied for account security and used for advertising.",
+      "What requirements should accompany enrollment of an additional authentication factor?",
+      "Specify the purpose, restrict downstream exports and test that recovery data stays out of marketing profiles. Explain permitted uses clearly.",
+      "https://www.ftc.gov/system/files/ftc_gov/pdf/2023062TwitterStipulatedOrder.pdf#page=22"
+    ],
+    [
+      [
+        56
+      ],
+      "Rite Aid",
+      "The FTC alleged that facial recognition errors caused people to be wrongly identified and subjected to adverse treatment.",
+      "Why might a single system accuracy percentage hide operational harm?",
+      "Measure false matches and missed matches separately across deployment conditions. Require review before consequential action and provide a correction process.",
+      "https://www.ftc.gov/news-events/news/press-releases/2023/12/rite-aid-banned-using-ai-facial-recognition-after-ftc-says-retailer-deployed-technology-without"
+    ],
+    [
+      [
+        57
+      ],
+      "Microsoft Midnight Blizzard",
+      "Microsoft identified a legacy nonproduction account in an incident affecting corporate email.",
+      "Which inventory boundary should an enterprise identity review challenge?",
+      "Include test tenants and application permissions that reach production data. Require an owner and expiry for every surviving trust relationship.",
+      "https://www.microsoft.com/en-us/msrc/blog/2024/01/microsoft-actions-following-attack-by-nation-state-actor-midnight-blizzard"
+    ],
+    [
+      [
+        58
+      ],
+      "Okta · October 2023",
+      "Okta reported unauthorized access to its support case environment and distinguished that system from its production identity service.",
+      "Which boundaries should a customer verify before giving diagnostic material to support?",
+      "Determine what the files contain, remove unnecessary sensitive material, limit support access and review its expiry and history.",
+      "https://sec.okta.com/articles/2023/10/tracking-unauthorized-access-oktas-support-system/"
+    ],
+    [
+      [
+        59
+      ],
+      "GitHub OAuth incident · 2022",
+      "GitHub reported misuse of user tokens issued to two third-party integrations.",
+      "Which party should be able to identify grants affected by an integration incident?",
+      "The authorization service should link clients, users and scopes. Resource owners need a way to review revocation and confirm access actually stops.",
+      "https://github.blog/news-insights/company-news/npm-security-update-oauth-tokens/"
+    ],
+    [
+      [
+        60
+      ],
+      "Ring · 2023",
+      "The FTC complaint alleged that employees and contractors had broad access to private video beyond what individual duties required.",
+      "How would you detect a valid identity exercising excessive access?",
+      "Compare each grant with active assignments and review actual use. Test denial after a transfer and retain an independent audit trail.",
+      "https://search.ftc.gov/system/files/ftc_gov/pdf/complaint_ring.pdf"
+    ],
+    [
+      [
+        61
+      ],
+      "Blackbaud",
+      "The FTC settled allegations that security deficiencies at Blackbaud exposed consumer information.",
+      "How could a reviewer distinguish a correct permission rule from effective enforcement?",
+      "Select a representative cross-customer request with synthetic data. Compare the intended rule, returned decision, observed response and audit trail.",
+      "https://www.ftc.gov/news-events/news/press-releases/2024/05/ftc-finalizes-order-blackbaud-related-allegations-firms-security-failures-led-data-breach"
+    ],
+    [
+      [
+        62
+      ],
+      "Verkada",
+      "The FTC announced action over alleged failures to protect customer video and other information.",
+      "How do you find elevated rights that should have ended after a support assignment?",
+      "Join privileged entitlements to current responsibilities and ticket end dates. Revoke mismatches and verify changes in active sessions.",
+      "https://www.ftc.gov/news-events/news/press-releases/2024/08/ftc-takes-action-against-security-camera-firm-verkada-over-charges-it-failed-secure-videos-other"
+    ],
+    [
+      [
+        63
+      ],
+      "Cloudflare · Thanksgiving 2023",
+      "Cloudflare reported that several service credentials escaped a broader rotation effort.",
+      "What proves completion beyond a count of successful changes?",
+      "Reconcile each affected credential with a named owner, replacement evidence and rejection of its former value. Investigate every unmatched identity.",
+      "https://blog.cloudflare.com/thanksgiving-2023-security-incident/"
+    ],
+    [
+      [
+        64
+      ],
+      "IRS Get Transcript",
+      "The IRS described unauthorized access using previously obtained personal information during the 2015 filing season.",
+      "Why would a correctly issued login ticket still be inadequate evidence of the original person’s identity?",
+      "A ticket inherits trust in the preceding authentication. Review enrollment and recovery assurance before accepting the resulting session.",
+      "https://www.irs.gov/irm/part25/irm_25-023-002r"
+    ],
+    [
+      [
+        65
+      ],
+      "Cloudflare · SMS campaign 2022",
+      "Cloudflare documented a targeted employee messaging campaign and the role of hardware security keys in preventing compromise.",
+      "Which property should a buyer require beyond possession of a second device?",
+      "Require authentication bound to the intended service and review enrollment and fallback paths. A manually relayed code lacks that binding.",
+      "https://blog.cloudflare.com/2022-07-sms-phishing-attacks/"
+    ],
+    [
+      [
+        66
+      ],
+      "KPMG inspection information",
+      "The SEC announced a penalty concerning use of confidential inspection information and training misconduct.",
+      "How could foreknowledge of the sample undermine assurance?",
+      "Staff could improve only anticipated selections. Protect the sample, retain original timestamps and compare work outside the expected review window.",
+      "https://www.sec.gov/newsroom/press-releases/2019-95"
+    ],
+    [
+      [
+        67
+      ],
+      "TaxSlayer",
+      "The FTC alleged that thousands of tax preparation accounts were accessed without authorization.",
+      "How can a review test access safeguards while protecting actual tax records?",
+      "Agree on scope, use isolated synthetic accounts and define stop conditions. Restrict and expire any evidence retained for review.",
+      "https://www.ftc.gov/news-events/news/press-releases/2017/11/ftc-gives-final-approval-settlement-online-tax-preparation-service"
+    ],
+    [
+      [
+        68
+      ],
+      "Marcum audit quality",
+      "The SEC described quality-control problems during rapid growth in public-company audit work.",
+      "Why might a random sample drawn from last year’s clients misrepresent current quality?",
+      "The population changed. Include newly acquired engagements, teams and risk categories, then weight findings to match the population being assessed.",
+      "https://www.sec.gov/newsroom/press-releases/2023-114"
+    ],
+    [
+      [
+        69
+      ],
+      "BF Borgers",
+      "The SEC charged an audit firm and its owner with misconduct including fabricated audit documentation.",
+      "How do you assess evidence when the work papers themselves are in doubt?",
+      "Obtain corroborating records directly from trusted systems or independent parties. Reperform a sample and compare dates, inputs and results.",
+      "https://www.sec.gov/newsroom/press-releases/2024-51"
+    ],
+    [
+      [
+        70
+      ],
+      "Uber · 2018",
+      "The FTC settlement addressed allegations about privacy representations and gaps in ongoing oversight of employee access.",
+      "What sample would expose gaps invisible during a scheduled demonstration?",
+      "Draw from the full review period and compare actual access, alerts, follow-up and authorized exceptions across teams.",
+      "https://www.ftc.gov/news-events/news/press-releases/2018/10/federal-trade-commission-gives-final-approval-settlement-uber"
+    ],
+    [
+      [
+        71
+      ],
+      "HealthCare.gov launch",
+      "GAO examined initial capacity and testing problems affecting the launch of HealthCare.gov.",
+      "Why could a full list of completed functional tests still miss a major release risk?",
+      "Coverage of features does not establish capacity across integrated services. Test realistic transaction mixes and verify completion at projected peaks.",
+      "https://www.gao.gov/assets/gao-15-238.pdf#page=18"
+    ],
+    [
+      [
+        72
+      ],
+      "Google Cloud · June 2019",
+      "Google reported congestion and elevated packet loss across multiple US regions.",
+      "What should a retest cover beyond a successful request at normal load?",
+      "Recreate representative load and a controlled reduction in capacity. Verify priority traffic, recovery behavior and the absence of regressions in other regions.",
+      "https://status.cloud.google.com/incident/cloud-networking/19009"
+    ],
+    [
+      [
+        73
+      ],
+      "T-Mobile · June 2020",
+      "The FCC described a wireless interruption in which a latent software problem interfered with calls.",
+      "Which indicator would reveal customer harm before general infrastructure health changed?",
+      "Track call completion by path and region against an expected baseline. Alert on sustained departures and validate with independent call tests.",
+      "https://docs.fcc.gov/public/attachments/DOC-367700A1.pdf#page=1"
+    ],
+    [
+      [
+        74
+      ],
+      "Premom",
+      "The FTC settled allegations about sensitive information shared by a fertility tracking application.",
+      "How would you compare unauthorized disclosures between two unequal user populations?",
+      "Report affected users per active user for each population over equal periods. Also retain absolute counts and severity because individual harm varies.",
+      "https://www.ftc.gov/legal-library/browse/cases-proceedings/202-3186-easy-healthcare-corporation-us-v"
+    ],
+    [
+      [
+        75
+      ],
+      "IntelliVision",
+      "The FTC challenged evidence supporting claims about accuracy of facial recognition software.",
+      "What evidence would make an accuracy claim meaningful at a new site?",
+      "Request the decision threshold, sample composition, independent labels and both error rates. Replicate testing under actual site conditions.",
+      "https://www.ftc.gov/news-events/news/press-releases/2024/12/ftc-takes-action-against-intellivision-technologies-deceptive-claims-about-its-facial-recognition"
+    ],
+    [
+      [
+        76
+      ],
+      "Snapchat representations",
+      "The FTC finalized an order addressing claims about disappearing messages and privacy.",
+      "What would close a finding that a product promise exceeds actual behavior?",
+      "Map the promise to observable behavior across supported clients. Independently test retention and exceptions and reconcile the wording with the result.",
+      "https://www.ftc.gov/news-events/news/press-releases/2014/12/ftc-approves-final-order-settling-charges-against-snapchat"
+    ],
+    [
+      [
+        77
+      ],
+      "Deloitte independence",
+      "The SEC charged Deloitte over a consulting affiliate’s relationship with a trustee of audit clients.",
+      "Why review related entities when relying on a service organization report?",
+      "An affiliate may create a conflict even when the signing team has no operating role. Examine independence, scope, dates and excluded functions.",
+      "https://www.sec.gov/newsroom/press-releases/2015-137"
+    ],
+    [
+      [
+        78
+      ],
+      "J.P. Morgan communications",
+      "The SEC described business messages outside required recordkeeping channels in a 2021 settlement.",
+      "What would a complete preservation plan need beyond the corporate email archive?",
+      "With proper authority, identify relevant channels and custodians. Record collection scope, source, time, transfers and omissions for each evidence class.",
+      "https://www.sec.gov/newsroom/press-releases/2021-262"
+    ],
+    [
+      [
+        79
+      ],
+      "Intercontinental Exchange",
+      "The SEC described a delay in notifying regulated subsidiaries about a potential intrusion reported by an outside party.",
+      "What should connect an external alert to an internal escalation decision?",
+      "Capture receipt time, affected assets and accountable entities. Correlate independently collected events and document who received each escalation and when.",
+      "https://www.sec.gov/newsroom/press-releases/2024-63"
+    ],
+    [
+      [
+        80
+      ],
+      "Capital One · 2019",
+      "Capital One disclosed unauthorized access to information about applicants and customers.",
+      "How would an assessor separate an approved configuration from its actual state at the time of an event?",
+      "Compare timestamped configuration records against the approved baseline and change history. Preserve uncertainties if historical state cannot be reconstructed.",
+      "https://www.capitalone.com/about/newsroom/capital-one-announces-data-security-incident/"
+    ],
+    [
+      [
+        81
+      ],
+      "Amazon S3 · 2017",
+      "AWS described how an authorized maintenance action removed far more capacity than intended in its Northern Virginia region.",
+      "What guardrail would address the consequence even when the operator is authorized?",
+      "Place an enforced limit on simultaneous removals and preserve a minimum viable capacity. Exercise recovery from an unusually large loss.",
+      "https://aws.amazon.com/message/41926/"
+    ],
+    [
+      [
+        82
       ],
       "GitLab · January 2017",
       "GitLab described a database outage in which some recent changes were lost while repository content was unavailable without the same data loss.",
@@ -344,17 +952,183 @@
     ],
     [
       [
-        56,
-        60,
-        61,
-        62,
-        63
+        83
       ],
-      "Ring · 2023",
-      "The FTC complaint alleged that employees and contractors had broad access to private video beyond what individual duties required.",
-      "How would you detect a valid identity exercising excessive access?",
-      "Compare each grant with active assignments and review actual use. Test denial after a transfer and retain an independent audit trail.",
-      "https://search.ftc.gov/system/files/ftc_gov/pdf/complaint_ring.pdf"
+      "Colonial Pipeline",
+      "The US Justice Department described the ransomware incident and subsequent recovery of part of the payment.",
+      "Does recovering funds establish safe resumption of operations?",
+      "Financial recovery is separate from operational assurance. Require containment evidence, validated restoration and approval from accountable safety and service owners.",
+      "https://www.justice.gov/archives/opa/pr/department-justice-seizes-23-million-cryptocurrency-paid-ransomware-extortionists-darkside"
+    ],
+    [
+      [
+        84
+      ],
+      "Dave and Buster’s",
+      "An FTC settlement addressed security of payment card information in the restaurant environment.",
+      "How would you judge whether monitoring works during busy service periods?",
+      "Validate expected patterns by location and hour. Use approved synthetic events to confirm detection and measure investigation delays during peaks.",
+      "https://www.ftc.gov/news-events/news/press-releases/2010/06/ftc-approves-final-settlement-order-dave-busters-ftc-rejects-coppa-safe-harbor-application"
+    ],
+    [
+      [
+        85
+      ],
+      "ASUS routers",
+      "The FTC alleged that inadequate router software protections put consumers’ information at risk.",
+      "How should a team prioritize an update to equipment with uncertain support status?",
+      "Identify affected versions and exposure, assess business impact, verify vendor support and set a replacement or compensating control deadline.",
+      "https://www.ftc.gov/news-events/news/press-releases/2016/07/ftc-approves-final-order-asus-privacy-case"
+    ],
+    [
+      [
+        86
+      ],
+      "Cloudflare · June 2022",
+      "Cloudflare reported that one network change disrupted traffic at 19 data centers.",
+      "How can a change board reduce exposure to a shared mistake across locations?",
+      "Stage by failure domain, verify representative traffic before continuing and keep a separately reachable rollback path. Stop on defined error thresholds.",
+      "https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/"
+    ],
+    [
+      [
+        87
+      ],
+      "GitHub · October 2018",
+      "GitHub reported a prolonged service incident involving database replication and recovery decisions.",
+      "Why might restoring writes immediately conflict with a data-loss objective?",
+      "Divergent records may require reconciliation. Compare the last consistent point against allowed loss and document any decision to extend downtime.",
+      "https://github.blog/news-insights/incident-update/"
+    ],
+    [
+      [
+        88
+      ],
+      "Amazon EBS · April 2011",
+      "AWS reported disruption affecting storage volumes in an availability zone and services depending on them.",
+      "What should a second-site exercise verify before claiming independence?",
+      "Start the essential workload without the original storage location. Confirm current data, management access and spare capacity at the recovery destination.",
+      "https://aws.amazon.com/message/65648/"
+    ],
+    [
+      [
+        89
+      ],
+      "TSB migration",
+      "UK regulators fined TSB over operational resilience failures associated with its 2018 IT migration.",
+      "What would distinguish a credible migration rehearsal from a planning meeting?",
+      "Run representative customer journeys at realistic load and verify reconciliation, support capacity and fallback. Record the point beyond which reversal becomes impractical.",
+      "https://www.fca.org.uk/news/press-releases/tsb-fined-48m-operational-resilience-failings"
+    ],
+    [
+      [
+        90
+      ],
+      "CenturyLink · December 2018",
+      "The FCC investigated an extended network outage that disrupted emergency communications.",
+      "How should a continuity team prioritize scarce restoration resources?",
+      "Coordinate with emergency authorities to restore life-critical paths first. Verify actual call completion and communicate usable alternatives through authorized channels.",
+      "https://docs.fcc.gov/public/attachments/DOC-359134A1.pdf#page=9"
+    ],
+    [
+      [
+        91
+      ],
+      "VTech connected toys",
+      "The FTC alleged privacy and security deficiencies involving information collected through connected children’s products.",
+      "How should a product team express a collection restriction as a testable requirement?",
+      "Identify the permitted fields, applicable consent condition and expected denial behavior. Verify no unauthorized event reaches analytics or persistent storage.",
+      "https://www.ftc.gov/news-events/news/press-releases/2018/01/electronic-toy-maker-vtech-settles-ftc-allegations-it-violated-childrens-privacy-law-ftc-act"
+    ],
+    [
+      [
+        92
+      ],
+      "GitHub · February 2020",
+      "GitHub connected several service interruptions to challenges scaling its database tier.",
+      "What should the next iteration deliver if capacity uncertainty is the largest remaining risk?",
+      "Measure representative load, test one design change and compare it with a baseline. Make the next investment conditional on the evidence.",
+      "https://github.blog/news-insights/company-news/february-service-disruptions/"
+    ],
+    [
+      [
+        93
+      ],
+      "CrowdStrike · July 2024",
+      "CrowdStrike’s preliminary review described how a content configuration update affected Windows hosts.",
+      "Why should a pipeline test content that ships outside a binary release?",
+      "Content can change runtime behavior. Validate it with the consuming software, stage distribution and verify recovery when endpoints cannot start normally.",
+      "https://www.crowdstrike.com/en-us/blog/falcon-content-update-preliminary-post-incident-report/"
+    ],
+    [
+      [
+        94
+      ],
+      "Facebook · September 2010",
+      "Facebook described a recovery mechanism that repeatedly consulted an invalid persistent configuration while trying to repair cached values.",
+      "What invariant would prevent repair from multiplying the failure?",
+      "Validate authoritative values before distribution and bound repeated recovery attempts. Preserve a known-good version and verify consistency before reactivation.",
+      "https://engineering.fb.com/2010/09/23/uncategorized/more-details-on-today-s-outage/"
+    ],
+    [
+      [
+        95
+      ],
+      "Accretive Health",
+      "The FTC settled allegations concerning protection of personal information handled by a medical billing provider.",
+      "Why would a source review alone offer limited assurance about records on employee devices?",
+      "Combine application review with device inventory, storage policy checks and observed handling. Test a sample of managed devices with synthetic records.",
+      "https://www.ftc.gov/news-events/news/press-releases/2013/12/accretive-health-settles-ftc-charges-it-failed-adequately-protect-consumers-personal-information"
+    ],
+    [
+      [
+        96
+      ],
+      "Google Cloud · June 2025",
+      "Google described how a policy change reached multiple regions and exposed missing error handling in a service dependency.",
+      "How would you test a configuration update with the same care as a code release?",
+      "Validate representative and unexpected values in isolation. Limit initial distribution and verify a stop mechanism before expanding.",
+      "https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW"
+    ],
+    [
+      [
+        97
+      ],
+      "Mobilewalla",
+      "An FTC order restricted collection from advertising exchanges for purposes beyond participation in bidding.",
+      "Why should a dependency review include information flows as well as installed libraries?",
+      "An external service can receive sensitive data even when no component is defective. Map each recipient, purpose, retention rule and permitted reuse.",
+      "https://www.ftc.gov/news-events/news/press-releases/2025/01/ftc-finalizes-order-banning-mobilewalla-selling-sensitive-location-data"
+    ],
+    [
+      [
+        98
+      ],
+      "Global Tel Link",
+      "The FTC alleged failures to safeguard personal information and notify affected people following an incident.",
+      "Which terms should a buyer require for supplier notification?",
+      "Define the triggering event, deadlines, minimum facts and update cadence. Exercise the escalation route with an uncertain incident before relying on it.",
+      "https://www.ftc.gov/news-events/news/press-releases/2023/11/ftc-takes-action-against-global-tellink-corp-failing-adequately-secure-data-notify-consumers-after"
+    ],
+    [
+      [
+        99
+      ],
+      "Guess online store",
+      "The FTC challenged security representations after personal information was exposed through the retailer’s web application.",
+      "Why review data handling separately from published privacy language?",
+      "Trace untrusted values through storage operations and verify that data stays distinct from instructions. Confirm access restrictions with synthetic records.",
+      "https://www.ftc.gov/news-events/news/press-releases/2003/06/guess-settles-ftc-security-charges-third-ftc-case-targets-false-claims-about-information-security"
+    ],
+    [
+      [
+        100
+      ],
+      "Cloudflare · November 2025",
+      "Cloudflare linked an outage to a database permission change that altered a generated feature file.",
+      "What release gate belongs between an upstream data change and widespread consumption?",
+      "Validate generated files against size and semantic constraints. Exercise representative consumers and preserve the last known-good file for rapid fallback.",
+      "https://blog.cloudflare.com/18-november-2025-outage/"
     ]
   ]
 }

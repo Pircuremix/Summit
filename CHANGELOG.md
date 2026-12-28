@@ -1,3 +1,10 @@
+# Summit 2.6.0 · Incident library and worked decisions
+
+- Find 100 sourced incidents by topic or domain in Library. Each links to a lesson and its private notebook. Suggested responses are teaching exercises.
+- Compare 100 hospital decisions with a named owner and acceptance test. Reframe the decision for staff, operations or board members.
+- The 205 terms without a literal guide match now have topic research leads. Passage checks are pending. Day 41 cues changed on 41.3 and 41.11 with unchanged answer text and stable history.
+- Course 1.5.0 remains supplemental. Task 3.7 is external. Independent review remains open for 1,300 items and 124 scope records. Back up notes before changing versions.
+
 # Summit 2.5.0 · Guided seminars and reserved assessment
 
 - Course adds 100 guided seminars and hospital practicum assignments. Notebook carries rollout choices forward. All lessons link to one of 14 incident reports.

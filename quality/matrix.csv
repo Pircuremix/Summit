@@ -1,101 +1,101 @@
 Day,Objectives,Topic,Initial,Transfer,Recall range,Related control,Workshop,Lab,History
-1,1.2,Trust in a crisis,1.10,1.11,1.0 to 1.9,AU-3,True,False,NHS · 2017
-2,1.1,Professional judgment,2.10,2.11,2.0 to 2.9,PM-2,False,False,NHS · 2017
-3,1.3,Who owns the decision?,3.10,3.11,3.0 to 3.9,AU-6,False,False,Cloudflare · June 2025
-4,1.3,Governance in practice,4.10,4.11,4.0 to 4.9,PM-9,False,False,Drizly · 2023
-5,1.4,Obligations across borders,5.10,5.11,5.0 to 5.9,SA-9,False,False,GoodRx · 2023
-6,1.5,Investigation mandates,6.10,6.11,6.0 to 6.9,IR-4,False,False,NHS · 2017
-7,1.6,Policy into action,7.10,7.11,7.0 to 7.9,PL-2,False,False,Amazon S3 · 2017
+1,1.2,Trust in a crisis,1.10,1.11,1.0 to 1.9,AU-3,True,False,Philips iSite PACS
+2,1.1,Professional judgment,2.10,2.11,2.0 to 2.9,PM-2,False,False,Knight Capital
+3,1.3,Who owns the decision?,3.10,3.11,3.0 to 3.9,AU-6,False,False,Yahoo and Altaba
+4,1.3,Governance in practice,4.10,4.11,4.0 to 4.9,PM-9,False,False,Facebook privacy governance
+5,1.4,Obligations across borders,5.10,5.11,5.0 to 5.9,SA-9,False,False,Meta Ireland transfers
+6,1.5,Investigation mandates,6.10,6.11,6.0 to 6.9,IR-4,False,False,SolarWinds customer disclosures
+7,1.6,Policy into action,7.10,7.11,7.0 to 7.9,PL-2,False,False,Marriott and Starwood
 8,1.7,Costs of downtime,8.10,8.11,8.0 to 8.9,CP-2,False,False,NHS · 2017
-9,1.8,People and access,9.10,9.11,9.0 to 9.9,AC-5,False,False,NHS · 2017
+9,1.8,People and access,9.10,9.11,9.0 to 9.9,AC-5,False,False,Montefiore employee access
 10,1.9,Anatomy of risk,10.10,10.11,10.0 to 10.9,RA-3,False,False,Equifax · 2017
-11,1.9,Price a loss,11.10,11.11,11.0 to 11.9,RA-3,False,True,Uber · 2018
-12,1.9,Choose a response,12.10,12.11,12.0 to 12.9,PM-9,False,False,NHS · 2017
-13,1.9,Layers of control,13.10,13.11,13.0 to 13.9,SI-4,False,False,Uber · 2018
-14,1.10,Model the boundary,14.10,14.11,14.0 to 14.9,AC-4,False,False,Cloudflare · June 2025
-15,1.11,Supplier visibility,15.10,15.11,15.0 to 15.9,SR-6,True,False,Cloudflare · June 2025
-16,1.12,Measure learning,16.10,16.11,16.0 to 16.9,AT-4,False,True,NHS · 2017
-17,2.1,Classify by consequence,17.10,17.11,17.0 to 17.9,PM-23,False,False,GoodRx · 2023
-18,2.1,"Small pieces, big picture",18.10,18.11,18.0 to 18.9,RA-2,True,False,GoodRx · 2023
-19,2.2,Handling instructions,19.10,19.11,19.0 to 19.9,MP-5,False,False,GoodRx · 2023
+11,1.9,Price a loss,11.10,11.11,11.0 to 11.9,RA-3,False,True,Pearson disclosure settlement
+12,1.9,Choose a response,12.10,12.11,12.0 to 12.9,PM-9,False,False,Chegg
+13,1.9,Layers of control,13.10,13.11,13.0 to 13.9,SI-4,False,False,CafePress
+14,1.10,Model the boundary,14.10,14.11,14.0 to 14.9,AC-4,False,False,BetterHelp tracking
+15,1.11,Supplier visibility,15.10,15.11,15.0 to 15.9,SR-6,True,False,GMR Transcription
+16,1.12,Measure learning,16.10,16.11,16.0 to 16.9,AT-4,False,True,InfoTrax
+17,2.1,Classify by consequence,17.10,17.11,17.0 to 17.9,PM-23,False,False,1Health.io
+18,2.1,"Small pieces, big picture",18.10,18.11,18.0 to 18.9,RA-2,True,False,X-Mode and Outlogic
+19,2.2,Handling instructions,19.10,19.11,19.0 to 19.9,MP-5,False,False,Filefax
 20,2.3,Bring assets under control,20.10,20.11,20.0 to 20.9,CM-7,False,False,Atlassian · April 2022
 21,2.4,Privacy roles,21.10,21.11,21.0 to 21.9,PT-2,False,False,GoodRx · 2023
 22,2.4,Collect less,22.10,22.11,22.0 to 22.9,SI-12,False,False,Drizly · 2023
-23,2.5,When deletion must wait,23.10,23.11,23.0 to 23.9,SA-22,False,False,Drizly · 2023
-24,2.5,Retire media safely,24.10,24.11,24.0 to 24.9,MP-6,False,False,Atlassian · April 2022
-25,2.6,Protect the data state,25.10,25.11,25.0 to 25.9,SC-28,False,False,GoodRx · 2023
-26,2.6,Cloud safeguards,26.10,26.11,26.0 to 26.9,AC-4,True,False,GoodRx · 2023
-27,3.1,Design for failure,27.10,27.11,27.0 to 27.9,AC-6,False,False,Cloudflare · June 2025
-28,3.1,Every access counts,28.10,28.11,28.0 to 28.9,SC-39,False,False,Okta · October 2023
-29,3.2,Security models,29.10,29.11,29.0 to 29.9,AC-5,False,False,Atlassian · April 2022
-30,3.3,Tailor safeguards,30.10,30.11,30.0 to 30.9,CA-6,False,False,Cloudflare · June 2025
-31,3.4,Roots of trust,31.10,31.11,31.0 to 31.9,SC-12,False,False,Okta · October 2023
+23,2.5,When deletion must wait,23.10,23.11,23.0 to 23.9,SA-22,False,False,Alexa voice records
+24,2.5,Retire media safely,24.10,24.11,24.0 to 24.9,MP-6,False,False,Morgan Stanley Smith Barney
+25,2.6,Protect the data state,25.10,25.11,25.0 to 25.9,SC-28,False,False,Lifespan
+26,2.6,Cloud safeguards,26.10,26.11,26.0 to 26.9,AC-4,True,False,Ascension Data and Analytics
+27,3.1,Design for failure,27.10,27.11,27.0 to 27.9,AC-6,False,False,Cloudflare · October 2023
+28,3.1,Every access counts,28.10,28.11,28.0 to 28.9,SC-39,False,False,Avast browsing information
+29,3.2,Security models,29.10,29.11,29.0 to 29.9,AC-5,False,False,Everalbum
+30,3.3,Tailor safeguards,30.10,30.11,30.0 to 30.9,CA-6,False,False,D-Link
+31,3.4,Roots of trust,31.10,31.11,31.0 to 31.9,SC-12,False,False,Microsoft Storm-0558
 32,3.5,Cloud responsibility,32.10,32.11,32.0 to 32.9,SA-9,False,False,Cloudflare · June 2025
-33,3.5,Safety and intelligent systems,33.10,33.11,33.0 to 33.9,SR-4,True,False,Google Cloud · June 2025
-34,3.6,Select protection,34.10,34.11,34.0 to 34.9,SC-8,False,False,Okta · October 2023
-35,3.6,Certificate lifecycle,35.10,35.11,35.0 to 35.9,SC-17,False,False,Equifax · 2017
-36,3.6,Prepare for migration,36.10,36.11,36.0 to 36.9,SC-12,True,False,Cloudflare · June 2025
-37,3.8,Site selection,37.10,37.11,37.0 to 37.9,PE-14,False,False,Amazon S3 · 2017
-38,3.9,Facility resilience,38.10,38.11,38.0 to 38.9,PE-11,False,False,Meta · October 2021
-39,3.10,Retire a service,39.10,39.11,39.0 to 39.9,SA-11,False,False,Cloudflare · June 2025
+33,3.5,Safety and intelligent systems,33.10,33.11,33.0 to 33.9,SR-4,True,False,Tempe automated vehicle crash
+34,3.6,Select protection,34.10,34.11,34.0 to 34.9,SC-8,False,False,Lenovo preinstalled software
+35,3.6,Certificate lifecycle,35.10,35.11,35.0 to 35.9,SC-17,False,False,Let’s Encrypt CAA recheck
+36,3.6,Prepare for migration,36.10,36.11,36.0 to 36.9,SC-12,True,False,Chrome and Symantec trust transition
+37,3.8,Site selection,37.10,37.11,37.0 to 37.9,PE-14,False,False,AWS US East storm
+38,3.9,Facility resilience,38.10,38.11,38.0 to 38.9,PE-11,False,False,Google Cloud London cooling failure
+39,3.10,Retire a service,39.10,39.11,39.0 to 39.9,SA-11,False,False,TRENDnet cameras
 40,4.1,Follow a packet,40.10,40.11,40.0 to 40.9,SC-7,False,False,Meta · October 2021
-41,4.1,Delivery patterns,41.10,41.11,41.0 to 41.9,SC-7,False,True,Meta · October 2021
-42,4.1,Voice quality,42.10,42.11,42.0 to 42.9,SC-5,False,False,Meta · October 2021
+41,4.1,Delivery patterns,41.10,41.11,41.0 to 41.9,SC-7,False,True,Verizon route leak
+42,4.1,Voice quality,42.10,42.11,42.0 to 42.9,SC-5,False,False,AT&T Mobility outage
 43,4.1,Separate the planes,43.10,43.11,43.0 to 43.9,SC-7,True,False,Cloudflare · 2019
-44,4.1,Contain lateral movement,44.10,44.11,44.0 to 44.9,SC-32,False,False,Cloudflare · June 2025
-45,4.1,Edge delivery,45.10,45.11,45.0 to 45.9,SC-7,False,False,Cloudflare · June 2025
-46,4.1,Frame forwarding,46.10,46.11,46.0 to 46.9,SC-5,False,False,Meta · October 2021
-47,4.2,Admit devices,47.10,47.11,47.0 to 47.9,SC-32,False,False,Meta · October 2021
-48,4.2,Choose an enforcement point,48.10,48.11,48.0 to 48.9,SI-4,False,False,Okta · October 2023
-49,4.2,Independent administration,49.10,49.11,49.0 to 49.9,PE-11,True,False,Meta · October 2021
-50,4.3,Protect a session,50.10,50.11,50.0 to 50.9,SC-20,False,False,Meta · October 2021
-51,4.3,Link offices,51.10,51.11,51.0 to 51.9,SC-7,False,False,Meta · October 2021
-52,4.3,Collaboration controls,52.10,52.11,52.0 to 52.9,AC-3,False,False,GoodRx · 2023
-53,5.1,The access decision,53.10,53.11,53.0 to 53.9,IA-12,False,False,Okta · October 2023
-54,5.1,Doors and directories,54.10,54.11,54.0 to 54.9,AC-12,False,False,Okta · October 2023
-55,5.2,Independent factors,55.10,55.11,55.0 to 55.9,IA-2,False,False,Okta · October 2023
-56,5.2,Biometric tradeoffs,56.10,56.11,56.0 to 56.9,IA-2,False,True,Ring · 2023
-57,5.2,Service identity,57.10,57.11,57.0 to 57.9,AC-2,False,False,Okta · October 2023
+44,4.1,Contain lateral movement,44.10,44.11,44.0 to 44.9,SC-32,False,False,Wyndham hotels
+45,4.1,Edge delivery,45.10,45.11,45.0 to 45.9,SC-7,False,False,Fastly · June 2021
+46,4.1,Frame forwarding,46.10,46.11,46.0 to 46.9,SC-5,False,False,Cloudflare · July 2020
+47,4.2,Admit devices,47.10,47.11,47.0 to 47.9,SC-32,False,False,TJX
+48,4.2,Choose an enforcement point,48.10,48.11,48.0 to 48.9,SI-4,False,False,GoDaddy hosting
+49,4.2,Independent administration,49.10,49.11,49.0 to 49.9,PE-11,True,False,AWS US East · December 2021
+50,4.3,Protect a session,50.10,50.11,50.0 to 50.9,SC-20,False,False,Fandango and Credit Karma
+51,4.3,Link offices,51.10,51.11,51.0 to 51.9,SC-7,False,False,Cloudflare resolver · July 2025
+52,4.3,Collaboration controls,52.10,52.11,52.0 to 52.9,AC-3,False,False,Zoom meeting protections
+53,5.1,The access decision,53.10,53.11,53.0 to 53.9,IA-12,False,False,Twitter administration · 2010
+54,5.1,Doors and directories,54.10,54.11,54.0 to 54.9,AC-12,False,False,Pagosa Springs Medical Center
+55,5.2,Independent factors,55.10,55.11,55.0 to 55.9,IA-2,False,False,Twitter contact data · 2022
+56,5.2,Biometric tradeoffs,56.10,56.11,56.0 to 56.9,IA-2,False,True,Rite Aid
+57,5.2,Service identity,57.10,57.11,57.0 to 57.9,AC-2,False,False,Microsoft Midnight Blizzard
 58,5.3,Delegate access,58.10,58.11,58.0 to 58.9,AC-2,False,False,Okta · October 2023
-59,5.3,Federation roles,59.10,59.11,59.0 to 59.9,IA-8,True,False,Okta · October 2023
+59,5.3,Federation roles,59.10,59.11,59.0 to 59.9,IA-8,True,False,GitHub OAuth incident · 2022
 60,5.4,Authorization models,60.10,60.11,60.0 to 60.9,AC-3,False,False,Ring · 2023
-61,5.4,Policy components,61.10,61.11,61.0 to 61.9,AC-3,False,False,Ring · 2023
-62,5.5,Role changes,62.10,62.11,62.0 to 62.9,AC-2,True,False,Ring · 2023
-63,5.5,Privileged sessions,63.10,63.11,63.0 to 63.9,AU-14,False,False,Ring · 2023
-64,5.6,Ticket-based login,64.10,64.11,64.0 to 64.9,IA-2,False,False,Okta · October 2023
-65,5.6,Resist impostor sites,65.10,65.11,65.0 to 65.9,IA-5,False,False,Okta · October 2023
-66,6.1,Independent assurance,66.10,66.11,66.0 to 66.9,CA-2,False,False,Uber · 2018
-67,6.1,Set boundaries,67.10,67.11,67.0 to 67.9,CA-5,False,False,Uber · 2018
-68,6.1,Representative evidence,68.10,68.11,68.0 to 68.9,CA-2,True,False,Uber · 2018
-69,6.2,Control evidence,69.10,69.11,69.0 to 69.9,CA-2,False,False,Uber · 2018
+61,5.4,Policy components,61.10,61.11,61.0 to 61.9,AC-3,False,False,Blackbaud
+62,5.5,Role changes,62.10,62.11,62.0 to 62.9,AC-2,True,False,Verkada
+63,5.5,Privileged sessions,63.10,63.11,63.0 to 63.9,AU-14,False,False,Cloudflare · Thanksgiving 2023
+64,5.6,Ticket-based login,64.10,64.11,64.0 to 64.9,IA-2,False,False,IRS Get Transcript
+65,5.6,Resist impostor sites,65.10,65.11,65.0 to 65.9,IA-5,False,False,Cloudflare · SMS campaign 2022
+66,6.1,Independent assurance,66.10,66.11,66.0 to 66.9,CA-2,False,False,KPMG inspection information
+67,6.1,Set boundaries,67.10,67.11,67.0 to 67.9,CA-5,False,False,TaxSlayer
+68,6.1,Representative evidence,68.10,68.11,68.0 to 68.9,CA-2,True,False,Marcum audit quality
+69,6.2,Control evidence,69.10,69.11,69.0 to 69.9,CA-2,False,False,BF Borgers
 70,6.2,Prove the objective,70.10,70.11,70.0 to 70.9,CA-2,False,False,Uber · 2018
-71,6.2,Coverage limits,71.10,71.11,71.0 to 71.9,SA-11,False,False,Google Cloud · June 2025
-72,6.2,Plan a retest,72.10,72.11,72.0 to 72.9,SA-11,False,False,Google Cloud · June 2025
-73,6.3,Meaningful metrics,73.10,73.11,73.0 to 73.9,CA-7,False,False,Uber · 2018
-74,6.3,Count fairly,74.10,74.11,74.0 to 74.9,CA-7,False,True,Uber · 2018
-75,6.4,Interpret findings,75.10,75.11,75.0 to 75.9,CA-2,False,True,Uber · 2018
-76,6.4,Close the loop,76.10,76.11,76.0 to 76.9,CA-5,False,False,Uber · 2018
-77,6.5,Read assurance reports,77.10,77.11,77.0 to 77.9,SA-9,True,False,Uber · 2018
-78,7.1,Preserve evidence,78.10,78.11,78.0 to 78.9,AU-8,False,False,GitLab · January 2017
-79,7.2,Connect events,79.10,79.11,79.0 to 79.9,IR-4,True,False,Equifax · 2017
-80,7.3,Detect drift,80.10,80.11,80.0 to 80.9,CM-3,False,False,Atlassian · April 2022
+71,6.2,Coverage limits,71.10,71.11,71.0 to 71.9,SA-11,False,False,HealthCare.gov launch
+72,6.2,Plan a retest,72.10,72.11,72.0 to 72.9,SA-11,False,False,Google Cloud · June 2019
+73,6.3,Meaningful metrics,73.10,73.11,73.0 to 73.9,CA-7,False,False,T-Mobile · June 2020
+74,6.3,Count fairly,74.10,74.11,74.0 to 74.9,CA-7,False,True,Premom
+75,6.4,Interpret findings,75.10,75.11,75.0 to 75.9,CA-2,False,True,IntelliVision
+76,6.4,Close the loop,76.10,76.11,76.0 to 76.9,CA-5,False,False,Snapchat representations
+77,6.5,Read assurance reports,77.10,77.11,77.0 to 77.9,SA-9,True,False,Deloitte independence
+78,7.1,Preserve evidence,78.10,78.11,78.0 to 78.9,AU-8,False,False,J.P. Morgan communications
+79,7.2,Connect events,79.10,79.11,79.0 to 79.9,IR-4,True,False,Intercontinental Exchange
+80,7.3,Detect drift,80.10,80.11,80.0 to 80.9,CM-3,False,False,Capital One · 2019
 81,7.4,Two sets of eyes,81.10,81.11,81.0 to 81.9,AC-5,False,False,Amazon S3 · 2017
 82,7.5,Recover from backups,82.10,82.11,82.0 to 82.9,CP-9,False,True,GitLab · January 2017
-83,7.6,Limit active harm,83.10,83.11,83.0 to 83.9,IR-4,False,False,Atlassian · April 2022
-84,7.7,Improve detection,84.10,84.11,84.0 to 84.9,CM-7,True,False,Atlassian · April 2022
-85,7.8,Prioritize remediation,85.10,85.11,85.0 to 85.9,SI-2,False,False,NHS · 2017
-86,7.9,Change safely,86.10,86.11,86.0 to 86.9,CM-3,False,False,Cloudflare · 2019
-87,7.10,Time versus data,87.10,87.11,87.0 to 87.9,CP-2,False,True,GitLab · January 2017
-88,7.11,Choose a recovery site,88.10,88.11,88.0 to 88.9,CP-7,False,False,Amazon S3 · 2017
-89,"7.12,7.13",Exercise continuity,89.10,89.11,89.0 to 89.9,CP-4,False,True,Atlassian · April 2022
-90,"7.14,7.15",Protect people,90.10,90.11,90.0 to 90.9,PE-3,False,False,NHS · 2017
-91,8.1,Build security early,91.10,91.11,91.0 to 91.9,SA-3,False,False,Google Cloud · June 2025
-92,8.1,Development models,92.10,92.11,92.0 to 92.9,SA-3,False,False,Google Cloud · June 2025
-93,8.2,Protect the pipeline,93.10,93.11,93.0 to 93.9,SR-4,True,False,Google Cloud · June 2025
-94,8.2,Database guarantees,94.10,94.11,94.0 to 94.9,CP-9,False,False,GitLab · January 2017
-95,8.3,Match the assessment,95.10,95.11,95.0 to 95.9,SA-11,False,False,Google Cloud · June 2025
+83,7.6,Limit active harm,83.10,83.11,83.0 to 83.9,IR-4,False,False,Colonial Pipeline
+84,7.7,Improve detection,84.10,84.11,84.0 to 84.9,CM-7,True,False,Dave and Buster’s
+85,7.8,Prioritize remediation,85.10,85.11,85.0 to 85.9,SI-2,False,False,ASUS routers
+86,7.9,Change safely,86.10,86.11,86.0 to 86.9,CM-3,False,False,Cloudflare · June 2022
+87,7.10,Time versus data,87.10,87.11,87.0 to 87.9,CP-2,False,True,GitHub · October 2018
+88,7.11,Choose a recovery site,88.10,88.11,88.0 to 88.9,CP-7,False,False,Amazon EBS · April 2011
+89,"7.12,7.13",Exercise continuity,89.10,89.11,89.0 to 89.9,CP-4,False,True,TSB migration
+90,"7.14,7.15",Protect people,90.10,90.11,90.0 to 90.9,PE-3,False,False,CenturyLink · December 2018
+91,8.1,Build security early,91.10,91.11,91.0 to 91.9,SA-3,False,False,VTech connected toys
+92,8.1,Development models,92.10,92.11,92.0 to 92.9,SA-3,False,False,GitHub · February 2020
+93,8.2,Protect the pipeline,93.10,93.11,93.0 to 93.9,SR-4,True,False,CrowdStrike · July 2024
+94,8.2,Database guarantees,94.10,94.11,94.0 to 94.9,CP-9,False,False,Facebook · September 2010
+95,8.3,Match the assessment,95.10,95.11,95.0 to 95.9,SA-11,False,False,Accretive Health
 96,8.3,Check integration,96.10,96.11,96.0 to 96.9,SA-11,False,True,Google Cloud · June 2025
-97,8.4,Know dependencies,97.10,97.11,97.0 to 97.9,SR-4,True,False,Google Cloud · June 2025
-98,8.4,Supplier assurance,98.10,98.11,98.0 to 98.9,SA-4,False,False,Google Cloud · June 2025
-99,8.5,Separate code and data,99.10,99.11,99.0 to 99.9,SI-10,False,False,Google Cloud · June 2025
-100,8.5,Final review of a release,100.10,100.11,100.0 to 100.9,CM-3,False,False,Cloudflare · 2019
+97,8.4,Know dependencies,97.10,97.11,97.0 to 97.9,SR-4,True,False,Mobilewalla
+98,8.4,Supplier assurance,98.10,98.11,98.0 to 98.9,SA-4,False,False,Global Tel Link
+99,8.5,Separate code and data,99.10,99.11,99.0 to 99.9,SI-10,False,False,Guess online store
+100,8.5,Final review of a release,100.10,100.11,100.0 to 100.9,CM-3,False,False,Cloudflare · November 2025
