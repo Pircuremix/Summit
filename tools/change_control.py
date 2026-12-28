@@ -1,6 +1,7 @@
 """Every PR declares learner impact and links engineering evidence."""
 import subprocess
 import sys
+import tomllib
 from pathlib import Path
 
 def changes(base):
@@ -15,6 +16,15 @@ def require(files, docs, why):
 
 if __name__=="__main__":
     files=changes(sys.argv[1])
+    lock = "apps/desktop/Cargo.lock"
+    if lock in files:
+        before = tomllib.loads(subprocess.check_output(["git","show",sys.argv[1]+":"+lock],text=True))
+        after = tomllib.loads(Path(lock).read_text())
+        pinned = {p["checksum"]:(p["name"],p["version"]) for p in before["package"] if "checksum" in p}
+        for package in after["package"]:
+            previous = pinned.get(package.get("checksum"))
+            if previous and previous != (package["name"],package["version"]):
+                raise SystemExit("Changed locked crate identity with unchanged checksum: "+package["name"])
     runtime=any(p.endswith((".py",".js",".mjs",".mts",".ts",".tsx",".rs",".html",".css",".sh",".toml"))
                 and not p.startswith(("tests/","test_","tools/")) for p in files)
     course=bool(files.intersection({"knowledge.txt","readings.json","coaching.txt","tasks.txt","course.txt","transfer.txt","contrasts.txt","workshops.txt","profile.json","sources.json"}))
