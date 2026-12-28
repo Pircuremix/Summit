@@ -1,3 +1,4 @@
+import { bookLesson } from './books.mjs';
 import { model as m, record, save, request, load, localDate, nextLesson, } from './model.mjs';
 import { start, show, tag, button, primary, bar, esc, row, $, ticker, notice, } from './core.mjs';
 import { graph, recommend, confusions, remediate } from '../packages/learning-engine/engine.mjs';
@@ -208,7 +209,7 @@ export function notebook(number = nextLesson().day) {
             await save({}, [record('highlight', number, '')]);
             notebook(number);
         }) +
-        '</article><article><label for="journal">Personal notes</label><textarea maxlength="3000" id="journal">' +
+        '</article><article>' + bookLesson(d.knowledge?.books, true) + '<label for="journal">Personal notes</label><textarea maxlength="3000" id="journal">' +
         esc(note) +
         '</textarea>' +
         '<small>## Heading · **bold** · *italic* · - list</small><div id="preview">' +

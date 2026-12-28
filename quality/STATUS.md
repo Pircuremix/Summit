@@ -45,3 +45,6 @@ Reference checks covered sources.json entries 5–9, 11–19 and 23 (zero-based)
 ## Knowledge base 1.2.0 · December 28, 2026
 
 Original notes and worked questions now cover all 100 days. Every one of the 500 concept records links to both recall directions. The reading catalog contains 42 technical and professional references. Print page starts were checked against the Wiley 10th-edition contents. Only the publisher excerpts for the study guide and practice tests were available for direct book review. No full-book or independent verification is implied. The strict gate still requires 1,200 item and 124 scope decisions. Task 3.7 remains external. See RESEARCH.md for the evidence boundary.
+
+## Personal editions · 1.3.0
+See [BOOKS.md](BOOKS.md) for the private edition assessment. All 100 Wiley print headings matched. Full 10e and 4e structure checks and 100 original debriefs add no independent signoff. No claims of complete 2027 coverage.

@@ -291,5 +291,707 @@
     "False acceptance rate": "FAR",
     "False rejection rate": "FRR",
     "Equal error rate": "EER"
-  }
+  },
+  "companion": [
+    {
+      "day": 1,
+      "page": 4,
+      "heading": "Understand and Apply Security Concepts",
+      "question": "Can an authentic order still harm a patient?",
+      "answer": "Yes. The prescriber can enter the wrong dose. Verify clinical plausibility separately from who signed and whether the order changed."
+    },
+    {
+      "day": 2,
+      "page": 941,
+      "heading": "ISC2 Code of Professional Ethics",
+      "question": "Who needs the details of a credible safety concern?",
+      "answer": "Give the authorized responders enough information to act. Public protection does not require broadcasting personal records."
+    },
+    {
+      "day": 3,
+      "page": 21,
+      "heading": "Organizational Roles and Responsibilities",
+      "question": "A technician signs the exception. What is missing?",
+      "answer": "Check the delegation and risk threshold. Technical expertise alone confers no authority to accept business loss."
+    },
+    {
+      "day": 4,
+      "page": 17,
+      "heading": "Alignment of Security Function to Business Strategy, Goals, Mission, and Objectives",
+      "question": "What would ongoing oversight catch that initial due diligence missed?",
+      "answer": "A supplier may lose a critical subcontractor after selection. Require change notices, reassessment and a decision owner."
+    },
+    {
+      "day": 5,
+      "page": 168,
+      "heading": "Privacy",
+      "question": "Which two locations might matter even if no file moves?",
+      "answer": "Consider where the provider operates and where affected people live. Seek qualified advice on applicable obligations before selecting a region."
+    },
+    {
+      "day": 6,
+      "page": 920,
+      "heading": "Investigations",
+      "question": "Can one event trigger two investigations?",
+      "answer": "An internal policy breach may also warrant a regulatory inquiry. Keep the purposes, authorities and evidence requirements distinct."
+    },
+    {
+      "day": 7,
+      "page": 27,
+      "heading": "Security Policy, Standards, Procedures, and Guidelines",
+      "question": "How would you test compliance with a laptop standard?",
+      "answer": "Map its mandatory settings to a reproducible configuration check. The procedure explains how to configure the laptop."
+    },
+    {
+      "day": 8,
+      "page": 131,
+      "heading": "Business Impact Analysis",
+      "question": "How could a low-revenue application deserve first recovery?",
+      "answer": "If it supplies identity services to every payment system, restoring it can shorten several critical outages at once."
+    },
+    {
+      "day": 9,
+      "page": 775,
+      "heading": "Mandatory Vacations",
+      "question": "Why might a vacation policy fail to expose irregularities?",
+      "answer": "An absent worker could still approve transactions remotely. Transfer duties and verify independent reconciliation during the absence."
+    },
+    {
+      "day": 10,
+      "page": 61,
+      "heading": "Risk Terminology and Concepts",
+      "question": "Would replacing the pumps eliminate the flood threat?",
+      "answer": "It reduces a weakness in protection. Flooding remains possible and the value exposed still affects potential loss."
+    },
+    {
+      "day": 11,
+      "page": 66,
+      "heading": "Risk Assessment/Analysis",
+      "question": "If each loss costs $50,000 and one occurs every four years, what is the annual estimate?",
+      "answer": "The expected annual frequency is 0.25. Multiply by $50,000 to obtain $12,500. Actual losses may cluster."
+    },
+    {
+      "day": 12,
+      "page": 73,
+      "heading": "Risk Responses",
+      "question": "What stays with a company after buying insurance?",
+      "answer": "Exclusions, deductibles and disruption may remain. Check which losses the contract covers before valuing transferred risk."
+    },
+    {
+      "day": 13,
+      "page": 82,
+      "heading": "Applicable Types of Controls",
+      "question": "How would you defend an alternative safeguard to an auditor?",
+      "answer": "Show the original objective, the implementation constraint, measured equivalent protection and formal approval for the exception."
+    },
+    {
+      "day": 14,
+      "page": 29,
+      "heading": "Threat Modeling",
+      "question": "What changes when a message crosses from a partner into your queue?",
+      "answer": "A different organization supplied the data. Document the sender, permitted message types and validation responsibility at the boundary."
+    },
+    {
+      "day": 15,
+      "page": 35,
+      "heading": "Supply Chain Risk Management",
+      "question": "Why might a second provider add little resilience?",
+      "answer": "Both providers could depend on one distribution hub. Trace the critical path beyond the first contracting party."
+    },
+    {
+      "day": 16,
+      "page": 109,
+      "heading": "Effectiveness Evaluation",
+      "question": "Can more reported messages be good news?",
+      "answer": "Yes. A higher reporting rate can reflect earlier escalation. Compare validated reports per exposure and time to report."
+    },
+    {
+      "day": 17,
+      "page": 214,
+      "heading": "Understanding Data Roles",
+      "question": "The custodian finds unexpectedly sensitive records. Who should act?",
+      "answer": "The custodian safeguards them and alerts the accountable owner for a classification decision under policy."
+    },
+    {
+      "day": 18,
+      "page": 991,
+      "heading": "Aggregation",
+      "question": "How does inference differ from collecting many records together?",
+      "answer": "Aggregation combines records. Inference derives a new conclusion from clues, even when no input directly states it."
+    },
+    {
+      "day": 19,
+      "page": 198,
+      "heading": "Establishing Information and Asset Handling Requirements",
+      "question": "Why can two files with the same label require different handling?",
+      "answer": "A contract may further restrict recipients or export locations. Apply the rules governing each file and its intended use."
+    },
+    {
+      "day": 20,
+      "page": 781,
+      "heading": "Asset Management",
+      "question": "How do you find assets missing from the inventory itself?",
+      "answer": "Reconcile an independent observation such as procurement records or a physical count against assigned owners and inventory records."
+    },
+    {
+      "day": 21,
+      "page": 215,
+      "heading": "Data Controllers and Processors",
+      "question": "What if a service provider decides to sell an analysis for its own purpose?",
+      "answer": "Reassess its role for that separate use. The original processing instructions alone cannot settle the new arrangement."
+    },
+    {
+      "day": 22,
+      "page": 202,
+      "heading": "Data Collection Limitation",
+      "question": "Could a yes-or-no age check still create excessive records?",
+      "answer": "Yes. Storing every verification indefinitely with a persistent identity can exceed what the transaction requires."
+    },
+    {
+      "day": 23,
+      "page": 207,
+      "heading": "Ensuring Appropriate Data and Asset Retention",
+      "question": "What should happen when a preservation notice expires?",
+      "answer": "Confirm authorized release and check for overlapping holds before applying the normal disposition schedule."
+    },
+    {
+      "day": 24,
+      "page": 204,
+      "heading": "Data Destruction",
+      "question": "What evidence matters before returning sanitized media to inventory?",
+      "answer": "Record the device identity, approved media-specific process, verification result and release authorization. A job-start message is insufficient."
+    },
+    {
+      "day": 25,
+      "page": 195,
+      "heading": "Understanding Data States",
+      "question": "A disk is encrypted. When might the information still be exposed?",
+      "answer": "A running application needs usable data. Examine process isolation and access to working memory while it is in use."
+    },
+    {
+      "day": 26,
+      "page": 210,
+      "heading": "Cloud Access Security Broker",
+      "question": "Why separate cloud configuration findings from workload events?",
+      "answer": "An overly broad policy describes exposure. A running process accessing an unexpected resource supplies different evidence and may require immediate response."
+    },
+    {
+      "day": 27,
+      "page": 323,
+      "heading": "Fail Securely",
+      "question": "Would a locked exit meet the same failure policy as a locked records portal?",
+      "answer": "Occupied spaces need safe emergency egress. Set the failure behavior per hazard and validate physical safety requirements."
+    },
+    {
+      "day": 28,
+      "page": 331,
+      "heading": "Isolation",
+      "question": "How could a user keep access after a correct directory change?",
+      "answer": "An existing session might rely on stale authorization. Measure the delay until a protected operation actually stops working."
+    },
+    {
+      "day": 29,
+      "page": 338,
+      "heading": "Bell–LaPadula Model",
+      "question": "Can confidentiality rules alone protect the accuracy of a payroll file?",
+      "answer": "An authorized writer can still enter incorrect pay. Add transaction validation and independent reconciliation."
+    },
+    {
+      "day": 30,
+      "page": 345,
+      "heading": "Select Controls Based on Systems Security Requirements",
+      "question": "How do you distinguish tailoring from quietly skipping a requirement?",
+      "answer": "Record applicability, rationale, residual exposure and approval. Test a replacement safeguard when the original objective still applies."
+    },
+    {
+      "day": 31,
+      "page": 349,
+      "heading": "Trusted Platform Module (TPM)",
+      "question": "Does measuring a boot sequence mean it was allowed to run?",
+      "answer": "Measurements provide evidence for comparison. Enforcement requires a policy decision about which components may execute."
+    },
+    {
+      "day": 32,
+      "page": 360,
+      "heading": "Shared Responsibility",
+      "question": "Who owns a dangerous permission on a managed database?",
+      "answer": "Check the service agreement. The provider may operate the engine while the customer controls grants to its own users."
+    },
+    {
+      "day": 33,
+      "page": 384,
+      "heading": "Industrial Control Systems",
+      "question": "Why should a safety interlock be independent of the production model?",
+      "answer": "One faulty prediction could otherwise both create a hazard and suppress its detection. Test the safe stop with the model unavailable."
+    },
+    {
+      "day": 34,
+      "page": 283,
+      "heading": "Digital Signatures",
+      "question": "Does a valid software signature establish that a release is safe?",
+      "answer": "It supports origin and integrity under the trusted key. Separate review and testing establish suitability for deployment."
+    },
+    {
+      "day": 35,
+      "page": 288,
+      "heading": "Certificate Life Cycle",
+      "question": "A certificate is in date. What else must a client assess?",
+      "answer": "Check the intended identity, trust path, permitted use and applicable status policy. Expiration is only one condition."
+    },
+    {
+      "day": 36,
+      "page": 263,
+      "heading": "Cryptographic Life Cycle",
+      "question": "How would you show that a replacement is operationally possible?",
+      "answer": "Inventory dependencies and run an authorized compatibility rehearsal with a recovery plan, including older clients and stored records."
+    },
+    {
+      "day": 37,
+      "page": 445,
+      "heading": "Site Selection",
+      "question": "Why ask a carrier for a route map instead of counting contracts?",
+      "answer": "Two carriers may lease the same last-mile conduit. Verify physical separation through the facility entrance."
+    },
+    {
+      "day": 38,
+      "page": 462,
+      "heading": "Power Considerations",
+      "question": "A battery lasts 45 seconds and startup takes 40. Is that adequate?",
+      "answer": "Only five seconds remain for transfer and uncertainty. Test the actual load, battery aging and worst observed transfer delay."
+    },
+    {
+      "day": 39,
+      "page": 350,
+      "heading": "Manage the Information System Life Cycle",
+      "question": "What evidence should survive application retirement?",
+      "answer": "Keep approved disposition records, evidence of credential revocation and a tested way to read any retained records."
+    },
+    {
+      "day": 40,
+      "page": 496,
+      "heading": "OSI Layers",
+      "question": "Where does the delivery decision change between local and remote networks?",
+      "answer": "A router selects a next hop using network addresses. A switch normally forwards a local frame using link-layer addresses."
+    },
+    {
+      "day": 41,
+      "page": 512,
+      "heading": "Internet Protocol (IP) Networking",
+      "question": "Does the closest anycast destination mean the shortest physical distance?",
+      "answer": "Routing policy and reachability determine the selected path. A physically nearer instance may lose that decision."
+    },
+    {
+      "day": 42,
+      "page": 585,
+      "heading": "Quality of Service (QoS)",
+      "question": "What tradeoff does a larger voice buffer introduce?",
+      "answer": "It can absorb variation in arrival times while increasing conversation delay. Measure both effects during a call."
+    },
+    {
+      "day": 43,
+      "page": 522,
+      "heading": "Software-Defined Networking",
+      "question": "What might keep working if a central controller becomes unavailable?",
+      "answer": "Devices may continue using installed rules. New paths or changes may stall, depending on rule lifetime and local behavior."
+    },
+    {
+      "day": 44,
+      "page": 523,
+      "heading": "Segmentation",
+      "question": "Would carving out a subnet automatically restrict communication within it?",
+      "answer": "Peers may still communicate locally. Verify actual enforcement between workloads against the allowed flow list."
+    },
+    {
+      "day": 45,
+      "page": 544,
+      "heading": "Content Distribution Networks (CDNs)",
+      "question": "Which content should receive special scrutiny before caching at an edge?",
+      "answer": "User-specific responses need isolation or exclusion. Test that the next customer cannot receive a previous customer’s record."
+    },
+    {
+      "day": 46,
+      "page": 613,
+      "heading": "Switching and Virtual LANs",
+      "question": "Why pay the latency cost of receiving a full frame?",
+      "answer": "A forwarding decision can then consider the frame check result. Early forwarding can begin before that result arrives."
+    },
+    {
+      "day": 47,
+      "page": 549,
+      "heading": "Network Access Control",
+      "question": "Does passing network admission authorize payroll access?",
+      "answer": "Admission grants a network position. The payroll service must still evaluate the identity, requested action and resource."
+    },
+    {
+      "day": 48,
+      "page": 828,
+      "heading": "Intrusion Detection and Prevention Systems",
+      "question": "What availability question comes with putting a blocker inline?",
+      "answer": "Decide how traffic is handled if inspection stops. Test both unnecessary blocking and the consequences of uninspected traffic."
+    },
+    {
+      "day": 49,
+      "page": 594,
+      "heading": "Network Administrative Functions",
+      "question": "Would a second management address survive a shared routing outage?",
+      "answer": "Only if its access path avoids the failed dependencies. Trace power, routing and authentication for the emergency path."
+    },
+    {
+      "day": 50,
+      "page": 517,
+      "heading": "Secure Communication Protocols",
+      "question": "Can an authenticated connection guarantee an honest seller?",
+      "answer": "A validated connection protects traffic to the identified endpoint. Business legitimacy requires separate evidence."
+    },
+    {
+      "day": 51,
+      "page": 606,
+      "heading": "Virtual Private Network",
+      "question": "Which addresses still have to be visible between tunnel gateways?",
+      "answer": "The outer packet needs routable gateway addresses. The original internal packet travels within the protected tunnel."
+    },
+    {
+      "day": 52,
+      "page": 595,
+      "heading": "Multimedia Collaboration",
+      "question": "Why might a meeting password fail to control the attendee list?",
+      "answer": "An invitee can share the password. Individual admission lets the host check participants against an expected roster."
+    },
+    {
+      "day": 53,
+      "page": 645,
+      "heading": "The AAA Model",
+      "question": "If a report opens successfully, how would you establish who viewed it later?",
+      "answer": "Capture individual identity, action, resource, time and outcome in protected audit records. Permission alone does not record use."
+    },
+    {
+      "day": 54,
+      "page": 670,
+      "heading": "Deprovisioning and Offboarding",
+      "question": "What might survive termination besides a badge?",
+      "answer": "Check active sessions, recovery channels, delegated permissions and shared secrets. Confirm the outcome with the responsible system owners."
+    },
+    {
+      "day": 55,
+      "page": 659,
+      "heading": "Multifactor Authentication (MFA)",
+      "question": "Are two independent passwords two factors?",
+      "answer": "Both depend on knowledge. Count distinct factor categories and verify that the authenticator actually requires both."
+    },
+    {
+      "day": 56,
+      "page": 656,
+      "heading": "Something You Are",
+      "question": "Which population belongs in a false rejection measurement?",
+      "answer": "Use legitimate attempts as the denominator. Separately examine acceptance of impostor attempts under the same threshold."
+    },
+    {
+      "day": 57,
+      "page": 661,
+      "heading": "Service Authentication",
+      "question": "What makes a short-lived identity preferable to a shared service password?",
+      "answer": "Issuance can depend on the workload context and expire promptly. Scope the permissions as well as the lifetime."
+    },
+    {
+      "day": 58,
+      "page": 664,
+      "heading": "SSO and Federated Identities",
+      "question": "How can a calendar show availability without revealing meeting titles?",
+      "answer": "Grant a narrowly scoped permission for free-busy data. Confirm the returned fields match the promised scope."
+    },
+    {
+      "day": 59,
+      "page": 664,
+      "heading": "SSO and Federated Identities",
+      "question": "Who decides which library collections a visiting student may access?",
+      "answer": "The library applies its own authorization policy to trusted identity attributes. A valid assertion alone grants no particular collection."
+    },
+    {
+      "day": 60,
+      "page": 685,
+      "heading": "Introducing Access Control Models",
+      "question": "When would a role alone be inadequate for a clinical decision?",
+      "answer": "Assignment, shift and device condition can change within a role. Evaluate those attributes at the time of the request."
+    },
+    {
+      "day": 61,
+      "page": 702,
+      "heading": "Zero-Trust Access Policy Enforcement",
+      "question": "Where would you look if a denied request still reached its destination?",
+      "answer": "Compare the policy decision with the actual enforcement record and check that every authorized route goes through the enforcement point."
+    },
+    {
+      "day": 62,
+      "page": 668,
+      "heading": "Managing the Identity and Access Provisioning Life Cycle",
+      "question": "Why can two individually reasonable permissions be unacceptable together?",
+      "answer": "Combining purchasing and payment approval can defeat independent oversight. Review accumulated entitlements across systems."
+    },
+    {
+      "day": 63,
+      "page": 775,
+      "heading": "Privileged Account Management",
+      "question": "When should the maintenance window actually end?",
+      "answer": "At the approved expiry, remove elevated capabilities from active sessions and verify that new privileged actions are denied."
+    },
+    {
+      "day": 64,
+      "page": 698,
+      "heading": "Kerberos",
+      "question": "Is proof of initial sign-in sufficient to use any service?",
+      "answer": "A client obtains a service-specific ticket and the destination applies its authorization policy. Initial sign-in does not settle either step."
+    },
+    {
+      "day": 65,
+      "page": 660,
+      "heading": "Passwordless Authentication",
+      "question": "Why can a passwordless login still deserve a recovery review?",
+      "answer": "A weaker fallback can control enrollment of a new authenticator. Check recovery assurance and notification procedures."
+    },
+    {
+      "day": 66,
+      "page": 732,
+      "heading": "Security Audits",
+      "question": "Can an external contractor have a conflict of interest?",
+      "answer": "A firm that designed the control could be evaluating its own work. Review responsibilities and reporting lines before relying on its opinion."
+    },
+    {
+      "day": 67,
+      "page": 729,
+      "heading": "Building a Security Assessment and Testing Program",
+      "question": "What should the team agree on before a disruptive assessment begins?",
+      "answer": "Record authorization, excluded services, stop conditions, emergency contacts and restoration responsibilities."
+    },
+    {
+      "day": 68,
+      "page": 731,
+      "heading": "Security Assessments",
+      "question": "Would equal samples from unequal regions directly estimate the global rate?",
+      "answer": "Equal samples give small regions extra influence. Weight regional estimates by population when calculating a population-wide rate."
+    },
+    {
+      "day": 69,
+      "page": 731,
+      "heading": "Security Assessments",
+      "question": "What does watching one successful backup leave uncertain?",
+      "answer": "It establishes what happened on that occasion. Inspect historical results and restore evidence before inferring sustained effectiveness."
+    },
+    {
+      "day": 70,
+      "page": 731,
+      "heading": "Security Assessments",
+      "question": "A rule is well designed. What could still make it ineffective?",
+      "answer": "A team might skip it during peak periods. Sample execution records across the entire period and examine exceptions."
+    },
+    {
+      "day": 71,
+      "page": 757,
+      "heading": "Test Coverage Analysis",
+      "question": "Can every statement run while a decision remains partly untested?",
+      "answer": "A condition can execute only when true. Exercise the other outcome and check what should happen there."
+    },
+    {
+      "day": 72,
+      "page": 755,
+      "heading": "Interface Testing",
+      "question": "How does confirming a fix differ from regression testing?",
+      "answer": "Reproduce the original failure to confirm correction. Exercise previously working behavior to detect unintended consequences."
+    },
+    {
+      "day": 73,
+      "page": 762,
+      "heading": "Key Performance and Risk Indicators",
+      "question": "When would an improving average hide increasing risk?",
+      "answer": "Most exceptions may close quickly while a few critical ones age. Track severity and overdue duration separately."
+    },
+    {
+      "day": 74,
+      "page": 762,
+      "heading": "Key Performance and Risk Indicators",
+      "question": "Region A has 20 misses in 1,000 reviews. Region B has 10 in 100. Which rate is higher?",
+      "answer": "A has 2 percent and B has 10 percent. Check that the review periods and eligibility rules are equivalent."
+    },
+    {
+      "day": 75,
+      "page": 831,
+      "heading": "False Positive or True Negative?",
+      "question": "What is the more dangerous counterpart to a false alarm?",
+      "answer": "A real deficiency may go unnoticed. Test known positive cases as well as investigating disputed alerts."
+    },
+    {
+      "day": 76,
+      "page": 731,
+      "heading": "Security Assessments",
+      "question": "What would close a finding if the owner supplied only a new policy?",
+      "answer": "Obtain evidence that the required behavior occurs and retest the original condition. Record residual exceptions and who accepted them."
+    },
+    {
+      "day": 77,
+      "page": 732,
+      "heading": "Security Audits",
+      "question": "Which part of an assurance report can change your conclusion even with a favorable opinion?",
+      "answer": "Compare period, covered services, exclusions and customer responsibilities with your actual use of the service."
+    },
+    {
+      "day": 78,
+      "page": 923,
+      "heading": "Evidence",
+      "question": "Does a matching file digest establish who possessed a drive overnight?",
+      "answer": "It supports a content comparison. Custody requires a record of transfers, authorized storage and access."
+    },
+    {
+      "day": 79,
+      "page": 842,
+      "heading": "Logging and Monitoring",
+      "question": "How can two accurate logs suggest the wrong sequence?",
+      "answer": "Clock offsets and time zones can reverse apparent order. Normalize timestamps and preserve uncertainty and original records."
+    },
+    {
+      "day": 80,
+      "page": 791,
+      "heading": "Baselining",
+      "question": "Is every departure from last month’s baseline an incident?",
+      "answer": "Reconcile deviations with approved changes and the current baseline. Investigate unexplained differences separately."
+    },
+    {
+      "day": 81,
+      "page": 774,
+      "heading": "Two-Person Control",
+      "question": "Why might two sequential approvals fail a two-person presence rule?",
+      "answer": "Approvals can happen at different times. The rule requires simultaneous authorized participation during the protected action."
+    },
+    {
+      "day": 82,
+      "page": 901,
+      "heading": "Backups and Storage Strategies",
+      "question": "What is required to restore a Sunday full copy plus Wednesday differential?",
+      "answer": "Use the full backup and Wednesday differential, then verify consistency. Earlier differentials normally add no required step."
+    },
+    {
+      "day": 83,
+      "page": 812,
+      "heading": "Incident Management Steps",
+      "question": "What remains after isolation stops the immediate harm?",
+      "answer": "Determine scope, preserve relevant evidence, remove the cause and verify recovery before normal reconnection."
+    },
+    {
+      "day": 84,
+      "page": 828,
+      "heading": "Intrusion Detection and Prevention Systems",
+      "question": "How could a new seasonal sale affect detection quality?",
+      "answer": "Legitimate spikes may exceed the historical range. Compare with business context and validate changes against known abnormal cases."
+    },
+    {
+      "day": 85,
+      "page": 797,
+      "heading": "Manage Patches and Reduce Vulnerabilities",
+      "question": "Two services have equal technical severity. Which should receive priority?",
+      "answer": "Consider exposure, business impact, existing safeguards and urgency. A critical accessible service may warrant earlier action."
+    },
+    {
+      "day": 86,
+      "page": 793,
+      "heading": "Manage Change",
+      "question": "Why can a successful code rollback still leave a broken service?",
+      "answer": "The newer release may have changed stored data. Rehearse schema compatibility and verify a real transaction after rollback."
+    },
+    {
+      "day": 87,
+      "page": 888,
+      "heading": "Recovery Strategy",
+      "question": "A service fails at noon and the latest consistent transaction is 11:52. Does it meet a 15-minute objective?",
+      "answer": "The recoverable point is eight minutes behind the interruption. That meets the data-loss target. Measure restoration time separately."
+    },
+    {
+      "day": 88,
+      "page": 891,
+      "heading": "Alternate Processing Sites",
+      "question": "What could make a fully equipped alternate site unusable?",
+      "answer": "Identity services or carrier routes may share the disrupted location. Exercise the alternate site under loss of those dependencies."
+    },
+    {
+      "day": 89,
+      "page": 907,
+      "heading": "Testing and Maintenance",
+      "question": "Which claim cannot be established by a tabletop alone?",
+      "answer": "It cannot demonstrate actual recovery duration or restored capacity. Measure them during an authorized technical exercise."
+    },
+    {
+      "day": 90,
+      "page": 778,
+      "heading": "Address Personnel Safety and Security",
+      "question": "What takes priority if a containment decision obstructs evacuation?",
+      "answer": "Protect occupants and use the emergency plan. Account for people and address equipment protection once it is safe."
+    },
+    {
+      "day": 91,
+      "page": 962,
+      "heading": "Systems Development Life Cycle",
+      "question": "How could a privacy promise become an acceptance test?",
+      "answer": "Specify which fields a role may retrieve and verify both permitted and excluded fields against representative records."
+    },
+    {
+      "day": 92,
+      "page": 965,
+      "heading": "Life Cycle Models",
+      "question": "What makes a spiral iteration more than another scheduled release?",
+      "answer": "Identify the largest uncertainty, evaluate alternatives and gather evidence that reduces risk before committing further resources."
+    },
+    {
+      "day": 93,
+      "page": 981,
+      "heading": "Code Repositories",
+      "question": "Why is a second account insufficient evidence of independent review?",
+      "answer": "Two accounts may belong to one person. Enforce distinct accountable reviewers and verify that approval applies to the released revision."
+    },
+    {
+      "day": 94,
+      "page": 988,
+      "heading": "Database Transactions",
+      "question": "What if both account updates commit but another transaction saw intermediate values?",
+      "answer": "Atomicity concerns the combined outcome. Investigate isolation and the visibility of uncommitted state separately."
+    },
+    {
+      "day": 95,
+      "page": 752,
+      "heading": "Static Testing",
+      "question": "What can a running-service assessment reveal that source review alone may miss?",
+      "answer": "Deployment settings and runtime interactions may alter behavior. Compare observed results with the intended configuration."
+    },
+    {
+      "day": 96,
+      "page": 755,
+      "heading": "Interface Testing",
+      "question": "What would catch a disagreement over timestamp units before deployment?",
+      "answer": "Define a shared interface contract and verify a known instant end to end, including precision and time zone handling."
+    },
+    {
+      "day": 97,
+      "page": 983,
+      "heading": "Third-Party Software Acquisition",
+      "question": "Does a component list establish that a product is maintained?",
+      "answer": "It identifies dependencies. Check support status, versions, update commitments and evidence of actual remediation."
+    },
+    {
+      "day": 98,
+      "page": 982,
+      "heading": "Service-Level Agreements",
+      "question": "How could a notification deadline look precise but start too late?",
+      "answer": "A deadline triggered by confirmation may leave an undefined investigation period. Clarify triggers, escalation and interim notice expectations."
+    },
+    {
+      "day": 99,
+      "page": 1041,
+      "heading": "Parameterized Queries and Stored Procedures",
+      "question": "Why validate a value even when it is bound as a query parameter?",
+      "answer": "Binding separates values from command structure. Business rules still govern acceptable ranges, identities and permitted actions."
+    },
+    {
+      "day": 100,
+      "page": 1045,
+      "heading": "Error Handling",
+      "question": "How can support diagnose a failure without showing internal details to a customer?",
+      "answer": "Issue a correlation reference, record a limited diagnostic event and restrict access. Verify that neither channel exposes secrets."
+    }
+  ]
 }

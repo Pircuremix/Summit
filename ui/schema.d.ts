@@ -1,5 +1,11 @@
 export type Term = [string, string];
+export type BookSet = [number, number, number];
+export interface BookPlan {
+  day:number; heading:string; question:string; answer:string;
+  review:BookSet[]; domainSet:BookSet; total:number;
+}
 export interface Knowledge {
+  books?:BookPlan;
   terms:{term:string;alias:string;ids:string[]}[];
   theory:string; prompt:string; response:string; related:number;
   reference:{title:string;url:string}; section:string; chapter:number; page:number;

@@ -137,6 +137,43 @@ def lab_check(labs):
         raise ValueError("Review numerical lab calculations")
 
 
+def book_plan(days, records):
+    """Partition review sets in print order, preserving every chapter boundary."""
+    if len(records) != len(days) or len({r["question"] for r in records}) != len(days):
+        raise ValueError("Incomplete book plan")
+    # Guide chapters grouped by teaching domain. Chapter 19 spans ethics and operations.
+    groups = [(1, 2, 3, 4, 19), (5,), (6, 7, 8, 9, 10), (11, 12), (13, 14),
+              (15,), (16, 17, 18), (20, 21)]
+    counts = (100, 105, 101, 101, 100, 100, 100, 100)
+    for domain, chapters in enumerate(groups, 1):
+        lessons = [d for d in days if d["domain"] == domain]
+        size = len(lessons)
+        if not size:
+            raise ValueError("Missing domain in book plan")
+        for index, day in enumerate(lessons):
+            n = day["day"]
+            item = records[n - 1]
+            if (item["day"] != n or item["page"] != day["knowledge"]["page"]
+                    or not item["heading"].strip() or not item["question"].endswith("?")
+                    or len(item["answer"]) < 50):
+                raise ValueError("Invalid book prompt")
+            def bounds(total):
+                return index * total // size, (index + 1) * total // size
+
+            start, end = bounds(20 * len(chapters))
+            review = []
+            for j, chapter in enumerate(chapters):
+                first = max(1, start - j * 20 + 1)
+                last = min(20, end - j * 20)
+                if first <= last:
+                    review.append([chapter, first, last])
+            first, last = bounds(counts[domain - 1])
+            day["knowledge"]["books"] = dict(
+                **item, review=review, domainSet=[domain, first + 1, last],
+                total=end - start + last - first,
+            )
+
+
 def knowledge(folder, days, bank, profile):
     """Resolve reading references at load time. Never fetch web content at study time."""
     from bisect import bisect_right
@@ -193,5 +230,7 @@ def knowledge(folder, days, bank, profile):
             page=page, accessed=library["accessed"], contents=guide["contents"],
             sample=guide["preview"], practice=practice["preview"],
         )
+    if profile["slug"] == "cissp":
+        book_plan(days, library["companion"])
     if used != set(refs):
         raise ValueError("Unmapped publication")

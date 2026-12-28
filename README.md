@@ -2,7 +2,10 @@
 
 A local Linux study application for a self-paced 100-day course. Independent of ISC2. Software releases and content review have separate status. The study pack is supplemental and still under editorial review.
 
-## Platform 2.3
+## Platform 2.4
+
+Open **Library → Book labs** for the optional [personal reading plan](quality/BOOKS.md). Log the total correct from both chapter ranges in Notebook. A new score appends one line to the editable journal. The latest valid line counts. Editing, restoring or merging notes affects the displayed result. No book files are needed to use Summit’s original course.
+
 
 **Upgrading from before the rename** · Close all clients, copy the entire data directory to private storage and use the verified install below once. Old launchers have the former signing identity. Keep synced clients on the same major version. The menu launcher uses the browser by default. Use the release asset for the compiled panels and native window.
 

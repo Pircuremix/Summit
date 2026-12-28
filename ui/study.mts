@@ -1,3 +1,4 @@
+import {bookDashboard} from './books.mjs';
 import {knowledgePage, seminar} from './knowledge.mjs';
 import {application, recallLab, objectiveMap} from './coaching.mjs';
 import {mixedCases, oppositeForms} from '../packages/learning-engine/engine.mjs';
@@ -317,6 +318,7 @@ export function library(initial?:number) {
         '<p>'+link(['Official Practice Tests · 4th edition · Domain 1 sample',guide.practice])+
         ' · Attempt the continuity decisions privately. Identify the responsible role and the constraint before choosing an answer.</p>'+
         '<p>Public publisher excerpts only. For full chapters use a licensed copy. Check the exam-date outline for later changes.</p></details></article>' : '')+
+      bookDashboard(lesson)+
       '<article><label for="date">Target exam date</label><input type="date" id="date" value="' +
       esc(m.exam || localDate()) +
       '"> ' +

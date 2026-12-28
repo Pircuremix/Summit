@@ -21,8 +21,8 @@ def assignments(days):
                    revision=education.revision(d), linked_day=k["related"],
                    reading=k["reference"], locator=k["section"],
                    guide=dict(isbn="9781394254699", chapter=k["chapter"], page=k["page"],
-                              evidence="contents only", url=k["contents"]),
-                   checked=k["accessed"], terms=k["terms"],
+                              evidence="print heading" if "books" in k else "contents only", url=k["contents"]),
+                   books=k.get("books"), checked=k["accessed"], terms=k["terms"],
                    cases=[str(d["day"]) + suffix for suffix in (".10", ".11")],
                    status="Independent verification pending")
 

@@ -84,3 +84,11 @@ assert.equal(mix.length,10);
 assert.equal(mix[0],'2.11');
 assert.equal(new Set(mix.slice(0,8).map(k=>m.bank[k].domain)).size,8);
 console.log('500 stable concept IDs, 2,000 directed repairs, delayed reversals and case mix passed');
+
+const {bookScore} = await import('../ui/books.mjs');
+const plan = m.days[0].knowledge.books;
+assert.equal(bookScore(plan,'[Books 1] 0/12'),0);
+assert.equal(bookScore(plan,'notes\n[Books 1] 1/12\n[Books 1] 12/12'),12);
+for (const entry of ['[Books 1] 13/12','[Books 2] 9/12','[Books 1] 9/10','[Books 1] -1/12','9/12']) {
+  assert.equal(bookScore(plan,entry),null);
+}
