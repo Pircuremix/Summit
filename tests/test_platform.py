@@ -155,3 +155,28 @@ class Platform(TestCase):
                 self.assertTrue(d["parents"])
             reachable.add(d["day"])
         self.assertEqual(len(reachable),100)
+
+    def test_course_promotion_requires_attestation_and_preserves_ids(self):
+        import subprocess
+        base = course_update.MANIFEST
+        files = {f:(s.ROOT/f).read_text() for f in base["inputs"]}
+        manifest = dict(base, version="9999.0.0", status="approved")
+        candidate = self.root/"synthetic.json"
+        candidate.write_text(json.dumps(dict(manifest=manifest, files=files)))
+        with patch.object(course_update.subprocess, "run", side_effect=subprocess.CalledProcessError(1,"gh")):
+            with self.assertRaises(subprocess.CalledProcessError):
+                course_update.install(candidate, self.root)
+        self.assertFalse((self.root/"course-current").exists())
+        with patch.object(course_update.subprocess, "run") as verify:
+            course_update.install(candidate,self.root)
+            self.assertIn("Pircuremix/Summit/.github/workflows/course.yml",verify.call_args.args[0])
+            selected=course_update.active(self.root)
+            self.assertEqual(selected.name,"cissp-9999.0.0")
+            with self.assertRaises(ValueError):
+                course_update.install(candidate,self.root)
+            files["course.txt"]=files["course.txt"].replace(s.DAYS[0]["case"],"changed prompt",1)
+            manifest["version"]="9999.0.1"
+            candidate.write_text(json.dumps(dict(manifest=manifest, files=files)))
+            with self.assertRaisesRegex(ValueError,"Item migration"):
+                course_update.install(candidate,self.root)
+            self.assertEqual(course_update.active(self.root),selected)

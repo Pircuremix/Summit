@@ -14,6 +14,9 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - run: |
+          pip install jsonschema==4.25.1
+          python3 tools/contracts.py
+          python3 tools/governance.py
           python3 -m unittest
           python3 quality.py --strict
           command -v pdftotext || sudo apt-get install -y poppler-utils

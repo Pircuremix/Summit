@@ -41,7 +41,10 @@ def stage(archive,tag,folder):
     app=folder/'summit'
     if 'v'+'.'.join(map(str,version(app)))!=tag:
         raise ValueError('Version mismatch')
-    subprocess.run([sys.executable,'-m','unittest','-q'],cwd=app,timeout=60,check=True)
+    with tempfile.TemporaryDirectory() as isolated:
+        subprocess.run([sys.executable,"-m","unittest","-q"],cwd=app,timeout=60,check=True,
+                       env={**os.environ,"SUMMIT_HOME":isolated,"SUMMIT_SYNC":"","SUMMIT_COURSE":"cissp",
+                            "SUMMIT_AGE_KEY":"","SUMMIT_AGE_RECIPIENTS":""})
     return app
 
 

@@ -284,7 +284,7 @@ export function mount(routes) {
       $('#tools .searchBtn').click();
     } else if (/^[1-4]$/.test(e.key)) {
       document.querySelectorAll('.option')[Number(e.key) - 1]?.click();
-    } else if (e.key === 'Enter' && e.target === $('main')) {
+    } else if (e.key === "Enter" && e.target === $('main')) {
       $('.next')?.click();
     }
   });

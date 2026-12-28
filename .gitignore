@@ -17,3 +17,6 @@ gen/schemas/
 native/
 summit-linux.tar.gz
 SHA256SUMS
+tmp*/
+test-*/
+screens/
