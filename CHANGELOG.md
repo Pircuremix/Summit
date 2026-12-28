@@ -1,3 +1,11 @@
+# Summit 2.8.0 · Learning evidence and adaptive rehearsal
+
+- Launch directly with SUMMIT_TUTOR=1. Review now shows seven concept levels and evidence for each day. The tutor weighs prior lessons, time since review and repeated mix-ups.
+- Practice adds an experimental adaptive timed rehearsal using unanswered routine items. No official pass score. Finish it before downgrading.
+- New Summit artwork for KDE, browser and native builds. Existing standard menu entries migrate on launch.
+- The project handbook records product goals, runtime contracts, academic boundaries and update history. CI checks for undocumented drift.
+- The course stays at supplemental 1.5.0 with all academic reviews outstanding.
+
 # Summit 2.7.0 · Adaptive tutor
 
 - Start from Today, Practice or Review. Answer one question at a time, work through a missed distinction and retry with shuffled choices.

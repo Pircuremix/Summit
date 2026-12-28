@@ -50,6 +50,13 @@ class Store:
             raise ValueError("Invalid session metadata")
         if session["type"] == "exam":
             ids = session["ids"]
+            if "adaptiveWeights" in session:
+                weights = session["adaptiveWeights"]
+                if (not isinstance(weights, list) or len(weights) != len({q["domain"] for q in self.bank.values()})
+                        or any(type(w) not in (int, float) or not 0 < w <= 100 for w in weights)
+                        or abs(sum(weights)-100) > .001 or not 100 <= len(ids) <= 158
+                        or len(session["results"]) > 150):
+                    raise ValueError("Invalid adaptive assessment")
             if (
                 not isinstance(ids, list)
                 or not ids

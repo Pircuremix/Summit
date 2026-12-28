@@ -56,6 +56,8 @@ def exercise(home, baseline, candidate):
         assert updater.update(installed) == updater.CACHE / tag
     assert list((home / "records/snapshots/cissp-v1").glob("upgrade-*.sqlite3"))
     boot(os.environ, target, event)
+    assert (installed/"summit.svg").read_bytes() == Path("summit.svg").read_bytes()
+    assert "Icon="+str(installed/"summit.svg") in (home/".local/share/applications/summit.desktop").read_text()
     boot(dict(os.environ, SUMMIT_BUNDLED="1"), "2.0.0", event)
     boot(os.environ, target, event)
     print("Upgrade snapshot, offline restart, bundled rollback and reactivation preserved progress")

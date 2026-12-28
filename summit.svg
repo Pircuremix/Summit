@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+ <title id="title">Summit — an open book rising to a mountain beneath a star</title>
+ <defs>
+  <linearGradient id="night" x2=".32" y2="1">
+   <stop stop-color="#342b70"/><stop offset="1" stop-color="#10112b"/>
+  </linearGradient>
+  <linearGradient id="rock" x2=".8" y2="1">
+   <stop stop-color="#d4c9ff"/><stop offset=".52" stop-color="#9680ff"/><stop offset="1" stop-color="#6651e8"/>
+  </linearGradient>
+  <linearGradient id="ice" x2="0" y2="1">
+   <stop stop-color="#ffffff"/><stop offset="1" stop-color="#addbff"/>
+  </linearGradient>
+ </defs>
+ <rect x="6" y="6" width="244" height="244" rx="60" fill="url(#night)" stroke="#746bb9" stroke-width="3"/>
+ <path fill="#67f6d2" d="M185 28Q188 49 207 52Q188 55 185 76Q182 55 163 52Q182 49 185 28"/>
+ <path fill="url(#rock)" d="M34 157 123 51Q128 45 133 51L222 157Q170 151 128 183Q86 151 34 157"/>
+ <path fill="url(#ice)" d="M34 157 123 51Q128 45 133 51L185 114 145 90 130 110 115 96 73 159Q54 155 34 157"/>
+ <path fill="#4934af" d="M128 183 145 90 197 156Q161 159 128 183"/>
+ <path fill="url(#ice)" d="M34 171Q85 165 122 196V219Q82 191 34 193Z"/>
+ <path fill="#67f6d2" d="M222 171Q171 165 134 196V219Q174 191 222 193Z"/>
+</svg>

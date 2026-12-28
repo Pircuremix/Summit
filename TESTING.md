@@ -32,3 +32,5 @@ Run python3 tools/research.py and python3 -m unittest tests.test_knowledge. Test
 Run node tests/engine.mjs to check 4,000 generated cues, 3,000 cards, 100 first attempts, comparison ranges and 90-day scheduling. The browser journey must exercise a rollout, return after a pause, and validate choices and quiz navigation. See quality/ACADEMY.md.
 
 For S11–19 run the verification sequence in docs/education/adaptive-tutor.md and inspect the Tutor accessibility result, tutorSelection latency, tutor and tutor-miss captures.
+
+Run python3 tools/handbook.py --write after staging new paths. Check the committed range with python3 tools/handbook.py --base origin/main. Verify the source index with python3 tools/impact.py and the longer synthetic suite with env SUMMIT_LONG_TEST=1 node tests/engine.mjs. Inspect adaptive reload, dashboard, desktop icon, achievement and recovery behavior. Always use a disposable HOME.

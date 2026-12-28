@@ -1,3 +1,4 @@
+import { adaptiveOrder } from '../packages/learning-engine/evidence.mjs';
 import { advanceTutor, repair } from '../packages/learning-engine/tutor.mjs';
 import { drillLink } from './drills.mjs';
 import { diagnosis } from './academy.mjs';
@@ -86,7 +87,9 @@ export function practice() {
         ' questions</h2><p>' +
         edition().minutes +
         ' minutes · weighted by domain. Each response is final. Your deadline continues during a restart. This is a fixed set, not a scaled score.</p>' +
-        button('Start timed rehearsal', beginExam) +
+        button('Start timed rehearsal', () => beginExam()) +
+        '<h3>Adaptive timed practice</h3><p>100–150 unused practice items · 180 minutes. Difficulty and stopping rules are experimental. No pass prediction.</p>' +
+        button('Start adaptive rehearsal', () => beginExam(true)) +
         '</article><article>' +
         tag('Your collection') +
         '<h2>' +
@@ -177,21 +180,24 @@ const reasons = {
     concept: 'Retrieve the underlying concept in a different form before trying the original decision again.',
     retry: 'Apply the distinction to the question you missed. Later reviews check what you retain.',
 };
+export async function openTutor() {
+    if (m.state.session?.type === 'study' && m.state.session.tutor)
+        return resume();
+    if (!canReplace())
+        return;
+    const step = advanceTutor(m, { phase: 'mix', pending: [] }, due());
+    await save({ session: {
+            type: 'study', mode: 'Mixed', day: 0, advanced: false, uid: sessionId(), filter: 0, queue: null,
+            attempts: 0, hits: 0, recent: [step.key], selection: null, opened: Date.now(),
+            ...step, options: shuffle(Object.keys(m.bank[step.key].choices)),
+        } });
+    question();
+}
 export function tutorButton() {
     const active = m.state.session;
     if (active?.type === 'study' && active.tutor)
         return primary('Resume tutor', resume);
-    return primary('Start adaptive tutor', async () => {
-        if (!canReplace())
-            return;
-        const step = advanceTutor(m, { phase: 'mix', pending: [] }, due());
-        await save({ session: {
-                type: 'study', mode: 'Mixed', day: 0, advanced: false, uid: sessionId(), filter: 0, queue: null,
-                attempts: 0, hits: 0, recent: [step.key], selection: null, opened: Date.now(),
-                ...step, options: shuffle(Object.keys(m.bank[step.key].choices)),
-            } });
-        question();
-    });
+    return primary('Start adaptive tutor', openTutor);
 }
 function tutorQuestion(s) {
     const tutor = s.tutor;
@@ -222,11 +228,18 @@ function tutorQuestion(s) {
         question();
     }
     const previous = tutor.previous && m.bank[tutor.previous];
+    const lesson = m.days[q.day - 1];
+    const worked = lesson.knowledge?.books?.worked;
+    const lenses = worked ? '<details><summary>Change the situation</summary><p>' + esc(lesson.knowledge?.prompt) +
+        '</p><details><summary>Compare the reasoning</summary><p>' + esc(lesson.knowledge?.response) +
+        '</p><p><b>Manager</b> · ' + esc(worked.owner) + ' · ' + esc(worked.decision) +
+        '</p><p><b>Auditor</b> · ' + esc(worked.test) + '</p><p><b>Operator</b> · ' + esc(lesson.coach?.action) +
+        '</p></details></details>' : '';
     const feedbackPanel = selected ?
         '<aside role="status"><b>Best answer · ' + esc(q.answer) + '</b><p>' + esc(q.why) + '</p>' +
             '<p>Your choice · ' + esc(selected) + ' — ' + esc(q.choices[selected]) + '</p>' + feedback(q, selected) +
             button('Continue', () => next(), 'primary next') +
-            (m.days[q.day - 1].knowledge ? button('Study this concept', () => go('Library', q.day), 'link') : '') + '</aside>' : '';
+            (m.days[q.day - 1].knowledge ? button('Study this concept', () => go('Library', q.day), 'link') : '') + lenses + '</aside>' : '';
     show(row(tag('Adaptive tutor · ' + (s.attempts + Number(!selected))), button('Pause', () => go('Today'), 'link')) +
         '<article class="tutor" data-phase="' + tutor.phase + '">' +
         row('<small>' + phaseLabels[tutor.phase] + '</small>', previous ? '<strong role="status">✓ Correct</strong>' : '<small>' + s.hits + ' / ' + s.attempts + ' correct</small>') +
@@ -364,15 +377,31 @@ async function finish(s) {
         primary('Dashboard', () => go('Today')) +
         '</article>', true);
 }
-async function beginExam() {
+async function beginExam(adaptive = false) {
     if (!canReplace())
         return;
+    const adaptiveWeights = adaptive ? [...edition().weights] : undefined;
+    let ids;
+    if (adaptiveWeights) {
+        const fresh = m.domainItems.map(pool => shuffle(pool.filter(q => !m.history[q.id]?.length)));
+        const shares = adaptiveWeights.map(w => 150 * w / 100);
+        const quotas = shares.map(Math.floor);
+        const rest = 150 - quotas.reduce((a, b) => a + b, 0);
+        shares.map((w, i) => ({ i, fraction: w - quotas[i] })).sort((a, b) => b.fraction - a.fraction)
+            .slice(0, rest).forEach(({ i }) => quotas[i]++);
+        if (fresh.some((pool, i) => pool.length < quotas[i]))
+            throw Error('Too few unseen items in one or more domains. Use the regular timed rehearsal.');
+        ids = adaptiveOrder(m, shuffle(fresh.flatMap((pool, i) => pool.slice(0, quotas[i]).map(q => q.id))), [], adaptiveWeights);
+    }
+    else
+        ids = examPool();
     const session = {
+        adaptiveWeights,
         options: [],
         type: 'exam',
         uid: sessionId(),
         opened: Date.now(),
-        ids: examPool(),
+        ids,
         results: [],
         end: Date.now() + edition().minutes * 60000,
     };
@@ -401,7 +430,7 @@ async function report() {
     show(heading('Practice report', list.filter(correct).length + ' correct out of ' + s.ids.length, misses.length +
         ' incorrect · ' +
         (s.ids.length - list.length) +
-        ' unanswered. This fixed set has no scaled passing score.') +
+        (s.adaptiveWeights ? ' unanswered in the current pool. Experimental adaptive practice has no passing score.' : ' unanswered. This fixed set has no scaled passing score.')) +
         '<article>' +
         m.domains
             .map((name, i) => {
@@ -453,16 +482,18 @@ function examQuestion() {
         answering = true;
         try {
             const results = [...s.results, { key: q.id, value }];
-            const next = m.bank[s.ids[results.length]];
+            const ids = s.adaptiveWeights ? (results.length >= 150 ? s.ids.slice(0, 150) :
+                adaptiveOrder(m, s.ids, results, s.adaptiveWeights)) : s.ids;
+            const next = m.bank[ids[results.length]];
             const order = next ? shuffle(Object.keys(next.choices)) : [];
-            await save({ session: { ...s, results, options: order, opened: Date.now() } }, response(s, q.id, value));
+            await save({ session: { ...s, ids, results, options: order, opened: Date.now() } }, response(s, q.id, value));
         }
         finally {
             answering = false;
         }
         return examQuestion();
     }
-    show(row(tag('Question ' + (s.results.length + 1) + ' / ' + s.ids.length), '<b id="clock"></b>') +
+    show(row(tag('Question ' + (s.results.length + 1) + (s.adaptiveWeights ? ' · Adaptive' : ' / ' + s.ids.length)), '<b id="clock"></b>') +
         bar(s.results.length, s.ids.length) +
         '<article><h2>' +
         q.stem +

@@ -163,3 +163,34 @@ for(const future of [false,true]){
   assert.equal(domains.size,8);
 }
 console.log('Tutor checked all 3,600 wrong choices, nested misses, learning direction and both editions');
+
+import {trace,estimate,adaptiveOrder} from '../packages/learning-engine/evidence.mjs';
+initialize({...payload,events:[]});
+const steps=[win('1.10','one',now),win('1.0','two',now+day),win('1.5','three',now+2*day)];
+assert.equal(trace(m,steps,now+2*day).level,6);
+assert.equal(trace(m,steps,now+365*day).level,3);
+assert.equal(trace(m,steps.map(e=>({...e,at:now})),now).delays,0);
+assert.equal(trace(m,[...steps,{...steps[2],value:'wrong'}],now+2*day).level,1);
+assert.ok(estimate(m,steps).ability>0);
+assert.ok(estimate(m,steps.map(e=>({...e,value:'wrong'}))).ability<0);
+
+for (const {weights} of m.profile.editions){
+  for (const perfect of [false,true]){
+    const answers=[];
+    let ids=m.domainItems.flatMap((pool,i)=>pool.slice(0,Math.ceil(weights[i]*1.5)).map(q=>q.id));
+    while(answers.length<150){
+      ids=adaptiveOrder(m,ids,answers,weights);
+      if(ids.length===answers.length) break;
+      const key=ids[answers.length];
+      assert.ok(!answers.some(e=>e.key===key));
+      answers.push({key,value:perfect||answers.length%2 ? m.bank[key].answer : 'miss'});
+    }
+    assert.ok(answers.length>=100 && answers.length<=150);
+    assert.equal(perfect,answers.length===150);
+    for(const [i,w] of weights.entries()){
+      const n=answers.filter(e=>m.bank[e.key].domain===i+1).length;
+      assert.ok(Math.abs(n-answers.length*w/100)<=2);
+    }
+  }
+}
+await import('./students.mjs').then(s=>s.simulate(payload));

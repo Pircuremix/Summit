@@ -26,7 +26,7 @@ export interface Question {
 export type Result = {key:string; value:string};
 interface Timing { uid:string; opened:number; options:string[] }
 export interface Exam extends Timing {
-  type:'exam'; ids:string[]; results:Result[]; end:number;
+  adaptiveWeights?:number[]; type:'exam'; ids:string[]; results:Result[]; end:number;
 }
 export type Step = {key:string; phase:'mix'|'review'|'contrast'|'concept'|'retry'};
 export type Tutor = {phase:Step['phase'];pending:Step[];previous?:string};
@@ -49,6 +49,7 @@ export type Entry<K extends keyof Values = keyof Values> = {
 export type Answer = Entry<'answer'>;
 interface Edition {date:string; weights:number[]; domains:string[]; size:number; minutes:number}
 export interface Payload {
+  tutorStartup?:boolean;
   profile:{name:string; editions:Edition[]; reading:string; readingIndex:number; format:string;
     notice:string; history:[number[],string,string,string,string,string][]};
   domains:string[]; days:Day[]; labs:[number,string,string,number,string][];

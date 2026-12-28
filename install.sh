@@ -19,7 +19,7 @@ Type=Application
 Name=Summit
 Comment=CISSP study sessions
 Exec="$root/launch"
-Icon=education-other
+Icon=$root/summit.svg
 Terminal=true
 Categories=Education;
 ENTRY
