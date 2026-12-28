@@ -62,7 +62,7 @@ def course():
             target = i % 5 if i < 10 else 0
             side = int(5 <= i < 10)
             stem = (
-                f"Which concept best matches this description? {terms[target][1]}"
+                f"Which concept best matches this description? {education.recall_cue(terms[target][1])}"
                 if i < 5
                 else f"Which description best fits {terms[target][0]}?"
                 if i < 10

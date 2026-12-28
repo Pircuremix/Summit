@@ -41,11 +41,20 @@ export function projectBrief(d, notebook = false) {
         (choice === '[Ward] Pilot' ? ' · One site piloted the change. Show what evidence would justify accepting the other site.'
             : ' · Both sites adopted the change. Identify a shared dependency and a safe rollback for each site.') + '</aside>' :
         '<aside>Start with two separate clinics. Choose whether to pilot your recommendation at one site or extend it to both.</aside>';
-    const audience = ['a new employee', 'an operations lead', 'the board'][((d.day - 1) % 3)];
+    const [audience, brief] = [
+        ['a new employee', 'Describe the first safe action in ordinary language. Who should be called if it fails?'],
+        ['an operations lead', 'Specify a stop condition and the log or record you would inspect before restarting.'],
+        ['the board', 'State the remaining business exposure, the decision you need and when it must be revisited.'],
+    ][(d.day - 1) % 3];
+    const example = d.knowledge?.books?.worked;
+    const model = example ? '<details><summary>Worked example · ' + esc(work) + '</summary>' +
+        '<p><b>Owner</b> · ' + esc(example.owner) + '</p><p>' + esc(example.decision) + '</p>' +
+        '<p><b>Acceptance test</b> · ' + esc(example.test) + '</p>' +
+        '<p>Change one assumption. Which part of this decision would you revise first, and why?</p></details>' : '';
     return '<article class="ward">' + tag('Summit Health Systems · Fictional practicum') +
         '<h2>' + esc(work) + '</h2><p><b>' + phase + '</b> · ' + context + '</p>' + history +
         '<p>Apply this decision to the referral program or one of its suppliers. ' + esc(d.coach.prompt) + '</p>' +
-        '<p>Draft the artifact for ' + audience + '. Include the constraint, accountable owner, proposed action and a test with an observable result. Explain your rollout choice.</p>' +
+        '<p>Draft the artifact for ' + audience + '. Include the constraint, accountable owner, proposed action and a test with an observable result. Explain your rollout choice. ' + brief + '</p>' + model +
         '<details><summary>Compare with a defensible response</summary><p>' + esc(d.coach.action) + '</p><p>' + esc(d.coach.evidence) +
         '</p><p>Give yourself one point each for identifying the constraint, naming a decision owner, explaining an action and specifying verifiable evidence. Revise any missing element before proceeding.</p></details>' +
         (notebook ? '<p>Write your response in Personal notes. Record the rollout decision to carry forward.</p>' +

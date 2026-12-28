@@ -91,10 +91,14 @@ export function knowledgePage(open:(d:Day)=>void, initial?:number) {
   function display(e:Entry) {
     active=e;
     const {day,term,alias,ids,definition,example}=e;
+    const lead=day.knowledge?.terms.find(t=>t.term===term)?.research;
     if (!controls.has(e)) controls.set(e,
       primary('Practice both directions',()=>begin([...ids]))+
       button('Open day '+day.day,()=>open(day))+
-      button('Notebook',()=>go('Notebook',day.day),'link')+seminar(day)
+      button('Notebook',()=>go('Notebook',day.day),'link')+
+      (lead ? '<aside>Research lead · '+link([lead.title,lead.url])+
+        '. No literal guide match. Look for a related term and record where its scope differs. This lead is unverified.</aside>' : '')+
+      seminar(day)
     );
     const evidence=ids.map((id,i)=>{
       const last=m.history[id]?.at(-1);

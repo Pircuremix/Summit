@@ -1,4 +1,4 @@
-# CISSP evidence register · 2026-12-27
+# CISSP evidence register · 2026-12-28
 
 ## Delivery decision
 
@@ -52,3 +52,22 @@ See [BOOKS.md](BOOKS.md) for the private edition assessment. All 100 Wiley print
 ## Guided course 1.4.0 · 2026-12-28
 
 See [ACADEMY.md](ACADEMY.md). 100 additional reserved items have no independent approval. The original 1,200 and 124 scope rows remain pending. Reviewed the issuer transition, both outlines and exam-day guidance. Reading locations and vocabulary are structural evidence only.
+
+## Field studies 1.5.0 · 2026-12-28
+
+Starting from 14 shared reports, added 86 new case discussions and reassigned earlier cases to one day each. Inspect profile.json for the source URL, facts, decision and proposed response. Keep allegations separate from findings. The worked hospital records in readings.json are fictional. Their numbers are scenario assumptions. The 205 topic links are search leads for reviewing nonliteral terminology. Some concern the broader subject only. Verify the exact definition, edition and limiting conditions before crediting a source. The 295 guide matches also need context review.
+
+### Author triage of the original 43 flags
+
+| Items | Decision and remaining test |
+|---|---|
+| 41.3, 41.11 | Removed the delivery label from the recall cue and the live feed case. Verify the distinction between local delivery and group subscription blind. Both hashes changed. Old responses remain valid against identical options. |
+| 7.0, 21.1 | Keep policy and controller as relational anchors. Ask reviewers to distinguish requirement from authority and processing from determining purpose. |
+| 38.10, 38.11 | Keep the generator as the common constraint. Compare temporary supply with source selection. |
+| 82.0, 82.10 | The last full copy supplies the necessary reference point. Ask what happens when a subsequent partial copy intervenes. |
+| 22.6, 22.8–9 and 27.6–9 | Retain the scope limits on retention and permissions. Ask if removing the limiting word changes the definition. |
+| 51.5, 51.7–9 and 81.5–9 | Scope distinguishes selected routes and essential functions. Recheck exceptions to the proposed boundary. |
+| 31.4, 58.1, 58.3 | Names vary in length. Require the learner to describe device isolation or identity function before showing options. |
+| 60.0–4, 60.10–11, 79.1, 79.3–4, 79.10–11, 95.1, 95.3–4, 95.10 | Acronym sets make the descriptive option stand out. Retain canonical names for history. Test recognition with labels hidden and compare distractor performance before rewriting. |
+
+The 41 retained flags are unresolved. This triage by the author supplies no blind approval. All 1,300 items and 124 scope checks remain pending. Objective 3.7 stays external.

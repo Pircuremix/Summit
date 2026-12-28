@@ -6,7 +6,7 @@ Work from the exam date. Confirm the assigned outline, then read the cited passa
 
 | No. | Outcome | Implemented evidence and remaining work |
 |---|---|---|
-| 1 | Book audit | All 100 print headings checked. Local vocabulary index covers 500 terms with 295 literal or alias hits and 205 alternate-source searches needed. Review the claim in context even for hits. |
+| 1 | Book audit | All 100 print headings checked. Local vocabulary index covers 500 terms with 295 literal or alias hits and 205 topic research leads pending passage-level checks. Review the claim in context even for hits. |
 | 2 | Coverage | The teaching export links 124 edition-task rows to days, concepts, demonstrations, artifacts, assessment and evidence. Check each example within the objective independently. Task 3.7 remains external. |
 | 3 | Knowledge | 500 distinct defined concepts. Add up to 2,000 more only with source, counterexample, scope and independent validation. |
 | 4 | Independent review | Blind export and separate keyed ledger for 1,200 routine and 100 reserved cases. Approval outstanding. |
@@ -15,15 +15,15 @@ Work from the exam date. Confirm the assigned outline, then read the cited passa
 | 7 | Comparison | All 1,000 within-lesson pairs have paired cues and definitions. Select cross-domain misconceptions separately. Combinations have no independent quality signoff. |
 | 8 | Depth | Plain-language rationale, professional definition, contrasting case, applied decision and issuer prompt. More differentiated explanations per audience remain open. |
 | 9 | Connections | Prerequisites, next contexts and paired exercises link concepts. Validate transfer through the second case. |
-| 10 | Incidents | Fourteen reports across 100 lesson placements. Sources, prompts and responses live in profile.json. New reports need primary sourcing and independent factual review. Target of 100 distinct reports remains open. |
+| 10 | Incidents | 100 distinct linked reports with lesson decisions and suggested responses in profile.json. Filter by domain and text in Library. Independent factual review remains open. |
 | 11 | Spacing | Correct recalls separated by at least 24 hours earn intervals of 1, 3, 7, 14, 30, 60 and 90. Guesses shorten delay. Course progression can bring review forward. |
 | 12 | Recall | 3,000 self-check cards across six formats. Run the verified pair separately for durable scoring. Individual content review pending. |
 | 13 | Diagnosis | Guessed answers, confident misses, role confusion, units and sequencing trigger corrective cues. These are prompts for investigation. |
 | 14 | Teach-back | Each practicum asks for a response and a four-point self-check against a reference answer. No automated grading of free prose. |
-| 15 | Item audit | Automated checks cover the entire original bank. Prioritize the 43 wording flags in the initial report. Independent blind decisions still required. |
+| 15 | Item audit | Automated checks cover the entire original bank. Two prompts revised after triage of 43 flags. See STATUS.md for the remaining 41. Independent blind decisions still required. |
 | 16 | Expansion | Practice adds 4,000 mechanically generated variations with separate temporary scoring. These rely on the same 500 concepts. The target of 5,000 independently authored and reviewed questions remains open. |
 | 17 | Simulation | Diagnostic, cumulative, adaptive, domain and timed sets plus a reserved 100-item untimed first-attempt assessment. Fixed form lengths are practice choices. Validate difficulty before claiming calibration. |
-| 18 | Assignments | One named artifact for each day. Use the decision, evidence test, sample action and rubric. Further worked artifact templates are desirable. |
+| 18 | Assignments | One named artifact for each day. Use the decision, evidence test, sample action and rubric. Each assignment has a worked decision record, acceptance test and rotating audience brief. |
 | 19 | Organization | Summit Health Systems spans eight phases. A recorded pilot or wider rollout changes later evidence requirements. The simulation uses the most recent earlier decision. |
 | 20 | Consolidation | Days 86–100 overlay cumulative assignments on existing lessons. Review shows delayed retries and first-choice results. Targets are local study goals only. |
 

@@ -106,12 +106,12 @@ function historyLesson(n:number) {
         '<h2>' +
         link([name, url]) +
         '</h2><p>' +
-        summary +
+        esc(summary) +
         '</p><b>' +
-        prompt +
+        esc(prompt) +
         '</b>' +
         '<details><summary>Compare with a possible response</summary>' +
-        solution +
+        esc(solution) +
         '</details></article>',
     )
     .join('');
@@ -274,7 +274,7 @@ export function labs() {
             '<h2>' +
             title +
             '</h2><p>' +
-            prompt +
+            esc(prompt) +
             '</p><input aria-label="' +
             title +
             '" type="number" id="lab' +
@@ -302,6 +302,42 @@ export function labs() {
   );
 }
 
+function incidents() {
+  start('Library');
+  const cases=m.days.map(d=>{
+    const report=m.profile.history.find(([ids])=>ids.includes(d.day))!;
+    return {
+      domain:d.domain,
+      keywords:[d.day,d.title,d.obj,report[1],report[2],report[3],...d.terms.map(([t])=>t)].join(' ').toLowerCase(),
+      html:'<section class="incident">'+tag('Day '+d.day+' · Domain '+d.domain+' · '+esc(d.title))+
+        historyLesson(d.day)+button('Study day '+d.day,()=>lesson(d))+
+        button('Write decision for day '+d.day,()=>go('Notebook',d.day))+'</section>'
+    };
+  });
+  const domains=[...new Set(cases.map(c=>c.domain))];
+  show(button('← Exam & resources',()=>go('Library'),'link')+
+    heading('Field studies','Incident library','Separate what the source reports from your own recommendation. Write your decision before comparing responses.')+
+    '<label>Find a case<input id="case-search" type="search" placeholder="Incident, concept or day"></label>'+
+    '<label>Domain<select id="case-domain"><option value="">All domains</option>'+
+    domains.map(id=>'<option value="'+id+'">Domain '+id+'</option>').join('')+
+    '</select></label><p role="status" id="case-count"></p>'+cases.map(c=>c.html).join(''));
+  const query=$<HTMLInputElement>('#case-search');
+  const domain=$<HTMLSelectElement>('#case-domain');
+  const cards=document.querySelectorAll<HTMLElement>('.incident');
+  function filter(){
+    const words=query.value.trim().toLowerCase().split(/\s+/);
+    let count=0;
+    cases.forEach((c,i)=>{
+      const match=(!domain.value || c.domain===Number(domain.value)) && words.every(w=>c.keywords.includes(w));
+      cards[i].hidden=!match;
+      if(match) count++;
+    });
+    $('#case-count').textContent=count ? count+' of '+cases.length+' cases' : 'No cases found. Try another domain or search term.';
+  }
+  query.oninput=domain.onchange=filter;
+  filter();
+}
+
 export function library(initial?:number) {
   const guide=m.days[0]?.knowledge;
   if (initial && guide) return knowledgePage(lesson,initial);
@@ -316,6 +352,7 @@ export function library(initial?:number) {
       (guide ? '<article>'+tag('Knowledge base')+'<h2>Concept explorer</h2>'+
         '<p>Find definitions, examples, book pages and targeted practice across the course.</p>'+
         primary('Explore concepts',()=>knowledgePage(lesson))+
+        (m.days[0].knowledge?.books?.worked ? button('Browse incidents',incidents) : '')+
         '<details><summary>Study with the official books</summary>'+
         '<p>'+link(['Study Guide · 10th edition · Chapter 1 sample',guide.sample])+
         ' · Read the security properties discussion. Explain how trustworthy origin differs from unchanged content.</p>'+

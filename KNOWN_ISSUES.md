@@ -14,3 +14,5 @@
 - Book labs 1.3.0 · Scores are optional self-reports derived from the latest matching journal line. A manual edit or sync conflict can change the result. Preserve journal backups. Full books remain external. See quality/BOOKS.md.
 
 - Academy 1.4 · See quality/ACADEMY.md for the distinction between generated exercises, authored cases, lexical matches and approvals. Journal markers are editable. Temporary drills reset on leaving the page. The reserved assessment is visible to someone inspecting the public source. No secret test or pass prediction is provided.
+
+- The 205 research links cover topic areas and may use different terminology. Passage-level review and independent review of the 100 incident discussions remain open.
