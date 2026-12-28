@@ -1,3 +1,10 @@
+# Summit 2.7.0 · Adaptive tutor
+
+- Start from Today, Practice or Review. Answer one question at a time, work through a missed distinction and retry with shuffled choices.
+- On-device logistic regression learns from ordinary question history. The selector balances recent coverage, current exam weights, uncertainty, reviews and practice variety. No external AI service or model download.
+- Existing scores and event IDs stay intact. Back up progress before updating. Finish a tutor session before downgrading to preserve the pending retry sequence.
+- Original supplemental practice only. Timed rehearsal remains separate. No claims about exam scoring or item calibration.
+
 # Summit 2.6.0 · Incident library and worked decisions
 
 - Find 100 sourced incidents by topic or domain in Library. Each links to a lesson and its private notebook. Suggested responses are teaching exercises.

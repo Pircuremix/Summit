@@ -1,9 +1,10 @@
+import { advanceTutor, repair } from '../packages/learning-engine/tutor.mjs';
 import { drillLink } from './drills.mjs';
 import { diagnosis } from './academy.mjs';
 import { example, feedback } from './coaching.mjs';
 import { mixedCases } from '../packages/learning-engine/engine.mjs';
 import { model as m, save, record, edition, correct, due } from './model.mjs';
-import { start, show, go, button, primary, heading, tag, row, bar, link, $, ticker, notice, } from './core.mjs';
+import { start, show, go, button, primary, heading, tag, row, bar, link, $, ticker, esc, notice, } from './core.mjs';
 import { icon } from './icons.mjs';
 export function shuffle(list) {
     for (let i = list.length - 1; i > 0; i--) {
@@ -49,6 +50,8 @@ export function resumeBanner() {
     const s = m.state.session;
     if (!s)
         return '';
+    if (s.type === 'study' && s.tutor)
+        return '';
     const exam = s.type === 'exam';
     const title = exam
         ? 'Timed rehearsal · ' + s.results.length + ' answered'
@@ -60,6 +63,8 @@ export function practice() {
     const stars = m.state.stars;
     show(heading('Question bank', 'Practice', 'Build recall or work through decisions. Choose how much to take on today.') +
         resumeBanner() +
+        '<article class="tutor-start">' + row('<div><h2>One question at a time</h2>' +
+        '<small>Practice continuously. Work through mistakes, then try again.</small></div>', tutorButton()) + '</article>' +
         '<div class="split"><article>' +
         tag('Adaptive') +
         '<h2>Build a session</h2><label for="domain">Domain</label><select id="domain">' +
@@ -143,7 +148,7 @@ function options(list, selected, q, answer) {
         .map((opt, i) => {
         const match = selected && opt === q.answer;
         const wrong = opt === selected && !match;
-        return button('<b>' + 'ABCD'[i] + '</b><span>' + opt + '</span>' + (match ? ' ✓' : wrong ? ' ✕' : ''), () => answer(opt), 'option' + (match ? ' correct' : wrong ? ' wrong' : ''), selected ? 'disabled' : '');
+        return button('<b>' + 'ABCD'[i] + '</b><span>' + esc(opt) + '</span>' + (match ? ' ✓' : wrong ? ' ✕' : ''), () => answer(opt), 'option' + (match ? ' correct' : wrong ? ' wrong' : ''), selected ? 'disabled' : '');
     })
         .join('');
 }
@@ -161,11 +166,88 @@ function response(session, key, value, confidence = 'unrated') {
     });
     return [answer, rating];
 }
+const phaseLabels = {
+    mix: 'Adaptive practice', review: 'Spaced review', contrast: 'Compare concepts',
+    concept: 'Build understanding', retry: 'Try again',
+};
+const reasons = {
+    mix: 'Your recent performance, coverage of the selected exam outline and unanswered material guide the next choice.',
+    review: 'A previous miss or a scheduled review made this question a priority.',
+    contrast: 'This question tests the alternative you chose. Look for the condition that makes it appropriate.',
+    concept: 'Retrieve the underlying concept in a different form before trying the original decision again.',
+    retry: 'Apply the distinction to the question you missed. Later reviews check what you retain.',
+};
+export function tutorButton() {
+    const active = m.state.session;
+    if (active?.type === 'study' && active.tutor)
+        return primary('Resume tutor', resume);
+    return primary('Start adaptive tutor', async () => {
+        if (!canReplace())
+            return;
+        const step = advanceTutor(m, { phase: 'mix', pending: [] }, due());
+        await save({ session: {
+                type: 'study', mode: 'Mixed', day: 0, advanced: false, uid: sessionId(), filter: 0, queue: null,
+                attempts: 0, hits: 0, recent: [step.key], selection: null, opened: Date.now(),
+                ...step, options: shuffle(Object.keys(m.bank[step.key].choices)),
+            } });
+        question();
+    });
+}
+function tutorQuestion(s) {
+    const tutor = s.tutor;
+    const q = m.bank[s.key];
+    const selected = s.selection;
+    const starred = m.state.stars.includes(q.id);
+    start('Practice');
+    document.documentElement.classList.add('minimal');
+    // The response and the next prompt land in a single revision-checked transaction.
+    async function next(value) {
+        const events = value ? response(s, q.id, value) : [];
+        const latest = events.find(e => e.kind === 'answer');
+        const step = advanceTutor(m, tutor, tutor.pending.length ? [] : due(), latest);
+        const session = { ...s, ...step, options: shuffle(Object.keys(m.bank[step.key].choices)),
+            recent: [...s.recent.slice(-4), step.key], selection: null, opened: Date.now(),
+            attempts: s.attempts + Number(!!value), hits: s.hits + Number(!!value) };
+        await save({ session }, events);
+        question();
+    }
+    async function choose(value) {
+        if (selected || m.state.session !== s)
+            return;
+        if (value === q.answer)
+            return next(value);
+        const pending = repair(m, q, value, tutor.pending);
+        await save({ session: { ...s, selection: value, attempts: s.attempts + 1,
+                tutor: { phase: tutor.phase, pending } } }, response(s, q.id, value));
+        question();
+    }
+    const previous = tutor.previous && m.bank[tutor.previous];
+    const feedbackPanel = selected ?
+        '<aside role="status"><b>Best answer · ' + esc(q.answer) + '</b><p>' + esc(q.why) + '</p>' +
+            '<p>Your choice · ' + esc(selected) + ' — ' + esc(q.choices[selected]) + '</p>' + feedback(q, selected) +
+            button('Continue', () => next(), 'primary next') +
+            (m.days[q.day - 1].knowledge ? button('Study this concept', () => go('Library', q.day), 'link') : '') + '</aside>' : '';
+    show(row(tag('Adaptive tutor · ' + (s.attempts + Number(!selected))), button('Pause', () => go('Today'), 'link')) +
+        '<article class="tutor" data-phase="' + tutor.phase + '">' +
+        row('<small>' + phaseLabels[tutor.phase] + '</small>', previous ? '<strong role="status">✓ Correct</strong>' : '<small>' + s.hits + ' / ' + s.attempts + ' correct</small>') +
+        '<h1>' + esc(q.stem) + '</h1>' + options(s.options, selected, q, choose) + feedbackPanel +
+        row('<small>' + (selected ? 'Enter to continue' : 'Choose one · 1–4') + '</small>', button(starred ? 'Saved' : 'Save question', async () => {
+            await save({ stars: starred ? m.state.stars.filter(id => id !== q.id) : [...m.state.stars, q.id] });
+            question();
+        }, 'link', 'aria-pressed="' + starred + '"')) + '</article>' +
+        (previous ? '<details><summary>Previous answer · ' + s.hits + ' / ' + s.attempts + ' correct</summary><p>' +
+            esc(previous.stem) + '</p><b>' + esc(previous.answer) + '</b><p>' + esc(previous.why) + '</p></details>' : '') +
+        '<details><summary>Why this question?</summary><p>' + reasons[tutor.phase] + '</p><p>Day ' + q.day +
+        ' · Domain ' + q.domain + ' · ' + edition().date.slice(0, 4) + ' outline. Original practice questions. Training results are not an exam score.</p>' +
+        button('End tutor', () => finish(s), 'link') + '</details>', true);
+}
 export function question() {
     const activeSession = m.state.session;
     if (activeSession?.type !== "study")
         return;
     const s = activeSession;
+    if (s.tutor)
+        return tutorQuestion(s);
     const q = m.bank[s.key], d = m.days[q.day - 1];
     const selected = s.selection;
     const starred = m.state.stars.includes(s.key);

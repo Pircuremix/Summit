@@ -1,4 +1,4 @@
-# Summit 2.6.0 · resume here
+# Summit 2.7.0 · resume here
 
 Start with the live main commit, all open PRs, latest release and workflow runs. Read AGENTS.md, PROJECT_STATE.md and the matching rows in REQUIREMENTS.md. Check git status. Keep unrelated modifications. Never rebuild the whole remote from a stale copy.
 
@@ -31,3 +31,5 @@ For 2.4 read quality/BOOKS.md and rerun both the range tests and private edition
 For 2.5 use quality/ACADEMY.md. Keep the reserved pool excluded from routine practice. Re-run private edition checks, inspect first-attempt journal replay and review alternate-source gaps before adding concepts. Back up journal history before restoring a previous verified build.
 
 For 2.6 see quality/STATUS.md for cue revisions, source limits and next review tasks. Confirm case search and journal navigation before release. No schema migration. Back up private notes and restore the verified 2.5 build for rollback.
+
+2.7 adds an optional tutor object to a Mixed session. Read docs/education/adaptive-tutor.md. Run the nested-miss, reopen and browser tests. No new event type. Pause retains the plan. For downgrade back up and end the tutor first, then restore the verified prior build.

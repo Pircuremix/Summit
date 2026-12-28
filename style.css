@@ -1034,3 +1034,12 @@ article {
 .reserve-options button {text-align:left; white-space:normal; height:auto; padding:1rem; line-height:1.5; overflow-wrap:anywhere}
 .ward {border-inline-start:4px solid var(--accent,currentColor)}
 .ward button {margin:.35rem .5rem .35rem 0}
+
+/* A single decision stays in focus while the next prompt is selected. */
+.tutor-start {background:linear-gradient(115deg,var(--surface),var(--tint))}
+.tutor-start h2 {margin:0}
+.tutor h1 {font-size:clamp(1.12rem,2vw,1.42rem);line-height:1.5;margin:1.2rem 0}
+.tutor strong[role=status] {color:var(--mint)}
+.tutor .option {overflow-wrap:anywhere;white-space:normal;line-height:1.5}
+.tutor aside {margin-block:1rem}
+.tutor .option:enabled:hover {border-color:var(--accent)}

@@ -261,6 +261,40 @@ def exercise(page, url):
     click("Write decision for day 1")
     page.locator(".ward summary").first.click()
     page.get_by_text("Clinical safety lead", exact=False).first.wait_for()
+    click("Today")
+    page.on("dialog", lambda dialog: dialog.accept())
+    click("Start adaptive tutor")
+    page.wait_for_selector(".tutor .option:enabled")
+    snapshot("tutor")
+
+    def tutor_answer(wrong=False):
+        stem = page.locator(".tutor h1").inner_text()
+        q = next(item for item in s.BANK.values() if item["stem"] == stem)
+        choices = page.locator(".tutor .option span").all_text_contents()
+        assert len(choices) == 4
+        index = (choices.index(q["answer"]) + int(wrong)) % 4
+        page.keyboard.press(str(index + 1))
+        return stem
+
+    original = tutor_answer(True)
+    page.locator(".tutor .wrong").wait_for()
+    snapshot("tutor-miss")
+    page.reload()
+    click("Resume tutor")
+    page.locator(".tutor .wrong").wait_for()
+    click("Continue")
+    page.wait_for_selector('[data-phase="contrast"]')
+    first = tutor_answer()
+    page.wait_for_selector('[data-phase="concept"]')
+    click("Pause")
+    click("Resume tutor")
+    second = tutor_answer()
+    assert len({first, second, original}) == 3
+    page.wait_for_selector('[data-phase="retry"]')
+    assert tutor_answer() == original
+    page.wait_for_selector('[data-phase="mix"],[data-phase="review"]')
+    assert page.locator(".tutor h1").inner_text() != original
+    assert "3 / 4 correct" in page.inner_text("main")
     assert not page.locator("#error").text_content()
 
 

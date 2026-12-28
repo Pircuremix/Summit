@@ -5,7 +5,7 @@ import { application, recallLab, objectiveMap } from './coaching.mjs';
 import { mixedCases, oppositeForms } from '../packages/learning-engine/engine.mjs';
 import { model as m, save, record, due, edition, localDate, load, restore } from './model.mjs';
 import { start, show, go, button, primary, heading, tag, row, bar, link, esc, $, bindDraft, } from './core.mjs';
-import { begin, shuffle, reading } from './practice.mjs';
+import { begin, shuffle, reading, tutorButton } from './practice.mjs';
 export function course() {
     start('Course');
     show(heading('Study plan', m.days.length + '-day course', 'Move at your own pace. Search any concept or objective.') +
@@ -172,6 +172,7 @@ export function review() {
         (ids.length
             ? primary('Review ' + Math.min(20, ids.length) + ' prompts', () => begin(ids.slice(0, 20)))
             : button('Open practice', () => go('Practice'))) +
+        tutorButton() +
         '<article><h2>Try a different form</h2><p>' + reverse.length +
         ' concepts ready for the reverse question after at least 24 hours. This queue focuses on forms you have never tried.</p>' +
         (reverse.length ? button('Reverse recall', () => begin(reverse.slice(0, 20))) : '') +

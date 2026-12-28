@@ -88,6 +88,21 @@ class Persistence(unittest.TestCase):
             self.assertEqual(result["events"], [note(1)])
             self.assertTrue(invalid.exists())
 
+    def test_tutor_retry_is_durable_and_validated(self):
+        q = summit.BANK["1.10"]
+        wrong = next(o for o in q["choices"] if o != q["answer"])
+        pending = [dict(key="1.5", phase="concept"), dict(key="1.10", phase="retry")]
+        session = dict(type="study", key=q["id"], day=0, attempts=1, hits=0,
+                       uid="a"*32, filter=0, mode="Mixed", queue=None, recent=[q["id"]],
+                       options=list(q["choices"]), selection=wrong,
+                       tutor=dict(phase="mix", pending=pending))
+        self.store.commit(0, {"session": session}, [dict(note(1), kind="answer", key=q["id"], value=wrong)])
+        self.assertEqual(self.open_store().snapshot()["state"]["session"], session)
+        for bad in ([], pending*2, [dict(key="2.0", phase="concept"), pending[-1]],
+                    [dict(key="1.4", phase="invalid"), pending[-1]]):
+            with self.assertRaises(ValueError):
+                self.store.validate_session(dict(session, tutor=dict(phase="mix", pending=bad)))
+
     def test_resume_after_reopen(self):
         q = summit.BANK["1.10"]
         session = dict(

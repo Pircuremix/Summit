@@ -2,7 +2,13 @@
 
 A local Linux study application for a self-paced 100-day course. Independent of ISC2. Software releases and content review have separate status. The study pack is supplemental and still under editorial review.
 
-## Platform 2.5
+## Adaptive tutor
+
+Select **Start adaptive tutor** on Today, Practice or Review. Click an answer or press 1–4. A correct response advances immediately. Expand Previous answer for the reasoning. After a miss, compare the explanations, then press Enter. Answer two short questions on the distractor and the right concept, then try the original question with reshuffled choices. Pause and choose Resume tutor to pick up where you left off. End tutor is under Why this question.
+
+Each answer contributes to normal statistics, goals, spaced review and first-success XP. Lesson checkpoints and reserved assessment results stay separate. The model trains locally from your history. Practice uses Summit's original questions. It cannot reproduce the issuer's proprietary CAT, scoring or live items. For forward-only practice choose the timed rehearsal. See [model and verification](docs/education/adaptive-tutor.md).
+
+## Platform 2.7
 
 [Teaching guide and progress on the 20 educational goals](quality/ACADEMY.md). Open Course for guided seminars, Notebook for hospital decisions, Practice for example sets and Review for flashcards and the reserved assessment. Save the latter for day 99. Its first choices are recorded in journal history.
 

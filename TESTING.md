@@ -30,3 +30,5 @@ Education tests include tests/test_education.py, node journey.js and node tests/
 Run python3 tools/research.py and python3 -m unittest tests.test_knowledge. Test missing references, malformed locators, self-links, incorrect editions and content revision changes. node journey.js checks all 500 term searches and both prompt directions. Chromium must exercise Library filtering, a worked answer, the linked lesson and the knowledge screenshot. --check is an explicit public-network research operation. A response observation is never editorial clearance.
 
 Run node tests/engine.mjs to check 4,000 generated cues, 3,000 cards, 100 first attempts, comparison ranges and 90-day scheduling. The browser journey must exercise a rollout, return after a pause, and validate choices and quiz navigation. See quality/ACADEMY.md.
+
+For S11–19 run the verification sequence in docs/education/adaptive-tutor.md and inspect the Tutor accessibility result, tutorSelection latency, tutor and tutor-miss captures.
