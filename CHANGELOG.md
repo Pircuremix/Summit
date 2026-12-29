@@ -1,3 +1,10 @@
+# Summit 2.9.0 · Applied decisions and academic audit
+
+- Two original cases per day bring routine practice to 1,400 questions. All 500 concepts now have one keyed case across practice and the separate 100 reserved decisions.
+- Practice leadership decisions, follow missed concepts into cases, and track first attempts by domain. Studio filters editorial evidence by form and review state.
+- Revised wording and label aliases preserve stored answers. Added cross-pool integrity checks and blind-response reconciliation. All 1,500 questions and 124 edition rows still need independent approval. Objective 3.7 remains external.
+- Back up learner records before upgrading and upgrade every sync peer together. Older builds cannot interpret new .12 and .13 attempts. After recording these, preserve the current database and replicas for forward recovery. For rollback, use only an isolated pre-upgrade snapshot with sync disabled.
+
 # Summit 2.8.0 · Learning evidence and adaptive rehearsal
 
 - Launch directly with SUMMIT_TUTOR=1. Review now shows seven concept levels and evidence for each day. The tutor weighs prior lessons, time since review and repeated mix-ups.

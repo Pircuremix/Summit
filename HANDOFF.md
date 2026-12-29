@@ -1,4 +1,4 @@
-# Summit 2.8.0 · resume here
+# Summit 2.9.0 · resume here
 
 Start with the live main commit, all open PRs, latest release and workflow runs. Read AGENTS.md, PROJECT_STATE.md and the matching rows in REQUIREMENTS.md. Check git status. Keep unrelated modifications. Never rebuild the whole remote from a stale copy.
 
@@ -35,3 +35,7 @@ For 2.6 see quality/STATUS.md for cue revisions, source limits and next review t
 2.7 adds an optional tutor object to a Mixed session. Read docs/education/adaptive-tutor.md. Run the nested-miss, reopen and browser tests. No new event type. Pause retains the plan. For downgrade back up and end the tutor first, then restore the verified prior build.
 
 2.8 starts at [the handbook](docs/START.md). Run the source impact and long synthetic checks. Review the 20 outcomes in docs/education/ACADEMIC.md. Document every update through the generated register and append-only memory. No DB upgrade. Close adaptive assessments before fallback to 2.7.
+
+## Current boundary · 2.9 supersedes earlier fallback advice
+
+Back up learner records before upgrading and upgrade every sync peer together. Older builds cannot interpret new .12 and .13 attempts. After recording these, preserve the current database and replicas for forward recovery. For rollback, use only an isolated pre-upgrade snapshot with sync disabled. Read docs/education/ACADEMIC.md for the blind solver protocol. Inspect the five similarity candidates before accepting any clearance. All 124 edition tasks and 1,500 items are pending. Keep the independent course channel closed.

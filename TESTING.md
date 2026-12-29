@@ -34,3 +34,7 @@ Run node tests/engine.mjs to check 4,000 generated cues, 3,000 cards, 100 first 
 For S11–19 run the verification sequence in docs/education/adaptive-tutor.md and inspect the Tutor accessibility result, tutorSelection latency, tutor and tutor-miss captures.
 
 Run python3 tools/handbook.py --write after staging new paths. Check the committed range with python3 tools/handbook.py --base origin/main. Verify the source index with python3 tools/impact.py and the longer synthetic suite with env SUMMIT_LONG_TEST=1 node tests/engine.mjs. Inspect adaptive reload, dashboard, desktop icon, achievement and recovery behavior. Always use a disposable HOME.
+
+## Cross-pool regression
+
+Run python3 -m unittest tests.test_integrity and node tests/engine.mjs. Detect altered keys, collapsed labels, contradictory cues, stale revisions, incomplete blind responses and reserved leakage. In smoke.py verify Studio returns 400 routine decisions and the leadership set accepts feedback. Verify both gates independently. Back up learner records before upgrading and upgrade every sync peer together. Older builds cannot interpret new .12 and .13 attempts. After recording these, preserve the current database and replicas for forward recovery. For rollback, use only an isolated pre-upgrade snapshot with sync disabled.

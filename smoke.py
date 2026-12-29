@@ -72,7 +72,7 @@ def exercise(page, url):
         stem = page.locator("article h2").inner_text()
         q = next(item for item in s.BANK.values() if item["stem"] == stem)
         options = page.locator(".option span").all_text_contents()
-        idx = options.index(q["answer"])
+        idx = options.index(q.get("labels",{}).get(q["answer"],q["answer"]))
         if not i:
             page.select_option("#confidence","high")
         page.keyboard.press(str(idx + 1 if i else (idx + 1) % 4 + 1))
@@ -221,6 +221,10 @@ def exercise(page, url):
         visible("Content studio")
         page.fill("#query", "Integrity")
         snapshot("studio")
+        page.get_by_text("Academic audit", exact=True).click()
+        page.fill("#query", "")
+        page.get_by_label("Question form").select_option(label="decision")
+        visible("400 matches · Showing up to 40")
 
     click("Practice")
     click("Try ten variations")
@@ -275,7 +279,7 @@ def exercise(page, url):
         q = next(item for item in s.BANK.values() if item["stem"] == stem)
         choices = page.locator(".tutor .option span").all_text_contents()
         assert len(choices) == 4
-        index = (choices.index(q["answer"]) + int(wrong)) % 4
+        index = (choices.index(q.get("labels",{}).get(q["answer"],q["answer"])) + int(wrong)) % 4
         page.keyboard.press(str(index + 1))
         return stem
 
@@ -313,6 +317,11 @@ def exercise(page, url):
     assert order == page.locator(".option span").all_text_contents()
     click("End and score")
     visible("Practice report")
+    click("Practice")
+    click("Practice leadership decisions")
+    page.locator(".option").first.click()
+    visible("Compare all options")
+    click("End session")
     assert not page.locator("#error").text_content()
 
 

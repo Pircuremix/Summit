@@ -18,7 +18,7 @@ with subprocess.Popen([os.path.expanduser('~/.local/bin/summit'),'--no-browser']
             assert icon.headers.get_content_type() == 'image/svg+xml'
             assert icon.read() == open('summit.svg','rb').read()
         with urllib.request.urlopen(address+'data',timeout=5) as r:
-            assert len(json.load(r)['bank'])==1200
+            assert len(json.load(r)['bank'])==1400
     finally:
         p.terminate()
 PY

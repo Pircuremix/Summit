@@ -9,7 +9,7 @@ Work from the exam date. Confirm the assigned outline, then read the cited passa
 | 1 | Book audit | All 100 print headings checked. Local vocabulary index covers 500 terms with 295 literal or alias hits and 205 topic research leads pending passage-level checks. Review the claim in context even for hits. |
 | 2 | Coverage | The teaching export links 124 edition-task rows to days, concepts, demonstrations, artifacts, assessment and evidence. Check each example within the objective independently. Task 3.7 remains external. |
 | 3 | Knowledge | 500 distinct defined concepts. Add up to 2,000 more only with source, counterexample, scope and independent validation. |
-| 4 | Independent review | Blind export and separate keyed ledger for 1,200 routine and 100 reserved cases. Approval outstanding. |
+| 4 | Independent review | Blind export and separate keyed ledger for 1,400 routine and 100 reserved cases. Approval outstanding. |
 | 5 | Lectures | 100 guided seminars combine predictions, worked contrasts, timing, outcome and application. Time estimates include practice. Longer standalone lectures require further authoring. |
 | 6 | Judgment | Seven rotating decision qualifiers with explanations. Give a reason and identify a fact that reverses the recommendation. |
 | 7 | Comparison | All 1,000 within-lesson pairs have paired cues and definitions. Select cross-domain misconceptions separately. Combinations have no independent quality signoff. |
@@ -40,3 +40,7 @@ Practice variations and flashcard sets live only in the current view. Their retr
 3. Give an independent reviewer only `python3 tools/review.py --blind` output. Collect a blind solution and precise authority, then have a different editor reconcile the key, alternatives and ambiguities. Store accepted evidence using quality.py's review contract in reviews.json or final-reviews.json. Any change to a question or lesson expires its approval. Never commit a generated signoff.
 4. Run both quality gates, browser, engine, journal, packaging and restore checks. The strict command must withhold clearance while any scope, item or reserved decision remains open. Test the unmodified bank and the new pools separately.
 5. Journal events retain plain-text rollout and capstone markers in the existing sync protocol. The first matching response in history for each revision counts even after a note edit. These records are learner-controlled and are unsuitable for proctoring. Reserve room in notes. No overwriting or silent truncation is permitted. A newer question revision starts new evidence. Preserve backups before rollback.
+
+## Current review queue
+
+Course 1.6.0 adds two applied decisions to each lesson. Use the [editorial protocol](../docs/education/ACADEMIC.md) and retain the reserved pool. Review pending evidence even for items without a wording flag.

@@ -23,7 +23,7 @@ def boot(env, version, event):
                 data = json.load(response)
             assert data["version"] == version
             assert data["state"]["target"] == 30 and data["events"] == [event]
-            assert len(data["bank"]) == 1200
+            assert len(data["bank"]) == (1200 if version == "2.0.0" else 1400)
         finally:
             process.terminate()
 

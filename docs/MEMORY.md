@@ -17,3 +17,11 @@ Read chronologically. This record supplements the [full release history](../CHAN
 - **Evidence** Issue [21](https://github.com/Pircuremix/Summit/issues/21). The local long run exercised 10,010 simulated responses across 14 profiles. See the linked PR for browser, native, installer and published archive evidence. Strict clearance remains withheld.
 - **Recovery** Back up the private data directory and finish adaptive sessions before rollback. Restore the prior verified build. Revert model files together with generated JS. The logo migration ignores custom icon paths.
 - **Remaining** Keep #15–17 open. Prioritize the 41 wording flags, direct application cases for uncovered concepts and independent item review. Recheck physical hardware and enforce branch protection separately.
+
+## 2.9.0 · Practice and academic integrity
+
+- **Intent** Give each taught concept a decision and make the boundary between automated review and academic evidence visible.
+- **Behavior** Add two cases per lesson, contextual bridges, leadership sets, first-attempt breakdowns, Studio filters and independent response reconciliation.
+- **Evidence** Run tests/test_integrity.py, tests/engine.mjs, smoke.py and both quality gates. Inspect the five overlap pairs and revision-bounded replacements.
+- **Recovery** Back up learner records before upgrading and upgrade every sync peer together. Older builds cannot interpret new .12 and .13 attempts. After recording these, preserve the current database and replicas for forward recovery. For rollback, use only an isolated pre-upgrade snapshot with sync disabled.
+- **Remaining** Independent fact checks for 1,500 questions and 124 assignments, the external objective, larger banks, physical desktop validation and comparative studies remain open.

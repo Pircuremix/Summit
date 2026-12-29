@@ -1,6 +1,6 @@
 import {trace,estimate,probability} from './evidence.mjs';
 import type { Answer, Model, Question, Tutor, Step } from '../../ui/schema';
-import { day } from './engine.mjs';
+import { day, decisionKeys } from './engine.mjs';
 
 // The display order changes on every launch. Resolve both directions by meaning.
 function forms(m:Model, q:Question, choice:string) {
@@ -27,7 +27,8 @@ export function repair(m:Model, q:Question, chosen:string, pending:Step[]):Step[
   include(target,'concept');
   if(misses && !pending.length){
     // Try a different decision before returning to a repeatedly missed item.
-    include([q.day+'.10',q.day+'.11'],'concept');
+    const terms=[q.answer,chosen].map(value=>m.days[q.day-1].terms.find(t=>t.includes(value))![0]);
+    include(decisionKeys(m,q.day,terms),'concept');
   }
   steps.push({key:q.id,phase:'retry'});
   return steps;
@@ -106,7 +107,9 @@ export function recommendNext(m:Model, due:string[], now:number, latest?:Answer)
     const p=predict(q);
     // Prefer productive challenge and uncertain concepts over mastered material.
     const challenge=4*p*(1-p)-2*Math.abs(p-.65);
-    const score=need+challenge+practice+(foundation ? 1.5 : 0)+2*chance*(1-chance)+Math.max(-2,Math.min(2,deficit*.55))+
+    const transfer=q.kind==='Case' && !last && state?.last!==undefined &&
+      now-state.last>=day && state.level>=2;
+    const score=need+(transfer ? 1.25 : 0)+challenge+practice+(foundation ? 1.5 : 0)+2*chance*(1-chance)+Math.max(-2,Math.min(2,deficit*.55))+
       (preferCase===(q.kind==='Case') ? 1.65 : 0)+
       (m.done.has(q.day) && review ? .4 : 0)-
       (blocked.has(q.id) ? 20 : 0)-(lessons.has(q.day) ? 2 : 0);

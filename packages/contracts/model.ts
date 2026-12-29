@@ -6,6 +6,7 @@ export const question = z.object({
   stem: z.string(),
   answer: z.string(),
   kind: z.string(),
+  labels: z.record(z.string(), z.string()).optional(),
   choices: z.record(z.string(), z.string()),
   why: z.string(),
 });
@@ -30,5 +31,7 @@ export type Model = {
   domains: string[];
   activity: Record<string, number>;
   ratings: Record<string, { confidence: string; ms: number; session: string }>;
-  catalogue: Record<string, { revision: string; status: string; flags: string[] }>;
+  catalogue: Record<string, { revision: string; status: string; flags:string[];
+    difficulty?:string;
+    distractors?:Record<string,{category:string;expected:string;chosen:string;cue:string}> }>;
 };

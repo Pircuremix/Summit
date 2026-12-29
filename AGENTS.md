@@ -15,7 +15,7 @@ Read README, CHANGELOG, sources.json and the current course before making change
 
 ## Teaching and extension
 
-Each day has a decision, a written prediction, contrastive concepts, application, corrective feedback and teach-back. Include worked examples and measurable defensive exercises. Review misses immediately, then space successful retrieval and mix domains. Give XP for first successes, avoid streak penalties. Course rows use objective IDs | title | original case | five term=definition pairs separated by semicolons | rationale. First pair keys the case. Never reorder published rows or pairs without a migration. IDs use day.index, 0–4 forward, 5–9 reverse 10 initial case and 11 transfer case. Keep the paired decision record in contrasts.txt aligned with both cases.
+Each day has a decision, a written prediction, contrastive concepts, application, corrective feedback and teach-back. Include worked examples and measurable defensive exercises. Review misses immediately, then space successful retrieval and mix domains. Give XP for first successes, avoid streak penalties. Course rows use objective IDs | title | original case | five term=definition pairs separated by semicolons | rationale. First pair keys the case. Never reorder published rows or pairs without a migration. IDs use day.index, 0–4 forward, 5–9 reverse 10 initial case, 11 transfer case and 12–13 applied cases. Keep the paired decision record in contrasts.txt aligned with both cases.
 
 For another certification create a separate course directory, versioned event namespace, domain and effective-date manifests, source registry, independent blueprint tests, stable IDs and labs. Check pack-specific constraints and the two-edition parser before enabling a selector. Require the same editorial gates. The present UI serves one course.
 
@@ -50,3 +50,7 @@ Follow quality/ACADEMY.md for all educational changes. Review the 20-outcome tab
 For the CISSP incident library, preserve one unique linked record per day. Read each original finding and separate source facts from the learner's hypothetical response. Verify filtering, notebook routing, audience and acceptance test. Run tests/test_clinic.py through unittest and tools/review.py. Confirm that each term has a guide candidate or a research lead. Record source section and exceptions separately before approving a claim. Recheck quality/STATUS.md after changes to cues.
 
 The adaptive tutor uses packages/learning-engine/tutor.mts and persisted Mixed study sessions. Verify the flow with docs/education/adaptive-tutor.md. Never include reserved items or equate a same-session retry with delayed mastery.
+
+## Every content revision
+
+Run tools/integrity.py and compare the keyed report with the last release. Review every new similarity candidate and every label in the UI. Require stable event values and test previous final codes. Follow docs/education/ACADEMIC.md for separate blind reconciliation. Preserve learner data as specified in HANDOFF.md.

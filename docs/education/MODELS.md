@@ -1,4 +1,4 @@
-# Model registry · Software 2.8
+# Model registry · Software 2.9
 
 Use [the original tutor decision](adaptive-tutor.md) for the 2.7 baseline. Sources of truth are [tutor](../../packages/learning-engine/tutor.mts), [evidence](../../packages/learning-engine/evidence.mts), [graph](../../packages/learning-engine/engine.mts) and [client](../../ui/practice.mts). Parameters are provisional teaching assumptions. Nothing here is an issuer algorithm.
 
@@ -21,3 +21,7 @@ Choose a 150-item unanswered routine pool with largest-remainder domain quotas f
 ## Validation
 
 Run node tests/engine.mjs and env SUMMIT_LONG_TEST=1 node tests/engine.mjs. Fourteen seeded profiles test scheduling, learning rates, fatigue, irregular gaps, guessing, confidence and repetition. Tests also cover all distractor paths, two blueprints, input order, forgetting and stopping rules. Synthetic checks show behavior only. Before claiming learning gains, predefine a comparator and delayed unseen outcomes, obtain consent, separate participants and item families across evaluation and training, and report uncertainty, leakage, completion and subgroup effects. Revert model changes if they harm retained application, starvation or reliability.
+
+## Applied transfer in 2.9
+
+A previously untried routine case receives 1.25 extra ranking points when its concept was last encountered at least 24 hours ago and has level two or above. Repeated-miss bridges and paired practice prefer cases targeting the expected concept, then the chosen one, then another case within the lesson. The four routine cases never draw from the reserved set. Leadership practice prioritizes last misses, then unseen decisions, then correct ones, oldest first within a group. Select the best candidate from each eligible lesson before taking eight. This practice is targeted and unsuitable for estimating population performance.

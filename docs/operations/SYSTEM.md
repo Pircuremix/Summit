@@ -34,3 +34,7 @@ Use [recovery](../../RECOVERY.md) for failures. Do not open real records in a fi
 ## Change and release
 
 Review the [check workflow](../../.github/workflows/check.yml) and [course workflow](../../.github/workflows/course.yml). Verify checks on PR and main, including Linux native display tests. The publisher bundles the same-run client and desktop artifacts, tests installation and recovery, signs provenance, creates a fresh tag and downloads the public assets to compare bytes and check provenance again. A successful course rehearsal demonstrates rejection of modified or rehearsal material. It does not release an approved course. If upgrading fails, preserve diagnostic categories, use the verified bundled fallback, then publish a forward fix with a fresh version.
+
+## 2.9 event compatibility
+
+Back up learner records before upgrading and upgrade every sync peer together. Older builds cannot interpret new .12 and .13 attempts. After recording these, preserve the current database and replicas for forward recovery. For rollback, use only an isolated pre-upgrade snapshot with sync disabled. Raw choice identifiers and question IDs remain stable for existing practice. Labels change only presentation. The reserved journal accepts the recorded prior revision prefix for affected days because option indices and scoring are unchanged. Never carry that equivalence across a key or position change.
