@@ -53,7 +53,7 @@ def report():
                 example=d["coach"]["examples"][t["term"]], alias=t["alias"], ids=t["ids"],
                 topic=d["obj"], day=d["day"], revision=education.revision(d),
                 chapters=chapters, guide_heading=k["books"]["heading"], technical=k["reference"],
-                section=k["section"], research=t.get("research"),
+                section=k["section"], research=t.get("research"), authority=t.get("authority"),
                 next_step="Read in context" if chapters else "Check terminology against research lead")
             if bool(chapters) == bool(t.get("research")):
                 raise ValueError("Review changed vocabulary routing " + id)
@@ -69,7 +69,7 @@ def report():
     for task in tasks.values():
         linked = [s.DAYS[i-1] for i in task["lessons"]]
         task["evidence"] = [dict(day=d["day"], concepts=[t[0] for t in d["terms"]],
-            practice=[f"{d['day']}.{i}" for i in range(14)], reserved=d["final"]["id"],
+            practice=[f"{d['day']}.{i}" for i in range(15)], reserved=d["final"]["id"],
             demonstration=d["coach"]["action"], artifact=d["knowledge"]["books"]["artifact"],
             required_evidence=d["coach"]["evidence"], guide_page=d["knowledge"]["page"],
             worked=d["knowledge"]["books"]["worked"],

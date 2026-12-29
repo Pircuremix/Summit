@@ -77,3 +77,7 @@ Run `env SUMMIT_PROFILE=fresh ~/.local/bin/summit` to create or reopen a local s
 Press Ctrl+K or ? and type words in any order. Enter opens the first match. Search for “decision workshop”, “due review”, “incidents”, “knowledge”, “leadership”, “reserved”, “next lesson”, “resume” or “timed”. O opens Settings when letter shortcuts are on. Typed text in forms has priority. The sidebar groups Study, Progress and Workspace.
 
 Practice offers five decisions per workshop from a set of sixteen. Last misses come first. Compare the role, constraint and decision in the feedback. Leadership draws eight cases. The unseen count covers routine scenarios. Adaptive rehearsal needs an unused quota per domain, so it may be unavailable before the count reaches zero. Use fixed rehearsal to reuse cases. The separate reserved assessment in Review requires confidence before each answer. After moving focus away from the selector, keys 1–4 choose an option.
+
+## Practice with sources
+
+On Day 69, identify what the auditor actually does. Recomputing a total checks arithmetic. Repeating the control independently also requires executing its procedure. Answer before opening Check the four choices. Compare the closest alternative, name the missing fact and change that fact to construct a second case. Visit the Library for concept notes. Missing notes remain labeled in feedback.

@@ -1,0 +1,100 @@
+Integrity|Accountability|Availability|Authenticity
+Protect society|Manage conflicts|Serve principals|Honor confidentiality
+Risk owner|Internal auditor|Control operator|Custodian
+Due care|Risk tolerance|Risk appetite|Strategic alignment
+Jurisdiction|Contractual duty|Data residency|Copyright
+Industry review|Regulatory inquiry|Administrative inquiry|Criminal proceeding
+Standard|Procedure|Policy|Exception record
+Business impact analysis|Cost-benefit analysis|Threat assessment|Control assessment
+Mandatory vacation|Job rotation|Screening|Nondisclosure agreement
+Vulnerability|Impact|Threat event|Asset
+Annualized loss expectancy|Single loss expectancy|Annualized rate of occurrence|Asset value
+Avoidance|Transfer|Mitigation|Acceptance
+Compensating control|Detective control|Preventive control|Corrective control
+Trust boundary|Data flow|External entity|Process
+Fourth-party risk|Concentration risk|Service credit|Source escrow
+Reporting latency|Completion rate|Attendance count|Click rate
+Data owner|Data steward|System administrator|Privacy officer
+Aggregation|Declassification|Labeling|Inventory
+Handling matrix|Transfer receipt|Asset register|Processing inventory
+Asset registration|Hardening|Attestation|Decommissioning
+Controller|Processor|Supervisory authority|Recipient
+Data minimization|Storage limitation|Transparency|Accuracy
+Legal hold|End of support|End of life|Disposition
+Purge|Destroy|Quick format|File deletion
+Confidential computing|Tokenization|Full disk encryption|Transport encryption
+CNAPP|DLP|CASB|CSPM
+Fail secure|Least privilege|Defense in depth|Open design
+Complete mediation|Isolation|Least common mechanism|Psychological acceptability
+Bell-LaPadula|Clark-Wilson|Strict Biba|Graham-Denning
+Tailoring|System authorization|Selection|Implementation
+TPM|HSM|MMU|IOMMU
+IaaS|SaaS|PaaS|FaaS
+Safety interlock|Model provenance|Data validation|Training data governance
+Digital signature|Symmetric encryption|Unkeyed digest|Key agreement
+OCSP|RA|CA|CSR
+Crypto agility|Split knowledge|Key rotation|Key destruction
+Common-mode failure|Environmental monitoring|Site survey|Load balancing
+UPS|Transfer switch|Surge suppressor|Generator
+System disposal|Acceptance testing|Design review|Operational maintenance
+Network layer|Data link layer|Physical layer|Application layer
+Anycast|Multicast|Unicast|Flooding
+Jitter|Throughput|Bandwidth|Packet loss
+Control plane|Data plane|Underlay|Overlay
+Microsegmentation|VRF|VLAN|Peering
+CDN|SD-WAN|VPN|VPC
+Store-and-forward|Traffic shaping|Cut-through|Policing
+802.1X|802.1Q|802.3|802.1AE
+IPS|Passive IDS|Network tap|DNS resolver
+Out-of-band management|Redundant power|In-band management|Wireless roaming
+TLS|DNSSEC|SSH|SFTP
+IPsec ESP tunnel with encryption|Split tunneling|IPsec ESP transport|IPsec AH
+Waiting room|Screen sharing restriction|Meeting passcode|Participant mute
+Authorization|Identity proofing|Authentication|Accounting
+Badge revocation|Session termination|Directory disablement|Certificate renewal
+Knowledge factor|Possession factor|Location signal|Behavioral signal
+False rejection rate|False acceptance rate|Equal error rate|Throughput rate
+Managed workload identity|Break-glass account|Shared administrator account|Personal account
+OAuth 2.0|SCIM|OpenID Connect|LDAP
+Identity provider|Service provider|Resource owner|Subscriber
+ABAC|RBAC|MAC|Capability-based access
+Policy enforcement point|Policy information point|Policy decision point|Audit repository
+Privilege creep|Orphan account|Provisioning delay|Account lockout
+Just-in-time access|Session recording|Password vaulting|Single sign-on
+Kerberos|RADIUS|TACACS+|WebAuthn
+FIDO passkey|Recovery code|SMS code|Email link
+External audit|Self-assessment|Management review|Internal audit
+Rules of engagement|Risk register|Network diagram|Executive summary
+Stratified sampling|Systematic sampling|Simple random sampling|Judgmental sampling
+Observation|Reperformance|Inquiry|Inspection
+Operating effectiveness test|Design assessment|Walkthrough|Readiness review
+Branch coverage|Requirements coverage|Statement coverage|Line count
+Regression testing|Load testing|Usability testing|Recovery testing
+Key risk indicator|Service level agreement|Benchmark|Raw event count
+Normalization|Median|Aggregation of counts|Percentile
+False positive|False negative|True negative|Inconclusive result
+Remediation retest|Owner assignment|Report distribution|Action planning
+SOC 2 Type II|SOC 1|SOC 2 Type I|ISO 27001 certificate
+Chain of custody|Case timeline|Evidence digest|Retention order
+SIEM|SOAR|EDR|Log rotation
+Configuration baseline|Change calendar|Software inventory|Architecture roadmap
+Two-person integrity|Separation of duties|Supervision|Least functionality
+Differential backup|Incremental backup|Mirror|Snapshot
+Containment|Recovery|Detection|Eradication
+Anomaly detection|Allowlisting|Quarantine|Sandboxing
+Business criticality|Maintenance window|Patch age|Inventory identifier
+Rollback plan|Post-implementation review|Implementation plan|Change request
+RPO|RTO|MTBF|MTTR
+Hot site|Cold site|Warm site|Reciprocal agreement
+Tabletop exercise|Parallel test|Checklist review|Full interruption test
+Life safety|Perimeter security|Asset protection|Evidence preservation
+Security requirements|Maintenance phase|Implementation phase|Retirement phase
+Spiral|Kanban|Scrum|DevSecOps
+Independent review|Build reproducibility|Commit signing|Artifact retention
+Atomicity|Durability|Consistency|Transaction isolation
+SAST|SCA|IAST|Manual code review
+Integration test|Unit test|Acceptance test|Accessibility test
+SBOM|VEX|License agreement|Support policy
+Contract clause|Product roadmap|Marketing statement|Technical white paper
+Parameterized queries|Input validation|Exception handling|Data masking
+Secure error handling|Feature flagging|Code formatting|Data compression

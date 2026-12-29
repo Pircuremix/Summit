@@ -57,4 +57,8 @@ Run tools/integrity.py and compare the keyed report with the last release. Revie
 
 ## Mandatory student release loop
 
-Start with docs/OPEN.md. Follow the 3.0 protocol in TESTING.md on every update. Run tools/item_gate.py on both pools. Check 6,000 displayed choices at this baseline. Run tests/student_browser.py on disposable data after building the client. Block release for a new failure, reproduce it, write a failing regression, repair the cause, rerun the smallest test and the entire workflow, then record the evidence on the PR. Never submit synthetic reviewer evidence. Never use the real learner account to test.
+Start with docs/OPEN.md. Follow the 3.0 protocol in TESTING.md on every update. Run tools/item_gate.py on both pools. Check 6,400 displayed choices at this baseline. Run tests/student_browser.py on disposable data after building the client. Block release for a new failure, reproduce it, write a failing regression, repair the cause, rerun the smallest test and the entire workflow, then record the evidence on the PR. Never submit synthetic reviewer evidence. Never use the real learner account to test.
+
+## Evidence maintenance
+
+Run python3 tools/coverage.py and tools/item_gate.py with Python 3. Keep .0–.14 stable and reserve the final. Recheck changed definitions, examples, labels and notes in primary passages. Rerun the blind comparison independently. Never promote a lexical hit, author answer, generated report or concept note to academic clearance. Update the per-day table only after diagnosing every difference.

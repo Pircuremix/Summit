@@ -71,14 +71,14 @@ class Platform(TestCase):
     def test_course_manifest_and_impact(self):
         base = course_update.MANIFEST
         data = dict(
-            manifest=dict(base, version="1.7.1", status="approved"),
+            manifest=dict(base, version="1.8.1", status="approved"),
             files={k: "" for k in base["inputs"]},
         )
         course_update.validate(data, base)
         data["files"]["../unlisted"] = ""
         with self.assertRaises(ValueError):
             course_update.validate(data, base)
-        self.assertEqual(len(catalogue.dependencies(s.CATALOGUE)["day-1"]), 14)
+        self.assertEqual(len(catalogue.dependencies(s.CATALOGUE)["day-1"]), 15)
         self.assertEqual(
             {k: i["revision"] for k, i in s.CATALOGUE.items()},
             json.loads((s.ROOT / "quality/lock.json").read_text()),

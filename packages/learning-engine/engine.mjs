@@ -127,7 +127,7 @@ export function decisionKeys(model, lesson, targets) {
         const i = targets.indexOf(model.bank[id].answer);
         return i < 0 ? targets.length : i;
     };
-    return [10, 11, 12, 13].map(i => lesson + '.' + i).filter(id => model.bank[id])
+    return [10, 11, 12, 13, 14].map(i => lesson + '.' + i).filter(id => model.bank[id])
         .sort((a, b) => rank(a) - rank(b));
 }
 // A short, resumable set across different governance and operations decisions.
@@ -174,7 +174,7 @@ export function mixedCases(model, limit = 10) {
         return e ? (e.value === model.bank[key].answer ? e.at : e.at - 1e13) : 0;
     };
     for (const n of model.done) {
-        const keys = [10, 11, 12, 13].map(i => n + '.' + i).filter(id => model.bank[id]);
+        const keys = [10, 11, 12, 13, 14].map(i => n + '.' + i).filter(id => model.bank[id]);
         const key = keys.sort((a, b) => priority(a) - priority(b))[0];
         buckets[model.bank[key].domain - 1].push(key);
     }

@@ -112,5 +112,5 @@ class Quality(TestCase):
             for i,(k,q) in enumerate(s.BANK.items(),1):
                 s.save(s.DATA/s.SPACE,dict(v=1,id=f'{i:032x}',kind='answer',key=k,at=i,value=q['answer']))
             rows=s.sync()
-            self.assertEqual(len(rows),1400)
-            self.assertEqual([r['at'] for r in rows],list(range(1,1401)))
+            self.assertEqual(len(rows),1500)
+            self.assertEqual([r['at'] for r in rows],list(range(1,1501)))

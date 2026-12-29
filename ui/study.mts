@@ -169,7 +169,7 @@ export function lesson(d:Day, reveal = false) {
         n,
       ),
     ) +
-    (m.bank[n+'.12'] ? button('Two applied decisions',()=>begin([n+'.12',n+'.13'])) : '')+
+    (m.bank[n+'.12'] ? button('Three applied decisions',()=>begin([n+'.12',n+'.13',n+'.14'])) : '')+
     '</article>';
   const field = d.workshop?.[+m.future];
   show(

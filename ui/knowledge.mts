@@ -91,13 +91,17 @@ export function knowledgePage(open:(d:Day)=>void, initial?:number) {
   function display(e:Entry) {
     active=e;
     const {day,term,alias,ids,definition,example}=e;
-    const lead=day.knowledge?.terms.find(t=>t.term===term)?.research;
+    const record=day.knowledge?.terms.find(t=>t.term===term);
+    const lead=record?.research;
+    const source=record?.authority;
     const decisions=m.items.filter(q=>q.day===day.day && q.kind==='Case');
     if (!controls.has(e)) controls.set(e,
       primary('Practice both directions',()=>begin([...ids]))+
       (decisions.length ? button('Apply this lesson',()=>begin(decisions.map(q=>q.id))) : '')+
       button('Open day '+day.day,()=>open(day))+
       button('Notebook',()=>go('Notebook',day.day),'link')+
+      (source ? '<aside><b>Source and limits</b><p>'+esc(source.point)+'</p>'+
+        link([source.section,source.url])+'<small> · '+esc(source.checked)+' · Author annotation</small></aside>' : '')+
       (lead ? '<aside>Research lead · '+link([lead.title,lead.url])+
         '. No literal guide match. Look for a related term and record where its scope differs. This lead is unverified.</aside>' : '')+
       seminar(day)

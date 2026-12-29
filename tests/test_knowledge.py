@@ -34,6 +34,10 @@ class Knowledge(unittest.TestCase):
                 education.knowledge(path, deepcopy(s.DAYS), s.course(refresh=False)[1], s.PROFILE)
 
             load(rows, registry)
+            stale = deepcopy(registry)
+            stale["authority"]["Integrity"]["binding"] = "bad"
+            with self.assertRaises(ValueError):
+                load(rows, stale)
             for field, invalid in [(0, "2"), (1, "0"), (2, "missing"), (3, ""), (4, "1"),
                                    (5, "short"), (6, "no question"), (7, "incorrect")]:
                 parts = rows[0].split("|")

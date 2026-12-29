@@ -20,7 +20,7 @@ def digest(obj):
 
 
 def reviewed(q,r):
-    return (item_gate.adjudicated(q,r) and r.get('revision')==digest(q) and r.get('answer')==q['answer']
+    return (item_gate.sourced(q,r) and item_gate.adjudicated(q,r) and r.get('revision')==digest(q) and r.get('answer')==q['answer']
             and all(isinstance(r.get(k),str) and r[k].strip() for k in ('reviewer','section','rationale','source'))
             and r['source'].startswith('https://') and isinstance(r.get('alternatives'),dict)
             and set(r['alternatives'])==set(q['choices'])-{q['answer']}
@@ -58,10 +58,10 @@ def check(bank,days,lock,reviews):
 def matrix(days):
     output=io.StringIO()
     rows=csv.writer(output,lineterminator="\n")
-    rows.writerow(["Day","Objectives","Topic","Initial","Transfer","Applied A","Applied B","Recall range","Related control","Workshop","Lab","History"])
+    rows.writerow(["Day","Objectives","Topic","Initial","Transfer","Applied A","Applied B","Transfer practice","Recall range","Related control","Workshop","Lab","History"])
     for d in days:
         n=d["day"]
-        rows.writerow([n,d["obj"],d["title"],f"{n}.10",f"{n}.11",f"{n}.12",f"{n}.13",f"{n}.0 to {n}.9",d["reading"],
+        rows.writerow([n,d["obj"],d["title"],f"{n}.10",f"{n}.11",f"{n}.12",f"{n}.13",f"{n}.14",f"{n}.0 to {n}.9",d["reading"],
                        "workshop" in d,any(lab[0]==n for lab in summit.LABS),
                        ", ".join(h[1] for h in summit.PROFILE["history"] if n in h[0])])
     return output.getvalue()

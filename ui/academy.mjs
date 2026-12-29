@@ -1,3 +1,4 @@
+import { sourceNotes } from './coaching.mjs';
 import { graph } from '../packages/learning-engine/engine.mjs';
 import { trace, levels } from '../packages/learning-engine/evidence.mjs';
 import { model as m, save, record, correct, edition, percent, dayMs } from './model.mjs';
@@ -192,7 +193,7 @@ export function finalTest() {
                 return '<article>' + tag('Day ' + day.day + ' · ' + (hit ? 'Correct' : 'Revisit')) + '<h2>' + esc(q.stem) +
                     '</h2><p>Your answer · ' + esc(q.labels?.[selected] ?? selected) + '</p><b>' + esc(q.labels?.[q.answer] ?? q.answer) + '</b><p>' + esc(q.why) + '</p>' +
                     Object.keys(q.choices).filter(t => t !== q.answer).map(t => '<p>' + esc(q.labels?.[t] ?? t) + ' would fit · ' + esc(day.coach.examples[t]) + '</p>').join('') +
-                    button('Revisit concepts', () => go('Library', day.day)) + '</article>';
+                    sourceNotes(q) + button('Revisit concepts', () => go('Library', day.day)) + '</article>';
             }).join(''));
         return;
     }
@@ -254,7 +255,7 @@ export function evidencePanel() {
         '</p><p>' + schedule.length + ' model reviews due · ' + gaps.length + ' repeated confusions needing attention.</p>' +
         (urgent ? '<p>Suggested focus · ' + esc(urgent.node.term) + ' · Day ' + urgent.node.day + '</p>' +
             button('Study the suggested topic', () => go('Library', urgent.node.day)) : '') +
-        '<details><summary>Learning evidence by day</summary><p>All modes contribute. Recognition requires a correct response. Distinction uses different question forms. Application also needs a correct first encounter with a case outside a same-day retry. Retention and proficiency require one and two delayed successes. A miss resets the sequence. Overdue evidence can fall back. Some terms have a case only in the reserved assessment. Checkpoints and written work are separate.</p>' +
+        '<details><summary>Learning evidence by day</summary><p>All modes contribute. Recognition requires a correct response. Distinction uses different question forms. Application also needs a correct first encounter with a case outside a same-day retry. Retention and proficiency require one and two delayed successes. A miss resets the sequence. Overdue evidence can fall back. Every concept has a routine case. Reserved results remain separate. Checkpoints and written work are separate.</p>' +
         roadmap + '</details>' + firstDecisions() + '</article>';
 }
 export function readiness() {

@@ -15,7 +15,7 @@ def build():
         n=d["day"]
         k=d["knowledge"]
         for url in [k["reference"]["url"],k["contents"],k["sample"],k["practice"],
-                    *[t["research"]["url"] for t in k["terms"] if "research" in t]]:
+                    *[t[field]["url"] for t in k["terms"] for field in ("research","authority") if field in t]]:
             index[url].add(n)
     for ids,*_,url in s.PROFILE["history"]:
         index[url].update(ids)

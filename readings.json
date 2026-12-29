@@ -4524,5 +4524,1510 @@
     "SCA": "Software composition analysis",
     "Manual code review": "Manual source code review",
     "IAST": "Interactive application security testing"
+  },
+  "transfer": {
+    "1": {
+      "stem": "An analytics export strips names but leaves employee numbers. A contractor without HR clearance uses the directory to identify salaries. Which security property failed even though the numbers were accurate?",
+      "why": "An unauthorized person learned protected information through linkage. Accurate values establish neither permission nor anonymity.",
+      "answer": "Confidentiality"
+    },
+    "2": {
+      "stem": "A practitioner has approval to publish a generic checklist and teach it to trainees outside the firm. No client information is involved. Which professional duty does the outreach most directly serve?",
+      "why": "Sharing sound methods improves the capability of other practitioners. A duty to a particular client would focus on the contracted work.",
+      "answer": "Advance the profession"
+    },
+    "3": {
+      "stem": "An agency commissions a specialist to test a control against published criteria. Management retains acceptance authority and a separate team operates the control. What is the specialist’s role?",
+      "why": "The specialist reaches a conclusion from test evidence. Performing the check does not confer power to accept the remaining risk.",
+      "answer": "Assessor"
+    },
+    "4": {
+      "stem": "A steering group has a budget and risk thresholds but no quorum rule. A disputed vote stalls a major investment. Which instrument should management revise?",
+      "why": "Membership, authority and decision rules belong in the body’s mandate. A threshold limits exposure but cannot establish a valid vote.",
+      "answer": "Governance charter"
+    },
+    "5": {
+      "stem": "A supplier develops a manufacturing method that competitors cannot readily discover. Access is restricted and the business value depends on keeping it undisclosed. Which form of protection most directly fits these facts?",
+      "why": "Economic value from secrecy and reasonable protective steps distinguish this interest from protection for a particular written expression. Legal requirements depend on jurisdiction.",
+      "answer": "Trade secret"
+    },
+    "6": {
+      "stem": "Two organizations disagree about delivery under a private agreement. One asks a court to compel performance, and no prosecutor or oversight agency is involved. How should the dispute be classified?",
+      "why": "A private party seeks a remedy through the courts. The request for performance instead of damages does not turn it into a prosecution.",
+      "answer": "Civil action"
+    },
+    "7": {
+      "stem": "A design team follows a published recommendation for new interfaces. Teams may choose other patterns without requesting a waiver. What type of direction is this?",
+      "why": "An advisory pattern permits local judgment. A required configuration would need a formal deviation process when alternatives are proposed.",
+      "answer": "Guideline"
+    },
+    "8": {
+      "stem": "A board sets a two-hour recovery target. Exercises demonstrate five hours, and management requests a comparison of current capabilities with the target. Which assessment meets the request?",
+      "why": "The target already exists. The work identifies the shortfall rather than determining the business consequences that justify the target.",
+      "answer": "Gap analysis"
+    },
+    "9": {
+      "stem": "A developer is leaving on good terms. Accounts have been scheduled for closure. Which personnel activity gives HR a final opportunity to document the return of property and discuss continuing duties with the developer?",
+      "why": "A departure discussion provides an opportunity to confirm responsibilities. Technical revocation still needs separate verification.",
+      "answer": "Exit interview"
+    },
+    "10": {
+      "stem": "Two facilities would suffer the same financial loss from flooding. Historical data indicates that one location experiences floods far more frequently. Which component explains the difference in estimated risk?",
+      "why": "The consequence was held constant. Frequency informs how often the event may occur and does not change the value of the exposed asset.",
+      "answer": "Likelihood"
+    },
+    "11": {
+      "stem": "One disruption would leave a $600,000 asset worth $510,000. Finance wants the dimensionless input to use before estimating expected yearly losses. Which input is 0.15?",
+      "why": "The loss is $90,000. Dividing by $600,000 gives 15 percent per occurrence. An annual frequency is unnecessary for that fraction.",
+      "answer": "Exposure factor"
+    },
+    "12": {
+      "stem": "A product lead rules out immediate shutdown but lacks authority to approve the residual exposure. The lead forwards the evidence to the enterprise committee for a binding decision. What has occurred so far?",
+      "why": "The issue moved to a higher authority. The committee has yet to choose how to treat it, so acceptance cannot be inferred.",
+      "answer": "Escalation"
+    },
+    "13": {
+      "stem": "A company makes its independent inspection program highly visible to discourage dishonest submissions. Which control purpose is served by announcing the inspections, as distinct from conducting them?",
+      "why": "The announcement changes perceived consequences before misconduct. An inspection that discovers a false submission serves a different purpose.",
+      "answer": "Deterrent control"
+    },
+    "14": {
+      "stem": "A diagram represents a service that accepts orders while its downstream consumer is offline. Which element should represent the retained orders between receipt and later processing?",
+      "why": "The records persist between activities. The arrows to and from that repository describe movement, not persistence.",
+      "answer": "Data store"
+    },
+    "15": {
+      "stem": "A provider meets uptime commitments. An exit rehearsal nevertheless shows that moving elsewhere requires rewriting every client integration because the interfaces are proprietary. Which issue should procurement address?",
+      "why": "The barrier arises from dependence on provider-specific interfaces. Better service credits would compensate outages but would not make migration easier.",
+      "answer": "Vendor lock-in"
+    },
+    "16": {
+      "stem": "A training dashboard reports that all new hires attended. Management now wants a measure of how accurately attendees recognized unsafe requests during the knowledge check. Which measure should it add?",
+      "why": "Correct responses divided by graded prompts measure performance on the check. Attendance alone cannot demonstrate learning or later workplace behavior.",
+      "answer": "Quiz score"
+    },
+    "17": {
+      "stem": "A hospital retains a clinician’s employment record. The clinician also administers the storage service. In relation to the personal information about that clinician, which role applies regardless of job duties?",
+      "why": "The record concerns the clinician as a person. Administrative privileges describe a separate relationship to the system.",
+      "answer": "Data subject"
+    },
+    "18": {
+      "stem": "A merger delivers a list of servers but no account of which contain payment records. Which activity should precede assigning sensitivity labels to the unknown datasets?",
+      "why": "First locate the material. A register of machines does not establish the content or sensitivity of files on them.",
+      "answer": "Discovery"
+    },
+    "19": {
+      "stem": "A team has a manifest showing who received a box of files. The team must separately determine how many years to keep each record series and what event starts the clock. What should it consult?",
+      "why": "The governing timetable specifies the period and trigger. A receipt can establish a transfer but cannot set the disposal date.",
+      "answer": "Retention schedule"
+    },
+    "20": {
+      "stem": "A procurement team records serial numbers and ownership for new workstations. Technicians then replicate a verified reference system onto the drives. What is the second activity?",
+      "why": "Deploying a reference image installs a known software state. Registering ownership and reducing unnecessary services are distinct activities.",
+      "answer": "Imaging"
+    },
+    "21": {
+      "stem": "A retailer authorizes its payroll processor to engage a conversion vendor. The vendor acts under the payroll processor’s instructions to transform personal records. Which role most specifically describes the second company?",
+      "why": "The processor has engaged another processor for part of the work. Authorization does not make the second company the party determining the original purpose.",
+      "answer": "Subprocessor"
+    },
+    "22": {
+      "stem": "A fitness provider collected a minimal, accurate set of contact details for class cancellations. It now proposes using them for unrelated advertising. Which principle most directly requires examining compatibility before changing the use?",
+      "why": "The concern is what the information will be used for. A small dataset can still be put to an incompatible use. Assess any separate lawful authorization as well.",
+      "answer": "Purpose limitation"
+    },
+    "23": {
+      "stem": "A completed project has no active users. The research office must preserve its records for future reference with searchable metadata and a tested retrieval process. Which lifecycle activity best fits?",
+      "why": "The records move out of active use but remain organized for later access. No dispute or preservation order is specified.",
+      "answer": "Archiving"
+    },
+    "24": {
+      "stem": "An approved reuse standard requires protection against simple recovery through the normal device interface. A supported overwrite with verification is sufficient for this media and risk tier. Which sanitization category meets that stated threshold?",
+      "why": "The specified threat is ordinary interface-based recovery. A file reference change is insufficient, while a stronger method may be needed for a different media type or disposition.",
+      "answer": "Clear"
+    },
+    "25": {
+      "stem": "A court filing will be released publicly. A reviewer must remove private paragraphs from the distributed copy, including underlying text and metadata, while retaining the original. Which process should the reviewer use?",
+      "why": "The public version must no longer contain the excluded material. A visual overlay can leave recoverable text, and protecting transport does not restrict the public reader.",
+      "answer": "Redaction"
+    },
+    "26": {
+      "stem": "A training vendor licenses manuals to individual customers for a month. It wants an authorized viewer to stop opening local copies when the license expires. Which technology most directly addresses that requirement?",
+      "why": "The requirement is persistent use control after distribution. Blocking outbound transfers alone does not manage a licensed reader’s subsequent access.",
+      "answer": "DRM"
+    },
+    "27": {
+      "stem": "Two proposed access checks enforce identical rules. One uses a short component with a single decision path. The other requires many interacting exceptions. Which principle most strongly supports the first design for ease of assurance?",
+      "why": "A small, understandable mechanism is easier to analyze and test. This choice concerns design complexity rather than the amount of authority granted.",
+      "answer": "Economy of mechanism"
+    },
+    "28": {
+      "stem": "A grant system requires sign-off by both a budget officer and a program officer. Compromise of either approval alone must be insufficient. Which design principle is illustrated?",
+      "why": "The operation depends on independently controlled conditions. Rechecking a single credential each time would provide mediation but would not supply another independent condition.",
+      "answer": "Separation of privilege"
+    },
+    "29": {
+      "stem": "A research service permits initial access to either of two competing clients. After an analyst opens one file, the competing client becomes inaccessible to that analyst. Which model explains the change?",
+      "why": "The prior access history creates a conflict restriction. A fixed hierarchy of sensitivity labels would not by itself express this choice-dependent boundary.",
+      "answer": "Brewer-Nash"
+    },
+    "30": {
+      "stem": "A system received authorization last quarter. The owner now reviews configuration changes and control indicators each month to decide when reassessment is necessary. Which activity supplies this ongoing evidence?",
+      "why": "Recurring observations reveal changes after authorization. The initial decision alone does not establish that controls remain effective.",
+      "answer": "Continuous monitoring"
+    },
+    "31": {
+      "stem": "A physical host runs several isolated guest operating systems. The platform must allocate virtual processors and mediate guest use of physical resources. Which component performs that broader function?",
+      "why": "The virtualization layer manages the guests. Memory translation and hardware roots of trust may assist it but do not manage the virtual machines as a whole.",
+      "answer": "Hypervisor"
+    },
+    "32": {
+      "stem": "A company owns its racks of computing equipment and replaces failed components itself. It contracts for floor space, power, cooling and physical access controls. Which arrangement is described?",
+      "why": "The facility supplies the operating environment while the customer retains the hardware. In an infrastructure cloud the provider normally supplies the underlying compute hardware.",
+      "answer": "Colocation"
+    },
+    "33": {
+      "stem": "A classifier approved for one region is introduced elsewhere. No code changes are made. Which practice would identify whether the distribution of inputs is moving away from the training population over time?",
+      "why": "Comparing distributions over successive periods can identify a shift worth investigating. Establishing where a model came from does not reveal current input behavior.",
+      "answer": "Drift monitoring"
+    },
+    "34": {
+      "stem": "Two internal systems share a secret. They must detect alteration and establish that a message came from a holder of that secret. They do not need public proof of which holder sent it. Which primitive best fits?",
+      "why": "A keyed authenticator provides integrity and shared-key origin authentication. A plain digest does not authenticate a sender, and either secret holder could generate the authenticator.",
+      "answer": "Message authentication code"
+    },
+    "35": {
+      "stem": "An isolated workstation cannot contact a status responder. During each approved update it receives an issuer-signed list of invalidated certificate serial numbers with a freshness interval. What is the workstation using?",
+      "why": "A periodically distributed revocation list can be checked locally within its validity policy. An online request for an individual certificate is a different mechanism.",
+      "answer": "CRL"
+    },
+    "36": {
+      "stem": "A company must be able to recover encrypted business records after the departure of the sole key holder. An authorized recovery service retains a protected copy under documented release conditions. What arrangement is this?",
+      "why": "The decisive feature is recovery through a designated custodian. Replacing keys periodically alone cannot restore access to previously protected records.",
+      "answer": "Key escrow"
+    },
+    "37": {
+      "stem": "A proposed building faces a public road. Moving the building farther inside the property reduces exposure to hazards at the curb. Which design feature is being increased?",
+      "why": "The design adds physical separation from the public approach. A survey can inform the choice but cannot itself provide that separation.",
+      "answer": "Perimeter setback"
+    },
+    "38": {
+      "stem": "A data hall has stable power but increasing humidity and hot spots. Which subsystem should facilities staff evaluate first to address both environmental conditions?",
+      "why": "Cooling and moisture management are environmental functions. A backup power source may keep equipment running without correcting either condition.",
+      "answer": "HVAC"
+    },
+    "39": {
+      "stem": "A replacement service needs measurable recovery limits and privacy obligations before competing architectures can be evaluated. Which lifecycle activity should produce these criteria?",
+      "why": "Stakeholder needs must become verifiable constraints before a design can be judged. Acceptance testing comes later and uses those criteria.",
+      "answer": "Requirements analysis"
+    },
+    "40": {
+      "stem": "Packets reach the destination host but must be delivered to the correct application using a destination port. At which OSI layer is that port interpreted for end-to-end delivery?",
+      "why": "Transport protocols distinguish application endpoints using ports. Network addresses get the packet to the host but do not identify the receiving process by themselves.",
+      "answer": "Transport layer"
+    },
+    "41": {
+      "stem": "A local IPv4 announcement must reach every station in its segment, including stations that never joined a group. Which delivery pattern meets that scope?",
+      "why": "Every local station is addressed. A multicast group restricts delivery to interested receivers, and an individual destination would not reach the segment.",
+      "answer": "Broadcast"
+    },
+    "42": {
+      "stem": "A satellite link delivers packets with nearly identical spacing and negligible loss. A conversation still has a long pause after each speaker stops. Which metric best explains the steady delay?",
+      "why": "A large propagation delay can coexist with little variation. Jitter measures the variation, while increasing capacity alone cannot shorten the signal path.",
+      "answer": "Latency"
+    },
+    "43": {
+      "stem": "A team separates configuration, operational telemetry and device administration from packet forwarding. Which architectural plane should carry those administrative functions?",
+      "why": "Device configuration and observation are administrative activities. The forwarding path moves user traffic while control functions determine forwarding behavior.",
+      "answer": "Management plane"
+    },
+    "44": {
+      "stem": "An engineering workstation has no network connection to the corporate environment or other networks. Staff move approved files using a controlled physical process. Which isolation architecture is described?",
+      "why": "There is no network path connecting the environments. Physical media still introduces a transfer risk, so isolation does not remove the need for controls.",
+      "answer": "Air gap"
+    },
+    "45": {
+      "stem": "A service provider observes one public source address for connections from many private hosts. The gateway maintains mappings between address and port tuples. Which mechanism accounts for this behavior?",
+      "why": "Port translation is a form of address translation that lets connections share a public address. The mapping alone does not provide confidentiality.",
+      "answer": "NAT"
+    },
+    "46": {
+      "stem": "An analyst needs a temporary copy of selected switch traffic for an authorized capacity study. The live forwarding path should remain unchanged and no device may be inserted into the link. What switch feature meets the request?",
+      "why": "A switch can replicate selected frames to an observation port. An inline device would change the physical path, and rate controls would change traffic handling.",
+      "answer": "Mirroring"
+    },
+    "47": {
+      "stem": "A laptop must associate with an access point and exchange frames over a shared radio channel before higher-layer services can operate. Which IEEE family specifies that local wireless medium access?",
+      "why": "The radio link and its medium access rules are part of the wireless LAN family. Port access authentication can complement that family but does not define the radio link.",
+      "answer": "802.11"
+    },
+    "48": {
+      "stem": "Network devices export summaries containing addresses, ports, packet counts and start times. Which component should receive and aggregate those records for long-term analysis?",
+      "why": "The input consists of conversation summaries, not copied packets. A tap duplicates link traffic rather than serving as the destination for exported flow records.",
+      "answer": "Flow collector"
+    },
+    "49": {
+      "stem": "Two compatible switch interfaces are configured to participate in one logical channel that survives the loss of a member. What mechanism provides this behavior?",
+      "why": "Combining physical members into a logical link provides link redundancy. It does not guarantee that a single conversation can use the sum of all member rates.",
+      "answer": "Port aggregation"
+    },
+    "50": {
+      "stem": "A calling application already protects call setup. The team must separately protect the confidentiality and integrity of real-time audio packets carried over RTP. Which protocol should it select?",
+      "why": "The media stream needs protection at the real-time transport layer. A secure signaling connection by itself does not protect a separate audio path.",
+      "answer": "SRTP"
+    },
+    "51": {
+      "stem": "A remote worker accesses an internal portal and a public news site. Policy requires both connections to pass through the enterprise VPN gateway for inspection. Which routing approach implements the policy?",
+      "why": "Routing public and private traffic through the gateway gives the enterprise a common inspection path. A split arrangement could let public traffic leave locally.",
+      "answer": "Full tunneling"
+    },
+    "52": {
+      "stem": "Participants may share their screens and join without a lobby. The organizer must nevertheless prevent attendees from creating an official replay without authorization. Which administrative setting is most relevant?",
+      "why": "Control who may capture and retain the meeting through the service. Controls on admission or presenting content do not decide whether the service creates a replay.",
+      "answer": "Recording policy"
+    },
+    "53": {
+      "stem": "A customer supplies a member number. The support application locates the account but has not yet checked any evidence that the caller owns it. What step has occurred?",
+      "why": "The caller has claimed an identity. Locating a record is not proof that the caller controls the account or is entitled to account data.",
+      "answer": "Identification"
+    },
+    "54": {
+      "stem": "After verifying a returning employee through the approved recovery process, a help desk must replace a forgotten memorized credential without changing the employee’s entitlements. Which operation meets that requirement?",
+      "why": "Replacing the memorized credential restores that authentication method. Removing access or ending active sessions would not provide a replacement credential.",
+      "answer": "Password reset"
+    },
+    "55": {
+      "stem": "A gate can check a badge plus one other factor. Management wants the second check to depend on a physical characteristic of the person rather than another object or a remembered value. Which category fits?",
+      "why": "A physical biometric is something the person is. A second badge is another possession and would not add the requested category.",
+      "answer": "Inherence factor"
+    },
+    "56": {
+      "stem": "In a pilot, 12 of 600 participants cannot create a usable biometric reference. They never reach the matching stage. Which metric equals 2 percent?",
+      "why": "Divide unsuccessful registrations by attempted registrations. False rejection concerns a genuine matching attempt after enrollment, so it uses a different population.",
+      "answer": "Failure to enroll rate"
+    },
+    "57": {
+      "stem": "A supplier employee needs individually attributable, sponsor-approved access to a project workspace for 30 days. Which account category most clearly distinguishes this external collaborator from staff and software processes?",
+      "why": "A named external identity can be tied to a sponsor and expiration date. Sharing an administrator identity would undermine individual accountability and exceed the required access.",
+      "answer": "Guest account"
+    },
+    "58": {
+      "stem": "A partner’s identity provider must return an XML assertion to the browser-facing service provider after sign-in. The application does not need an API delegation token. Which standard fits?",
+      "why": "The XML assertion and service provider relationship point to a federation protocol. OAuth authorization alone is not an assertion of the user’s identity to the application.",
+      "answer": "SAML"
+    },
+    "59": {
+      "stem": "A client presents a valid access token to the calendar API. The API checks the permitted scope before returning events. Which OAuth role is the API performing?",
+      "why": "The API protects and serves the requested data. The party granting access and the service issuing a token perform different roles.",
+      "answer": "Resource server"
+    },
+    "60": {
+      "stem": "A research system permits file creators to decide which named colleagues may read their own files. There are no centrally enforced classification labels. Which model describes that delegation?",
+      "why": "The owner exercises discretion over permissions. Mandatory controls would constrain this choice through centrally imposed policy.",
+      "answer": "DAC"
+    },
+    "61": {
+      "stem": "A governance team needs a component to author, version and publish access rules. A separate engine evaluates those rules for each request. In the XACML model, which component serves the governance team?",
+      "why": "Policy administration manages the policies consumed by the decision point. Evaluating a request and enforcing the result are separate functions.",
+      "answer": "Policy administration point"
+    },
+    "62": {
+      "stem": "An employee still works at the organization and owns an enabled application identity. The account has had no recorded use for 18 months. Which classification should trigger a review of continued need?",
+      "why": "The owner is known and still employed. Extended inactivity is the distinguishing condition, whereas an orphan lacks a valid associated owner.",
+      "answer": "Dormant account"
+    },
+    "63": {
+      "stem": "Managers receive a list of existing permissions every quarter and must justify renewal or request removal for each one. Which process is this?",
+      "why": "The organization is revalidating continuing need. Issuing temporary elevation for a particular task would operate at a different point in the access lifecycle.",
+      "answer": "Periodic recertification"
+    },
+    "64": {
+      "stem": "A field token and verifier use a shared secret and the current time interval to produce a short-lived code. Clock drift causes rejected logins. Which authentication method is most likely involved?",
+      "why": "Time-based one-time codes depend on sufficiently aligned time windows. The time dependency distinguishes this mechanism from reusable credentials.",
+      "answer": "TOTP"
+    },
+    "65": {
+      "stem": "A user enters the same memorized phrase on each visit until it is changed. A new random challenge is never sent to an authenticator. What type of credential is being used?",
+      "why": "The secret remains reusable across logins. An expiring code changes and a passkey uses a cryptographic response rather than submitting a reusable phrase.",
+      "answer": "Static password"
+    },
+    "66": {
+      "stem": "Before a formal audit, two engineering teams exchange configuration documents and critique one another’s work. Neither team is authorized to issue an independent assurance opinion. What activity is taking place?",
+      "why": "Colleagues with comparable responsibilities are checking one another’s work. This can improve quality without providing a formal audit opinion.",
+      "answer": "Peer review"
+    },
+    "67": {
+      "stem": "A second reviewer must reproduce a finding without asking the original assessor where the supporting records are stored. Which deliverable should link each finding to its underlying documents and locations?",
+      "why": "A cross-reference from the finding to the retained material supports traceability. A summary for executives may explain significance without identifying the supporting files.",
+      "answer": "Evidence index"
+    },
+    "68": {
+      "stem": "An assessor requests volunteers from the first shift because they are readily available. The report then generalizes the interviews to all shifts. Which sampling approach created this representativeness concern?",
+      "why": "Selection depended on availability rather than a defined probability mechanism. No evidence establishes that the volunteers represent people working other schedules.",
+      "answer": "Convenience sampling"
+    },
+    "69": {
+      "stem": "An auditor predicts access-ticket volume from staff turnover and compares the estimate with recorded tickets. The auditor investigates the unexplained difference. What type of procedure is being used?",
+      "why": "The auditor evaluates a relationship between two datasets. Reperforming individual provisioning transactions would instead repeat the underlying control.",
+      "answer": "Analytical review"
+    },
+    "70": {
+      "stem": "After a merger, the audit sponsor discovers that a new payroll subsidiary was left out of the engagement boundaries. Which activity should occur before drawing conclusions about the combined organization?",
+      "why": "Reconcile the intended population, entities and dates with the agreed boundaries. Testing the excluded subsidiary may require additional authorization.",
+      "answer": "Scope review"
+    },
+    "71": {
+      "stem": "A test report shows that 36 of 40 routines were invoked at least once. It does not record which decisions inside those routines were taken. What does the reported 90 percent measure?",
+      "why": "The denominator is the number of routines. Executing one path in each routine would not demonstrate that every branch or statement ran.",
+      "answer": "Function coverage"
+    },
+    "72": {
+      "stem": "A service meets its normal traffic target. Management now asks when it fails and whether it degrades safely as demand rises beyond rated capacity. Which type of test matches that objective?",
+      "why": "The key distinction is deliberate operation beyond the expected load. A normal load test evaluates performance within the intended demand profile.",
+      "answer": "Stress testing"
+    },
+    "73": {
+      "stem": "A service manager wants to measure progress toward a target of resolving 95 percent of support requests within one business day. What role does the observed percentage serve?",
+      "why": "The measure quantifies performance against an operating objective. The promised service level is the target, not the observed result.",
+      "answer": "Key performance indicator"
+    },
+    "74": {
+      "stem": "A dashboard compares the same normalized incident measure over twelve quarters. Management wants to see whether sustained improvement followed a process change. Which approach is most appropriate?",
+      "why": "A time series reveals direction and persistence. A single summary statistic loses that ordering, and the pattern alone cannot prove causation.",
+      "answer": "Trend analysis"
+    },
+    "75": {
+      "stem": "A security alert reported unauthorized access. The account owner and independent logs confirm that the reported event actually occurred. How should the detection be classified?",
+      "why": "The system raised an alert and investigation confirmed the condition. Without trustworthy ground truth the assessment would remain unresolved.",
+      "answer": "True positive"
+    },
+    "76": {
+      "stem": "Three confirmed findings have named owners. Management must decide which to address first using business impact, exposure and existing safeguards. What activity is required?",
+      "why": "Prioritization compares the residual significance of the findings. Assigning responsibility or retesting a completed fix answers a different question.",
+      "answer": "Risk ranking"
+    },
+    "77": {
+      "stem": "A service organization wants a trust services assurance report suitable for unrestricted public distribution without the detailed control tests contained in its restricted report. Which report is intended for this use?",
+      "why": "A general-use trust services report addresses that audience. A restricted detailed report should not be republished simply because a customer requested public evidence.",
+      "answer": "SOC 3"
+    },
+    "78": {
+      "stem": "An incident team receives a request to preserve files from a consultant’s personal device. Before acquiring them, what must the team establish regarding permission and the limits of the request?",
+      "why": "First establish a valid mandate and permitted scope with the responsible authorities. A custody log documents subsequent handling but cannot confer permission.",
+      "answer": "Collection authority"
+    },
+    "79": {
+      "stem": "Two applications record the same transaction several minutes apart because their system clocks disagree. Which service can address the underlying time synchronization problem?",
+      "why": "A common time service reduces source-clock discrepancies. Combining inconsistent timestamps in a central platform cannot guarantee a correct sequence.",
+      "answer": "NTP"
+    },
+    "80": {
+      "stem": "Disk use is rising by a predictable amount each month. A manager needs an estimate of when the current storage allocation will cease to meet demand. What should the team prepare?",
+      "why": "Projecting utilization against available resources yields an estimated exhaustion date. An inventory can identify current resources without projecting future needs.",
+      "answer": "Capacity forecast"
+    },
+    "81": {
+      "stem": "A cleared engineer requests access to confidential design files for a project outside the engineer’s assignment. Which additional requirement most directly supports denying this request?",
+      "why": "Clearance alone does not establish a work-related reason to view a particular record. The engineer must require the information for assigned duties.",
+      "answer": "Need to know"
+    },
+    "82": {
+      "stem": "A recovery exercise must restore an entire selected dataset from one backup job without applying a chain of earlier jobs. Which conventional file backup should the operator choose?",
+      "why": "A complete copy of the selected files supplies the baseline independently. A differential normally depends on the last complete baseline.",
+      "answer": "Full backup"
+    },
+    "83": {
+      "stem": "After normal operations resume, the response team compares actual decisions with the playbook and assigns dates for improvements. Which incident activity is this?",
+      "why": "The purpose is organizational learning after the response. Restoring service and removing the cause address operational objectives instead.",
+      "answer": "Lessons learned"
+    },
+    "84": {
+      "stem": "A monitoring rule identifies a previously documented unwanted file by matching its exact known digest. Which detection approach does the rule exemplify?",
+      "why": "The rule compares an observation to a known indicator. Behavioral anomaly detection instead identifies departures from an expected pattern.",
+      "answer": "Signature detection"
+    },
+    "85": {
+      "stem": "A change window is two hours long. The engineer needs to estimate the interval between starting the update and completing its installation on the fleet. Which measure should be compared with the window?",
+      "why": "The installation interval estimates work time. The approved window is the constraint, and the age of the update says nothing about installation time.",
+      "answer": "Deployment duration"
+    },
+    "86": {
+      "stem": "A technically successful upgrade leaves branch offices unaware that they must reconnect. Which planning artifact should specify who receives instructions, when they arrive and which channel carries them?",
+      "why": "The missing dependency is timely information to affected people. A sequence of technical installation steps alone does not assign audience or notification responsibility.",
+      "answer": "Communication plan"
+    },
+    "87": {
+      "stem": "A payroll process can tolerate eight hours of disruption before consequences become unacceptable. The technology team chooses a six-hour recovery target to leave time for reconciliation. What does the eight-hour business limit represent?",
+      "why": "The outer limit concerns total tolerable disruption to the process. The shorter recovery objective reserves time to complete remaining business activities.",
+      "answer": "MTD"
+    },
+    "88": {
+      "stem": "Traffic normally goes to two geographically separate service instances. Each handles live requests before a failure, and either has capacity to take the remaining traffic. Which operating model is in use?",
+      "why": "Both locations actively provide service in normal operation. A fully equipped standby can be ready without normally processing live requests.",
+      "answer": "Active-active service"
+    },
+    "89": {
+      "stem": "A team retrieves a database from its backup repository, reconstructs it in a separate environment and validates record totals. The live application continues unchanged. What has the team demonstrated most directly?",
+      "why": "Actual reconstruction tests recoverability of the selected data. It does not establish that a whole alternate site can support live operations.",
+      "answer": "Technical restore test"
+    },
+    "90": {
+      "stem": "After evacuation, all personnel have been accounted for. The hospital must continue urgent referrals while the primary office is unavailable. Which objective drives activating the approved manual referral procedure?",
+      "why": "The fallback sustains an essential business function. Personal safety remains a prerequisite and would take priority if danger returned.",
+      "answer": "Service continuity"
+    },
+    "91": {
+      "stem": "A signed product package has passed its tests. The team must coordinate approvals, version identifiers, distribution and rollout timing. What discipline owns this coordination?",
+      "why": "The focus is getting an approved version into use under controlled conditions. Defining security requirements or implementing features occurs earlier.",
+      "answer": "Release management"
+    },
+    "92": {
+      "stem": "A contract requires formal completion and approval of each development phase before the next begins. Working increments are not delivered during short iterations. Which lifecycle model most closely fits?",
+      "why": "Sequential phase gates characterize this approach. A risk-driven spiral revisits objectives and alternatives through repeated cycles.",
+      "answer": "Waterfall"
+    },
+    "93": {
+      "stem": "A developer accidentally includes a private access token in a proposed commit. Which repository safeguard is designed to recognize credential patterns and alert maintainers before the change is accepted?",
+      "why": "A credential-focused check can flag sensitive values. A signature on the commit establishes a different property and does not establish that its contents are safe.",
+      "answer": "Secret scanning"
+    },
+    "94": {
+      "stem": "A database should prevent deleting a customer while active orders still refer to that customer. Which property is a restrictive foreign-key constraint enforcing?",
+      "why": "The relationship between rows in different tables must remain valid. Rolling back part of a transaction addresses a separate guarantee.",
+      "answer": "Referential integrity"
+    },
+    "95": {
+      "stem": "A release candidate runs in an isolated test environment. The authorized assessment observes the application’s behavior through its public interface without inspecting source code or instrumenting the process. Which assessment category matches?",
+      "why": "The target is running and evaluated externally. Source analysis does not require execution, while an instrumented approach also receives internal observations.",
+      "answer": "DAST"
+    },
+    "96": {
+      "stem": "Response time remains acceptable for an hour, but memory usage grows slowly over several days at normal load. Which evaluation is most likely to reveal the problem?",
+      "why": "Duration at a sustained workload is the key variable. A short assessment of one component may never reveal cumulative degradation.",
+      "answer": "Endurance test"
+    },
+    "97": {
+      "stem": "Two packages have identical component inventories. A reviewer must determine which source revision, build process and environment produced each artifact. Which evidence should the reviewer compare?",
+      "why": "A record of how an artifact was built addresses origin and process. The component inventory alone cannot demonstrate how those inputs became the delivered package.",
+      "answer": "Build provenance"
+    },
+    "98": {
+      "stem": "A supplier’s literature claims that delegated approval is supported. Before negotiating contract terms, the purchaser asks the supplier to perform a specific approval workflow during a live session. What evidence is being requested?",
+      "why": "The purchaser wants to observe behavior directly. A live presentation can show a selected path but does not guarantee performance under all operating conditions.",
+      "answer": "Demonstration"
+    },
+    "99": {
+      "stem": "A product displays customer text in an HTML text node. The requirement is to present special characters literally in that destination without treating them as markup. Which control directly addresses the rendering context?",
+      "why": "Context-specific escaping addresses interpretation at the destination. Checking input format alone cannot determine every context where the value might later appear.",
+      "answer": "Output encoding"
+    },
+    "100": {
+      "stem": "Two teams edit the same source file. A maintainer needs to compare their revisions, identify the author of each change and recover an earlier state. Which capability provides this history?",
+      "why": "A repository tracks revisions and authorship metadata. Consistent formatting can simplify comparison but cannot supply the missing history.",
+      "answer": "Version control"
+    }
+  },
+  "authority": {
+    "Availability": {
+      "url": "https://www.rfc-editor.org/rfc/rfc4949.html",
+      "section": "RFC 4949 · §2, named glossary entries",
+      "point": "Distinguish access, attribution, genuineness, protection from improper change and authorized disclosure. A system can satisfy one property while failing another.",
+      "checked": "2026-12-28",
+      "binding": "5e5c8945e77f8245458d6d8b6d88425fdb50383387cebad00cbd631729a80f5b"
+    },
+    "Accountability": {
+      "url": "https://www.rfc-editor.org/rfc/rfc4949.html",
+      "section": "RFC 4949 · §2, named glossary entries",
+      "point": "Distinguish access, attribution, genuineness, protection from improper change and authorized disclosure. A system can satisfy one property while failing another.",
+      "checked": "2026-12-28",
+      "binding": "ef903d7778e8a221c65f0d08f02b5b08fd6255c4d4963e5d214c818c946be7e7"
+    },
+    "Authenticity": {
+      "url": "https://www.rfc-editor.org/rfc/rfc4949.html",
+      "section": "RFC 4949 · §2, named glossary entries",
+      "point": "Distinguish access, attribution, genuineness, protection from improper change and authorized disclosure. A system can satisfy one property while failing another.",
+      "checked": "2026-12-28",
+      "binding": "7de249d4bb4be76b6d626fb8a95f49545601aa24570ae28b57ff2d59eb442b09"
+    },
+    "Integrity": {
+      "url": "https://www.rfc-editor.org/rfc/rfc4949.html",
+      "section": "RFC 4949 · §2, named glossary entries",
+      "point": "Distinguish access, attribution, genuineness, protection from improper change and authorized disclosure. A system can satisfy one property while failing another.",
+      "checked": "2026-12-28",
+      "binding": "a378046b6298b4a9d9df315b4391bc86950ad3dcfe94d2cef4b4ca09b9dfdc1f"
+    },
+    "Confidentiality": {
+      "url": "https://www.rfc-editor.org/rfc/rfc4949.html",
+      "section": "RFC 4949 · §2, named glossary entries",
+      "point": "Distinguish access, attribution, genuineness, protection from improper change and authorized disclosure. A system can satisfy one property while failing another.",
+      "checked": "2026-12-28",
+      "binding": "0f49dcfed89d0d276d87bcecc4ad9ff41b0a8c3093c7211763038776d7be9e7a"
+    },
+    "Protect society": {
+      "url": "https://www.isc2.org/ethics",
+      "section": "ISC2 Code of Ethics · canons I, III and IV",
+      "point": "Prioritize public welfare, serve clients competently and support the profession. Everyday workplace duties are not additional numbered canons.",
+      "checked": "2026-12-28",
+      "binding": "5296a715e19cd158128e84a03e1749afa4747eb7ec90b34bee0e0e0f80ebd57b"
+    },
+    "Serve principals": {
+      "url": "https://www.isc2.org/ethics",
+      "section": "ISC2 Code of Ethics · canons I, III and IV",
+      "point": "Prioritize public welfare, serve clients competently and support the profession. Everyday workplace duties are not additional numbered canons.",
+      "checked": "2026-12-28",
+      "binding": "3c939975a37e1262fbfbda7261e17a9c8911be19675219fc891ff1bb319bd3bc"
+    },
+    "Advance the profession": {
+      "url": "https://www.isc2.org/ethics",
+      "section": "ISC2 Code of Ethics · canons I, III and IV",
+      "point": "Prioritize public welfare, serve clients competently and support the profession. Everyday workplace duties are not additional numbered canons.",
+      "checked": "2026-12-28",
+      "binding": "933693d71a2a72746044205f5f29956eee23ce790719fe22e25f2ad2a2b44d9d"
+    },
+    "Threat event": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-30r1.pdf",
+      "section": "NIST SP 800-30r1 · §3.2 and appendices E–H",
+      "point": "Separate the occurrence and the enabling condition from estimates of probability and consequence.",
+      "checked": "2026-12-28",
+      "binding": "cad769e6b03bfab8ef13aee81f83d65753e8a6fc527e705e58c99b7422242c6f"
+    },
+    "Vulnerability": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-30r1.pdf",
+      "section": "NIST SP 800-30r1 · §3.2 and appendices E–H",
+      "point": "Separate the occurrence and the enabling condition from estimates of probability and consequence.",
+      "checked": "2026-12-28",
+      "binding": "5f2342c37c539988af14536b14ebb8465590f5e5dfe4672239fedf3842ede45c"
+    },
+    "Likelihood": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-30r1.pdf",
+      "section": "NIST SP 800-30r1 · §3.2 and appendices E–H",
+      "point": "Separate the occurrence and the enabling condition from estimates of probability and consequence.",
+      "checked": "2026-12-28",
+      "binding": "3a1d1093a554bfce4d095c50056296996200b973bd6051cb2b4973cca09be4ba"
+    },
+    "Impact": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-30r1.pdf",
+      "section": "NIST SP 800-30r1 · §3.2 and appendices E–H",
+      "point": "Separate the occurrence and the enabling condition from estimates of probability and consequence.",
+      "checked": "2026-12-28",
+      "binding": "7fce387b3d4ce29f16012d03a401053e2f7f0fd58524dbd94d8b4b070a82e782"
+    },
+    "Business impact analysis": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-34r1.pdf",
+      "section": "NIST SP 800-34r1 · §3.2 · business impact analysis",
+      "point": "Map critical services and dependencies. Distinguish tolerable disruption, restoration time and the data point to recover. Do not add a data-loss interval to recovery time.",
+      "checked": "2026-12-28",
+      "binding": "b7199746269fe81b28dbbb57e81e9bf417bfc3d23f95a75de5d522f2f392834e"
+    },
+    "RTO": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-34r1.pdf",
+      "section": "NIST SP 800-34r1 · §3.2 · business impact analysis",
+      "point": "Map critical services and dependencies. Distinguish tolerable disruption, restoration time and the data point to recover. Do not add a data-loss interval to recovery time.",
+      "checked": "2026-12-28",
+      "binding": "33cb35b4bf020ebd69f2b10b1e02d18e62b816225a54a21ab6d9f870539d6a20"
+    },
+    "RPO": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-34r1.pdf",
+      "section": "NIST SP 800-34r1 · §3.2 · business impact analysis",
+      "point": "Map critical services and dependencies. Distinguish tolerable disruption, restoration time and the data point to recover. Do not add a data-loss interval to recovery time.",
+      "checked": "2026-12-28",
+      "binding": "f96336d1e2fdce4175faf74917c1cc327232a746d5493eda85c42f7364916f42"
+    },
+    "MTD": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-34r1.pdf",
+      "section": "NIST SP 800-34r1 · §3.2 · business impact analysis",
+      "point": "Map critical services and dependencies. Distinguish tolerable disruption, restoration time and the data point to recover. Do not add a data-loss interval to recovery time.",
+      "checked": "2026-12-28",
+      "binding": "9827056fe0887a3c5a7c8b01d2500b784a4c624dfa2a284183198946c6a42eb1"
+    },
+    "Full backup": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-34r1.pdf",
+      "section": "NIST SP 800-34r1 · §3.4 · backup and recovery",
+      "point": "A full copy supplies the baseline. An incremental chain depends on successive jobs. A conventional differential accumulates changes since the full baseline.",
+      "checked": "2026-12-28",
+      "binding": "d98aff266ab61922b285b6b57e803b3592aa53d650fc4bfbea7fe389761cfd4b"
+    },
+    "Incremental backup": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-34r1.pdf",
+      "section": "NIST SP 800-34r1 · §3.4 · backup and recovery",
+      "point": "A full copy supplies the baseline. An incremental chain depends on successive jobs. A conventional differential accumulates changes since the full baseline.",
+      "checked": "2026-12-28",
+      "binding": "7b2b714d53955c1f4a453ff305c4a19dc905712f9d74ca386c99175eadaea0e6"
+    },
+    "Differential backup": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-34r1.pdf",
+      "section": "NIST SP 800-34r1 · §3.4 · backup and recovery",
+      "point": "A full copy supplies the baseline. An incremental chain depends on successive jobs. A conventional differential accumulates changes since the full baseline.",
+      "checked": "2026-12-28",
+      "binding": "67f5b43e749bab670e0cc5b497996b314043aa77ead849ffe85dc1503b5f2831"
+    },
+    "Hot site": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-34r1.pdf",
+      "section": "NIST SP 800-34r1 · §3.4 and glossary · alternate sites",
+      "point": "Compare installed resources and preparation needed before resumption. A mutual support agreement does not guarantee capacity during a shared disruption.",
+      "checked": "2026-12-28",
+      "binding": "b14f764cd3af66dec9d9c13d594d372481f4d1c269f4b4a920e63ec58c176d10"
+    },
+    "Cold site": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-34r1.pdf",
+      "section": "NIST SP 800-34r1 · §3.4 and glossary · alternate sites",
+      "point": "Compare installed resources and preparation needed before resumption. A mutual support agreement does not guarantee capacity during a shared disruption.",
+      "checked": "2026-12-28",
+      "binding": "6ac3c186b766fc211745d977723a4d40f0da5738b33d511e5c8c03e898f65702"
+    },
+    "Warm site": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-34r1.pdf",
+      "section": "NIST SP 800-34r1 · §3.4 and glossary · alternate sites",
+      "point": "Compare installed resources and preparation needed before resumption. A mutual support agreement does not guarantee capacity during a shared disruption.",
+      "checked": "2026-12-28",
+      "binding": "b16f4139c88a352b8b5041a2f2744cdcfb10d44761e69b770b4d43f55653fe5d"
+    },
+    "Reciprocal agreement": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-34r1.pdf",
+      "section": "NIST SP 800-34r1 · §3.4 and glossary · alternate sites",
+      "point": "Compare installed resources and preparation needed before resumption. A mutual support agreement does not guarantee capacity during a shared disruption.",
+      "checked": "2026-12-28",
+      "binding": "09ea3a709c3eb94be7687b0f6b0f5bb5efbbdadf0e57a2e62c831d7b23d789e8"
+    },
+    "IaaS": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf",
+      "section": "NIST SP 800-145 · §2 · service models",
+      "point": "Identify which party operates the application, runtime and guest operating system. This taxonomy defines three models and does not itself define every later commercial service.",
+      "checked": "2026-12-28",
+      "binding": "b7f7c32b7b92359d261316c8fe75955c4d5f287f65572393be76f06313a21d6c"
+    },
+    "PaaS": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf",
+      "section": "NIST SP 800-145 · §2 · service models",
+      "point": "Identify which party operates the application, runtime and guest operating system. This taxonomy defines three models and does not itself define every later commercial service.",
+      "checked": "2026-12-28",
+      "binding": "ac4f949ca24b3014c0277423c48ee95effe067f921a9e30901fefbd0882d4cd4"
+    },
+    "SaaS": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf",
+      "section": "NIST SP 800-145 · §2 · service models",
+      "point": "Identify which party operates the application, runtime and guest operating system. This taxonomy defines three models and does not itself define every later commercial service.",
+      "checked": "2026-12-28",
+      "binding": "d5a2378e38216a18cd8a83b3a903be8eace06ecd97339dcfcc29b1497eac1d0f"
+    },
+    "Clear": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-88r2.pdf",
+      "section": "NIST SP 800-88r2 · Sanitization methods · clear, purge and destroy",
+      "point": "Choose an outcome against the applicable recovery effort and reuse requirement. Check method suitability for the actual media and verify the result.",
+      "checked": "2026-12-28",
+      "binding": "877ae07a64a215684fa09f56804038ddd01006f94ef98863c96d9671510640d2"
+    },
+    "Purge": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-88r2.pdf",
+      "section": "NIST SP 800-88r2 · Sanitization methods · clear, purge and destroy",
+      "point": "Choose an outcome against the applicable recovery effort and reuse requirement. Check method suitability for the actual media and verify the result.",
+      "checked": "2026-12-28",
+      "binding": "332384f139b410ab2d4acb66e963fe87aa36d2f067e0b4d53b448116e2d725cf"
+    },
+    "Destroy": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-88r2.pdf",
+      "section": "NIST SP 800-88r2 · Sanitization methods · clear, purge and destroy",
+      "point": "Choose an outcome against the applicable recovery effort and reuse requirement. Check method suitability for the actual media and verify the result.",
+      "checked": "2026-12-28",
+      "binding": "b738b3f4d0dafa26310fce8b3d42b75c573acda5719cf891f3d5e3bd8a169217"
+    },
+    "Screening": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf",
+      "section": "NIST SP 800-53r5 · PS-3 and PS-4",
+      "point": "Personnel assurance begins before access. At separation coordinate digital disablement, return of credentials and discussion of continuing obligations.",
+      "checked": "2026-12-28",
+      "binding": "58b51cb5f4b5ef695f2879d650b86d260a670da81149df84beef59ad25eb883b"
+    },
+    "Exit interview": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf",
+      "section": "NIST SP 800-53r5 · PS-3 and PS-4",
+      "point": "Personnel assurance begins before access. At separation coordinate digital disablement, return of credentials and discussion of continuing obligations.",
+      "checked": "2026-12-28",
+      "binding": "279bf709b09d0b4a38a1ab5f5e2742d3107cbca6b8d070a2c7be3eae34915ce6"
+    },
+    "Badge revocation": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf",
+      "section": "NIST SP 800-53r5 · PS-3 and PS-4",
+      "point": "Personnel assurance begins before access. At separation coordinate digital disablement, return of credentials and discussion of continuing obligations.",
+      "checked": "2026-12-28",
+      "binding": "2041572d669c133addd792862ce4f361fe9758fae3e6e36ff7a4a281e079389a"
+    },
+    "Directory disablement": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf",
+      "section": "NIST SP 800-53r5 · PS-3 and PS-4",
+      "point": "Personnel assurance begins before access. At separation coordinate digital disablement, return of credentials and discussion of continuing obligations.",
+      "checked": "2026-12-28",
+      "binding": "97721cd07650b02dc3d2d301ac1b04cd673a70cf3f8e4ec86e4cda2b00f21a39"
+    },
+    "Dormant account": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf",
+      "section": "NIST SP 800-53r5 · AC-2 · account management",
+      "point": "Account reviews, inactivity and conditions on shared use require explicit organizational rules. The control does not prescribe a universal number of days.",
+      "checked": "2026-12-28",
+      "binding": "768c5417db40d09fae82c69810743e7dffc4a9aadf0d5b3c51f25fff1db7c536"
+    },
+    "Shared administrator account": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf",
+      "section": "NIST SP 800-53r5 · AC-2 · account management",
+      "point": "Account reviews, inactivity and conditions on shared use require explicit organizational rules. The control does not prescribe a universal number of days.",
+      "checked": "2026-12-28",
+      "binding": "2974e6b7669f960b19e083437928d044aa24df20453819aed929b854279b3c64"
+    },
+    "Periodic recertification": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf",
+      "section": "NIST SP 800-53r5 · AC-2 · account management",
+      "point": "Account reviews, inactivity and conditions on shared use require explicit organizational rules. The control does not prescribe a universal number of days.",
+      "checked": "2026-12-28",
+      "binding": "af17623147844458e2c9b7070d966003f09bd94b56a9df356eb936c2ec2968e0"
+    },
+    "Least functionality": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf",
+      "section": "NIST SP 800-53r5 · CM-7 · least functionality",
+      "point": "Limit unnecessary functions and distinguish permitting approved software from trying to enumerate unwanted software.",
+      "checked": "2026-12-28",
+      "binding": "481cf078650c1e8d23ed20c003983d1b084f455c74e4cf9a22fe2a0a387d32f6"
+    },
+    "Allowlisting": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf",
+      "section": "NIST SP 800-53r5 · CM-7 · least functionality",
+      "point": "Limit unnecessary functions and distinguish permitting approved software from trying to enumerate unwanted software.",
+      "checked": "2026-12-28",
+      "binding": "eb290271eaa4300f918d50815118311f7cea222f87e5533f555acc77dbcebd56"
+    },
+    "Separation of duties": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf",
+      "section": "NIST SP 800-53r5 · AC-5 and AC-6",
+      "point": "Distribute conflicting duties separately from minimizing the permissions assigned to each role.",
+      "checked": "2026-12-28",
+      "binding": "cce1f1f269b73db6c257c3a1748de8a49fb39aa37009a4fdd282cdd5a8b0e3f5"
+    },
+    "Least privilege": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf",
+      "section": "NIST SP 800-53r5 · AC-5 and AC-6",
+      "point": "Distribute conflicting duties separately from minimizing the permissions assigned to each role.",
+      "checked": "2026-12-28",
+      "binding": "d511ef5694d6b50157ed3d72ca38846e9533934700936c6e609dabcd9fef1084"
+    },
+    "Change request": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf",
+      "section": "NIST SP 800-53r5 · CM-3 · configuration change control",
+      "point": "Document proposed changes and decisions. Verify implementation and examine effects. Local document names and workflow stages vary.",
+      "checked": "2026-12-28",
+      "binding": "842342b14c3508d2f22eb64c1cca0bf107172bb75ebdd38095afe23362f12b67"
+    },
+    "Post-implementation review": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf",
+      "section": "NIST SP 800-53r5 · CM-3 · configuration change control",
+      "point": "Document proposed changes and decisions. Verify implementation and examine effects. Local document names and workflow stages vary.",
+      "checked": "2026-12-28",
+      "binding": "28bcb3b41e1c266028243fcfd83a0afc88fddded9afd9dffc4f4cd769b48fb7e"
+    },
+    "Transfer receipt": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf",
+      "section": "NIST SP 800-53r5 · MP-5 · media transport",
+      "point": "Trace custody and maintain accountability during authorized transportation. A receipt is one possible record, not a mandated form.",
+      "checked": "2026-12-28",
+      "binding": "99ae465eef7cdd9587a52df0b238797e006b54d705d14d4712c4bf12f50b9292"
+    },
+    "Data subject": {
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/",
+      "section": "Regulation (EU) 2016/679 · Art. 4(1), (7)–(9), (21)",
+      "point": "Classify the party for the particular activity. A recipient may also hold another role. Article 4(9) has a specific exception for certain public authorities receiving data in an inquiry.",
+      "checked": "2026-12-28",
+      "binding": "fa2b5176c4796472a04867994ace91e647a224d355507e4683afb58db8bae9e8"
+    },
+    "Controller": {
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/",
+      "section": "Regulation (EU) 2016/679 · Art. 4(1), (7)–(9), (21)",
+      "point": "Classify the party for the particular activity. A recipient may also hold another role. Article 4(9) has a specific exception for certain public authorities receiving data in an inquiry.",
+      "checked": "2026-12-28",
+      "binding": "e2ec14006dc484f6f21d69f3e02c33b4648f45828a20e143ac7eb747ac620883"
+    },
+    "Processor": {
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/",
+      "section": "Regulation (EU) 2016/679 · Art. 4(1), (7)–(9), (21)",
+      "point": "Classify the party for the particular activity. A recipient may also hold another role. Article 4(9) has a specific exception for certain public authorities receiving data in an inquiry.",
+      "checked": "2026-12-28",
+      "binding": "619f702f44b813c94d803de6de123089dbe026c889daaa521feaa3833516ec75"
+    },
+    "Recipient": {
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/",
+      "section": "Regulation (EU) 2016/679 · Art. 4(1), (7)–(9), (21)",
+      "point": "Classify the party for the particular activity. A recipient may also hold another role. Article 4(9) has a specific exception for certain public authorities receiving data in an inquiry.",
+      "checked": "2026-12-28",
+      "binding": "df3d8d1475b08db90d7eea8cdc71b8eec20ba4331348356a232e72124f5eff2b"
+    },
+    "Supervisory authority": {
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/",
+      "section": "Regulation (EU) 2016/679 · Art. 4(1), (7)–(9), (21)",
+      "point": "Classify the party for the particular activity. A recipient may also hold another role. Article 4(9) has a specific exception for certain public authorities receiving data in an inquiry.",
+      "checked": "2026-12-28",
+      "binding": "99a714979071d9dc9589ab63f56c28f3de520e8ced6b6d2cf0a8740657d74c39"
+    },
+    "Subprocessor": {
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/",
+      "section": "Regulation (EU) 2016/679 · Art. 28(2) and (4)",
+      "point": "The regulation describes another processor engaged for specified work. Check authorization and downstream obligations, rather than relying on the vendor label.",
+      "checked": "2026-12-28",
+      "binding": "07329ed34d6517322b91fe7ac2ccd32f4f97166b9dca584f19f166f578cfb990"
+    },
+    "Purpose limitation": {
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/",
+      "section": "Regulation (EU) 2016/679 · Art. 5(1)(a)–(e)",
+      "point": "Distinguish purpose, necessary extent, transparency, correctness and duration. The regulation contains qualified exceptions, including certain safeguarded archival uses.",
+      "checked": "2026-12-28",
+      "binding": "9e05c70326ac86250bae502128cbde6e7fe8541e577e4a25ab5a2c5b634ee989"
+    },
+    "Data minimization": {
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/",
+      "section": "Regulation (EU) 2016/679 · Art. 5(1)(a)–(e)",
+      "point": "Distinguish purpose, necessary extent, transparency, correctness and duration. The regulation contains qualified exceptions, including certain safeguarded archival uses.",
+      "checked": "2026-12-28",
+      "binding": "7a95c89c61c2a90bcb937510ba267877972f6694ea265a2cd806481d6c1230f3"
+    },
+    "Transparency": {
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/",
+      "section": "Regulation (EU) 2016/679 · Art. 5(1)(a)–(e)",
+      "point": "Distinguish purpose, necessary extent, transparency, correctness and duration. The regulation contains qualified exceptions, including certain safeguarded archival uses.",
+      "checked": "2026-12-28",
+      "binding": "c4cc435ba9faf281c294bf5c1e700b857f6953861d9bc59d0e5efd16f95f6716"
+    },
+    "Accuracy": {
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/",
+      "section": "Regulation (EU) 2016/679 · Art. 5(1)(a)–(e)",
+      "point": "Distinguish purpose, necessary extent, transparency, correctness and duration. The regulation contains qualified exceptions, including certain safeguarded archival uses.",
+      "checked": "2026-12-28",
+      "binding": "4fbfd1889433bb939e559eeb9e3d62081dc908bece1ba1265f97dfb619c1d505"
+    },
+    "Storage limitation": {
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/",
+      "section": "Regulation (EU) 2016/679 · Art. 5(1)(a)–(e)",
+      "point": "Distinguish purpose, necessary extent, transparency, correctness and duration. The regulation contains qualified exceptions, including certain safeguarded archival uses.",
+      "checked": "2026-12-28",
+      "binding": "055ab5d4f67d9c800e98a972c883d4cc494e187f524b0f47d927217485a09a4a"
+    },
+    "Economy of mechanism": {
+      "url": "https://web.mit.edu/saltzer/www/publications/protection/Basic.html",
+      "section": "Saltzer and Schroeder · design principles a–h",
+      "point": "Ask whether the decisive fact is complexity, dependence on secrecy, repeated authorization, independent conditions, shared mechanisms or usability.",
+      "checked": "2026-12-28",
+      "binding": "db42afc94dd9b99fcef4a96514118ca596accde445ec2fe72fb5ca7a32abf577"
+    },
+    "Open design": {
+      "url": "https://web.mit.edu/saltzer/www/publications/protection/Basic.html",
+      "section": "Saltzer and Schroeder · design principles a–h",
+      "point": "Ask whether the decisive fact is complexity, dependence on secrecy, repeated authorization, independent conditions, shared mechanisms or usability.",
+      "checked": "2026-12-28",
+      "binding": "aacf836733dd503c72bde22053fb180082b2937c8e6af95bccbece58005f5411"
+    },
+    "Complete mediation": {
+      "url": "https://web.mit.edu/saltzer/www/publications/protection/Basic.html",
+      "section": "Saltzer and Schroeder · design principles a–h",
+      "point": "Ask whether the decisive fact is complexity, dependence on secrecy, repeated authorization, independent conditions, shared mechanisms or usability.",
+      "checked": "2026-12-28",
+      "binding": "79624512e6870c8da43145c43ca9b11d2e443b674106720ec511c8a6250a1bf8"
+    },
+    "Separation of privilege": {
+      "url": "https://web.mit.edu/saltzer/www/publications/protection/Basic.html",
+      "section": "Saltzer and Schroeder · design principles a–h",
+      "point": "Ask whether the decisive fact is complexity, dependence on secrecy, repeated authorization, independent conditions, shared mechanisms or usability.",
+      "checked": "2026-12-28",
+      "binding": "d167a290ca9450981141991771e50b91febd9a0c377d49bf634d1f8191d4e06d"
+    },
+    "Least common mechanism": {
+      "url": "https://web.mit.edu/saltzer/www/publications/protection/Basic.html",
+      "section": "Saltzer and Schroeder · design principles a–h",
+      "point": "Ask whether the decisive fact is complexity, dependence on secrecy, repeated authorization, independent conditions, shared mechanisms or usability.",
+      "checked": "2026-12-28",
+      "binding": "836b23868437099ece02c6e8c1373446692a1710de1baf5ed217c024ae1c12c5"
+    },
+    "Psychological acceptability": {
+      "url": "https://web.mit.edu/saltzer/www/publications/protection/Basic.html",
+      "section": "Saltzer and Schroeder · design principles a–h",
+      "point": "Ask whether the decisive fact is complexity, dependence on secrecy, repeated authorization, independent conditions, shared mechanisms or usability.",
+      "checked": "2026-12-28",
+      "binding": "31f404eb8e561e5f920dedd985a7e497868c3e3f2a24c8c5e3e5424c8df12507"
+    },
+    "Bell-LaPadula": {
+      "url": "https://www.rfc-editor.org/rfc/rfc4949.html",
+      "section": "RFC 4949 · §2, named glossary entries",
+      "point": "Check the security property first. These lesson examples refer to confidentiality and the strict integrity variant respectively, not every variant of either policy.",
+      "checked": "2026-12-28",
+      "binding": "13f3a9ac66bba824efb9b6c10c57b54be814481f577fa7dd92e23dec5efc2b5d"
+    },
+    "Strict Biba": {
+      "url": "https://www.rfc-editor.org/rfc/rfc4949.html",
+      "section": "RFC 4949 · §2, named glossary entries",
+      "point": "Check the security property first. These lesson examples refer to confidentiality and the strict integrity variant respectively, not every variant of either policy.",
+      "checked": "2026-12-28",
+      "binding": "2d9f9201a35008ce80f2074ff513b850da643a5da37d9b0532ea1793efd9c599"
+    },
+    "Key agreement": {
+      "url": "https://www.rfc-editor.org/rfc/rfc4949.html",
+      "section": "RFC 4949 · §2, named glossary entries",
+      "point": "Distinguish establishment of key material, shared-key authentication, public verification and secrecy. A digest alone does not establish sender identity.",
+      "checked": "2026-12-28",
+      "binding": "7f1a07f53bb56d2cfe9ab86b2d9356747b47bc1f7d39e70d168723d8f2b3251f"
+    },
+    "Message authentication code": {
+      "url": "https://www.rfc-editor.org/rfc/rfc4949.html",
+      "section": "RFC 4949 · §2, named glossary entries",
+      "point": "Distinguish establishment of key material, shared-key authentication, public verification and secrecy. A digest alone does not establish sender identity.",
+      "checked": "2026-12-28",
+      "binding": "4db03c538b9feeaf40c7173019a78a908410162490fedf88a69d0332f1d071d0"
+    },
+    "Digital signature": {
+      "url": "https://www.rfc-editor.org/rfc/rfc4949.html",
+      "section": "RFC 4949 · §2, named glossary entries",
+      "point": "Distinguish establishment of key material, shared-key authentication, public verification and secrecy. A digest alone does not establish sender identity.",
+      "checked": "2026-12-28",
+      "binding": "3220047ef68b34947a77339f6df6988a0a2cb7632d0cfd1ad78f64048b3f18e3"
+    },
+    "Symmetric encryption": {
+      "url": "https://www.rfc-editor.org/rfc/rfc4949.html",
+      "section": "RFC 4949 · §2, named glossary entries",
+      "point": "Distinguish establishment of key material, shared-key authentication, public verification and secrecy. A digest alone does not establish sender identity.",
+      "checked": "2026-12-28",
+      "binding": "76cb385d1bf915d4f28a16a5493e318b9de48e92624d550613ce2bd58a062dc0"
+    },
+    "Unkeyed digest": {
+      "url": "https://www.rfc-editor.org/rfc/rfc4949.html",
+      "section": "RFC 4949 · §2, named glossary entries",
+      "point": "Distinguish establishment of key material, shared-key authentication, public verification and secrecy. A digest alone does not establish sender identity.",
+      "checked": "2026-12-28",
+      "binding": "d2bf9e6b4be3b03881eef24504581f0047170ef0a953040dbab25966e329bc3f"
+    },
+    "Key escrow": {
+      "url": "https://www.rfc-editor.org/rfc/rfc4949.html",
+      "section": "RFC 4949 · §2, named glossary entries",
+      "point": "Recovery custody and division of knowledge solve different problems. They can coexist in one arrangement.",
+      "checked": "2026-12-28",
+      "binding": "b4151a1e7e8b147ea295b6b50c85fb081a96ddbc6b1174004567a4d1d32b7afa"
+    },
+    "Split knowledge": {
+      "url": "https://www.rfc-editor.org/rfc/rfc4949.html",
+      "section": "RFC 4949 · §2, named glossary entries",
+      "point": "Recovery custody and division of knowledge solve different problems. They can coexist in one arrangement.",
+      "checked": "2026-12-28",
+      "binding": "fcd22fc426ff94ef55e9a7a7dee3541e06c6facb89254785d4737b62d5cd1415"
+    },
+    "CA": {
+      "url": "https://www.rfc-editor.org/rfc/rfc5280.html",
+      "section": "RFC 5280 · §3 · PKI components and revocation",
+      "point": "An issuer may delegate enrollment checks. Revocation information and the certificate itself serve different decisions.",
+      "checked": "2026-12-28",
+      "binding": "a7186d22edcd491ba110a25a47494a3087aab35743ee86ee7e3be4161639d833"
+    },
+    "RA": {
+      "url": "https://www.rfc-editor.org/rfc/rfc5280.html",
+      "section": "RFC 5280 · §3 · PKI components and revocation",
+      "point": "An issuer may delegate enrollment checks. Revocation information and the certificate itself serve different decisions.",
+      "checked": "2026-12-28",
+      "binding": "28dd1ca92cd3c688cbc4b5be63f359690566bc9e9acea1023c69f25c08f34f8e"
+    },
+    "CRL": {
+      "url": "https://www.rfc-editor.org/rfc/rfc5280.html",
+      "section": "RFC 5280 · §3 · PKI components and revocation",
+      "point": "An issuer may delegate enrollment checks. Revocation information and the certificate itself serve different decisions.",
+      "checked": "2026-12-28",
+      "binding": "9ea7e68121d407284ce29c5f41bd3826076ab2a8efa0b2aef8cf96d40ebad0b6"
+    },
+    "CSR": {
+      "url": "https://www.rfc-editor.org/rfc/rfc2986.html",
+      "section": "RFC 2986 · §4 · certification requests",
+      "point": "A request contains subject and public-key information. It is not an issued certificate.",
+      "checked": "2026-12-28",
+      "binding": "11503ce4cef4c82fb91d766b47318f6f992382f007dc56378bb60c045975579e"
+    },
+    "OCSP": {
+      "url": "https://www.rfc-editor.org/rfc/rfc6960.html",
+      "section": "RFC 6960 · §2 · protocol overview",
+      "point": "A status response concerns a specific certificate. It does not by itself establish all the conditions needed for trust.",
+      "checked": "2026-12-28",
+      "binding": "8ca57a28d50a60294bbf5ddf223be10218a59776efb52947503a3ed91a6038dc"
+    },
+    "Anycast": {
+      "url": "https://www.rfc-editor.org/rfc/rfc4786.html",
+      "section": "RFC 4786 · §2 · terminology",
+      "point": "Routing selects a reachable node advertising the service address. Selection need not reflect physical distance.",
+      "checked": "2026-12-28",
+      "binding": "fdb70add1ab2fcf3769cc97092d38d3ef12264992db0a047f3917c1498cbf6d2"
+    },
+    "Packet loss": {
+      "url": "https://www.rfc-editor.org/rfc/rfc3550.html",
+      "section": "RFC 3550 · §6.4.1 · reception reports",
+      "point": "Missing packets and variation in transit timing have separate fields. A fixed delay alone is not jitter.",
+      "checked": "2026-12-28",
+      "binding": "accd76a1318f34a5c82aa323f707ad2f168ac96723c280f4f27a1e92f72e5b45"
+    },
+    "Jitter": {
+      "url": "https://www.rfc-editor.org/rfc/rfc3550.html",
+      "section": "RFC 3550 · §6.4.1 · reception reports",
+      "point": "Missing packets and variation in transit timing have separate fields. A fixed delay alone is not jitter.",
+      "checked": "2026-12-28",
+      "binding": "611a91c41bd3c14b3356747144b03ba5833f62a90fe6dd0a5330433d6544de99"
+    },
+    "Management plane": {
+      "url": "https://www.rfc-editor.org/rfc/rfc7426.html",
+      "section": "RFC 7426 · §3 · planes",
+      "point": "Distinguish operational administration, applying forwarding rules and making forwarding decisions. Data plane here means forwarding plane.",
+      "checked": "2026-12-28",
+      "binding": "a0e57f67d0bca48e9f7ca35102581575e569502e1f9a15ee8bd6a68e84821fc9"
+    },
+    "Data plane": {
+      "url": "https://www.rfc-editor.org/rfc/rfc7426.html",
+      "section": "RFC 7426 · §3 · planes",
+      "point": "Distinguish operational administration, applying forwarding rules and making forwarding decisions. Data plane here means forwarding plane.",
+      "checked": "2026-12-28",
+      "binding": "3d7973776dc09c27fcfcbd7bca7dfbff0fa8e747a74a75d21df38cdf7e07f5ae"
+    },
+    "Control plane": {
+      "url": "https://www.rfc-editor.org/rfc/rfc7426.html",
+      "section": "RFC 7426 · §3 · planes",
+      "point": "Distinguish operational administration, applying forwarding rules and making forwarding decisions. Data plane here means forwarding plane.",
+      "checked": "2026-12-28",
+      "binding": "c5809a7ae8c7ece47de05efdd3a7be777e45c541f561a45addfd317318cb6033"
+    },
+    "Traffic shaping": {
+      "url": "https://www.rfc-editor.org/rfc/rfc2475.html",
+      "section": "RFC 2475 · §2.3.3 · traffic conditioners",
+      "point": "Shaping can delay traffic to fit a profile. Policing may drop or remark excess traffic. Dropping is not the sole possible policy.",
+      "checked": "2026-12-28",
+      "binding": "0ceb0424162d504789d2e7417bfe2c8b33364a6c029c77c5dd60e53a3cd33071"
+    },
+    "Policing": {
+      "url": "https://www.rfc-editor.org/rfc/rfc2475.html",
+      "section": "RFC 2475 · §2.3.3 · traffic conditioners",
+      "point": "Shaping can delay traffic to fit a profile. Policing may drop or remark excess traffic. Dropping is not the sole possible policy.",
+      "checked": "2026-12-28",
+      "binding": "38e34a23ad5ccedbf292b9d37f054e27530f7356c79ce900637b699c067e2556"
+    },
+    "SSH": {
+      "url": "https://www.rfc-editor.org/rfc/rfc4251.html",
+      "section": "RFC 4251 · §1 · introduction",
+      "point": "A secure remote session is a different service from protected media or name validation.",
+      "checked": "2026-12-28",
+      "binding": "661b9911cb59503d3417ef2e15fb5c1383c5cbf37b8c0286cb79a3a870fbcf56"
+    },
+    "DNSSEC": {
+      "url": "https://www.rfc-editor.org/rfc/rfc4033.html",
+      "section": "RFC 4033 · §3 · provided services",
+      "point": "Authenticated DNS data is distinct from confidentiality of the query.",
+      "checked": "2026-12-28",
+      "binding": "6f3d6be8a3b91c0fa5502bef1b3cfd9e12350228d9319165aedbdfae2f3dac7c"
+    },
+    "SRTP": {
+      "url": "https://www.rfc-editor.org/rfc/rfc3711.html",
+      "section": "RFC 3711 · §1 · introduction",
+      "point": "Protection of RTP media is distinct from signaling security.",
+      "checked": "2026-12-28",
+      "binding": "d0e9582906fd4ee18009889a49d55a8781991a58db5266eb5d183044fae7a86f"
+    },
+    "TLS": {
+      "url": "https://www.rfc-editor.org/rfc/rfc8446.html",
+      "section": "RFC 8446 · §1 · introduction",
+      "point": "The secure channel protects application traffic. Authentication still depends on correct identity and trust checks.",
+      "checked": "2026-12-28",
+      "binding": "fe92fe57c513ba1c5c9d6129e69441d4d01139a3b3f5ec1fb01c7d5258f33359"
+    },
+    "IPsec AH": {
+      "url": "https://www.rfc-editor.org/rfc/rfc4302.html",
+      "section": "RFC 4302 · §1 · introduction",
+      "point": "Authentication covers the payload and selected IP fields. Confidentiality is not provided by AH.",
+      "checked": "2026-12-28",
+      "binding": "16e93972e3a40a4ecdfc57eb580a5b95ebae55807abcfcf2b3c6257a8b0fa671"
+    },
+    "IPsec ESP transport": {
+      "url": "https://www.rfc-editor.org/rfc/rfc4303.html",
+      "section": "RFC 4303 · §3.1 · ESP location",
+      "point": "Transport protects the upper-layer data. Tunnel encapsulation places the original packet inside a new outer packet. Confidentiality depends on the configured service.",
+      "checked": "2026-12-28",
+      "binding": "ae5bdfe0a2b1149b35d3d6aa192c39f6e7c718b4609f866947536c50320ab725"
+    },
+    "IPsec ESP tunnel with encryption": {
+      "url": "https://www.rfc-editor.org/rfc/rfc4303.html",
+      "section": "RFC 4303 · §3.1 · ESP location",
+      "point": "Transport protects the upper-layer data. Tunnel encapsulation places the original packet inside a new outer packet. Confidentiality depends on the configured service.",
+      "checked": "2026-12-28",
+      "binding": "92b95da7a3d45bd409d66fbebeab2bf651713b8c2f1da13525c76a3cfcaf444f"
+    },
+    "Identity proofing": {
+      "url": "https://pages.nist.gov/800-63-4/sp800-63a.html",
+      "section": "NIST SP 800-63A-4 · identity proofing and enrollment",
+      "point": "Separate establishment of an identity and account from proving control of a bound authenticator later.",
+      "checked": "2026-12-28",
+      "binding": "e270a408c2ebe5db7f0321addabf6bf864ea5f3f8a2de78ca35d3954b09f0833"
+    },
+    "Subscriber": {
+      "url": "https://pages.nist.gov/800-63-4/sp800-63a.html",
+      "section": "NIST SP 800-63A-4 · identity proofing and enrollment",
+      "point": "Separate establishment of an identity and account from proving control of a bound authenticator later.",
+      "checked": "2026-12-28",
+      "binding": "dc6870416ca3c8e75a7098381b9faba4bb2a2e2f2b689d1526533577ab1a4392"
+    },
+    "Knowledge factor": {
+      "url": "https://pages.nist.gov/800-63-4/sp800-63b.html",
+      "section": "NIST SP 800-63B-4 · §§2–3 · authentication factors",
+      "point": "A PIN is knowledge and a device is possession. A physical biometric can activate a device. NIST does not accept a biometric by itself as a standalone authenticator.",
+      "checked": "2026-12-28",
+      "binding": "31facb3545bed9d5c4c0c037266d6b557ce5c36c8ad5739f9bac0fd321786719"
+    },
+    "Possession factor": {
+      "url": "https://pages.nist.gov/800-63-4/sp800-63b.html",
+      "section": "NIST SP 800-63B-4 · §§2–3 · authentication factors",
+      "point": "A PIN is knowledge and a device is possession. A physical biometric can activate a device. NIST does not accept a biometric by itself as a standalone authenticator.",
+      "checked": "2026-12-28",
+      "binding": "65806619b352910f1e12e3f21f03792430761db7deaccec1287c11b129ba7954"
+    },
+    "Inherence factor": {
+      "url": "https://pages.nist.gov/800-63-4/sp800-63b.html",
+      "section": "NIST SP 800-63B-4 · §§2–3 · authentication factors",
+      "point": "A PIN is knowledge and a device is possession. A physical biometric can activate a device. NIST does not accept a biometric by itself as a standalone authenticator.",
+      "checked": "2026-12-28",
+      "binding": "e5dc5b9583bc0e11dc0bf13b9b8140c93808243fae35db1ed5808e7fcdeb24c3"
+    },
+    "Authentication": {
+      "url": "https://pages.nist.gov/800-63-4/sp800-63b.html",
+      "section": "NIST SP 800-63B-4 · §§2–3 · authentication factors",
+      "point": "A PIN is knowledge and a device is possession. A physical biometric can activate a device. NIST does not accept a biometric by itself as a standalone authenticator.",
+      "checked": "2026-12-28",
+      "binding": "d6b2a71b31d4ff7cf21248214a8af23a08e9d8ecdb11f7407d8b4c3c4920836e"
+    },
+    "Static password": {
+      "url": "https://pages.nist.gov/800-63-4/sp800-63b.html",
+      "section": "NIST SP 800-63B-4 · §§2–3 · authentication factors",
+      "point": "A PIN is knowledge and a device is possession. A physical biometric can activate a device. NIST does not accept a biometric by itself as a standalone authenticator.",
+      "checked": "2026-12-28",
+      "binding": "c95d046ae1fa5be5957a0737110b7c815fed7b7a8ed1c3d7b6a34df64fbc8f1d"
+    },
+    "Behavioral signal": {
+      "url": "https://pages.nist.gov/800-63-4/sp800-63b.html",
+      "section": "NIST SP 800-63B-4 · §3 · biometric characteristics",
+      "point": "Typing cadence can inform a behavioral comparison. A risk signal alone does not establish a separate authentication factor.",
+      "checked": "2026-12-28",
+      "binding": "c61cb77055cce76acff0dc9f980a717e6faf149c0f3cca1500e98fcb4b2c45a5"
+    },
+    "SMS code": {
+      "url": "https://pages.nist.gov/800-63-4/sp800-63b.html",
+      "section": "NIST SP 800-63B-4 · §3 · out-of-band authenticators",
+      "point": "Recognizing a delivery channel does not endorse it. NIST restricts PSTN-based authentication and disallows email for out-of-band authentication. Recovery and address verification are separate purposes.",
+      "checked": "2026-12-28",
+      "binding": "cf22cb23103177d284b0894888632ca0911c553d66b2ba6e2cd00fed5a45afd8"
+    },
+    "Email link": {
+      "url": "https://pages.nist.gov/800-63-4/sp800-63b.html",
+      "section": "NIST SP 800-63B-4 · §3 · out-of-band authenticators",
+      "point": "Recognizing a delivery channel does not endorse it. NIST restricts PSTN-based authentication and disallows email for out-of-band authentication. Recovery and address verification are separate purposes.",
+      "checked": "2026-12-28",
+      "binding": "17c46870ab3ae0a3bd41638b70df33f1a3b65745df31a66399bbbbae404dd9d5"
+    },
+    "WebAuthn": {
+      "url": "https://pages.nist.gov/800-63-4/sp800-63b.html",
+      "section": "NIST SP 800-63B-4 · Phishing resistance · verifier name binding",
+      "point": "The verifier identity is bound to the authentication exchange. A manually typed one-time code alone does not provide the same protection.",
+      "checked": "2026-12-28",
+      "binding": "ab4f214f514e3ef8e4859116630590d962f9d485d0469b72d0a235f88bb31b0c"
+    },
+    "FIDO passkey": {
+      "url": "https://pages.nist.gov/800-63-4/sp800-63b.html",
+      "section": "NIST SP 800-63B-4 · Phishing resistance · verifier name binding",
+      "point": "The verifier identity is bound to the authentication exchange. A manually typed one-time code alone does not provide the same protection.",
+      "checked": "2026-12-28",
+      "binding": "2535f0ad7d4007967f3a61bb70ea522df01d56ddf430ff463806ee5893b83969"
+    },
+    "Recovery code": {
+      "url": "https://pages.nist.gov/800-63-4/sp800-63b.html",
+      "section": "NIST SP 800-63B-4 · Account recovery · recovery codes",
+      "point": "A saved recovery secret is a fallback to protect and replace after use. It is distinct from ordinary reusable credentials.",
+      "checked": "2026-12-28",
+      "binding": "b6b424cfddd014c35d86161c5e3ec435d1e465e1f4d245d041a9df69f62a3390"
+    },
+    "Identity provider": {
+      "url": "https://pages.nist.gov/800-63-4/sp800-63c.html",
+      "section": "NIST SP 800-63C-4 · Federation roles",
+      "point": "The identity provider supplies assertions. A relying party consumes them and makes its own access decisions.",
+      "checked": "2026-12-28",
+      "binding": "7532e40f76192539f11c4fa15876bc5eece90a69f51a78db59d275b088aa3fd9"
+    },
+    "Resource server": {
+      "url": "https://www.rfc-editor.org/rfc/rfc6749.html",
+      "section": "RFC 6749 · §1.1 · roles",
+      "point": "The resource owner can authorize access. A resource server validates authorization for protected resources. This protocol alone is not a login assertion.",
+      "checked": "2026-12-28",
+      "binding": "7f61f2649953cc5151af6299d761107b7062bae0d1ec158571d1f9d39553f8c0"
+    },
+    "Resource owner": {
+      "url": "https://www.rfc-editor.org/rfc/rfc6749.html",
+      "section": "RFC 6749 · §1.1 · roles",
+      "point": "The resource owner can authorize access. A resource server validates authorization for protected resources. This protocol alone is not a login assertion.",
+      "checked": "2026-12-28",
+      "binding": "50f92e2ae6ea3750d5421ba50549a981d9837290846064b408532f309b02cbfe"
+    },
+    "OAuth 2.0": {
+      "url": "https://www.rfc-editor.org/rfc/rfc6749.html",
+      "section": "RFC 6749 · §1.1 · roles",
+      "point": "The resource owner can authorize access. A resource server validates authorization for protected resources. This protocol alone is not a login assertion.",
+      "checked": "2026-12-28",
+      "binding": "e5316232298fec9493628dbb2e445867f453a1fd1ce1b0ce3afb40ed8807df02"
+    },
+    "SCIM": {
+      "url": "https://www.rfc-editor.org/rfc/rfc7644.html",
+      "section": "RFC 7644 · §1 · introduction",
+      "point": "Cross-domain provisioning manages identity resources. It does not itself perform end-user login.",
+      "checked": "2026-12-28",
+      "binding": "449f125c5dff8c14cbbc9265f6bcc817bdf6ac7909b1fda5564135ca89bba22d"
+    },
+    "LDAP": {
+      "url": "https://www.rfc-editor.org/rfc/rfc4511.html",
+      "section": "RFC 4511 · §§1 and 4 · directory operations",
+      "point": "Directory search and modification are separate from a federation assertion or delegated token grant.",
+      "checked": "2026-12-28",
+      "binding": "b63a8c35360b700b583809316cbe36cd2b7bf042a7fcbc18c992c6aa1978b90a"
+    },
+    "OpenID Connect": {
+      "url": "https://openid.net/specs/openid-connect-core-1_0.html",
+      "section": "OpenID Connect Core 1.0 · §1 and §2",
+      "point": "An identity layer over OAuth uses an ID token to convey authentication claims. An access token has a different audience and purpose.",
+      "checked": "2026-12-28",
+      "binding": "0bf8de50dd1836d5aa52673ab88a34b4a19830398c6cafec1b362cffd60ae8d7"
+    },
+    "DAC": {
+      "url": "https://www.rfc-editor.org/rfc/rfc4949.html",
+      "section": "RFC 4949 · §2, named glossary entries",
+      "point": "Identify what carries authority. Examples include owner discretion, a role, mandatory policy and possession of a protected capability.",
+      "checked": "2026-12-28",
+      "binding": "ab9e1f78be66330b90c48fe80d4caebb34bd9aef1c34d9825678b3431e9077dc"
+    },
+    "RBAC": {
+      "url": "https://www.rfc-editor.org/rfc/rfc4949.html",
+      "section": "RFC 4949 · §2, named glossary entries",
+      "point": "Identify what carries authority. Examples include owner discretion, a role, mandatory policy and possession of a protected capability.",
+      "checked": "2026-12-28",
+      "binding": "4773ffb2aa987bfb013d34d1cbf55eeba1a9cf736a178167e363e8e43a74bd32"
+    },
+    "MAC": {
+      "url": "https://www.rfc-editor.org/rfc/rfc4949.html",
+      "section": "RFC 4949 · §2, named glossary entries",
+      "point": "Identify what carries authority. Examples include owner discretion, a role, mandatory policy and possession of a protected capability.",
+      "checked": "2026-12-28",
+      "binding": "affbf551174b44ae486f851f345c675ab626fca9db751620df395ac6a8782b7b"
+    },
+    "Capability-based access": {
+      "url": "https://www.rfc-editor.org/rfc/rfc4949.html",
+      "section": "RFC 4949 · §2, named glossary entries",
+      "point": "Identify what carries authority. Examples include owner discretion, a role, mandatory policy and possession of a protected capability.",
+      "checked": "2026-12-28",
+      "binding": "062b841777ef54778efe853f4d28c58d3bfe75568c21bf9e4763f7c368bc79f4"
+    },
+    "ABAC": {
+      "url": "https://csrc.nist.gov/pubs/sp/800/162/upd2/final",
+      "section": "NIST SP 800-162 · ABAC definition",
+      "point": "Access decisions can combine subject, object, requested operation and environmental attributes.",
+      "checked": "2026-12-28",
+      "binding": "2c7dbe4ccf6898be0237e775de41404031ae232fff8259c91b1c94a36277abf1"
+    },
+    "RADIUS": {
+      "url": "https://www.rfc-editor.org/rfc/rfc2865.html",
+      "section": "RFC 2865 · §§4.1–4.2 · access packets",
+      "point": "Access-Request and Access-Accept are network access messages. Accounting has a companion specification.",
+      "checked": "2026-12-28",
+      "binding": "c77b1e2b10fdc63591f703ad3958a2a808763a8e10c531e254514273e1370842"
+    },
+    "Kerberos": {
+      "url": "https://www.rfc-editor.org/rfc/rfc4120.html",
+      "section": "RFC 4120 · §3 · message exchanges",
+      "point": "A ticket-granting exchange obtains service credentials. A service ticket and a ticket-granting ticket have different recipients.",
+      "checked": "2026-12-28",
+      "binding": "ec59a90b133471a4861fde7ef4e4cd1cd65d37d33a4569972ba5db03501c7e69"
+    },
+    "TACACS+": {
+      "url": "https://www.rfc-editor.org/rfc/rfc8907.html",
+      "section": "RFC 8907 · §1 · device administration",
+      "point": "The device administration use case distinguishes command authorization from initial authentication.",
+      "checked": "2026-12-28",
+      "binding": "8167c9eefa2ac4f275516cda0075ea0de4c6a96058ea360f6b2e4ead2e52e7be"
+    },
+    "TOTP": {
+      "url": "https://www.rfc-editor.org/rfc/rfc6238.html",
+      "section": "RFC 6238 · §4 · time-based mechanism",
+      "point": "Time intervals affect the generated code. Time synchronization is relevant even if a secret has not changed.",
+      "checked": "2026-12-28",
+      "binding": "bb0fd1dbf582a178688cbc9b4093722896d9a61c4383593d6e75be1a17ffe808"
+    },
+    "Inspection": {
+      "url": "https://pcaobus.org/oversight/standards/auditing-standards/details/AS1105",
+      "section": "PCAOB AS 1105 · paragraphs .15–.21",
+      "point": "Inspect records, watch a process, ask a person, independently repeat a control or examine relationships. Checking arithmetic alone is recalculation under .19. This is an audit-method distinction, not a universal jurisdictional requirement.",
+      "checked": "2026-12-28",
+      "binding": "7fc152293bd4277d80d749d0418c51e07ce8a96bd0a79d6fcd114154506d08d1"
+    },
+    "Observation": {
+      "url": "https://pcaobus.org/oversight/standards/auditing-standards/details/AS1105",
+      "section": "PCAOB AS 1105 · paragraphs .15–.21",
+      "point": "Inspect records, watch a process, ask a person, independently repeat a control or examine relationships. Checking arithmetic alone is recalculation under .19. This is an audit-method distinction, not a universal jurisdictional requirement.",
+      "checked": "2026-12-28",
+      "binding": "f2faead9ea72888865cb9f4970238864d5ea3121746968a02eaa79317f5ae8d6"
+    },
+    "Inquiry": {
+      "url": "https://pcaobus.org/oversight/standards/auditing-standards/details/AS1105",
+      "section": "PCAOB AS 1105 · paragraphs .15–.21",
+      "point": "Inspect records, watch a process, ask a person, independently repeat a control or examine relationships. Checking arithmetic alone is recalculation under .19. This is an audit-method distinction, not a universal jurisdictional requirement.",
+      "checked": "2026-12-28",
+      "binding": "79e6a5d6043e430f641a8a44ab0f49c604b1bdfc69cb58f72b0bac56617df4de"
+    },
+    "Reperformance": {
+      "url": "https://pcaobus.org/oversight/standards/auditing-standards/details/AS1105",
+      "section": "PCAOB AS 1105 · paragraphs .15–.21",
+      "point": "Inspect records, watch a process, ask a person, independently repeat a control or examine relationships. Checking arithmetic alone is recalculation under .19. This is an audit-method distinction, not a universal jurisdictional requirement.",
+      "checked": "2026-12-28",
+      "binding": "94266d53fbd2320d72dbba2e3718fbce728e0997b89a4a19d614c7120d91305d"
+    },
+    "Analytical review": {
+      "url": "https://pcaobus.org/oversight/standards/auditing-standards/details/AS1105",
+      "section": "PCAOB AS 1105 · paragraphs .15–.21",
+      "point": "Inspect records, watch a process, ask a person, independently repeat a control or examine relationships. Checking arithmetic alone is recalculation under .19. This is an audit-method distinction, not a universal jurisdictional requirement.",
+      "checked": "2026-12-28",
+      "binding": "890908eafd64a0df65ef7b04781c8c6f36f3772e48305f71934b1a0d87342ab9"
+    },
+    "NTP": {
+      "url": "https://www.rfc-editor.org/rfc/rfc5905.html",
+      "section": "RFC 5905 · §1 · introduction",
+      "point": "Clock synchronization helps correlate records but cannot establish the accuracy of the logged event itself.",
+      "checked": "2026-12-28",
+      "binding": "108e21240d878f71bd81c62a065eab9246c1d6413588256c796686752b8b0078"
+    },
+    "Atomicity": {
+      "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html",
+      "section": "PostgreSQL tutorial §3.4 · transactions",
+      "point": "Separate all-or-nothing completion, visibility to concurrent transactions and persistence after acknowledgment. Isolation level and durability configuration matter.",
+      "checked": "2026-12-28",
+      "binding": "3ab4bc2caa3b216833f660bac470249492f40ccbe0df64b9cbb07fe266179fd5"
+    },
+    "Transaction isolation": {
+      "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html",
+      "section": "PostgreSQL tutorial §3.4 · transactions",
+      "point": "Separate all-or-nothing completion, visibility to concurrent transactions and persistence after acknowledgment. Isolation level and durability configuration matter.",
+      "checked": "2026-12-28",
+      "binding": "248ca53f22b04c3a40fcc6dadacc381d4c04dffe12997ae7515e0ad0c61d9473"
+    },
+    "Durability": {
+      "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html",
+      "section": "PostgreSQL tutorial §3.4 · transactions",
+      "point": "Separate all-or-nothing completion, visibility to concurrent transactions and persistence after acknowledgment. Isolation level and durability configuration matter.",
+      "checked": "2026-12-28",
+      "binding": "4190dae2101b8f38a1f799110589ba3198413ea0173bed23a0e0b38410414926"
+    },
+    "Referential integrity": {
+      "url": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+      "section": "PostgreSQL · constraints, foreign keys",
+      "point": "Foreign keys enforce valid relationships. Deletion behavior depends on the configured action.",
+      "checked": "2026-12-28",
+      "binding": "f1635981dc2d63fb687b8ba10e452f17e7a43c76516307516b2a94e0687b1903"
+    },
+    "Parameterized queries": {
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Query_Parameterization_Cheat_Sheet.html",
+      "section": "OWASP · Query Parameterization",
+      "point": "Use bind parameters for values. Identifiers and query structure still need deliberate control.",
+      "checked": "2026-12-28",
+      "binding": "a5f17788c312f016f619b7e16ef83b2e89c5b10af2f1e47074aa43676eae0e3c"
+    },
+    "Output encoding": {
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+      "section": "OWASP · Cross Site Scripting Prevention",
+      "point": "Encoding depends on output context. Treat HTML text and other contexts separately.",
+      "checked": "2026-12-28",
+      "binding": "a5847610e27b30a643e1cbe8679a9d4018b058e76fb9c9d030aff8f0790ce695"
+    },
+    "Secure error handling": {
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html",
+      "section": "OWASP · Error Handling",
+      "point": "Limit outward diagnostic detail and handle failures in controlled paths. Restrict access to detailed diagnostic logs.",
+      "checked": "2026-12-28",
+      "binding": "b660087148a0f5d8e8a75e89c0ae10e92f935153546a2a461a5b7acc3369f772"
+    },
+    "Exception handling": {
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html",
+      "section": "OWASP · Error Handling",
+      "point": "Limit outward diagnostic detail and handle failures in controlled paths. Restrict access to detailed diagnostic logs.",
+      "checked": "2026-12-28",
+      "binding": "0042e1c262faa4e5f988f4905872ccac10090dec042074eb7716745e142817f2"
+    },
+    "Risk appetite": {
+      "url": "https://csrc.nist.gov/glossary/term/risk_appetite",
+      "section": "NIST CSRC glossary · Risk appetite",
+      "point": "Check the definition against the cited publication and its specific context before applying it to another system.",
+      "checked": "2026-12-28",
+      "binding": "e8066d9514a5e1a118d5ca5d6ed726706aa85adc218943a05b76d08d4dc1125a"
+    },
+    "Gap analysis": {
+      "url": "https://csrc.nist.gov/glossary/term/gap_analysis",
+      "section": "NIST CSRC glossary · Gap analysis",
+      "point": "Check the definition against the cited publication and its specific context before applying it to another system.",
+      "checked": "2026-12-28",
+      "binding": "c33343198a400a3ca8d783ead2a5a70e0225a7e959eeadb4215764cf91851eed"
+    },
+    "Data steward": {
+      "url": "https://csrc.nist.gov/glossary/term/data_steward",
+      "section": "NIST CSRC glossary · Data steward",
+      "point": "Check the definition against the cited publication and its specific context before applying it to another system.",
+      "checked": "2026-12-28",
+      "binding": "93783a3b0d624307991e0d38a290ac1643d0ccd8be7867db9f1f8983a14e54db"
+    },
+    "Rules of engagement": {
+      "url": "https://csrc.nist.gov/glossary/term/rules_of_engagement",
+      "section": "NIST CSRC glossary · Rules of engagement",
+      "point": "Check the definition against the cited publication and its specific context before applying it to another system.",
+      "checked": "2026-12-28",
+      "binding": "10a7bf49cbb86355cc88d075d0cf97ec9095cf2234977b1a8c8594e45c8b6cbb"
+    },
+    "Key risk indicator": {
+      "url": "https://csrc.nist.gov/glossary/term/key_risk_indicator",
+      "section": "NIST CSRC glossary · Key risk indicator",
+      "point": "Check the definition against the cited publication and its specific context before applying it to another system.",
+      "checked": "2026-12-28",
+      "binding": "78e3ff153b3f968526b13ee7368fb68b3d6b1d14b57e57653e791404ab65bc3a"
+    },
+    "Policy information point": {
+      "url": "https://csrc.nist.gov/glossary/term/policy_information_point",
+      "section": "NIST CSRC glossary · Policy information point",
+      "point": "Check the definition against the cited publication and its specific context before applying it to another system.",
+      "checked": "2026-12-28",
+      "binding": "358399bc4fda34f9f0636735ef619bfedfbac3402dc6517601f2a8b6fbb41d7d"
+    },
+    "Policy enforcement point": {
+      "url": "https://csrc.nist.gov/glossary/term/policy_enforcement_point",
+      "section": "NIST CSRC glossary · Policy enforcement point",
+      "point": "Check the definition against the cited publication and its specific context before applying it to another system.",
+      "checked": "2026-12-28",
+      "binding": "81d83fae7cb069b44842fae262f76deb88baaa1475153bea760b7a3b72d05edb"
+    },
+    "Policy administration point": {
+      "url": "https://csrc.nist.gov/glossary/term/policy_administration_point",
+      "section": "NIST CSRC glossary · Policy administration point",
+      "point": "Check the definition against the cited publication and its specific context before applying it to another system.",
+      "checked": "2026-12-28",
+      "binding": "68026a8771bd3effe14501c44914b829bbde521577f0aa0610f56bbf0c2847f3"
+    },
+    "Hypervisor": {
+      "url": "https://csrc.nist.gov/glossary/term/hypervisor",
+      "section": "NIST CSRC glossary · Hypervisor",
+      "point": "Check the definition against the cited publication and its specific context before applying it to another system.",
+      "checked": "2026-12-28",
+      "binding": "3b2465454e48978d42e421bc51f068c0efb7c8178ba32ed1fa095e28c081c398"
+    },
+    "Configuration baseline": {
+      "url": "https://csrc.nist.gov/glossary/term/configuration_baseline",
+      "section": "NIST CSRC glossary · Configuration baseline",
+      "point": "Check the definition against the cited publication and its specific context before applying it to another system.",
+      "checked": "2026-12-28",
+      "binding": "6cf280bfdd1c5848bd57f661d63550de7a45f75de2f88ebd5d5a322aa4729b0b"
+    },
+    "Redaction": {
+      "url": "https://csrc.nist.gov/glossary/term/redaction",
+      "section": "NIST CSRC glossary · Redaction",
+      "point": "Check the definition against the cited publication and its specific context before applying it to another system.",
+      "checked": "2026-12-28",
+      "binding": "703f15b55a4261b44a00bafc74cf6cddf295408ce3f35531caf2d81b0eb5cf34"
+    }
   }
 }

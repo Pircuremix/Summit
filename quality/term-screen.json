@@ -1,0 +1,5573 @@
+{
+  "802.11": {
+    "checked": "2026-12-28",
+    "day": 47,
+    "overlap": [
+      "family",
+      "local",
+      "network",
+      "wireless"
+    ],
+    "revision": "ec4d07046d8bdac5abe8379be9db800993a51a8dd4743ac1ed028e7846acb1b7",
+    "status": "Lexical lead only",
+    "url": "https://technav.ieee.org/topic/wireless-fidelity/"
+  },
+  "802.1AE": {
+    "checked": "2026-12-28",
+    "day": 47,
+    "overlap": [
+      "layer",
+      "link",
+      "macsec"
+    ],
+    "revision": "7dc00c282fabb474e03e9bb5932e823cb1871c94602d647dc58461a24991a767",
+    "status": "Lexical lead only",
+    "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/26-x/configuration_guide/sec/b_26x_sec_9300_cg/eEdge_integration_with_MACsec/c_information_about_eedge_integration_with_macsec.html"
+  },
+  "802.1Q": {
+    "checked": "2026-12-28",
+    "day": 47,
+    "overlap": [
+      "bridged",
+      "networks",
+      "tagging",
+      "virtual"
+    ],
+    "revision": "53301f715ade2aee702342a26f56eff837740128405dff934315c8e1e86a7702",
+    "status": "Lexical lead only",
+    "url": "https://grouper.ieee.org/groups/802/16/netman/contrib/C80216g-06_019.pdf#page=2"
+  },
+  "802.1X": {
+    "checked": "2026-12-28",
+    "day": 47,
+    "overlap": [
+      "access",
+      "based",
+      "control",
+      "network",
+      "port"
+    ],
+    "revision": "03abec7311e9b10e9c75a25a8f41c75477ab75db03c6fadc1c86b1388b670685",
+    "status": "Lexical lead only",
+    "url": "https://standards.ieee.org/ieee/802/4158/"
+  },
+  "802.3": {
+    "checked": "2026-12-28",
+    "day": 47,
+    "overlap": [
+      "ethernet",
+      "family",
+      "standards"
+    ],
+    "revision": "1f9c338aeb17675c46e809757b9b322e916f215e66953cdc5443a088e79fa53a",
+    "status": "Lexical lead only",
+    "url": "https://technav.ieee.org/topic/802-standards/"
+  },
+  "ABAC": {
+    "checked": "2026-12-28",
+    "day": 60,
+    "overlap": [
+      "based",
+      "environment",
+      "object",
+      "policy",
+      "subject"
+    ],
+    "revision": "2c7dbe4ccf6898be0237e775de41404031ae232fff8259c91b1c94a36277abf1",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/glossary/term/attribute_based_access_control"
+  },
+  "Acceptance": {
+    "checked": "2026-12-28",
+    "day": 12,
+    "overlap": [
+      "decision",
+      "informed",
+      "risk"
+    ],
+    "revision": "f7c341a86e5470e6c26aa4b2dcdf96ec087c18f16fccbe80e6ca6486c098384a",
+    "status": "Lexical lead only",
+    "url": "https://www.nist.gov/system/files/documents/2023/09/05/NIST-Safety-Commission-Report_Final_compliant_082923.pdf#page=23"
+  },
+  "Acceptance test": {
+    "checked": "2026-12-28",
+    "day": 96,
+    "overlap": [
+      "needs"
+    ],
+    "revision": "2b13680df4d64f881fd815851b5a11f1e4bfef56949ca5a144c69424cf76ea0f",
+    "status": "Lexical lead only",
+    "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CT-AcT_Sample-Exam-A-Answers_v1.3.pdf#page=7"
+  },
+  "Acceptance testing": {
+    "checked": "2026-12-28",
+    "day": 39,
+    "overlap": [
+      "agreed",
+      "criteria",
+      "delivery"
+    ],
+    "revision": "10c7334145ad2a42f13034034b74667a526ed6cc3ee2d163595bc14c24ddb920",
+    "status": "Lexical lead only",
+    "url": "https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-14/documents/93358/845167533895302-terms-and-conditions-2022-05-18-1259.pdf#page=30"
+  },
+  "Accessibility test": {
+    "checked": "2026-12-28",
+    "day": 96,
+    "overlap": [
+      "disabilities",
+      "people",
+      "usability"
+    ],
+    "revision": "de65c66caa5f01d9ffc213cf067c197e11c8734e948b99fcf46e1f9312e4d636",
+    "status": "Lexical lead only",
+    "url": "https://playbook.hackney.gov.uk/api-playbook/Development%20Lifecycle/API%20Practices%20and%20tools/accessibility_testing/"
+  },
+  "Account lockout": {
+    "checked": "2026-12-28",
+    "day": 62,
+    "overlap": [
+      "specified"
+    ],
+    "revision": "6dd28e393ca4d82a9df461abd021026611c0e43d45787b4d395354abce58e792",
+    "status": "Lexical lead only",
+    "url": "https://learn.microsoft.com/windows/security/threat-protection/security-policy-settings/account-lockout-threshold"
+  },
+  "Accountability": {
+    "checked": "2026-12-28",
+    "day": 1,
+    "overlap": [
+      "ability",
+      "actions",
+      "entities",
+      "responsible"
+    ],
+    "revision": "ef903d7778e8a221c65f0d08f02b5b08fd6255c4d4963e5d214c818c946be7e7",
+    "status": "Lexical lead only",
+    "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=890092#page=14"
+  },
+  "Accounting": {
+    "checked": "2026-12-28",
+    "day": 53,
+    "overlap": [
+      "recording",
+      "resources"
+    ],
+    "revision": "9d59635ac17c810a10d2df37c8182428ca40e11c6673c87653f2071aa7ad0d2c",
+    "status": "Lexical lead only",
+    "url": "https://assets.publishing.service.gov.uk/media/5a79543ced915d04220677b0/FINAL-printed-SID-2008.pdf#page=153"
+  },
+  "Accuracy": {
+    "checked": "2026-12-28",
+    "day": 22,
+    "overlap": [
+      "correct",
+      "intended"
+    ],
+    "revision": "4fbfd1889433bb939e559eeb9e3d62081dc908bece1ba1265f97dfb619c1d505",
+    "status": "Lexical lead only",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A02024R1689-20260727#page=25"
+  },
+  "Action planning": {
+    "checked": "2026-12-28",
+    "day": 76,
+    "overlap": [
+      "resources",
+      "steps"
+    ],
+    "revision": "893137498c8ab994e41d3d1270e8d6f25724fa481b6580b234bce2982c472b3b",
+    "status": "Lexical lead only",
+    "url": "https://www.metoffice.gov.uk/binaries/content/assets/metofficegovuk/pdf/business/international/wiser/wmo-integrated-strategic-planning-guide_africa.pdf#page=87"
+  },
+  "Active-active service": {
+    "checked": "2026-12-28",
+    "day": 88,
+    "revision": "39eb5035f13892631d41b663077b8b542ccff5e266dc8ebc83348e87df840699",
+    "status": "No lexical match"
+  },
+  "Administrative inquiry": {
+    "checked": "2026-12-28",
+    "day": 6,
+    "overlap": [
+      "conduct"
+    ],
+    "revision": "b22194a92dc3e35710ffe43b3e022ffeff803c35890a7b8acb8a51c890b52e8b",
+    "status": "Lexical lead only",
+    "url": "https://www.justice.gov/crt/case-document/file/1495446/dl?inline=#page=62"
+  },
+  "Advance the profession": {
+    "checked": "2026-12-28",
+    "day": 2,
+    "overlap": [
+      "support"
+    ],
+    "revision": "933693d71a2a72746044205f5f29956eee23ce790719fe22e25f2ad2a2b44d9d",
+    "status": "Lexical lead only",
+    "url": "https://www.nist.gov/system/files/documents/2017/06/01/040813_peregrine_technical_solutions.pdf#page=4"
+  },
+  "Aggregation": {
+    "checked": "2026-12-28",
+    "day": 18,
+    "overlap": [
+      "combined",
+      "multiple",
+      "value"
+    ],
+    "revision": "8a8621c6c62d33666e8666281ffa329988f431bd7f4e8bec174e065e8baa5d43",
+    "status": "Lexical lead only",
+    "url": "https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8286Cr1.pdf#page=22"
+  },
+  "Aggregation of counts": {
+    "checked": "2026-12-28",
+    "day": 74,
+    "revision": "c87cb6b8cbba3f4ee80f005838e1b302998e092921e3bbd6f8f927adae143eaf",
+    "status": "No lexical match"
+  },
+  "Air gap": {
+    "checked": "2026-12-28",
+    "day": 44,
+    "overlap": [
+      "connection",
+      "network",
+      "physical",
+      "separation"
+    ],
+    "revision": "2622a151f7583903dc60eedc0be3cf630d3d90cedb5e59a961edd8276ecd6fdf",
+    "status": "Lexical lead only",
+    "url": "https://www.cisco.com/c/dam/global/en_ae/assets/exposaudi2009/assets/docs/data-center-virtualization.pdf#page=14"
+  },
+  "Allowlisting": {
+    "checked": "2026-12-28",
+    "day": 84,
+    "overlap": [
+      "approved"
+    ],
+    "revision": "eb290271eaa4300f918d50815118311f7cea222f87e5533f555acc77dbcebd56",
+    "status": "Lexical lead only",
+    "url": "https://www.cisa.gov/sites/default/files/publications/AA22-108A-TraderTraitor-North_Korea_APT_Targets_Blockchain_Companies.pdf#page=14"
+  },
+  "Analytical review": {
+    "checked": "2026-12-28",
+    "day": 69,
+    "overlap": [
+      "compare",
+      "relationships"
+    ],
+    "revision": "890908eafd64a0df65ef7b04781c8c6f36f3772e48305f71934b1a0d87342ab9",
+    "status": "Lexical lead only",
+    "url": "https://democracy.leics.gov.uk/documents/s192137/Appendix%20-%20External%20Audit%20Report.pdf#page=13"
+  },
+  "Annualized loss expectancy": {
+    "checked": "2026-12-28",
+    "day": 11,
+    "overlap": [
+      "event",
+      "frequency"
+    ],
+    "revision": "78a6e5da6466a439cac97b299a62ba5205360687cf743cae7d2e9f4471bd3e8e",
+    "status": "Lexical lead only",
+    "url": "https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8286Ar1.ipd.pdf#page=47"
+  },
+  "Annualized rate of occurrence": {
+    "checked": "2026-12-28",
+    "day": 11,
+    "overlap": [
+      "event",
+      "year"
+    ],
+    "revision": "f26674510ff6f2b3d8521502fd12f4ea5634620096cb97629e3d85437830bc5b",
+    "status": "Lexical lead only",
+    "url": "https://nehrpsearch.nist.gov/static/files/USGS/PB2002107708.pdf#page=11"
+  },
+  "Anomaly detection": {
+    "checked": "2026-12-28",
+    "day": 84,
+    "overlap": [
+      "behavior",
+      "identify"
+    ],
+    "revision": "fbab4f8701fa3e5f056c2cc79c557851ddcd29ca2641ef88fe563411c2b14858",
+    "status": "Lexical lead only",
+    "url": "https://math.nist.gov/mcsd/Seminars/2005/2005-12-06-tolani.html"
+  },
+  "Anycast": {
+    "checked": "2026-12-28",
+    "day": 41,
+    "overlap": [
+      "address",
+      "several"
+    ],
+    "revision": "fdb70add1ab2fcf3769cc97092d38d3ef12264992db0a047f3917c1498cbf6d2",
+    "status": "Lexical lead only",
+    "url": "https://www.rfc-editor.org/rfc/rfc7094.html"
+  },
+  "Application layer": {
+    "checked": "2026-12-28",
+    "day": 40,
+    "overlap": [
+      "applications",
+      "network",
+      "services"
+    ],
+    "revision": "953fec9b84c5311fd9307ddc25cb9ed4e606016c046d0fb75d7547d0b6d10ed6",
+    "status": "Lexical lead only",
+    "url": "https://www.cisco.com/site/us/en/learn/topics/networking/what-are-network-services.html"
+  },
+  "Architecture roadmap": {
+    "checked": "2026-12-28",
+    "day": 80,
+    "overlap": [
+      "future",
+      "technology"
+    ],
+    "revision": "f38deeb8a10501ce6dc670a0cf9e9b24800bbf739f49b8daf7e1909265232e36",
+    "status": "Lexical lead only",
+    "url": "https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-14/documents/714643/974094534696740-service-definition-document-2024-05-07-0919.pdf#page=12"
+  },
+  "Archiving": {
+    "checked": "2026-12-28",
+    "day": 23,
+    "overlap": [
+      "storage",
+      "term"
+    ],
+    "revision": "d13e298d92a702e5512e89cbbd0af52f91d6cede75893604635a46b4ad91f78a",
+    "status": "Lexical lead only",
+    "url": "https://www.archives.gov/files/records-mgmt/resources/self-assessment-2011.pdf#page=60"
+  },
+  "Artifact retention": {
+    "checked": "2026-12-28",
+    "day": 93,
+    "overlap": [
+      "build",
+      "keep"
+    ],
+    "revision": "45d9f66cb9f8c232743ac2249e4a3f0d1293752f4c7cf1f47b3d5e6a3d2d12d2",
+    "status": "Lexical lead only",
+    "url": "https://public.dhe.ibm.com/software/rationalsdp/documentation/product_doc/UrbanCode/AnthillPro/anthillPro_3/content/ManagingLifecycleModels.html"
+  },
+  "Assessor": {
+    "checked": "2026-12-28",
+    "day": 3,
+    "overlap": [
+      "against",
+      "criteria",
+      "evaluating",
+      "evidence"
+    ],
+    "revision": "8b34fc6fc5c2f581a3d13e184bf64c6cbff0f04803fac4b38b2f1954c759fe19",
+    "status": "Lexical lead only",
+    "url": "https://www.nist.gov/system/files/documents/nvlap/Assessment-Techniques-2.pdf#page=19"
+  },
+  "Asset": {
+    "checked": "2026-12-28",
+    "day": 10,
+    "overlap": [
+      "organization",
+      "value"
+    ],
+    "revision": "b7f3dde4b43439f200530f1f67b3dfd1e3af0cc3735c354970fcea8bffc349a6",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/glossary/term/asset"
+  },
+  "Asset protection": {
+    "checked": "2026-12-28",
+    "day": 90,
+    "overlap": [
+      "equipment",
+      "theft"
+    ],
+    "revision": "1d3ea493a796b0e4ce8d9d269d73fcefc71fae766e7442861beafeb380e73f28",
+    "status": "Lexical lead only",
+    "url": "https://www.cisa.gov/sites/default/files/publications/Value_Analysis_Guide_FINAL_04-01-2020_508.pdf#page=20"
+  },
+  "Asset register": {
+    "checked": "2026-12-28",
+    "day": 19,
+    "overlap": [
+      "record",
+      "resources"
+    ],
+    "revision": "92ee1eb720f973acb27707341d4ff40fff51125630f71a78b9d85bf3d3a3ca62",
+    "status": "Lexical lead only",
+    "url": "https://www.siryfflint.gov.uk/en/PDFFiles/Policy-and-Performance/GovernanceandAccountabilityforlocalCouncilsin-Wales.pdf#page=81"
+  },
+  "Asset registration": {
+    "checked": "2026-12-28",
+    "day": 20,
+    "overlap": [
+      "recording"
+    ],
+    "revision": "a787a6afb2cc836980935a4cb4578763a44cb04ac8c66cf8febafcc22613e9de",
+    "status": "Lexical lead only",
+    "url": "https://find-and-update.company-information.service.gov.uk/company/12707579/filing-history/MzQ0MTc3ODg2MmFkaXF6a2N4/document#page=49"
+  },
+  "Asset value": {
+    "checked": "2026-12-28",
+    "day": 11,
+    "overlap": [
+      "monetary",
+      "resource"
+    ],
+    "revision": "efbd001e0ca92e8f1515ecd7df94832647153bb0ce16feed2ddba55b80bccf3b",
+    "status": "Lexical lead only",
+    "url": "https://www.ons.gov.uk/economy/environmentalaccounts/bulletins/uknaturalcapitalaccounts/2024"
+  },
+  "Atomicity": {
+    "checked": "2026-12-28",
+    "day": 94,
+    "overlap": [
+      "none",
+      "operations",
+      "transaction"
+    ],
+    "revision": "3ab4bc2caa3b216833f660bac470249492f40ccbe0df64b9cbb07fe266179fd5",
+    "status": "Lexical lead only",
+    "url": "https://www.postgresql.org/files/documentation/pdf/17/postgresql-17-A4.pdf#page=3020"
+  },
+  "Attendance count": {
+    "checked": "2026-12-28",
+    "day": 16,
+    "overlap": [
+      "event",
+      "number"
+    ],
+    "revision": "422349c1ffb31fe4c08e3ef36fa6241bb21f38a5babc3b8ff4c0786c7e2b405c",
+    "status": "Lexical lead only",
+    "url": "https://www.telford.gov.uk/media/4ellcjwz/school-access-module-admissions-school-user-guide.pdf#page=5"
+  },
+  "Attestation": {
+    "checked": "2026-12-28",
+    "day": 20,
+    "overlap": [
+      "providing"
+    ],
+    "revision": "f9c99c05f5ae8c05b0f145f63c13e39f63ca9b2501f910be54e4a370d9ddfb98",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/glossary/term/attestation"
+  },
+  "Audit repository": {
+    "checked": "2026-12-28",
+    "day": 61,
+    "overlap": [
+      "access",
+      "records"
+    ],
+    "revision": "d993c9be77a73f4376cb53d96e35f683f1f3aa370f774da98025507843cf6bf4",
+    "status": "Lexical lead only",
+    "url": "https://www.redbooks.ibm.com/redbooks/pdfs/sg247472.pdf#page=138"
+  },
+  "Authentication": {
+    "checked": "2026-12-28",
+    "day": 53,
+    "overlap": [
+      "credential",
+      "identity",
+      "verifying"
+    ],
+    "revision": "d6b2a71b31d4ff7cf21248214a8af23a08e9d8ecdb11f7407d8b4c3c4920836e",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/glossary/term/authenticate"
+  },
+  "Authenticity": {
+    "checked": "2026-12-28",
+    "day": 1,
+    "overlap": [
+      "genuine",
+      "origin"
+    ],
+    "revision": "7de249d4bb4be76b6d626fb8a95f49545601aa24570ae28b57ff2d59eb442b09",
+    "status": "Lexical lead only",
+    "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=959123#page=79"
+  },
+  "Authorization": {
+    "checked": "2026-12-28",
+    "day": 53,
+    "overlap": [
+      "perform",
+      "subject"
+    ],
+    "revision": "6c2ffd1231290f60508f017f84d82ec0c509c2fda045118458901e89712508bb",
+    "status": "Lexical lead only",
+    "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=916542#page=6"
+  },
+  "Availability": {
+    "checked": "2026-12-28",
+    "day": 1,
+    "overlap": [
+      "access",
+      "authorized",
+      "reliable",
+      "timely"
+    ],
+    "revision": "5e5c8945e77f8245458d6d8b6d88425fdb50383387cebad00cbd631729a80f5b",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/glossary/term/security"
+  },
+  "Avoidance": {
+    "checked": "2026-12-28",
+    "day": 12,
+    "overlap": [
+      "activity",
+      "exposure"
+    ],
+    "revision": "9d44725ac4ad0e8e34146c1ec35a01ee6348e94c3732f81241ebeca44677dbd4",
+    "status": "Lexical lead only",
+    "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=959558#page=31"
+  },
+  "Badge revocation": {
+    "checked": "2026-12-28",
+    "day": 54,
+    "revision": "2041572d669c133addd792862ce4f361fe9758fae3e6e36ff7a4a281e079389a",
+    "status": "No lexical match"
+  },
+  "Bandwidth": {
+    "checked": "2026-12-28",
+    "day": 42,
+    "overlap": [
+      "link",
+      "nominal"
+    ],
+    "revision": "1599f4fbc94ceb7e04653e52e94fae10b71450c078474c34e9f30a58978d322c",
+    "status": "Lexical lead only",
+    "url": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs560/interfaces/25xx/b-interfaces-hardware-component-cg-25xx-ncs560/configuring_ethernet_oam.pdf#page=60"
+  },
+  "Behavioral signal": {
+    "checked": "2026-12-28",
+    "day": 55,
+    "overlap": [
+      "pattern"
+    ],
+    "revision": "c61cb77055cce76acff0dc9f980a717e6faf149c0f3cca1500e98fcb4b2c45a5",
+    "status": "Lexical lead only",
+    "url": "https://scs.owasp.org/handbooks/04-evm-forensics-defi-recovery/part2-evidence-collection-and-preservation/"
+  },
+  "Bell-LaPadula": {
+    "checked": "2026-12-28",
+    "day": 29,
+    "overlap": [
+      "downward",
+      "upward"
+    ],
+    "revision": "13f3a9ac66bba824efb9b6c10c57b54be814481f577fa7dd92e23dec5efc2b5d",
+    "status": "Lexical lead only",
+    "url": "https://www.redbooks.ibm.com/redbooks/pdfs/sg247430.pdf#page=61"
+  },
+  "Benchmark": {
+    "checked": "2026-12-28",
+    "day": 73,
+    "overlap": [
+      "comparison",
+      "point",
+      "reference"
+    ],
+    "revision": "9136646a8e1300b70d9ec788db8606c2035d1870dc6687c8ce243e8a72c660ae",
+    "status": "Lexical lead only",
+    "url": "https://www.nist.gov/system/files/documents/itl/iad/mig/15_Benchmarking_Breakout_Introduction.pdf#page=2"
+  },
+  "Branch coverage": {
+    "checked": "2026-12-28",
+    "day": 71,
+    "overlap": [
+      "branches",
+      "decision",
+      "exercised"
+    ],
+    "revision": "38fd18af44ae5681d30c8692ccbe4650de5457b1f79ce34ad6bd101fea694b8e",
+    "status": "Lexical lead only",
+    "url": "https://istqb.org/?download_id=3359&sdm_process_download=1#page=15"
+  },
+  "Break-glass account": {
+    "checked": "2026-12-28",
+    "day": 57,
+    "overlap": [
+      "access",
+      "emergency"
+    ],
+    "revision": "bf6390296e20b54f86ba2ed7c7e646f60c62b09d3f396b37cca0fdc1dbd4eaa1",
+    "status": "Lexical lead only",
+    "url": "https://learn.microsoft.com/en-gb/entra/identity/hybrid/cloud-sync/how-to-ad-group-enforcement"
+  },
+  "Brewer-Nash": {
+    "checked": "2026-12-28",
+    "day": 29,
+    "overlap": [
+      "access",
+      "conflicts",
+      "interest"
+    ],
+    "revision": "b9f5fb6e8dbeaf9a644eb123e141a1bb460e5615e15b170faf70589705da6603",
+    "status": "Lexical lead only",
+    "url": "https://www.redbooks.ibm.com/redbooks/pdfs/sg246776.pdf#page=507"
+  },
+  "Broadcast": {
+    "checked": "2026-12-28",
+    "day": 41,
+    "overlap": [
+      "domain",
+      "hosts"
+    ],
+    "revision": "de635dc78a59d3fac370f1908011836693b4508c05927de21d26123de9be0538",
+    "status": "Lexical lead only",
+    "url": "https://community.cisco.com/t5/switching/broadcasts/td-p/977601"
+  },
+  "Build provenance": {
+    "checked": "2026-12-28",
+    "day": 97,
+    "overlap": [
+      "artifact",
+      "evidence",
+      "produced"
+    ],
+    "revision": "d3101cb444f44eb1dd469c5ee0b165adc7cfceaf7fc4bc4a1392210504d4a253",
+    "status": "Lexical lead only",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Dependency_Graph_SBOM_Cheat_Sheet.html"
+  },
+  "Build reproducibility": {
+    "checked": "2026-12-28",
+    "day": 93,
+    "revision": "20160c093c4fcbc33dd7d1365e0d1648c27480bdc886265b8f4c9a91ef517688",
+    "status": "No lexical match"
+  },
+  "Business criticality": {
+    "checked": "2026-12-28",
+    "day": 85,
+    "overlap": [
+      "mission",
+      "outcomes"
+    ],
+    "revision": "227c3b1ee4df92ccc56cec4bcebf81f94195c5cd5215b4265e86f5ba53e19ddf",
+    "status": "Lexical lead only",
+    "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/sovereignty/planning-readiness"
+  },
+  "Business impact analysis": {
+    "checked": "2026-12-28",
+    "day": 8,
+    "overlap": [
+      "consequences",
+      "interruption"
+    ],
+    "revision": "b7199746269fe81b28dbbb57e81e9bf417bfc3d23f95a75de5d522f2f392834e",
+    "status": "Lexical lead only",
+    "url": "https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8286D-upd1.pdf#page=14"
+  },
+  "CA": {
+    "checked": "2026-12-28",
+    "day": 35,
+    "overlap": [
+      "authority",
+      "issuing",
+      "signed"
+    ],
+    "revision": "a7186d22edcd491ba110a25a47494a3087aab35743ee86ee7e3be4161639d833",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/glossary/term/intermediate_certification_authority"
+  },
+  "CASB": {
+    "checked": "2026-12-28",
+    "day": 26,
+    "overlap": [
+      "broker",
+      "cloud",
+      "service"
+    ],
+    "revision": "99b133c560ad1cde1aa93dc8b606dfcf1cb3bc1ed4ac6ba7c508fcef39c4f0df",
+    "status": "Lexical lead only",
+    "url": "https://learn.microsoft.com/en-us/office365/securitycompliance/office-365-cas-overview"
+  },
+  "CDN": {
+    "checked": "2026-12-28",
+    "day": 45,
+    "overlap": [
+      "content",
+      "delivery",
+      "distributed",
+      "edge"
+    ],
+    "revision": "6e8d3f2cdbeefa7095f82facd79d3dd6724ec3ed873c7e30df32f33cb02b99ea",
+    "status": "Lexical lead only",
+    "url": "https://docs.aws.amazon.com/pdfs/mediapackage/latest/userguide/mediapackage-guide.pdf#page=196"
+  },
+  "CNAPP": {
+    "checked": "2026-12-28",
+    "day": 26,
+    "overlap": [
+      "application",
+      "cloud",
+      "native",
+      "platform",
+      "protection"
+    ],
+    "revision": "12cb1283e057dfd330010cb8fd645970f04311c21ba93c538c12263e8838dbaf",
+    "status": "Lexical lead only",
+    "url": "https://learn.microsoft.com/en-us/security/zero-trust/integrate/infrastructure"
+  },
+  "CRL": {
+    "checked": "2026-12-28",
+    "day": 35,
+    "overlap": [
+      "certificates",
+      "list",
+      "revoked",
+      "signed"
+    ],
+    "revision": "9ea7e68121d407284ce29c5f41bd3826076ab2a8efa0b2aef8cf96d40ebad0b6",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/glossary/term/crl"
+  },
+  "CSPM": {
+    "checked": "2026-12-28",
+    "day": 26,
+    "overlap": [
+      "cloud",
+      "management",
+      "posture"
+    ],
+    "revision": "978e3596ee4cf801d15914b881c99088b0775d0993a920332c87051b2fd0cee4",
+    "status": "Lexical lead only",
+    "url": "https://learn.microsoft.com/hi-in/azure/defender-for-cloud/concept-cloud-security-posture-management"
+  },
+  "CSR": {
+    "checked": "2026-12-28",
+    "day": 35,
+    "overlap": [
+      "containing",
+      "public",
+      "request"
+    ],
+    "revision": "11503ce4cef4c82fb91d766b47318f6f992382f007dc56378bb60c045975579e",
+    "status": "Lexical lead only",
+    "url": "https://pages.nist.gov/iEdison-API-Documentation/docs/Introduction.html"
+  },
+  "Capability-based access": {
+    "checked": "2026-12-28",
+    "day": 60,
+    "revision": "062b841777ef54778efe853f4d28c58d3bfe75568c21bf9e4763f7c368bc79f4",
+    "status": "No lexical match"
+  },
+  "Capacity forecast": {
+    "checked": "2026-12-28",
+    "day": 80,
+    "revision": "6093c38ec755f36a43506d378ee2c0dfbb1744e7f2e54568f0f00bff1e73fb01",
+    "status": "No lexical match"
+  },
+  "Case timeline": {
+    "checked": "2026-12-28",
+    "day": 78,
+    "overlap": [
+      "events"
+    ],
+    "revision": "36f20fc5f450450b2915d35c800bdb6ff808790e8aae9aacb7f628af72579483",
+    "status": "Lexical lead only",
+    "url": "https://www.niauditoffice.gov.uk/files/niauditoffice/media-files/Speeding%20up%20Justice_2.pdf#page=26"
+  },
+  "Certificate renewal": {
+    "checked": "2026-12-28",
+    "day": 54,
+    "overlap": [
+      "issue",
+      "replacement"
+    ],
+    "revision": "528cfb00363330c4988691d79b380db50fde7a168b43ae194eeb898634187097",
+    "status": "Lexical lead only",
+    "url": "https://www.nccoe.nist.gov/publication/1800-16/VolB/index.html"
+  },
+  "Chain of custody": {
+    "checked": "2026-12-28",
+    "day": 78,
+    "overlap": [
+      "chronological",
+      "handling",
+      "record"
+    ],
+    "revision": "ad0c5e3918cea65a502c8b79fa30fc8d25c872f3d643efdfaa4605fc877097fa",
+    "status": "Lexical lead only",
+    "url": "https://www.nist.gov/system/files/documents/2020/11/24/OSAC%20Preferred%20Terms_November%202020.pdf#page=1"
+  },
+  "Change calendar": {
+    "checked": "2026-12-28",
+    "day": 80,
+    "overlap": [
+      "planned",
+      "schedule"
+    ],
+    "revision": "fa65904a234ab19d35bc32f66226fa3b7d3f6a8eff1c6daf17231ac9605a346a",
+    "status": "Lexical lead only",
+    "url": "https://docs.aws.amazon.com/wellarchitected/2023-10-03/framework/ops_org_culture_effective_comms.html"
+  },
+  "Change request": {
+    "checked": "2026-12-28",
+    "day": 86,
+    "overlap": [
+      "impact",
+      "proposal",
+      "scope"
+    ],
+    "revision": "842342b14c3508d2f22eb64c1cca0bf107172bb75ebdd38095afe23362f12b67",
+    "status": "Lexical lead only",
+    "url": "https://www.find-tender.service.gov.uk/Notice/Attachment/A-10277#page=104"
+  },
+  "Checklist review": {
+    "checked": "2026-12-28",
+    "day": 89,
+    "overlap": [
+      "individual"
+    ],
+    "revision": "f988826ea9e0d40296c608b2408bb62713db2aaadc51a85b2e4e5c7959061886",
+    "status": "Lexical lead only",
+    "url": "https://nehrpsearch.nist.gov/static/files/NSF/PB2000101701.pdf#page=191"
+  },
+  "Civil action": {
+    "checked": "2026-12-28",
+    "day": 6,
+    "overlap": [
+      "legal",
+      "remedy",
+      "seeking"
+    ],
+    "revision": "7708827bd9cfa29d89678804240257060de4fd68faf629025add63d95bb4d978",
+    "status": "Lexical lead only",
+    "url": "https://www.gov.uk/government/publications/ip-crime-and-enforcement-for-businesses/ip-crime-and-enforcement-for-businesses"
+  },
+  "Clark-Wilson": {
+    "checked": "2026-12-28",
+    "day": 29,
+    "overlap": [
+      "integrity",
+      "through",
+      "well"
+    ],
+    "revision": "46201c50e5d53fd0c58bcfbf2b2fcf3197dc334472c2c203eee60352d44641cd",
+    "status": "Lexical lead only",
+    "url": "https://www.rfc-editor.org/pdfrfc/rfc4949.txt.pdf#page=62"
+  },
+  "Clear": {
+    "checked": "2026-12-28",
+    "day": 24,
+    "overlap": [
+      "against",
+      "logical",
+      "recovery",
+      "sanitization",
+      "simple"
+    ],
+    "revision": "877ae07a64a215684fa09f56804038ddd01006f94ef98863c96d9671510640d2",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/glossary/term/clear"
+  },
+  "Click rate": {
+    "checked": "2026-12-28",
+    "day": 16,
+    "overlap": [
+      "link"
+    ],
+    "revision": "eb7496e90ce5ff7ef7c6a842a7dee4565b2fa551fece4bc1b97fbd0c54533aa3",
+    "status": "Lexical lead only",
+    "url": "https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.2276.pdf#page=46"
+  },
+  "Code formatting": {
+    "checked": "2026-12-28",
+    "day": 100,
+    "overlap": [
+      "consistent",
+      "layout",
+      "source"
+    ],
+    "revision": "a3ef2beb5c444faa3b8b143925d0f041caf204fab375ac6a07dadf835dca244c",
+    "status": "Lexical lead only",
+    "url": "https://www.postgresql.org/docs/19/source-format.html"
+  },
+  "Cold site": {
+    "checked": "2026-12-28",
+    "day": 88,
+    "overlap": [
+      "equipment",
+      "facility"
+    ],
+    "revision": "6ac3c186b766fc211745d977723a4d40f0da5738b33d511e5c8c03e898f65702",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/glossary/term/cold_site"
+  },
+  "Collection authority": {
+    "checked": "2026-12-28",
+    "day": 78,
+    "overlap": [
+      "defining",
+      "scope"
+    ],
+    "revision": "3532aec4b83039b33170e377f8de8c7ad96fa6132ff6a4cbda667693f46a2097",
+    "status": "Lexical lead only",
+    "url": "https://www.blaby.gov.uk/media/5kkbjuki/combined-collection-policy-2025.pdf#page=2"
+  },
+  "Colocation": {
+    "checked": "2026-12-28",
+    "day": 32,
+    "overlap": [
+      "equipment",
+      "owned",
+      "space"
+    ],
+    "revision": "f6d9e039c6e16b8243a1779eaadb91e05052869bad2f4ae3b92d8255cb7a7426",
+    "status": "Lexical lead only",
+    "url": "https://aws.amazon.com/what-is/data-center//"
+  },
+  "Commit signing": {
+    "checked": "2026-12-28",
+    "day": 93,
+    "overlap": [
+      "origin"
+    ],
+    "revision": "3b58eb85fa803ad8a7a427a442d16b6e69a3f7af756e504cfbed8bb3513d25db",
+    "status": "Lexical lead only",
+    "url": "https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/dl.cs.4-enhance-traceability-using-commit-signing.html"
+  },
+  "Common-mode failure": {
+    "checked": "2026-12-28",
+    "day": 37,
+    "revision": "f35d9020c8f20a3c0b64e9c82e4604880bc458ec6f200e2e76b030b66d8e3920",
+    "status": "No lexical match"
+  },
+  "Communication plan": {
+    "checked": "2026-12-28",
+    "day": 86,
+    "overlap": [
+      "audience",
+      "channels",
+      "timing"
+    ],
+    "revision": "8ddf68c8b56b5fe9dd45379a6d40613def7b6614aa133ec1d21918f540bff663",
+    "status": "Lexical lead only",
+    "url": "https://www.nist.gov/sites/default/files/2020-Elevations-Award-Application-Summary.pdf#page=35"
+  },
+  "Compensating control": {
+    "checked": "2026-12-28",
+    "day": 13,
+    "overlap": [
+      "alternative",
+      "requirement"
+    ],
+    "revision": "99a777fa7d8b3538979088a50dafdea615681bb58b529390d3c4833219fe7134",
+    "status": "Lexical lead only",
+    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63-4.pdf#page=54"
+  },
+  "Complete mediation": {
+    "checked": "2026-12-28",
+    "day": 28,
+    "overlap": [
+      "access",
+      "check",
+      "every",
+      "object",
+      "protected"
+    ],
+    "revision": "79624512e6870c8da43145c43ca9b11d2e443b674106720ec511c8a6250a1bf8",
+    "status": "Lexical lead only",
+    "url": "https://web.mit.edu/saltzer/www/publications/protection/Basic.html"
+  },
+  "Completion rate": {
+    "checked": "2026-12-28",
+    "day": 16,
+    "overlap": [
+      "assigned",
+      "finishing"
+    ],
+    "revision": "7e8fea357834e2f73c922db93f22c1038fd0da811b8a0790434e7bdfadcf9c41",
+    "status": "Lexical lead only",
+    "url": "https://find-and-update.company-information.service.gov.uk/company/FC011846/filing-history/MzUxODE2OTMzMmFkaXF6a2N4/document#page=106"
+  },
+  "Concentration risk": {
+    "checked": "2026-12-28",
+    "day": 15,
+    "overlap": [
+      "provider",
+      "resource"
+    ],
+    "revision": "06e7f3bff8ad1690f4f1554420c5ca6ffc45a0f042e5b72681b66d5bdb7b0b74",
+    "status": "Lexical lead only",
+    "url": "https://learn.microsoft.com/en-us/compliance/assurance/assurance-fsi-resilience"
+  },
+  "Confidential computing": {
+    "checked": "2026-12-28",
+    "day": 25,
+    "overlap": [
+      "backed",
+      "hardware"
+    ],
+    "revision": "b8bde5d9842549a36c337c1b5d92f935ffd6900be78b5dc26c95ac32be4c845a",
+    "status": "Lexical lead only",
+    "url": "https://nvlpubs.nist.gov/nistpubs/ir/2022/Nist.IR.8320.pdf#page=75"
+  },
+  "Confidentiality": {
+    "checked": "2026-12-28",
+    "day": 1,
+    "overlap": [
+      "authorized",
+      "disclosure",
+      "parties"
+    ],
+    "revision": "0f49dcfed89d0d276d87bcecc4ad9ff41b0a8c3093c7211763038776d7be9e7a",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/glossary/term/confidentiality_impact"
+  },
+  "Configuration baseline": {
+    "checked": "2026-12-28",
+    "day": 80,
+    "overlap": [
+      "system"
+    ],
+    "revision": "6cf280bfdd1c5848bd57f661d63550de7a45f75de2f88ebd5d5a322aa4729b0b",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/glossary/term/configuration_baseline"
+  },
+  "Consistency": {
+    "checked": "2026-12-28",
+    "day": 94,
+    "overlap": [
+      "database",
+      "defined",
+      "transactions"
+    ],
+    "revision": "d5966bf2df32159e84c8d5040b92354ff6451ce8933507b15815e51b1c6c9452",
+    "status": "Lexical lead only",
+    "url": "https://www.postgresql.org/docs/18/mvcc-intro.html"
+  },
+  "Containment": {
+    "checked": "2026-12-28",
+    "day": 83,
+    "overlap": [
+      "active",
+      "incident",
+      "limit",
+      "scope"
+    ],
+    "revision": "e45be0ad5763fdca699534156f66bf2cd94899f304fd5a66bc9e96edaad34b15",
+    "status": "Lexical lead only",
+    "url": "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/operations.html"
+  },
+  "Continuous monitoring": {
+    "checked": "2026-12-28",
+    "day": 30,
+    "overlap": [
+      "ongoing",
+      "status"
+    ],
+    "revision": "1ec585b69c33c88224c9d36d6bb71970e32dd000292aa608ad65f3fcdf8aa352",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/glossary/term/organizational_information_security_continuous_monitoring"
+  },
+  "Contract clause": {
+    "checked": "2026-12-28",
+    "day": 98,
+    "overlap": [
+      "negotiated",
+      "parties"
+    ],
+    "revision": "58854b6c06081d01f83e98d74a6f23540e27b96f4d0926c7c3dc7da2b096f720",
+    "status": "Lexical lead only",
+    "url": "https://assets.publishing.service.gov.uk/media/64197d608fa8f547cab447eb/Miss_L_Marsdan_-v-_The_Welsh_Netball_Association_1600877.2022__-_Reserved_Judgment.pdf#page=14"
+  },
+  "Contractual duty": {
+    "checked": "2026-12-28",
+    "day": 5,
+    "overlap": [
+      "created",
+      "obligation"
+    ],
+    "revision": "602b2dc5f3b2b8f45bd12e78e9993a79115446602c53c96fc35a2ad65b376e36",
+    "status": "Lexical lead only",
+    "url": "https://www.law.cornell.edu/supremecourt/text/460/289"
+  },
+  "Control assessment": {
+    "checked": "2026-12-28",
+    "day": 8,
+    "overlap": [
+      "evaluation"
+    ],
+    "revision": "58c3c46c38d6d9d377ba85cf44f11e60dd7f1372776a059d3c014db2393e49a5",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/glossary/term/security_control_assessment"
+  },
+  "Control operator": {
+    "checked": "2026-12-28",
+    "day": 3,
+    "overlap": [
+      "person"
+    ],
+    "revision": "09d519e6bacfc0f0a4adad0ffc8d9401805aaccd0ba9dbdeb0fbc1938894ef50",
+    "status": "Lexical lead only",
+    "url": "https://www.nist.gov/system/files/documents/smartgrid/InterimSmartGridRoadmapNISTRestructure.pdf#page=42"
+  },
+  "Control plane": {
+    "checked": "2026-12-28",
+    "day": 43,
+    "overlap": [
+      "flow",
+      "traffic"
+    ],
+    "revision": "c5809a7ae8c7ece47de05efdd3a7be777e45c541f561a45addfd317318cb6033",
+    "status": "Lexical lead only",
+    "url": "https://www.rfc-editor.org/rfc/rfc9522.pdf#page=27"
+  },
+  "Controller": {
+    "checked": "2026-12-28",
+    "day": 21,
+    "overlap": [
+      "means",
+      "party",
+      "processing",
+      "purposes"
+    ],
+    "revision": "e2ec14006dc484f6f21d69f3e02c33b4648f45828a20e143ac7eb747ac620883",
+    "status": "Lexical lead only",
+    "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/"
+  },
+  "Convenience sampling": {
+    "checked": "2026-12-28",
+    "day": 68,
+    "overlap": [
+      "available",
+      "choose"
+    ],
+    "revision": "e1a547b3a708a76ac918097b23926d06d51b8d152dd9e0d3e688bfe0af23f241",
+    "status": "Lexical lead only",
+    "url": "https://www.westyorks-ca.gov.uk/media/12621/ecorys_wyvrp-toolkit_section-5-methods.pdf#page=2"
+  },
+  "Copyright": {
+    "checked": "2026-12-28",
+    "day": 5,
+    "overlap": [
+      "expression",
+      "original",
+      "protection"
+    ],
+    "revision": "2de12cad9d90c2b84137bfd0cde0a82fc4e6755ee4eafc91626b5e57dccde0b9",
+    "status": "Lexical lead only",
+    "url": "https://www.law.cornell.edu/wex/copyright"
+  },
+  "Corrective control": {
+    "checked": "2026-12-28",
+    "day": 13,
+    "overlap": [
+      "detected",
+      "measure"
+    ],
+    "revision": "7c9ac2ecb007ee156cb1cf6d617b130bbabd422c3948604b5cb577845b01d75c",
+    "status": "Lexical lead only",
+    "url": "https://www.isaca.org/resources/glossary"
+  },
+  "Cost-benefit analysis": {
+    "checked": "2026-12-28",
+    "day": 8,
+    "overlap": [
+      "comparison",
+      "value"
+    ],
+    "revision": "185375a501a13db5bcc660d68d6a21af272ccb8055611940469c33c0a5633378",
+    "status": "Lexical lead only",
+    "url": "https://www.gov.uk/government/publications/the-magenta-book/magenta-book-annex-a-analytical-methods-for-use-within-an-evaluation-html"
+  },
+  "Criminal proceeding": {
+    "checked": "2026-12-28",
+    "day": 6,
+    "overlap": [
+      "offense",
+      "prosecution"
+    ],
+    "revision": "55d37c76fc1a8f015fbb82b0063b194a8d20f96f1ab569fc37a90d31f30002d7",
+    "status": "Lexical lead only",
+    "url": "https://www.justice.gov/ovw/media/1294726/dl?inline=#page=106"
+  },
+  "Crypto agility": {
+    "checked": "2026-12-28",
+    "day": 36,
+    "overlap": [
+      "ability",
+      "algorithms"
+    ],
+    "revision": "4d6b70cc4360430e142cc7e96be221507d06add2521bf053031478b20fa4cdb9",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/glossary/term/crypto_agility_for_a_computing_system"
+  },
+  "Custodian": {
+    "checked": "2026-12-28",
+    "day": 3,
+    "overlap": [
+      "handling",
+      "instructions"
+    ],
+    "revision": "979a78d559c970a59992c97524abd4bbb400f5fb7eb575fee4e44dd8e7e2d63d",
+    "status": "Lexical lead only",
+    "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=913810#page=47"
+  },
+  "Cut-through": {
+    "checked": "2026-12-28",
+    "day": 46,
+    "overlap": [
+      "before",
+      "forwarding"
+    ],
+    "revision": "1e2a5232b699f1119f3ad89263a41683702883a49bd0777f2a9e090517092838",
+    "status": "Lexical lead only",
+    "url": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus3400s/sw/922/layer2/configuration/guide/b_Cisco_Nexus_3400-S_Series_NX-OS_Layer_2_Switching_Configuration_Guide_922/b_Cisco_Nexus_3400-S_Series_NX-OS_Layer_2_Switching_Configuration_Guide_chapter_0111.pdf#page=1"
+  },
+  "DAC": {
+    "checked": "2026-12-28",
+    "day": 60,
+    "overlap": [
+      "access",
+      "discretion",
+      "object",
+      "owner",
+      "under"
+    ],
+    "revision": "ab9e1f78be66330b90c48fe80d4caebb34bd9aef1c34d9825678b3431e9077dc",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/glossary/term/discretionary_access_control"
+  },
+  "DAST": {
+    "checked": "2026-12-28",
+    "day": 95,
+    "overlap": [
+      "application",
+      "dynamic",
+      "outside",
+      "running",
+      "testing"
+    ],
+    "revision": "e87d92528c7da5dc549bab3d17ed41929040255921ddfacaa018bedf7002a44f",
+    "status": "Lexical lead only",
+    "url": "https://dsomm.owasp.org/mapping"
+  },
+  "DLP": {
+    "checked": "2026-12-28",
+    "day": 26,
+    "overlap": [
+      "controls",
+      "movement",
+      "restricting"
+    ],
+    "revision": "5925ba91d035c8724028d881a17f2c0728e901322f676b1af794d7dc576b0fcf",
+    "status": "Lexical lead only",
+    "url": "https://www.cisa.gov/sites/default/files/publications/cdm-technical-capabilities-vol2-v24.pdf#page=98"
+  },
+  "DNS resolver": {
+    "checked": "2026-12-28",
+    "day": 48,
+    "overlap": [
+      "name",
+      "queries",
+      "service"
+    ],
+    "revision": "c309992862a644b2ab34cf0da9d275a07daad28ae3858c2adcb93e733cb94f43",
+    "status": "Lexical lead only",
+    "url": "https://community.cisco.com/t5/protecting-applications/domain-name-system/td-p/4927569"
+  },
+  "DNSSEC": {
+    "checked": "2026-12-28",
+    "day": 50,
+    "overlap": [
+      "signed",
+      "validation"
+    ],
+    "revision": "6f3d6be8a3b91c0fa5502bef1b3cfd9e12350228d9319165aedbdfae2f3dac7c",
+    "status": "Lexical lead only",
+    "url": "https://www.rfc-editor.org/rfc/pdfrfc/rfc4431.txt.pdf#page=1"
+  },
+  "DRM": {
+    "checked": "2026-12-28",
+    "day": 26,
+    "overlap": [
+      "content",
+      "protected"
+    ],
+    "revision": "19b9d33020dd276cc3e83fb1f3017a924bfff7b4135aefdd0efba73644517f2c",
+    "status": "Lexical lead only",
+    "url": "https://learn.microsoft.com/windows-hardware/drivers/audio/drm-overview"
+  },
+  "Data compression": {
+    "checked": "2026-12-28",
+    "day": 100,
+    "overlap": [
+      "reduce",
+      "size",
+      "storage"
+    ],
+    "revision": "c7e879e000b8feb92593d9e381a68418dda1195ee5784ef7e351311b97e4cb47",
+    "status": "Lexical lead only",
+    "url": "https://archive.owasp.org/index.php/BeNeLux_OWASP_Day_2016-2"
+  },
+  "Data flow": {
+    "checked": "2026-12-28",
+    "day": 14,
+    "overlap": [
+      "elements",
+      "movement"
+    ],
+    "revision": "e5ccf903a4163984388a3cef213ac3484ccf179d90e6a27c103069f223a7536b",
+    "status": "Lexical lead only",
+    "url": "https://learn.microsoft.com/th-th/azure/data-factory/frequently-asked-questions"
+  },
+  "Data link layer": {
+    "checked": "2026-12-28",
+    "day": 40,
+    "overlap": [
+      "access",
+      "local",
+      "media"
+    ],
+    "revision": "28e89bd688bb44dbbfac13c181c91ff4a6a77ed2ec6c6fae7275e5ef823720c8",
+    "status": "Lexical lead only",
+    "url": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/710x/b-ip-addresses-cg-8k-710x/configuring-arp.pdf#page=1"
+  },
+  "Data masking": {
+    "checked": "2026-12-28",
+    "day": 99,
+    "overlap": [
+      "value"
+    ],
+    "revision": "29ad6801762463268788b2ec02e13875d43e7951e01e63f64aa1ea5b68dd1058",
+    "status": "Lexical lead only",
+    "url": "https://public.dhe.ibm.com/software/os/systemz/seminars/infopro/handouts/Taking_back_control_through_security_audit_and_encryption_and_Discovery_privacy_and_archiving_as_part_of_your_information_protection_strategy_.pdf#page=45"
+  },
+  "Data minimization": {
+    "checked": "2026-12-28",
+    "day": 22,
+    "overlap": [
+      "collection",
+      "purpose"
+    ],
+    "revision": "7a95c89c61c2a90bcb937510ba267877972f6694ea265a2cd806481d6c1230f3",
+    "status": "Lexical lead only",
+    "url": "https://eur-lex.europa.eu/resource.html?format=PDF&uri=cellar%3A620b015d-208d-11ee-94cb-01aa75ed71a1.0001.02%2FDOC_1#page=80"
+  },
+  "Data owner": {
+    "checked": "2026-12-28",
+    "day": 17,
+    "revision": "56388a25a8b137de2db9483d59cb0c49574f0212f0be5c29fa5dbff0e71a63a6",
+    "status": "No lexical match"
+  },
+  "Data plane": {
+    "checked": "2026-12-28",
+    "day": 43,
+    "overlap": [
+      "forwarding",
+      "packet"
+    ],
+    "revision": "3d7973776dc09c27fcfcbd7bca7dfbff0fa8e747a74a75d21df38cdf7e07f5ae",
+    "status": "Lexical lead only",
+    "url": "https://www.rfc-editor.org/rfc/rfc9912.pdf#page=29"
+  },
+  "Data residency": {
+    "checked": "2026-12-28",
+    "day": 5,
+    "overlap": [
+      "location",
+      "stored",
+      "where"
+    ],
+    "revision": "4b3337baaa44f78c8088effc66fdf15a8f307ce2b82f21fd4dd3202fc6968df7",
+    "status": "Lexical lead only",
+    "url": "https://learn.microsoft.com/hi-in/microsoft-365/enterprise/m365-dr-overview?view=o365-worldwide"
+  },
+  "Data steward": {
+    "checked": "2026-12-28",
+    "day": 17,
+    "overlap": [
+      "definitions",
+      "quality"
+    ],
+    "revision": "93783a3b0d624307991e0d38a290ac1643d0ccd8be7867db9f1f8983a14e54db",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/glossary/term/data_steward"
+  },
+  "Data store": {
+    "checked": "2026-12-28",
+    "day": 14,
+    "overlap": [
+      "location"
+    ],
+    "revision": "0ebca2d89a5e55b948ddd317c94802be8c7dc48957791ee7b39333b5c2202751",
+    "status": "Lexical lead only",
+    "url": "https://learn.microsoft.com/en-za/azure/data-share/subscribe-to-data-share"
+  },
+  "Data subject": {
+    "checked": "2026-12-28",
+    "day": 17,
+    "overlap": [
+      "person",
+      "personal"
+    ],
+    "revision": "fa2b5176c4796472a04867994ace91e647a224d355507e4683afb58db8bae9e8",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/glossary/term/personal_information"
+  },
+  "Data validation": {
+    "checked": "2026-12-28",
+    "day": 33,
+    "overlap": [
+      "against",
+      "expected"
+    ],
+    "revision": "b838203b286a932b5513bb8c142e0180ad2d0475a3478adac4fc4e0c87ca84e3",
+    "status": "Lexical lead only",
+    "url": "https://nvlpubs.nist.gov/nistpubs/ir/2014/nist.ir.7628r1.pdf#page=496"
+  },
+  "Declassification": {
+    "checked": "2026-12-28",
+    "day": 18,
+    "overlap": [
+      "classification",
+      "removal"
+    ],
+    "revision": "d890e44321979f086ffe33ca694fe585f34513e02264efeff7940656fdc33fa7",
+    "status": "Lexical lead only",
+    "url": "https://www.legislation.gov.uk/eudn/2015/444/pdfs/eudn_20150444_adopted_en.pdf#page=2"
+  },
+  "Decommissioning": {
+    "checked": "2026-12-28",
+    "day": 20,
+    "overlap": [
+      "asset",
+      "service",
+      "taking"
+    ],
+    "revision": "5427b8899f89067a85fee1e419cc4f036ad6b03cba117b8801901cbd25c6c70a",
+    "status": "Lexical lead only",
+    "url": "https://assets.publishing.service.gov.uk/media/6632371769098ded31fca7c1/managing-radioactive-substances-and-nuclear-decommissioning-uk-policy-framework.pdf#page=70"
+  },
+  "Defense in depth": {
+    "checked": "2026-12-28",
+    "day": 27,
+    "overlap": [
+      "layers",
+      "multiple"
+    ],
+    "revision": "59ad0dd5de0ee634b6467821ae84ccb4171a7df43a13c9bdda88f6927ee98edb",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/glossary/term/defense_in_depth"
+  },
+  "Demonstration": {
+    "checked": "2026-12-28",
+    "day": 98,
+    "overlap": [
+      "functionality",
+      "presentation"
+    ],
+    "revision": "860562cad0b5b133eaa47b7f9be760be8dd5abfbd87b908dde8b024e972d0ec2",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/glossary/term/software_system_test_and_evaluation_process"
+  },
+  "Deployment duration": {
+    "checked": "2026-12-28",
+    "day": 85,
+    "revision": "461922f320da6ba14fb7aff49538fd669df31b7230d8aa220d912562da414bc8",
+    "status": "No lexical match"
+  },
+  "Design assessment": {
+    "checked": "2026-12-28",
+    "day": 70,
+    "overlap": [
+      "check",
+      "proposed"
+    ],
+    "revision": "44a12332b71b12eabd430659d78bfd9be701761c5717dd703e4e3d87e93709ba",
+    "status": "Lexical lead only",
+    "url": "https://www.eastsuffolk.gov.uk/assets/Planning/Major-Sites/Humber-Doucy-Lane-appeal-inquiry-core-documents/National-Planning-Policy-and-Guidance/NP6-CIRIA-C753-The-SuDS-Manual-2015.pdf#page=862"
+  },
+  "Design review": {
+    "checked": "2026-12-28",
+    "day": 39,
+    "overlap": [
+      "architecture",
+      "evaluation"
+    ],
+    "revision": "5a53af18696a5c3d30c10f0368854d3ee5e3fd6e26f650a82fe7a55bfe22432c",
+    "status": "Lexical lead only",
+    "url": "https://www.nist.gov/system/files/documents/2021/05/06/LundyCISA%20BriefingSpace%20Cyber%20Symposium%20Access%20for%20Start-Ups.pdf#page=7"
+  },
+  "Destroy": {
+    "checked": "2026-12-28",
+    "day": 24,
+    "overlap": [
+      "media",
+      "sanitization",
+      "storage",
+      "unusable"
+    ],
+    "revision": "b738b3f4d0dafa26310fce8b3d42b75c573acda5719cf891f3d5e3bd8a169217",
+    "status": "Lexical lead only",
+    "url": "https://nvlpubs.nist.gov/nistpubs/specialpublications/nist.sp.800-88r1.pdf"
+  },
+  "Detection": {
+    "checked": "2026-12-28",
+    "day": 83,
+    "overlap": [
+      "incident",
+      "recognize"
+    ],
+    "revision": "a8ced21f8d44f35b2f79c08c5e59559c4b5654970030be4403ac3c941d26126f",
+    "status": "Lexical lead only",
+    "url": "https://www.cisa.gov/sites/default/files/recommended_practices/final-RP_ics_cybersecurity_incident_response_100609.pdf#page=37"
+  },
+  "Detective control": {
+    "checked": "2026-12-28",
+    "day": 13,
+    "overlap": [
+      "event"
+    ],
+    "revision": "ccae6921752e82e27f472ac3da820b55e5676a1f05a5ce4ba73a5490453ebbe5",
+    "status": "Lexical lead only",
+    "url": "https://docs.aws.amazon.com/pdfs/whitepapers/latest/aws-security-incident-response-guide/aws-security-incident-response-guide.pdf#page=41"
+  },
+  "Deterrent control": {
+    "checked": "2026-12-28",
+    "day": 13,
+    "overlap": [
+      "measure"
+    ],
+    "revision": "2cd5379f0cd9047ca6a73bef2a0334c867e53d7cb23c08895ed8c26981fe2cb0",
+    "status": "Lexical lead only",
+    "url": "https://www.scotcourts.gov.uk/media/54tlv02w/2025fai031-fai-shea-john-ryan.pdf#page=102"
+  },
+  "DevSecOps": {
+    "checked": "2026-12-28",
+    "day": 92,
+    "overlap": [
+      "development",
+      "integration",
+      "operations"
+    ],
+    "revision": "3ffc0153ff17c50e772a2a71946f1327d8edfdb4c07d1a6d4dd1ee7595aa33c7",
+    "status": "Lexical lead only",
+    "url": "https://pages.eml.atlassian.com/rs/594-ATC-127/images/Bridging-the-Gap-Whitepaper.pdf#page=40"
+  },
+  "Differential backup": {
+    "checked": "2026-12-28",
+    "day": 82,
+    "overlap": [
+      "changes",
+      "full",
+      "most",
+      "recent",
+      "since"
+    ],
+    "revision": "67f5b43e749bab670e0cc5b497996b314043aa77ead849ffe85dc1503b5f2831",
+    "status": "Lexical lead only",
+    "url": "https://www.ibm.com/think/topics/backup-as-a-service/jcr%3Acontent"
+  },
+  "Digital signature": {
+    "checked": "2026-12-28",
+    "day": 34,
+    "overlap": [
+      "asymmetric",
+      "authentication",
+      "integrity",
+      "origin"
+    ],
+    "revision": "3220047ef68b34947a77339f6df6988a0a2cb7632d0cfd1ad78f64048b3f18e3",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/glossary/term/dsig"
+  },
+  "Directory disablement": {
+    "checked": "2026-12-28",
+    "day": 54,
+    "revision": "97721cd07650b02dc3d2d301ac1b04cd673a70cf3f8e4ec86e4cda2b00f21a39",
+    "status": "No lexical match"
+  },
+  "Discovery": {
+    "checked": "2026-12-28",
+    "day": 18,
+    "overlap": [
+      "finding",
+      "repositories"
+    ],
+    "revision": "a5c9b37da164111f0a7e767aa34bccb008ba10c32f33f606e32664e911b9df76",
+    "status": "Lexical lead only",
+    "url": "https://www.redbooks.ibm.com/redbooks/pdfs/sg247251.pdf#page=82"
+  },
+  "Disposition": {
+    "checked": "2026-12-28",
+    "day": 23,
+    "overlap": [
+      "final",
+      "record"
+    ],
+    "revision": "8862a050047a6db24ed1bd85f2b7866c3a3449b27c6221e94eb57ee2a38872de",
+    "status": "Lexical lead only",
+    "url": "https://www.archives.gov/records-mgmt/policy/electronic-signature-technology.html"
+  },
+  "Dormant account": {
+    "checked": "2026-12-28",
+    "day": 62,
+    "overlap": [
+      "extended",
+      "identity",
+      "period"
+    ],
+    "revision": "768c5417db40d09fae82c69810743e7dffc4a9aadf0d5b3c51f25fff1db7c536",
+    "status": "Lexical lead only",
+    "url": "https://www.cisco.com/c/en/us/td/docs/security/identity/understanding-check-failures/understanding-check-failures.pdf#page=31"
+  },
+  "Drift monitoring": {
+    "checked": "2026-12-28",
+    "day": 33,
+    "overlap": [
+      "patterns",
+      "performance"
+    ],
+    "revision": "fbf3e78e091a4cb2db0b4bfbf1f6d68fb41de238dcb8837785865bb06ed20781",
+    "status": "Lexical lead only",
+    "url": "https://www.nist.gov/system/files/documents/2021/08/23/ai-rmf-rfi-0039-2.pdf#page=25"
+  },
+  "Due care": {
+    "checked": "2026-12-28",
+    "day": 4,
+    "overlap": [
+      "entrusted",
+      "interests",
+      "protect"
+    ],
+    "revision": "ef044782ec12443dc2b53afa2dde6350e65b07ecdb49f6755aea134f1bd788e9",
+    "status": "Lexical lead only",
+    "url": "https://www.london.gov.uk/media/41874/download#page=64"
+  },
+  "Durability": {
+    "checked": "2026-12-28",
+    "day": 94,
+    "overlap": [
+      "changes",
+      "committed",
+      "failures",
+      "survive"
+    ],
+    "revision": "4190dae2101b8f38a1f799110589ba3198413ea0173bed23a0e0b38410414926",
+    "status": "Lexical lead only",
+    "url": "https://publibfp.boulder.ibm.com/epubs/pdf/c1942790.pdf#page=46"
+  },
+  "EDR": {
+    "checked": "2026-12-28",
+    "day": 79,
+    "overlap": [
+      "detection",
+      "endpoint",
+      "response"
+    ],
+    "revision": "2e0355baa588a1cfb1f7b0bd24cd109992a6ec971f7c6a10b48f2e6a0da2cf61",
+    "status": "Lexical lead only",
+    "url": "https://learn.microsoft.com/en-us/microsoft-365/security/defender-endpoint/edr-in-block-mode"
+  },
+  "Economy of mechanism": {
+    "checked": "2026-12-28",
+    "day": 27,
+    "overlap": [
+      "keep",
+      "mechanisms",
+      "simple",
+      "small"
+    ],
+    "revision": "db42afc94dd9b99fcef4a96514118ca596accde445ec2fe72fb5ca7a32abf577",
+    "status": "Lexical lead only",
+    "url": "https://www.mit.edu/~Saltzer/publications/protection/Basic.html"
+  },
+  "Email link": {
+    "checked": "2026-12-28",
+    "day": 65,
+    "overlap": [
+      "delivered"
+    ],
+    "revision": "17c46870ab3ae0a3bd41638b70df33f1a3b65745df31a66399bbbbae404dd9d5",
+    "status": "Lexical lead only",
+    "url": "https://www.cisa.gov/sites/default/files/2024-04/CDMDataModelDocument_v4.1.1.pdf#page=86"
+  },
+  "End of life": {
+    "checked": "2026-12-28",
+    "day": 23,
+    "overlap": [
+      "lifecycle",
+      "milestone",
+      "product"
+    ],
+    "revision": "69d163ee14ccf227e7b69b77c4866034baf438a83c5ed623428510a4e4da3f9a",
+    "status": "Lexical lead only",
+    "url": "https://developer.cisco.com/docs/bcs-operational-insights/product-alerts/"
+  },
+  "End of support": {
+    "checked": "2026-12-28",
+    "day": 23,
+    "overlap": [
+      "assistance",
+      "updates"
+    ],
+    "revision": "8b3e23bc50b8787e0f209c835f23ec683ec31b1a8d465b944c6080b73d8f2189",
+    "status": "Lexical lead only",
+    "url": "https://learn.microsoft.com/en-us/lifecycle/definitions"
+  },
+  "Endurance test": {
+    "checked": "2026-12-28",
+    "day": 96,
+    "overlap": [
+      "operation"
+    ],
+    "revision": "be49d34ad83553aaa351798fc10b074db8d51a2c460ae56853c34cf2ac9e32eb",
+    "status": "Lexical lead only",
+    "url": "https://www.ofgem.gov.uk/sites/default/files/docs/2004/05/10004.pdf#page=15"
+  },
+  "Environmental monitoring": {
+    "checked": "2026-12-28",
+    "day": 37,
+    "overlap": [
+      "conditions",
+      "observation",
+      "such"
+    ],
+    "revision": "6471e1a1be27c0378417b86dd28c19ccb0448185b7046de3b67c1e5d8c9067a5",
+    "status": "Lexical lead only",
+    "url": "https://www.ibm.com/think/topics/environmental-monitoring/jcr%3Acontent"
+  },
+  "Equal error rate": {
+    "checked": "2026-12-28",
+    "day": 56,
+    "overlap": [
+      "false",
+      "operating",
+      "point",
+      "where"
+    ],
+    "revision": "ad3403a3abeb9e0f6f1ff9bfc7ebb834bbc17f04a26a041b2116d9f7f3909c71",
+    "status": "Lexical lead only",
+    "url": "https://www.nist.gov/system/files/documents/2022/11/08/OSAC-SR-Technical-Guidance-Document-Data-Processing-Relevant-Population-Selection-Final.pdf#page=32"
+  },
+  "Eradication": {
+    "checked": "2026-12-28",
+    "day": 83,
+    "overlap": [
+      "artifacts",
+      "cause",
+      "incident",
+      "remove"
+    ],
+    "revision": "a2ec6ebdad56fd0b8ff63ffb37a7ae6eb46a3732703f1b6904482b341beb0601",
+    "status": "Lexical lead only",
+    "url": "https://www.cisa.gov/sites/default/files/2024-08/Federal_Government_Cybersecurity_Incident_and_Vulnerability_Response_Playbooks_508C.pdf"
+  },
+  "Escalation": {
+    "checked": "2026-12-28",
+    "day": 12,
+    "overlap": [
+      "authority",
+      "beyond"
+    ],
+    "revision": "8cff7d3ce73d02f138be1695ae12173f0d44afed404321aab0d3a4aac7b04a92",
+    "status": "Lexical lead only",
+    "url": "https://www.nist.gov/system/files/documents/2021/08/23/ai-rmf-rfi-0037.pdf#page=30"
+  },
+  "Evidence digest": {
+    "checked": "2026-12-28",
+    "day": 78,
+    "overlap": [
+      "value"
+    ],
+    "revision": "44d2dc4f34d0c444179a532848ef46ebe2860d9769341e1c436a0eb26095ce97",
+    "status": "Lexical lead only",
+    "url": "https://pages.nist.gov/OSCAL-Reference/models/v1.0.0/assessment-plan/xml-definitions/"
+  },
+  "Evidence index": {
+    "checked": "2026-12-28",
+    "day": 67,
+    "overlap": [
+      "artifacts",
+      "linking"
+    ],
+    "revision": "0e25de3cea348f9aeb87c153d06e7b47677e0a576690d529ab5beeab0373b76e",
+    "status": "Lexical lead only",
+    "url": "https://www.isaca.org/resources/news-and-trends/industry-news/2025/isoiec-42001-and-eu-ai-act-a-practical-pairing-for-ai-governance"
+  },
+  "Evidence preservation": {
+    "checked": "2026-12-28",
+    "day": 90,
+    "overlap": [
+      "investigation"
+    ],
+    "revision": "619654069315cd5ad24ef3589ad48036cbd8b130f62348705b7c9a8b9e4db699",
+    "status": "Lexical lead only",
+    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf#page=37"
+  },
+  "Exception handling": {
+    "checked": "2026-12-28",
+    "day": 99,
+    "overlap": [
+      "conditions",
+      "manage",
+      "unexpected"
+    ],
+    "revision": "0042e1c262faa4e5f988f4905872ccac10090dec042074eb7716745e142817f2",
+    "status": "Lexical lead only",
+    "url": "https://wiki.owasp.org/images/5/53/OWASP_Code_Review_Guide_v2.pdf#page=115"
+  },
+  "Exception record": {
+    "checked": "2026-12-28",
+    "day": 7,
+    "revision": "9269de74980362158c48c78f40c48d386c3357b230ae886c8e0ae19c9a1a805d",
+    "status": "No lexical match"
+  },
+  "Executive summary": {
+    "checked": "2026-12-28",
+    "day": 67,
+    "overlap": [
+      "findings",
+      "high",
+      "impact",
+      "level"
+    ],
+    "revision": "3740e4469fcf1e75d9bde7a073cb86aa291448a3aaad06d0d715d84d4cd8dbb4",
+    "status": "Lexical lead only",
+    "url": "https://www.nist.gov/system/files/documents/itl/vote/Guidelines_CIF_Template_Manufacturers-2.pdf#page=5"
+  },
+  "Exit interview": {
+    "checked": "2026-12-28",
+    "day": 9,
+    "overlap": [
+      "discussion"
+    ],
+    "revision": "279bf709b09d0b4a38a1ab5f5e2742d3107cbca6b8d070a2c7be3eae34915ce6",
+    "status": "Lexical lead only",
+    "url": "https://www.westofengland-ca.gov.uk/wp-content/uploads/2019/03/37-How-to-Conduct-an-Exit-Interview.pdf#page=2"
+  },
+  "Exposure factor": {
+    "checked": "2026-12-28",
+    "day": 11,
+    "overlap": [
+      "asset",
+      "occurrence",
+      "value"
+    ],
+    "revision": "42e3aec71f04f1453b947612c4d4c26692879f65d781bf857062adee8ea70991",
+    "status": "Lexical lead only",
+    "url": "https://www.nist.gov/system/files/documents/2017/01/19/d3_trk1_zhdanov_good_people_bad_decisions.pdf#page=37"
+  },
+  "External audit": {
+    "checked": "2026-12-28",
+    "day": 66,
+    "overlap": [
+      "criteria",
+      "examination",
+      "independent",
+      "party"
+    ],
+    "revision": "9474ff3e3c5086a1cbe6c4035fd4b346b3c2decc22038c02b260999e6909a5bc",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/glossary/term/audit"
+  },
+  "External entity": {
+    "checked": "2026-12-28",
+    "day": 14,
+    "overlap": [
+      "outside",
+      "system"
+    ],
+    "revision": "252cf33b1a947d2a2e88d08282e8d3b0210cb5ba25596d16a32da4d4bbae220e",
+    "status": "Lexical lead only",
+    "url": "https://learn.microsoft.com/en-us/openspecs/ie_standards/ms-xml/4ef3a272-c583-4349-a7b3-336b534aac6b"
+  },
+  "FIDO passkey": {
+    "checked": "2026-12-28",
+    "day": 65,
+    "revision": "2535f0ad7d4007967f3a61bb70ea522df01d56ddf430ff463806ee5893b83969",
+    "status": "No lexical match"
+  },
+  "FaaS": {
+    "checked": "2026-12-28",
+    "day": 32,
+    "overlap": [
+      "execution",
+      "functions",
+      "infrastructure"
+    ],
+    "revision": "75ca44617064a38318ee7a0f53c8c7a65a2b8bceae215ef31f99a6a1271afa0a",
+    "status": "Lexical lead only",
+    "url": "https://aws.amazon.com/what-is/serverless-computing/?pg=comparison_bottom_contextual_links"
+  },
+  "Fail secure": {
+    "checked": "2026-12-28",
+    "day": 27,
+    "overlap": [
+      "component",
+      "protection"
+    ],
+    "revision": "0e8308bd4a49c5b1f5ea500632500e30e1f8d82badf0dcfd2cce5b51c38d840f",
+    "status": "Lexical lead only",
+    "url": "https://ocw.mit.edu/courses/res-6-004-principles-of-computer-system-design-an-introduction-spring-2009/6b31587ec59b1b002cb7a710d9781453_faults_open_5_0.pdf#page=72"
+  },
+  "Failure to enroll rate": {
+    "checked": "2026-12-28",
+    "day": 56,
+    "overlap": [
+      "fraction"
+    ],
+    "revision": "d5feac3dc063318f8e8029dbd5c82e7f724494039956e2b6e4e9fdb5dc005155",
+    "status": "Lexical lead only",
+    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-76-2.pdf#page=61"
+  },
+  "False acceptance rate": {
+    "checked": "2026-12-28",
+    "day": 56,
+    "overlap": [
+      "attempts",
+      "impostor"
+    ],
+    "revision": "0bef909d561fb910f05164f551342868e189ce1b6a7d647bf5ceb1e12e409f91",
+    "status": "Lexical lead only",
+    "url": "https://nvlpubs.nist.gov/nistpubs/ir/2013/NIST.IR.7298r2.pdf#page=80"
+  },
+  "False negative": {
+    "checked": "2026-12-28",
+    "day": 75,
+    "overlap": [
+      "missed",
+      "test"
+    ],
+    "revision": "f487ddb44752cea1783159569dd62f71615681cb18d225273687093f279735f5",
+    "status": "Lexical lead only",
+    "url": "https://www.nist.gov/system/files/documents/2017/05/01/nist_2017_pilot_opensat_eval_plan_v2.1_05-01-17.pdf#page=17"
+  },
+  "False positive": {
+    "checked": "2026-12-28",
+    "day": 75,
+    "overlap": [
+      "does",
+      "exist",
+      "problem"
+    ],
+    "revision": "278406aac6c9efab39c5aac07b460471a655c3240beb1f79e5ee0dc977774c48",
+    "status": "Lexical lead only",
+    "url": "https://www.nist.gov/system/files/documents/itl/Ritter_ADVISING-THE-GOVERNMENT-ON-BOTS.pdf#page=7"
+  },
+  "False rejection rate": {
+    "checked": "2026-12-28",
+    "day": 56,
+    "overlap": [
+      "attempts"
+    ],
+    "revision": "645e6064df26845f9129c4f21bf7ff6fb32ab59ee7316fc22bbcde669fa8db90",
+    "status": "Lexical lead only",
+    "url": "https://nvlpubs.nist.gov/nistpubs/ir/2013/nist.ir.7298r2.pdf#page=81"
+  },
+  "Feature flagging": {
+    "checked": "2026-12-28",
+    "day": 100,
+    "overlap": [
+      "control"
+    ],
+    "revision": "27a4cd9b3c420a55cc01acb214c44558c580dba0d169efe3b273240a7c0b47de",
+    "status": "Lexical lead only",
+    "url": "https://docs.cloud.google.com/app-lifecycle-manager/flags/flags-standalone-quickstart?hl=en"
+  },
+  "File deletion": {
+    "checked": "2026-12-28",
+    "day": 24,
+    "overlap": [
+      "normal",
+      "removal"
+    ],
+    "revision": "b72a7f3753cb137e2f51c37bf95337df7cc63f140bf4ba1050975152055d0ea5",
+    "status": "Lexical lead only",
+    "url": "https://www.redbooks.ibm.com/redpapers/pdfs/redp5426.pdf#page=26"
+  },
+  "Flooding": {
+    "checked": "2026-12-28",
+    "day": 41,
+    "overlap": [
+      "across",
+      "forwarding",
+      "links"
+    ],
+    "revision": "dc69d11d5c2f9f670f246303ddf85b19af59d0039a6f72bb9735a6dd5f5747eb",
+    "status": "Lexical lead only",
+    "url": "https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6000-series-switches/23563-143.pdf#page=2"
+  },
+  "Flow collector": {
+    "checked": "2026-12-28",
+    "day": 48,
+    "overlap": [
+      "connection",
+      "metadata"
+    ],
+    "revision": "254dd95ce61ad119bcbfdb2759c86cbe3749e7ea5822d3fdb0d02a20a5f53162",
+    "status": "Lexical lead only",
+    "url": "https://www.cisco.com/c/dam/en/us/td/docs/solutions/CVD/Campus/eta-design-guide-2019oct.pdf#page=10"
+  },
+  "Fourth-party risk": {
+    "checked": "2026-12-28",
+    "day": 15,
+    "overlap": [
+      "exposure",
+      "supplier",
+      "suppliers"
+    ],
+    "revision": "a88766aa2845332b5094829346e958073cf3619972b01873661cf3e26c663af6",
+    "status": "Lexical lead only",
+    "url": "https://downloads.modern-slavery-statement-registry.service.gov.uk/pdf-published/Cq9FQj7e/2024/Clifford%20Chance%20Modern%20Slavery%20Statement%20FY24.pdf#page=5"
+  },
+  "Full backup": {
+    "checked": "2026-12-28",
+    "day": 82,
+    "overlap": [
+      "selected"
+    ],
+    "revision": "d98aff266ab61922b285b6b57e803b3592aa53d650fc4bfbea7fe389761cfd4b",
+    "status": "Lexical lead only",
+    "url": "https://public.dhe.ibm.com/software/dw/db2/express-c/wiki/Getting_Started_with_IBM_Data_Studio_for_DB2_p3.pdf#page=109"
+  },
+  "Full disk encryption": {
+    "checked": "2026-12-28",
+    "day": 25,
+    "overlap": [
+      "locked",
+      "protection",
+      "stored"
+    ],
+    "revision": "490cfef109898ae4b84afda5b6bbff06606746d2bc5388656afd16e98817c258",
+    "status": "Lexical lead only",
+    "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=932835#page=101"
+  },
+  "Full interruption test": {
+    "checked": "2026-12-28",
+    "day": 89,
+    "revision": "5d2ab63b176714de2593027559ee1adb897a16d144dad92e700f0fb1fe43d834",
+    "status": "No lexical match"
+  },
+  "Full tunneling": {
+    "checked": "2026-12-28",
+    "day": 51,
+    "overlap": [
+      "through",
+      "traffic",
+      "tunnel"
+    ],
+    "revision": "7cc0f0ad0eb75ba0371722a20dc4b56e1f402cb17893a7b49a9ba1475e42470b",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/glossary/term/full_tunneling"
+  },
+  "Function coverage": {
+    "checked": "2026-12-28",
+    "day": 71,
+    "revision": "a3332359c3ac8ef08734c439d2199db00eaa5d435687884f2211a99a009a1958",
+    "status": "No lexical match"
+  },
+  "Gap analysis": {
+    "checked": "2026-12-28",
+    "day": 8,
+    "overlap": [
+      "current",
+      "desired"
+    ],
+    "revision": "c33343198a400a3ca8d783ead2a5a70e0225a7e959eeadb4215764cf91851eed",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/glossary/term/gap_analysis"
+  },
+  "Generator": {
+    "checked": "2026-12-28",
+    "day": 38,
+    "overlap": [
+      "fuel",
+      "input",
+      "power",
+      "source"
+    ],
+    "revision": "1e5b1dbd36cdaff04705ce9998d4dc2b93511d08c77188a54eb19266f35b80db",
+    "status": "Lexical lead only",
+    "url": "https://www.nist.gov/system/files/documents/pml/high_megawatt/APP-Alexander-IdealPowerConverters.pdf#page=2"
+  },
+  "Governance charter": {
+    "checked": "2026-12-28",
+    "day": 4,
+    "overlap": [
+      "authority",
+      "oversight"
+    ],
+    "revision": "d7f79b319348410f2b4f93e2dd06943cf8e9d48d36118049eab22afa0a6e0942",
+    "status": "Lexical lead only",
+    "url": "https://engage.isaca.org/wellingtonchapter/about/aboutchapter/chapter-governance"
+  },
+  "Graham-Denning": {
+    "checked": "2026-12-28",
+    "day": 29,
+    "overlap": [
+      "objects",
+      "rules",
+      "subjects"
+    ],
+    "revision": "f0148f6a24b6b6727d9624d6a2733c28e7bf6a60c6716302f73b2135f600645b",
+    "status": "Lexical lead only",
+    "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=911110#page=15"
+  },
+  "Guest account": {
+    "checked": "2026-12-28",
+    "day": 57,
+    "overlap": [
+      "access",
+      "limited",
+      "outside"
+    ],
+    "revision": "a3d6b318cb6b410ded8ec60107c8f97e2797fcc3bb02f8f5b123ee555cc042cc",
+    "status": "Lexical lead only",
+    "url": "https://community.cisco.com/kxiwq67737/attachments/kxiwq67737/video_parceiros/164/2/Cisco-on-Cisco%20-%20Journey%20to%20Trustsec%20and%20ISE%20%28PVT%29.pdf#page=15"
+  },
+  "Guideline": {
+    "checked": "2026-12-28",
+    "day": 7,
+    "overlap": [
+      "practice",
+      "recommended"
+    ],
+    "revision": "b24f2c06d1d36a7967fa1665856d72cd49729bd6e1fcd3c2e8696febae9385d3",
+    "status": "Lexical lead only",
+    "url": "https://www.nist.gov/glossary-term/24811"
+  },
+  "HSM": {
+    "checked": "2026-12-28",
+    "day": 31,
+    "overlap": [
+      "cryptographic",
+      "module",
+      "operations",
+      "protected"
+    ],
+    "revision": "b4f20e2de62dcd3309fc68cdb103253051b182ce1a6366c47a8dbe4d8eb04004",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/CSRC/media/projects/cryptographic-module-validation-program/documents/security-policies/140sp3373.pdf#page=4"
+  },
+  "HVAC": {
+    "checked": "2026-12-28",
+    "day": 38,
+    "overlap": [
+      "systems",
+      "ventilation"
+    ],
+    "revision": "e00611eb3d1a71b3b59f19e925e018458a0f7859842fff815e2cbd350f93148c",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/glossary/term/hvac"
+  },
+  "Handling matrix": {
+    "checked": "2026-12-28",
+    "day": 19,
+    "revision": "9fb27f8f7fe3485b1ee42d6afff365e36fecea17a8d6bcbc535e9dc51f5f9946",
+    "status": "No lexical match"
+  },
+  "Hardening": {
+    "checked": "2026-12-28",
+    "day": 20,
+    "overlap": [
+      "system",
+      "unnecessary"
+    ],
+    "revision": "65265406c0e5d49a85af089acce99f5433e3cc49a099a7f94ed003c0ef16c920",
+    "status": "Lexical lead only",
+    "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=908647#page=5"
+  },
+  "Honor confidentiality": {
+    "checked": "2026-12-28",
+    "day": 2,
+    "overlap": [
+      "limits"
+    ],
+    "revision": "1b496054a058d82c526309961005de6e57b056d83ff118c3e26041d38d62ab07",
+    "status": "Lexical lead only",
+    "url": "https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-13/documents/586823/902601891352965-terms-and-conditions-2022-05-17-1525.pdf#page=3"
+  },
+  "Hot site": {
+    "checked": "2026-12-28",
+    "day": 88,
+    "overlap": [
+      "equipped",
+      "facility"
+    ],
+    "revision": "b14f764cd3af66dec9d9c13d594d372481f4d1c269f4b4a920e63ec58c176d10",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/glossary/term/hot_site"
+  },
+  "Hypervisor": {
+    "checked": "2026-12-28",
+    "day": 31,
+    "overlap": [
+      "execution",
+      "machine",
+      "virtual"
+    ],
+    "revision": "3b2465454e48978d42e421bc51f068c0efb7c8178ba32ed1fa095e28c081c398",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/glossary/term/hypervisor"
+  },
+  "IAST": {
+    "checked": "2026-12-28",
+    "day": 95,
+    "overlap": [
+      "analysis",
+      "application",
+      "during",
+      "execution"
+    ],
+    "revision": "d29dd68bcf857e4b833c4bb8d1a8b5d220e61c1267e6e606e0d42c8d34f3c995",
+    "status": "Lexical lead only",
+    "url": "https://owaspla.owasp.org/assets/prez/OWASPLA_prez_2024_08.pdf#page=8"
+  },
+  "IOMMU": {
+    "checked": "2026-12-28",
+    "day": 31,
+    "overlap": [
+      "access",
+      "controlling",
+      "device",
+      "hardware",
+      "memory"
+    ],
+    "revision": "24f4454c8c2aa2b53e82b61f6680ab2369adbb3f6640eab608033c4cbb9ef671",
+    "status": "Lexical lead only",
+    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-125Ar1.pdf#page=9"
+  },
+  "IPS": {
+    "checked": "2026-12-28",
+    "day": 48,
+    "overlap": [
+      "intrusion",
+      "path",
+      "prevention",
+      "traffic"
+    ],
+    "revision": "a934ea64db2eb13c848d25f762d53d7cc11d239ddc279a2b44a0d7d363f5629b",
+    "status": "Lexical lead only",
+    "url": "https://www.cisco.com/en/US/docs/solutions/Enterprise/Mobility/emob30dg/SecInteg.pdf#page=2"
+  },
+  "IPsec AH": {
+    "checked": "2026-12-28",
+    "day": 51,
+    "revision": "16e93972e3a40a4ecdfc57eb580a5b95ebae55807abcfcf2b3c6257a8b0fa671",
+    "status": "No lexical match"
+  },
+  "IPsec ESP transport": {
+    "checked": "2026-12-28",
+    "day": 51,
+    "overlap": [
+      "content",
+      "header"
+    ],
+    "revision": "ae5bdfe0a2b1149b35d3d6aa192c39f6e7c718b4609f866947536c50320ab725",
+    "status": "Lexical lead only",
+    "url": "https://www.rfc-editor.org/info/rfc3788/"
+  },
+  "IPsec ESP tunnel with encryption": {
+    "checked": "2026-12-28",
+    "day": 51,
+    "revision": "92b95da7a3d45bd409d66fbebeab2bf651713b8c2f1da13525c76a3cfcaf444f",
+    "status": "No lexical match"
+  },
+  "ISO 27001 certificate": {
+    "checked": "2026-12-28",
+    "day": 77,
+    "overlap": [
+      "certification",
+      "management",
+      "scope",
+      "system"
+    ],
+    "revision": "d1d1d59f148f36dc200d02fc125de06bc2973f5f879b03c736cc1b22db1f2adc",
+    "status": "Lexical lead only",
+    "url": "https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-14/documents/92257/405313007967575-service-definition-document-2024-05-07-0802.pdf#page=21"
+  },
+  "IaaS": {
+    "checked": "2026-12-28",
+    "day": 32,
+    "overlap": [
+      "customer",
+      "guest",
+      "infrastructure",
+      "systems"
+    ],
+    "revision": "b7f7c32b7b92359d261316c8fe75955c4d5f287f65572393be76f06313a21d6c",
+    "status": "Lexical lead only",
+    "url": "https://aws.amazon.com/compliance/shared-responsibility-model/"
+  },
+  "Identification": {
+    "checked": "2026-12-28",
+    "day": 53,
+    "overlap": [
+      "claimed",
+      "identity"
+    ],
+    "revision": "f76a5b65f32cf9f6fba8ed93e3149a3dc1021e52ded8f9374352b476aef6908b",
+    "status": "Lexical lead only",
+    "url": "https://www.nist.gov/glossary-term/39101"
+  },
+  "Identity proofing": {
+    "checked": "2026-12-28",
+    "day": 53,
+    "overlap": [
+      "applicant",
+      "enrollment"
+    ],
+    "revision": "e270a408c2ebe5db7f0321addabf6bf864ea5f3f8a2de78ca35d3954b09f0833",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/glossary/term/identity_proofing"
+  },
+  "Identity provider": {
+    "checked": "2026-12-28",
+    "day": 59,
+    "overlap": [
+      "authenticating",
+      "party",
+      "user"
+    ],
+    "revision": "7532e40f76192539f11c4fa15876bc5eece90a69f51a78db59d275b088aa3fd9",
+    "status": "Lexical lead only",
+    "url": "https://www.rfc-editor.org/rfc/rfc8827.pdf#page=19"
+  },
+  "Imaging": {
+    "checked": "2026-12-28",
+    "day": 20,
+    "overlap": [
+      "capturing",
+      "system"
+    ],
+    "revision": "572ff650897b42807f3957c9f19423cef7fb162dee57513afb0e6365609bd4da",
+    "status": "Lexical lead only",
+    "url": "https://www.nist.gov/glossary-term/39531"
+  },
+  "Impact": {
+    "checked": "2026-12-28",
+    "day": 10,
+    "overlap": [
+      "consequences",
+      "magnitude"
+    ],
+    "revision": "7fce387b3d4ce29f16012d03a401053e2f7f0fd58524dbd94d8b4b070a82e782",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/glossary/term/impact_level"
+  },
+  "Implementation": {
+    "checked": "2026-12-28",
+    "day": 30,
+    "overlap": [
+      "safeguard",
+      "selected"
+    ],
+    "revision": "7fa924185b7345a428acd15f6dab1bee07498d7dd3f52da438b666d23466bb50",
+    "status": "Lexical lead only",
+    "url": "https://nvlpubs.nist.gov/nistpubs/specialpublications/nist.sp.800-160.pdf#page=134"
+  },
+  "Implementation phase": {
+    "checked": "2026-12-28",
+    "day": 91,
+    "overlap": [
+      "translate",
+      "working"
+    ],
+    "revision": "d619257815c2e65ab5c25d8ff3671496f58f93af9cf8c30a6d680499cc461e2b",
+    "status": "Lexical lead only",
+    "url": "https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-14/documents/92827/762408180134575-pricing-document-2024-05-01-0958.pdf#page=5"
+  },
+  "Implementation plan": {
+    "checked": "2026-12-28",
+    "day": 86,
+    "overlap": [
+      "change",
+      "proposed"
+    ],
+    "revision": "ca6822d9fa788486c137ed40e782c84058fe30e27c4685e846e6899565c10319",
+    "status": "Lexical lead only",
+    "url": "https://www.nist.gov/system/files/documents/2017/05/09/2010_pc_slides_final_gburgweb.pdf#page=71"
+  },
+  "In-band management": {
+    "checked": "2026-12-28",
+    "day": 49,
+    "overlap": [
+      "network"
+    ],
+    "revision": "62a450f92c3e5c62db57046c6d3e118502dab12c2d366028a5b9567e7e408f14",
+    "status": "Lexical lead only",
+    "url": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/aci/apic/sw/5-x/basic-configuration/cisco-apic-basic-configuration-guide-50x/management-50x.pdf#page=3"
+  },
+  "Inconclusive result": {
+    "checked": "2026-12-28",
+    "day": 75,
+    "overlap": [
+      "evidence",
+      "outcome"
+    ],
+    "revision": "652c7e95259e6bc0ff6734b90ce492a2225387c24ebee0738d9b6a54f670017a",
+    "status": "Lexical lead only",
+    "url": "https://assets.publishing.service.gov.uk/media/5a7c2b0be5274a1f5cc763ae/16_nhs_downs_syndrome_screening_trisomy_21.pdf#page=13"
+  },
+  "Incremental backup": {
+    "checked": "2026-12-28",
+    "day": 82,
+    "overlap": [
+      "changes",
+      "since"
+    ],
+    "revision": "7b2b714d53955c1f4a453ff305c4a19dc905712f9d74ca386c99175eadaea0e6",
+    "status": "Lexical lead only",
+    "url": "https://www.redbooks.ibm.com/redbooks/pdfs/sg246299.pdf#page=149"
+  },
+  "Independent review": {
+    "checked": "2026-12-28",
+    "day": 93,
+    "overlap": [
+      "approval",
+      "reviewer"
+    ],
+    "revision": "0f8d7ebe8198f1b3ddf77c569eb5bc8304dfc74d408635734452e39531f4fbda",
+    "status": "Lexical lead only",
+    "url": "https://docs.aws.amazon.com/zh_tw/wellarchitected/latest/agentic-ai-lens/agentsec07-bp03.html"
+  },
+  "Industry review": {
+    "checked": "2026-12-28",
+    "day": 6,
+    "overlap": [
+      "under"
+    ],
+    "revision": "16dbac57a3d0010bef64c0d3aff7dbf56cd77225a7ef5a23b13468be7fe4dc53",
+    "status": "Lexical lead only",
+    "url": "https://cy.ons.gov.uk/economy/grossdomesticproductgdp/methodologies/outputapproachtogrossdomesticproductgdp"
+  },
+  "Inherence factor": {
+    "checked": "2026-12-28",
+    "day": 55,
+    "overlap": [
+      "something"
+    ],
+    "revision": "e5dc5b9583bc0e11dc0bf13b9b8140c93808243fae35db1ed5808e7fcdeb24c3",
+    "status": "Lexical lead only",
+    "url": "https://www.cisco.com/security/pki/policies/CiscoRXCR2-CPS.pdf#page=41"
+  },
+  "Input validation": {
+    "checked": "2026-12-28",
+    "day": 99,
+    "overlap": [
+      "against",
+      "expected",
+      "rules",
+      "values"
+    ],
+    "revision": "40fd5618d44fa4d12c0eafab482fb01c24929c35af517a6a9b28aac060d43d13",
+    "status": "Lexical lead only",
+    "url": "https://cornucopia.owasp.org/taxonomy/asvs-5.0/02-validation-and-business-logic/02-input-validation"
+  },
+  "Inquiry": {
+    "checked": "2026-12-28",
+    "day": 69,
+    "overlap": [
+      "about",
+      "activities",
+      "personnel"
+    ],
+    "revision": "79e6a5d6043e430f641a8a44ab0f49c604b1bdfc69cb58f72b0bac56617df4de",
+    "status": "Lexical lead only",
+    "url": "https://pcaobus.org/standards/auditing/documents/auditing_standards_audits_fyb_after_june_16_2024_before_fyb_december-14-2024.pdf#page=24"
+  },
+  "Inspection": {
+    "checked": "2026-12-28",
+    "day": 69,
+    "overlap": [
+      "records"
+    ],
+    "revision": "7fc152293bd4277d80d749d0418c51e07ce8a96bd0a79d6fcd114154506d08d1",
+    "status": "Lexical lead only",
+    "url": "https://pcaobus.org/oversight/standards/archived-standards/pre-reorganized-auditing-standards-interpretations/details/auditing-standard-no-15_1787"
+  },
+  "Integration test": {
+    "checked": "2026-12-28",
+    "day": 96,
+    "overlap": [
+      "behavior",
+      "component"
+    ],
+    "revision": "d0bb23826c8041ad3265b7441d622251e848a06d6fd277b20caf6bbee8d8de5d",
+    "status": "Lexical lead only",
+    "url": "https://www.istqb.org/wp-content/uploads/2025/02/ISTQB_STE_Syllabus_v1.0.pdf#page=39"
+  },
+  "Integrity": {
+    "checked": "2026-12-28",
+    "day": 1,
+    "overlap": [
+      "against",
+      "destruction",
+      "improper",
+      "protection"
+    ],
+    "revision": "a378046b6298b4a9d9df315b4391bc86950ad3dcfe94d2cef4b4ca09b9dfdc1f",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/glossary/term/integrity"
+  },
+  "Internal audit": {
+    "checked": "2026-12-28",
+    "day": 66,
+    "overlap": [
+      "assurance",
+      "function",
+      "organization",
+      "within"
+    ],
+    "revision": "a0d79ba032fe162347a4d6c845f698d8ee7213e53e3f6330b88f9481c0989748",
+    "status": "Lexical lead only",
+    "url": "https://www.theiia.org/globalassets/site/about-us/advocacy/the-iias-corporate-governance-engagement-program/extracted-from-public-company-series.pdf#page=2"
+  },
+  "Internal auditor": {
+    "checked": "2026-12-28",
+    "day": 3,
+    "overlap": [
+      "organization"
+    ],
+    "revision": "4fe316c0d8943ae8f3b359465d6bac2f33019d13f2c38b5572d7ad768ff4a466",
+    "status": "Lexical lead only",
+    "url": "https://www.nist.gov/mep/successstories/2023/internal-auditor-training-leads-investment"
+  },
+  "Inventory": {
+    "checked": "2026-12-28",
+    "day": 18,
+    "overlap": [
+      "assets",
+      "catalog"
+    ],
+    "revision": "83501c2e34d48fcab027a0731b7fd0837c641752409efbe7196fa67f3051a7a4",
+    "status": "Lexical lead only",
+    "url": "https://nvlpubs.nist.gov/nistpubs/ir/2015/NIST.IR.7966.pdf#page=43"
+  },
+  "Inventory identifier": {
+    "checked": "2026-12-28",
+    "day": 85,
+    "overlap": [
+      "asset",
+      "reference"
+    ],
+    "revision": "957593ebce4f72601194817ebc007cc55a0aca8efbfeb6e7d27c5d5bfcbba15f",
+    "status": "Lexical lead only",
+    "url": "https://scs.owasp.org/handbooks/pdfs/07-infrastructure-security.pdf#page=16"
+  },
+  "Isolation": {
+    "checked": "2026-12-28",
+    "day": 28,
+    "overlap": [
+      "interference",
+      "limit",
+      "separate",
+      "workloads"
+    ],
+    "revision": "1006f9275c1cf1294811ecf23ddc1beef26eed51fe48f0742a41f13170acc019",
+    "status": "Lexical lead only",
+    "url": "https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-14/documents/708022/470061498803697-service-definition-document-2024-05-07-0946.pdf#page=5"
+  },
+  "Jitter": {
+    "checked": "2026-12-28",
+    "day": 42,
+    "overlap": [
+      "delay",
+      "packet",
+      "variation"
+    ],
+    "revision": "611a91c41bd3c14b3356747144b03ba5833f62a90fe6dd0a5330433d6544de99",
+    "status": "Lexical lead only",
+    "url": "https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/uc_system/UC8-5-1/system_description/SDIPC.pdf#page=9"
+  },
+  "Job rotation": {
+    "checked": "2026-12-28",
+    "day": 9,
+    "overlap": [
+      "periodic"
+    ],
+    "revision": "a0fa0c1825fbee540050b0dd3b6639aa39fa420ff1407bfe9ef4141c4072123d",
+    "status": "Lexical lead only",
+    "url": "https://www.nist.gov/document/upskillreskillwebinarfinalpdf#page=15"
+  },
+  "Judgmental sampling": {
+    "checked": "2026-12-28",
+    "day": 68,
+    "overlap": [
+      "discretion",
+      "items"
+    ],
+    "revision": "8e49adb6fa5e7af3a64ad813a626be05abb0601503772c92a3ee5eedf24de671",
+    "status": "Lexical lead only",
+    "url": "https://assets.publishing.service.gov.uk/media/6aa90032bb07ec93df61307e/Grants_Continious_Improvement_Assessment_Framework_v2.3.pdf#page=31"
+  },
+  "Jurisdiction": {
+    "checked": "2026-12-28",
+    "day": 5,
+    "overlap": [
+      "authority",
+      "legal",
+      "parties",
+      "scope"
+    ],
+    "revision": "bfa34db552980957d041eb74e98efef1b0eb1c45f4e3b969849ccbc9e4194709",
+    "status": "Lexical lead only",
+    "url": "https://www.law.cornell.edu/wex/territorial_jurisdiction"
+  },
+  "Just-in-time access": {
+    "checked": "2026-12-28",
+    "day": 63,
+    "overlap": [
+      "grant",
+      "needed"
+    ],
+    "revision": "1978c2a1d2e62dfb02cb3fff260ba21ef3ae735ad3a67006446e2755e1c376d0",
+    "status": "Lexical lead only",
+    "url": "https://learn.microsoft.com/th-th/entra/fundamentals/zero-trust-protect-identities"
+  },
+  "Kanban": {
+    "checked": "2026-12-28",
+    "day": 92,
+    "overlap": [
+      "flow",
+      "limits",
+      "management",
+      "progress",
+      "visual",
+      "work"
+    ],
+    "revision": "dd92bd7c472637e840db7318b140b5d8ec7a5326ed1e84e3e084cd65b7e7c9c8",
+    "status": "Lexical lead only",
+    "url": "https://www.atlassian.com/agile/kanban/"
+  },
+  "Kerberos": {
+    "checked": "2026-12-28",
+    "day": 64,
+    "overlap": [
+      "authentication",
+      "based",
+      "center",
+      "distribution",
+      "ticket",
+      "trusted"
+    ],
+    "revision": "ec59a90b133471a4861fde7ef4e4cd1cd65d37d33a4569972ba5db03501c7e69",
+    "status": "Lexical lead only",
+    "url": "https://www.rfc-editor.org/info/rfc3129/"
+  },
+  "Key agreement": {
+    "checked": "2026-12-28",
+    "day": 34,
+    "overlap": [
+      "establishment",
+      "material",
+      "participants",
+      "shared"
+    ],
+    "revision": "7f1a07f53bb56d2cfe9ab86b2d9356747b47bc1f7d39e70d168723d8f2b3251f",
+    "status": "Lexical lead only",
+    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-175Br1.pdf#page=60"
+  },
+  "Key destruction": {
+    "checked": "2026-12-28",
+    "day": 36,
+    "overlap": [
+      "material"
+    ],
+    "revision": "2ee631ab7e15e9c3a25476786b442f50da3b00d5476d064afde959619767a5bd",
+    "status": "Lexical lead only",
+    "url": "https://nvlpubs.nist.gov/nistpubs/specialpublications/nist.sp.800-57pt1r5.pdf#page=25"
+  },
+  "Key escrow": {
+    "checked": "2026-12-28",
+    "day": 36,
+    "overlap": [
+      "material"
+    ],
+    "revision": "b4151a1e7e8b147ea295b6b50c85fb081a96ddbc6b1174004567a4d1d32b7afa",
+    "status": "Lexical lead only",
+    "url": "https://public.dhe.ibm.com/software/security/keyworks/library/publications/kr_spi.pdf#page=9"
+  },
+  "Key performance indicator": {
+    "checked": "2026-12-28",
+    "day": 73,
+    "overlap": [
+      "measure",
+      "objective",
+      "progress",
+      "toward"
+    ],
+    "revision": "d154c9fa0e0665fe5e2c1a6a9e2137049f2ab299d63bfa359e098baf648edbb8",
+    "status": "Lexical lead only",
+    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-55v2.pdf#page=32"
+  },
+  "Key risk indicator": {
+    "checked": "2026-12-28",
+    "day": 73,
+    "overlap": [
+      "measure"
+    ],
+    "revision": "78e3ff153b3f968526b13ee7368fb68b3d6b1d14b57e57653e791404ab65bc3a",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/glossary/term/key_risk_indicator"
+  },
+  "Key rotation": {
+    "checked": "2026-12-28",
+    "day": 36,
+    "overlap": [
+      "keys"
+    ],
+    "revision": "bd77c8488911547f7a3e68e9e99dffbea106eec96e2d6397c3e8cfc140f3904f",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/glossary/term/key_rotation"
+  },
+  "Knowledge factor": {
+    "checked": "2026-12-28",
+    "day": 55,
+    "overlap": [
+      "knows",
+      "something"
+    ],
+    "revision": "31facb3545bed9d5c4c0c037266d6b557ce5c36c8ad5739f9bac0fd321786719",
+    "status": "Lexical lead only",
+    "url": "https://www.ibm.com/think/topics/2fa"
+  },
+  "LDAP": {
+    "checked": "2026-12-28",
+    "day": 58,
+    "overlap": [
+      "directory",
+      "protocol"
+    ],
+    "revision": "b63a8c35360b700b583809316cbe36cd2b7bf042a7fcbc18c992c6aa1978b90a",
+    "status": "Lexical lead only",
+    "url": "https://learn.microsoft.com/previous-versions/windows/desktop/ldap/lightweight-directory-access-protocol-ldap-api"
+  },
+  "Labeling": {
+    "checked": "2026-12-28",
+    "day": 18,
+    "overlap": [
+      "asset",
+      "assigned",
+      "marking"
+    ],
+    "revision": "4bb10da4afa56420480f2f0c8dc4acda52305592c03c804d59a7d5a23f8bfa00",
+    "status": "Lexical lead only",
+    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf?4d18fa22_page=9&b542f830_page=6#page=72"
+  },
+  "Latency": {
+    "checked": "2026-12-28",
+    "day": 42,
+    "overlap": [
+      "delivery"
+    ],
+    "revision": "201b399fd67d031a5c4b3fb5d307589bea03af05b5b3448a84313ffff186ded0",
+    "status": "Lexical lead only",
+    "url": "https://www.cisco.com/c/dam/global/en_au/products/pdfs/cloud_rfp.pdf#page=14"
+  },
+  "Least common mechanism": {
+    "checked": "2026-12-28",
+    "day": 28,
+    "overlap": [
+      "mechanisms",
+      "minimize",
+      "shared",
+      "users"
+    ],
+    "revision": "836b23868437099ece02c6e8c1373446692a1710de1baf5ed217c024ae1c12c5",
+    "status": "Lexical lead only",
+    "url": "https://web.mit.edu/saltzer/www/publications/protection/Basic.html"
+  },
+  "Least functionality": {
+    "checked": "2026-12-28",
+    "day": 81,
+    "overlap": [
+      "capabilities",
+      "essential",
+      "only",
+      "provide",
+      "system"
+    ],
+    "revision": "481cf078650c1e8d23ed20c003983d1b084f455c74e4cf9a22fe2a0a387d32f6",
+    "status": "Lexical lead only",
+    "url": "https://nvlpubs.nist.gov/nistpubs/specialpublications/nist.sp.800-171.pdf?feed=rss#page=45"
+  },
+  "Least privilege": {
+    "checked": "2026-12-28",
+    "day": 27,
+    "overlap": [
+      "needed",
+      "only",
+      "permissions"
+    ],
+    "revision": "d511ef5694d6b50157ed3d72ca38846e9533934700936c6e609dabcd9fef1084",
+    "status": "Lexical lead only",
+    "url": "https://www.mit.edu/~jlrubin/public/pdfs/828report.pdf#page=1"
+  },
+  "Legal hold": {
+    "checked": "2026-12-28",
+    "day": 23,
+    "overlap": [
+      "disposal",
+      "preservation"
+    ],
+    "revision": "0811ec548435f9b8e2125afa8eb2386528fa03b359c3561881328a57544511f0",
+    "status": "Lexical lead only",
+    "url": "https://www.gov.uk/government/publications/records-and-information-created-by-hmrc/hmrc-records-and-information-collection-policy"
+  },
+  "Lessons learned": {
+    "checked": "2026-12-28",
+    "day": 83,
+    "overlap": [
+      "experience",
+      "future",
+      "translate"
+    ],
+    "revision": "f757a64a2fc3458c96e4e9bbe7c6c5b3dc6af5ec8b7f3509df0f6f6f7bda089d",
+    "status": "Lexical lead only",
+    "url": "https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-13/documents/706690/163797979298124-service-definition-document-2022-05-14-0937.pdf#page=1"
+  },
+  "License agreement": {
+    "checked": "2026-12-28",
+    "day": 97,
+    "overlap": [
+      "software",
+      "terms"
+    ],
+    "revision": "b2e8d69ebb36bc0ab1155c6656524c54bdce15d9d1864a9dce2cd21adeb9fcc7",
+    "status": "Lexical lead only",
+    "url": "https://www.cisa.gov/sites/default/files/publications/FCC%20Cybersecurity%20Planning%20Guide.pdf#page=36"
+  },
+  "Life safety": {
+    "checked": "2026-12-28",
+    "day": 90,
+    "overlap": [
+      "evacuation",
+      "protect",
+      "support"
+    ],
+    "revision": "b26b429eb8961a6008f22e4f608f2c023b8b141875f4b5d159b52d281d04a26a",
+    "status": "Lexical lead only",
+    "url": "https://www.nist.gov/system/files/documents/2017/05/09/NIST-SP-1190v2.pdf#page=263"
+  },
+  "Likelihood": {
+    "checked": "2026-12-28",
+    "day": 10,
+    "overlap": [
+      "chance",
+      "context",
+      "occurrence"
+    ],
+    "revision": "3a1d1093a554bfce4d095c50056296996200b973bd6051cb2b4973cca09be4ba",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/glossary/term/likelihood"
+  },
+  "Line count": {
+    "checked": "2026-12-28",
+    "day": 71,
+    "overlap": [
+      "lines",
+      "size",
+      "source"
+    ],
+    "revision": "03abd20635ad3a73e684267d36b3bbdbf282037c651143bb5df7042740cdffb4",
+    "status": "Lexical lead only",
+    "url": "https://www.ctcms.nist.gov/oof/talks/workshop06/AndrewReid.pdf#page=36"
+  },
+  "Load balancing": {
+    "checked": "2026-12-28",
+    "day": 37,
+    "overlap": [
+      "distribution",
+      "work"
+    ],
+    "revision": "534af8422132687b57753982440d016e332a409c7cf8b6013aee4e4868cb2475",
+    "status": "Lexical lead only",
+    "url": "https://www.nist.gov/system/files/documents/2017/05/09/LoadBalmpidc99.pdf#page=1"
+  },
+  "Load testing": {
+    "checked": "2026-12-28",
+    "day": 72,
+    "overlap": [
+      "anticipated",
+      "behavior",
+      "under"
+    ],
+    "revision": "d9b8334f1f90982f39c7238d29d445e690ae8d84123a77391a28286cba653578",
+    "status": "Lexical lead only",
+    "url": "https://glossary.istqb.org/en_US/term/load-testing"
+  },
+  "Location signal": {
+    "checked": "2026-12-28",
+    "day": 55,
+    "overlap": [
+      "geographic"
+    ],
+    "revision": "8e2a23b000b5ee4e966d01a611cd60c89e41e61eba01c11ca35bc3d45e43df54",
+    "status": "Lexical lead only",
+    "url": "https://www.niassembly.gov.uk/globalassets/documents/raise/publications/2017-2022/2020/health/2320.pdf#page=21"
+  },
+  "Log rotation": {
+    "checked": "2026-12-28",
+    "day": 79,
+    "overlap": [
+      "logs",
+      "stored"
+    ],
+    "revision": "cd29f8f849efafc0cc171bf38c7623829cc704e330ff5b18327153f8ba51c1c3",
+    "status": "Lexical lead only",
+    "url": "https://www.ibm.com/docs/en/rpa/21.0.x?topic=logs-log-rotation-policy"
+  },
+  "MAC": {
+    "checked": "2026-12-28",
+    "day": 60,
+    "overlap": [
+      "enforced",
+      "governed",
+      "mandatory",
+      "policy"
+    ],
+    "revision": "affbf551174b44ae486f851f345c675ab626fca9db751620df395ac6a8782b7b",
+    "status": "Lexical lead only",
+    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-228.ipd.pdf#page=38"
+  },
+  "MMU": {
+    "checked": "2026-12-28",
+    "day": 31,
+    "overlap": [
+      "addresses",
+      "hardware",
+      "memory",
+      "translating"
+    ],
+    "revision": "1eed050acfa60afde63c83abfd6b27faa91a0fe6969627f388b2104236f7028f",
+    "status": "Lexical lead only",
+    "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=927335#page=9"
+  },
+  "MTBF": {
+    "checked": "2026-12-28",
+    "day": 87,
+    "overlap": [
+      "failures",
+      "operating",
+      "repairable",
+      "system"
+    ],
+    "revision": "868592e0aa32f0dc195a4e3545f686f6d4fec24f9ac782ed4e9e3421ac046992",
+    "status": "Lexical lead only",
+    "url": "https://www.itl.nist.gov/div898/handbook/apr/section4/apr451.htm"
+  },
+  "MTD": {
+    "checked": "2026-12-28",
+    "day": 87,
+    "overlap": [
+      "business",
+      "maximum"
+    ],
+    "revision": "9827056fe0887a3c5a7c8b01d2500b784a4c624dfa2a284183198946c6a42eb1",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/glossary/term/maximum_tolerable_downtime"
+  },
+  "MTTR": {
+    "checked": "2026-12-28",
+    "day": 87,
+    "overlap": [
+      "average",
+      "defined",
+      "repair",
+      "under"
+    ],
+    "revision": "52c3d8ea987153e3290b41e3229e916dbfd21fa1620cf942db8f1b27c2b408f5",
+    "status": "Lexical lead only",
+    "url": "https://www.nist.gov/system/files/documents/el/isd/ks/Final_PerMIS_2006_Proceedings.pdf#page=57"
+  },
+  "Maintenance phase": {
+    "checked": "2026-12-28",
+    "day": 91,
+    "overlap": [
+      "operational",
+      "system"
+    ],
+    "revision": "3b3c9281237d3b0939da9e5876648c06206252acb5eb794e8e5c27cf806bd605",
+    "status": "Lexical lead only",
+    "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=906720#page=138"
+  },
+  "Maintenance window": {
+    "checked": "2026-12-28",
+    "day": 85,
+    "overlap": [
+      "period",
+      "work"
+    ],
+    "revision": "0e16abda1a1c1dc70861edba7200d0fecf3bf10b52e242a03e7ef56dee7163b1",
+    "status": "Lexical lead only",
+    "url": "https://www.nccoe.nist.gov/sites/default/files/2022-03/patching-nist-sp-1800-31c-final.pdf#page=124"
+  },
+  "Manage conflicts": {
+    "checked": "2026-12-28",
+    "day": 2,
+    "overlap": [
+      "competing",
+      "declare",
+      "interests",
+      "personal"
+    ],
+    "revision": "532c911883dbe45fe402654d8c727f4e5b290dc79dbc7d884751abd766689d2c",
+    "status": "Lexical lead only",
+    "url": "https://www.edinburgh.gov.uk/documents/community-grants-fund-guidance-panels-202627/7"
+  },
+  "Managed workload identity": {
+    "checked": "2026-12-28",
+    "day": 57,
+    "overlap": [
+      "running",
+      "service"
+    ],
+    "revision": "7b2834daac139a2b4e60b5c70397a49bcbc1aea1991b9552811d1309c5cce979",
+    "status": "Lexical lead only",
+    "url": "https://docs.cloud.google.com/agent-registry/identity-and-identifiers"
+  },
+  "Management plane": {
+    "checked": "2026-12-28",
+    "day": 43,
+    "overlap": [
+      "administrative",
+      "configuration",
+      "functions"
+    ],
+    "revision": "a0e57f67d0bca48e9f7ca35102581575e569502e1f9a15ee8bd6a68e84821fc9",
+    "status": "Lexical lead only",
+    "url": "https://www.rfc-editor.org/info/rfc4139/"
+  },
+  "Management review": {
+    "checked": "2026-12-28",
+    "day": 66,
+    "overlap": [
+      "direction",
+      "leadership"
+    ],
+    "revision": "67c2c95b83645be10830dabad7d5888774144775c06f4254cc90570fd9bc50ef",
+    "status": "Lexical lead only",
+    "url": "https://www.nist.gov/system/files/documents/2017/10/11/Pals_Application_Summary.pdf#page=6"
+  },
+  "Mandatory vacation": {
+    "checked": "2026-12-28",
+    "day": 9,
+    "revision": "8a02f7eea926d5424a02ddc7529c84ab43f48f4779b7e46be57a9734d15ba175",
+    "status": "No lexical match"
+  },
+  "Manual code review": {
+    "checked": "2026-12-28",
+    "day": 95,
+    "overlap": [
+      "decisions",
+      "human",
+      "implementation"
+    ],
+    "revision": "ca67252bb7402f9b0ce42e2a82edbbe7145ce6d5b5882f57ef36402b27c39289",
+    "status": "Lexical lead only",
+    "url": "https://wiki.owasp.org/images/d/d1/OWASP_ASVS_Web_Edition_2008_Alpha.pdf#page=17"
+  },
+  "Marketing statement": {
+    "checked": "2026-12-28",
+    "day": 98,
+    "overlap": [
+      "promotional"
+    ],
+    "revision": "daaad569a7f117f082f368b3ee37f966e6f0ea12d41b91e69f4a14219ba2d0f5",
+    "status": "Lexical lead only",
+    "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/330608/ppi_order.pdf#page=11"
+  },
+  "Median": {
+    "checked": "2026-12-28",
+    "day": 74,
+    "overlap": [
+      "middle",
+      "ordered",
+      "sample"
+    ],
+    "revision": "8e3021b373dd2f811aa733a7b02a2357bf471b7776bbb51dd1be543c81206c5a",
+    "status": "Lexical lead only",
+    "url": "https://itl.nist.gov/div898/software/dataplot/refman1/ch2/median.pdf#page=1"
+  },
+  "Meeting passcode": {
+    "checked": "2026-12-28",
+    "day": 52,
+    "overlap": [
+      "session"
+    ],
+    "revision": "41026fdadd3ec460572234b5175daa3e9e2df887080c7e71449263d87f603f15",
+    "status": "Lexical lead only",
+    "url": "https://www.folkestone-hythe.gov.uk/downloads/file/1917/fhdc-ex017-ii-inspector-guidance-notes-for-joining-examination-virtual-hearings-12112020#page=3"
+  },
+  "Message authentication code": {
+    "checked": "2026-12-28",
+    "day": 34,
+    "overlap": [
+      "authenticity",
+      "integrity",
+      "secret"
+    ],
+    "revision": "4db03c538b9feeaf40c7173019a78a908410162490fedf88a69d0332f1d071d0",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/projects/message-authentication-codes"
+  },
+  "Microsegmentation": {
+    "checked": "2026-12-28",
+    "day": 44,
+    "overlap": [
+      "fine",
+      "grained",
+      "individual",
+      "workloads"
+    ],
+    "revision": "8526674e2db7e6a9159583f8e21b67ee798bc32686b7de140ae19d6933e20d86",
+    "status": "Lexical lead only",
+    "url": "https://www.cisco.com/c/en/us/td/docs/security/workload_security/secure_workload/use-case/m-zero_trust_microsegmentation.pdf#page=9"
+  },
+  "Mirror": {
+    "checked": "2026-12-28",
+    "day": 82,
+    "overlap": [
+      "changes",
+      "replica",
+      "source"
+    ],
+    "revision": "58a21df918ba24e58ae3297a1b749dbb1ef988913bb061c4d97113f83eee679d",
+    "status": "Lexical lead only",
+    "url": "https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/ucs-director/ibm-storwize/management-guide/6-0/b_UCSD_IBM_Storwize_Management_Guide-60/b_UCSD_IBM_Storwize_Management_Guide-60_chapter_01010.pdf#page=1"
+  },
+  "Mirroring": {
+    "checked": "2026-12-28",
+    "day": 46,
+    "overlap": [
+      "copy",
+      "port",
+      "traffic"
+    ],
+    "revision": "f315a92ec872c2938ea4e22ac208fb5bff4c10d5065f94d2ab39f8bccd17a4e3",
+    "status": "Lexical lead only",
+    "url": "https://www.cisco.com/web/fw/tools/cisco-business/emulators/switch/cbs/cbs220/2-0-0-17/i18n/en-US/help/span-rspan.html"
+  },
+  "Mitigation": {
+    "checked": "2026-12-28",
+    "day": 12,
+    "overlap": [
+      "consequence",
+      "probability",
+      "reduce"
+    ],
+    "revision": "8af73e9c053bf9d66fa7bc35841b450f3b11dbc1f83344ed43273ccc10b1440b",
+    "status": "Lexical lead only",
+    "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=861560#page=133"
+  },
+  "Model provenance": {
+    "checked": "2026-12-28",
+    "day": 33,
+    "overlap": [
+      "history"
+    ],
+    "revision": "495d80c36db91dacce7817623e9d7863b6558ff6ee9092e60b11eae9c19f28a1",
+    "status": "Lexical lead only",
+    "url": "https://blogs.cisco.com/ai/model-provenance-constitution"
+  },
+  "Multicast": {
+    "checked": "2026-12-28",
+    "day": 41,
+    "overlap": [
+      "delivery",
+      "group",
+      "members"
+    ],
+    "revision": "fe3da3bf18b4e8a6c1b189a467cb2fd21c1b279d8674fb16a059a812479bfd89",
+    "status": "Lexical lead only",
+    "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/multicast/multicast-configuration-guide.pdf#page=16"
+  },
+  "NAT": {
+    "checked": "2026-12-28",
+    "day": 45,
+    "overlap": [
+      "address",
+      "network",
+      "translation"
+    ],
+    "revision": "02f27fda17040c2c6577f6320cad1f9b7b3dc1877a6ef2e83c4084dcb686d2e2",
+    "status": "Lexical lead only",
+    "url": "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_NAT_Instance.html"
+  },
+  "NTP": {
+    "checked": "2026-12-28",
+    "day": 79,
+    "overlap": [
+      "clocks",
+      "protocol",
+      "synchronizing"
+    ],
+    "revision": "108e21240d878f71bd81c62a065eab9246c1d6413588256c796686752b8b0078",
+    "status": "Lexical lead only",
+    "url": "https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/how-the-windows-time-service-works"
+  },
+  "Need to know": {
+    "checked": "2026-12-28",
+    "day": 81,
+    "overlap": [
+      "requirement",
+      "restrict"
+    ],
+    "revision": "b6e521047ae137bfac8ee95912b6fb992ad76df15ce19b66c66ea599f512ad0a",
+    "status": "Lexical lead only",
+    "url": "https://democracy.reading.gov.uk/documents/s9561/ICT-SecurityPolicies-Appx2-2.pdf#page=44"
+  },
+  "Network diagram": {
+    "checked": "2026-12-28",
+    "day": 67,
+    "overlap": [
+      "connected",
+      "systems"
+    ],
+    "revision": "8a83689353b39d38352ebe21c4723a0c46f434be9bcbd5a63ea85a4c0a00be4d",
+    "status": "Lexical lead only",
+    "url": "https://www.nccoe.nist.gov/sites/default/files/legacy-files/derived-piv-nist-sp1800-12c-v2.pdf#page=11"
+  },
+  "Network layer": {
+    "checked": "2026-12-28",
+    "day": 40,
+    "overlap": [
+      "addressing",
+      "logical",
+      "networks"
+    ],
+    "revision": "f0745ecba8c77c5d9e5ad58363139846d4b038fe29c416a03e95508f701d607d",
+    "status": "Lexical lead only",
+    "url": "https://community.cisco.com/kxiwq67737/attachments/kxiwq67737/4461-docs-network-infrastructure/2806/1/43466-Communication%20at%20Layer%203.pdf#page=1"
+  },
+  "Network tap": {
+    "checked": "2026-12-28",
+    "day": 48,
+    "overlap": [
+      "traffic"
+    ],
+    "revision": "25c85d8236a029f672070113704fdd656ada24cc00e0d02c73f17c9af9044646",
+    "status": "Lexical lead only",
+    "url": "https://www.ibm.com/support/pages/system/files/inline-files/IBM_Guardium_Discover_and_Classify-V4.1.1-General-IGDC_Discovery_Overview.pdf#page=7"
+  },
+  "Nondisclosure agreement": {
+    "checked": "2026-12-28",
+    "day": 9,
+    "overlap": [
+      "protect"
+    ],
+    "revision": "0e797cb345baf8a2aa89dcedd0b880d6f6c0d762256f999334c30d611c48c10a",
+    "status": "Lexical lead only",
+    "url": "https://www.nist.gov/system/files/documents/2019/03/18/nist_model_nda_disclosure_of_nist_information_pdf_form.pdf#page=1"
+  },
+  "Normalization": {
+    "checked": "2026-12-28",
+    "day": 74,
+    "overlap": [
+      "common",
+      "express",
+      "relative"
+    ],
+    "revision": "ac1a79ad510660baae1c250c9d1ffbca468db422146dce64f34297581fd5b776",
+    "status": "Lexical lead only",
+    "url": "https://www.nist.gov/publications/uncertainties-relative-spectral-data"
+  },
+  "OAuth 2.0": {
+    "checked": "2026-12-28",
+    "day": 58,
+    "overlap": [
+      "authorization",
+      "delegated"
+    ],
+    "revision": "e5316232298fec9493628dbb2e445867f453a1fd1ce1b0ce3afb40ed8807df02",
+    "status": "Lexical lead only",
+    "url": "https://learn.microsoft.com/graph/auth-v2-user?tabs=http"
+  },
+  "OCSP": {
+    "checked": "2026-12-28",
+    "day": 35,
+    "overlap": [
+      "certificate",
+      "online",
+      "protocol",
+      "status"
+    ],
+    "revision": "8ca57a28d50a60294bbf5ddf223be10218a59776efb52947503a3ed91a6038dc",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/glossary/term/online_certificate_status_protocol"
+  },
+  "Observation": {
+    "checked": "2026-12-28",
+    "day": 69,
+    "overlap": [
+      "being",
+      "performed"
+    ],
+    "revision": "f2faead9ea72888865cb9f4970238864d5ea3121746968a02eaa79317f5ae8d6",
+    "status": "Lexical lead only",
+    "url": "https://qa-assets.pcaobus.org/assets/docs/default-source/rulemaking/docket_026/release_2010-004_risk_assessment.pdf#page=109"
+  },
+  "Open design": {
+    "checked": "2026-12-28",
+    "day": 27,
+    "overlap": [
+      "protection",
+      "secrecy"
+    ],
+    "revision": "aacf836733dd503c72bde22053fb180082b2937c8e6af95bccbece58005f5411",
+    "status": "Lexical lead only",
+    "url": "https://ocw.mit.edu/courses/res-6-004-principles-of-computer-system-design-an-introduction-spring-2009/e962408d900226fef264fd1cd1b81468_part_ii_open_5_0.pdf#page=376"
+  },
+  "OpenID Connect": {
+    "checked": "2026-12-28",
+    "day": 58,
+    "overlap": [
+      "authentication",
+      "identity",
+      "layer",
+      "oauth"
+    ],
+    "revision": "0bf8de50dd1836d5aa52673ab88a34b4a19830398c6cafec1b362cffd60ae8d7",
+    "status": "Lexical lead only",
+    "url": "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adfsod/7fc51569-b46d-4aba-8ae6-bad19cb9951b"
+  },
+  "Operating effectiveness test": {
+    "checked": "2026-12-28",
+    "day": 70,
+    "overlap": [
+      "consistent",
+      "performance",
+      "period"
+    ],
+    "revision": "b1d11a48466368fb3bbbf196eb4c254769bf147ac56efef4d11b6890144a7980",
+    "status": "Lexical lead only",
+    "url": "https://find-and-update.company-information.service.gov.uk/company/11325534/filing-history/MzQ3NzU5MDU4MmFkaXF6a2N4/document#page=74"
+  },
+  "Operational maintenance": {
+    "checked": "2026-12-28",
+    "day": 39,
+    "overlap": [
+      "deployed",
+      "ongoing",
+      "service"
+    ],
+    "revision": "d907c5d39b6ba21a0a80e6c559882ee7ddf97c7cac6e3fcd6f4bc8f4a484cbdd",
+    "status": "Lexical lead only",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-arc/resource-bridge/overview"
+  },
+  "Orphan account": {
+    "checked": "2026-12-28",
+    "day": 62,
+    "overlap": [
+      "owner",
+      "valid"
+    ],
+    "revision": "ce84b5ccca5d43e11f195af9088409afbc96fc537f34875c39128ba0940ebbe0",
+    "status": "Lexical lead only",
+    "url": "https://www.ibm.com/docs/en/sim/7.0.0?topic=administering-policy-administration"
+  },
+  "Out-of-band management": {
+    "checked": "2026-12-28",
+    "day": 49,
+    "overlap": [
+      "independent"
+    ],
+    "revision": "d743a1b9cac529066e50d4178ac013d91c8db49b8884af40cc4d0423b8df6369",
+    "status": "Lexical lead only",
+    "url": "https://www.cisco.com/c/en/us/td/docs/routers/nfvis/config/3-12/nfvis-config-guide-3-12.pdf#page=158"
+  },
+  "Output encoding": {
+    "checked": "2026-12-28",
+    "day": 99,
+    "overlap": [
+      "context",
+      "safely"
+    ],
+    "revision": "a5847610e27b30a643e1cbe8679a9d4018b058e76fb9c9d030aff8f0790ce695",
+    "status": "Lexical lead only",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Nodejs_security_cheat_sheet.html"
+  },
+  "Overlay": {
+    "checked": "2026-12-28",
+    "day": 43,
+    "overlap": [
+      "another",
+      "built",
+      "logical",
+      "network"
+    ],
+    "revision": "0b0927a2ea804db8e2df74d06a3658197360c4ef5b5e00904787a42b3d91aeec",
+    "status": "Lexical lead only",
+    "url": "https://www.rfc-editor.org/rfc/rfc7890.html"
+  },
+  "Owner assignment": {
+    "checked": "2026-12-28",
+    "day": 76,
+    "overlap": [
+      "responsibility"
+    ],
+    "revision": "099dc803e6bf32429128091737175cb10a4b9fb22483138092ca997ca22ec385",
+    "status": "Lexical lead only",
+    "url": "https://www.nccoe.nist.gov/publication/1800-16/VolD/vol-d-appendix.html"
+  },
+  "PaaS": {
+    "checked": "2026-12-28",
+    "day": 32,
+    "overlap": [
+      "application",
+      "managed",
+      "platform",
+      "provider"
+    ],
+    "revision": "ac4f949ca24b3014c0277423c48ee95effe067f921a9e30901fefbd0882d4cd4",
+    "status": "Lexical lead only",
+    "url": "https://aws.amazon.com/solutions/case-studies/heroku-case-study/"
+  },
+  "Packet loss": {
+    "checked": "2026-12-28",
+    "day": 42,
+    "overlap": [
+      "fraction",
+      "packets"
+    ],
+    "revision": "accd76a1318f34a5c82aa323f707ad2f168ac96723c280f4f27a1e92f72e5b45",
+    "status": "Lexical lead only",
+    "url": "https://www.cisco.com/c/en/us/td/docs/cable/serv_exch/serv_control/broadband_app/rel355/scabbrg/scabbrg.pdf#page=82"
+  },
+  "Parallel test": {
+    "checked": "2026-12-28",
+    "day": 89,
+    "overlap": [
+      "production"
+    ],
+    "revision": "e7e371caea5835cdf00825b259ff0f18160ec5862a02fd1f3a4030f903d4492e",
+    "status": "Lexical lead only",
+    "url": "https://www.redbooks.ibm.com/redbooks/pdfs/sg247436.pdf#page=200"
+  },
+  "Parameterized queries": {
+    "checked": "2026-12-28",
+    "day": 99,
+    "overlap": [
+      "defined",
+      "placeholders",
+      "statement",
+      "through",
+      "values"
+    ],
+    "revision": "a5f17788c312f016f619b7e16ef83b2e89c5b10af2f1e47074aa43676eae0e3c",
+    "status": "Lexical lead only",
+    "url": "https://wiki.owasp.org/images/archive/0/08/20101117213322%21OWASP_SCP_Quick_Reference_Guide_v2.pdf#page=16"
+  },
+  "Participant mute": {
+    "checked": "2026-12-28",
+    "day": 52,
+    "overlap": [
+      "audio"
+    ],
+    "revision": "7b8ffa07e5028881f2b2dd3a959426619e5e0746c025ed29183cbe56fb1c70ff",
+    "status": "Lexical lead only",
+    "url": "https://www.cisco.com/c/dam/en/us/td/docs/conferencing/Cisco-Meeting-Management/User-Guide/Cisco-Meeting-Management-4-0-User-Guide-Video-Operator.pdf#page=72"
+  },
+  "Passive IDS": {
+    "checked": "2026-12-28",
+    "day": 48,
+    "overlap": [
+      "suspicious",
+      "traffic"
+    ],
+    "revision": "8977aeb3daf93f80a0effe508812891048ace2a2c604cfd065bcd77251602395",
+    "status": "Lexical lead only",
+    "url": "https://www.redbooks.ibm.com/redbooks/pdfs/sg248568.pdf#page=193"
+  },
+  "Password reset": {
+    "checked": "2026-12-28",
+    "day": 54,
+    "overlap": [
+      "memorized",
+      "secret"
+    ],
+    "revision": "1c0c31621883867250500773b321fee56b0cbf20e47c5156647cc7b3fde17dbf",
+    "status": "Lexical lead only",
+    "url": "https://pages.nist.gov/800-63-FAQ/"
+  },
+  "Password vaulting": {
+    "checked": "2026-12-28",
+    "day": 63,
+    "revision": "3a199954ece7e8fa53f89db0cf79e0461984e62a8994b9decd2801f1ab577518",
+    "status": "No lexical match"
+  },
+  "Patch age": {
+    "checked": "2026-12-28",
+    "day": 85,
+    "revision": "acb97f197ff72c2d69a7a6b4815791e89e3ad71e3958de30c315c9db430a7302",
+    "status": "No lexical match"
+  },
+  "Peer review": {
+    "checked": "2026-12-28",
+    "day": 66,
+    "overlap": [
+      "colleagues",
+      "evaluation",
+      "expertise"
+    ],
+    "revision": "a73a40d0aeb68ecd17621b026c909a6e32ffb96367e98cac93968c462f8ef36b",
+    "status": "Lexical lead only",
+    "url": "https://secureschools.essex.gov.uk/DisplayDocument.aspx?DocID=17#page=7"
+  },
+  "Peering": {
+    "checked": "2026-12-28",
+    "day": 44,
+    "overlap": [
+      "exchange",
+      "networks",
+      "traffic"
+    ],
+    "revision": "9017cbcbda8ba99a3b14ea3b7cbaf81ca01038c9658c9c9139f4fa21e9559377",
+    "status": "Lexical lead only",
+    "url": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-route-server.pdf#page=2"
+  },
+  "Percentile": {
+    "checked": "2026-12-28",
+    "day": 74,
+    "overlap": [
+      "distribution",
+      "value"
+    ],
+    "revision": "920b48f6e0d9b16a3a1b8de39e8187abb62416467022a6736da9ecb74c7183df",
+    "status": "Lexical lead only",
+    "url": "https://www.ibm.com/docs/en/SSLVMB_31.0.0/pdf/IBM_SPSS_Statistics_Base.pdf#page=90"
+  },
+  "Perimeter security": {
+    "checked": "2026-12-28",
+    "day": 90,
+    "overlap": [
+      "control",
+      "entry"
+    ],
+    "revision": "e22db235aee11a9e00b41325f3756178cb01fcd3a8f8d49541782bc6207aa054",
+    "status": "Lexical lead only",
+    "url": "https://www.cisco.com/c/dam/en/us/td/docs/solutions/Verticals/Industrial_Security/Physical_Perimeter_Security/Physical-Perimeter-Security-Solution-Brief_01.pdf#page=4"
+  },
+  "Perimeter setback": {
+    "checked": "2026-12-28",
+    "day": 37,
+    "revision": "6725221763914c2d72da59fe0dea052b7082c39ff69c447d14bb5b268a7b45d1",
+    "status": "No lexical match"
+  },
+  "Periodic recertification": {
+    "checked": "2026-12-28",
+    "day": 63,
+    "overlap": [
+      "entitlements"
+    ],
+    "revision": "af17623147844458e2c9b7070d966003f09bd94b56a9df356eb936c2ec2968e0",
+    "status": "Lexical lead only",
+    "url": "https://www.isaca.org/resources/isaca-journal/issues/2017/volume-2/importance-of-recertification-completeness-in-the-control-environment"
+  },
+  "Personal account": {
+    "checked": "2026-12-28",
+    "day": 57,
+    "overlap": [
+      "identity",
+      "individual",
+      "user"
+    ],
+    "revision": "981fa405b81b7e6ac8fc3af9ea430f67defefc95d7e43237fef96daef2f67d3e",
+    "status": "Lexical lead only",
+    "url": "https://docs.aws.amazon.com/pdfs/amazonq/latest/qdeveloper-ug/amazonq-developer-ug.pdf#page=17"
+  },
+  "Physical layer": {
+    "checked": "2026-12-28",
+    "day": 40,
+    "overlap": [
+      "signals",
+      "transmission"
+    ],
+    "revision": "503547cd68ad50e31ad5b4200c072bea9f1a2527ce66a614d0a01b4b02b8eef4",
+    "status": "Lexical lead only",
+    "url": "https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cuipph/8821/english/adminguide/w88x_b_wireless-8821-8821ex-admin-guide/w88x_b_wireless-8821-8821ex-admin-guide_chapter_01.pdf#page=9"
+  },
+  "Policing": {
+    "checked": "2026-12-28",
+    "day": 46,
+    "overlap": [
+      "drop",
+      "exceeding",
+      "profile",
+      "traffic"
+    ],
+    "revision": "38e34a23ad5ccedbf292b9d37f054e27530f7356c79ce900637b699c067e2556",
+    "status": "Lexical lead only",
+    "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3850/software/release/16-6/configuration_guide/qos/b_166_qos_3850_cg/b_166_qos_3850_cg_chapter_01.pdf#page=71"
+  },
+  "Policy": {
+    "checked": "2026-12-28",
+    "day": 7,
+    "overlap": [
+      "direction",
+      "high",
+      "level",
+      "management"
+    ],
+    "revision": "4ea1fa771d2aa76b5c53510300c74d9b31a2cbc034c240b3d9343f3b75477981",
+    "status": "Lexical lead only",
+    "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=906567#page=45"
+  },
+  "Policy administration point": {
+    "checked": "2026-12-28",
+    "day": 61,
+    "overlap": [
+      "interface",
+      "policies"
+    ],
+    "revision": "68026a8771bd3effe14501c44914b829bbde521577f0aa0610f56bbf0c2847f3",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/glossary/term/policy_administration_point"
+  },
+  "Policy decision point": {
+    "checked": "2026-12-28",
+    "day": 61,
+    "overlap": [
+      "component",
+      "evaluating",
+      "rules"
+    ],
+    "revision": "f0555c76ee3d4dc4fc2696794871b04f806e20756cfe152bf406bb58e7c4fbae",
+    "status": "Lexical lead only",
+    "url": "https://pages.nist.gov/zero-trust-architecture/_sources/glossary.rst"
+  },
+  "Policy enforcement point": {
+    "checked": "2026-12-28",
+    "day": 61,
+    "overlap": [
+      "access",
+      "decision",
+      "implementing"
+    ],
+    "revision": "81d83fae7cb069b44842fae262f76deb88baaa1475153bea760b7a3b72d05edb",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/glossary/term/policy_enforcement_point"
+  },
+  "Policy information point": {
+    "checked": "2026-12-28",
+    "day": 61,
+    "overlap": [
+      "attributes",
+      "evaluation",
+      "source"
+    ],
+    "revision": "358399bc4fda34f9f0636735ef619bfedfbac3402dc6517601f2a8b6fbb41d7d",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/glossary/term/policy_information_point"
+  },
+  "Port aggregation": {
+    "checked": "2026-12-28",
+    "day": 49,
+    "overlap": [
+      "links",
+      "logical"
+    ],
+    "revision": "d0148fb57027c974fc19d07c13aca49210555ca2c2d1be116cbdb15992fdee48",
+    "status": "Lexical lead only",
+    "url": "https://www.cisco.com/en/US/docs/switches/metro/me3600x_3800x/trash/swethchl.pdf#page=4"
+  },
+  "Possession factor": {
+    "checked": "2026-12-28",
+    "day": 55,
+    "overlap": [
+      "something"
+    ],
+    "revision": "65806619b352910f1e12e3f21f03792430761db7deaccec1287c11b129ba7954",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/CSRC/media/Events/ISPAB-SEPTEMBER-2006-MEETING/documents/DavidT-ISPAB-Sept2006.pdf#page=5"
+  },
+  "Post-implementation review": {
+    "checked": "2026-12-28",
+    "day": 86,
+    "revision": "28bcb3b41e1c266028243fcfd83a0afc88fddded9afd9dffc4f4cd769b48fb7e",
+    "status": "No lexical match"
+  },
+  "Preventive control": {
+    "checked": "2026-12-28",
+    "day": 13,
+    "overlap": [
+      "block",
+      "event"
+    ],
+    "revision": "b238a4b074009f3d9eb0e69944e056dd39c7d7187807e67e13cc50552395f1a9",
+    "status": "Lexical lead only",
+    "url": "https://community.cisco.com/t5/collaboration-knowledge-base/chalk-talk-an-insight-into-cisco-ip-telephony-security-controls/ta-p/3137912"
+  },
+  "Privacy officer": {
+    "checked": "2026-12-28",
+    "day": 17,
+    "overlap": [
+      "overseeing"
+    ],
+    "revision": "5875d19940fa8f00fde7e74199836da93d32fa0374f40a4667c3c5410a040702",
+    "status": "Lexical lead only",
+    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-50r1.pdf#page=22"
+  },
+  "Privilege creep": {
+    "checked": "2026-12-28",
+    "day": 62,
+    "overlap": [
+      "accumulation"
+    ],
+    "revision": "062055ee3bfeca1af6f0e24eabfad130660f26a568f07c9bb15a6ed97eb56e47",
+    "status": "Lexical lead only",
+    "url": "https://scs.owasp.org/handbooks/03-employee-lifecycle-security/part5-appendices/"
+  },
+  "Procedure": {
+    "checked": "2026-12-28",
+    "day": 7,
+    "overlap": [
+      "performing",
+      "task"
+    ],
+    "revision": "13390ab025951642a7a667d80e1d22dd9207a017959377a9688f22e5db106259",
+    "status": "Lexical lead only",
+    "url": "https://www.nist.gov/glossary-term/50676"
+  },
+  "Process": {
+    "checked": "2026-12-28",
+    "day": 14,
+    "overlap": [
+      "operation",
+      "transforming"
+    ],
+    "revision": "643f88fdbff4ce93379265f9fab51011919a554f5f8a383184e4549f10f36744",
+    "status": "Lexical lead only",
+    "url": "https://learn.microsoft.com/hi-in/fabric//real-time-intelligence/event-streams/overview"
+  },
+  "Processing inventory": {
+    "checked": "2026-12-28",
+    "day": 19,
+    "overlap": [
+      "activities"
+    ],
+    "revision": "0f6d4b0cdb258fec2b84d5a9a96243324b8523ea05a6475aecf8a71989ac516a",
+    "status": "Lexical lead only",
+    "url": "https://www.westmidlands-pcc.gov.uk/wp-content/uploads/2023/08/FOI-045-23-Data-Protection-Attachment-1-GDPR-Annual-Report-2021-2022.pdf#page=9"
+  },
+  "Processor": {
+    "checked": "2026-12-28",
+    "day": 21,
+    "overlap": [
+      "behalf",
+      "controller",
+      "processing"
+    ],
+    "revision": "619f702f44b813c94d803de6de123089dbe026c889daaa521feaa3833516ec75",
+    "status": "Lexical lead only",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A32016R0679#page=49"
+  },
+  "Product roadmap": {
+    "checked": "2026-12-28",
+    "day": 98,
+    "overlap": [
+      "planned"
+    ],
+    "revision": "54cea88e87a679dcd178157ba9967c7c13e5435ebc75771cad40f7adab3be5b5",
+    "status": "Lexical lead only",
+    "url": "https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-14/documents/707942/538061984045023-service-definition-document-2024-05-07-1355.pdf#page=13"
+  },
+  "Protect society": {
+    "checked": "2026-12-28",
+    "day": 2,
+    "overlap": [
+      "first",
+      "infrastructure",
+      "public"
+    ],
+    "revision": "5296a715e19cd158128e84a03e1749afa4747eb7ec90b34bee0e0e0f80ebd57b",
+    "status": "Lexical lead only",
+    "url": "https://www.isc2.org/exams/after-your-exam"
+  },
+  "Provisioning delay": {
+    "checked": "2026-12-28",
+    "day": 62,
+    "overlap": [
+      "access",
+      "available",
+      "before"
+    ],
+    "revision": "fdcc46bcc2495f6cc86b0b682e7303ea45239383750d419d219ec3c120954d73",
+    "status": "Lexical lead only",
+    "url": "https://docs.aws.amazon.com/pdfs/securityagent/latest/userguide/securityagent.pdf#page=92"
+  },
+  "Psychological acceptability": {
+    "checked": "2026-12-28",
+    "day": 28,
+    "overlap": [
+      "make",
+      "secure"
+    ],
+    "revision": "31f404eb8e561e5f920dedd985a7e497868c3e3f2a24c8c5e3e5424c8df12507",
+    "status": "Lexical lead only",
+    "url": "https://web.mit.edu/saltzer/www/publications/rfc/csr-rfc-060.pdf#page=21"
+  },
+  "Purge": {
+    "checked": "2026-12-28",
+    "day": 24,
+    "overlap": [
+      "media",
+      "sanitization",
+      "strong"
+    ],
+    "revision": "332384f139b410ab2d4acb66e963fe87aa36d2f067e0b4d53b448116e2d725cf",
+    "status": "Lexical lead only",
+    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-209.pdf#page=24"
+  },
+  "Purpose limitation": {
+    "checked": "2026-12-28",
+    "day": 22,
+    "overlap": [
+      "compatible",
+      "reuse"
+    ],
+    "revision": "9e05c70326ac86250bae502128cbde6e7fe8541e577e4a25ab5a2c5b634ee989",
+    "status": "Lexical lead only",
+    "url": "https://assets.publishing.service.gov.uk/media/67aca2f7e400ae62338324bd/AI_Playbook_for_the_UK_Government__12_02_.pdf#page=67"
+  },
+  "Quarantine": {
+    "checked": "2026-12-28",
+    "day": 84,
+    "overlap": [
+      "resources"
+    ],
+    "revision": "c795b710f84f6c1446b74bc3b52fa76a49347c914a86a2423296ca6cae5b3f5c",
+    "status": "Lexical lead only",
+    "url": "https://pages.nist.gov/zero-trust-architecture/VolumeD/FunctionalDemonstrationResultSummaries.html"
+  },
+  "Quick format": {
+    "checked": "2026-12-28",
+    "day": 24,
+    "overlap": [
+      "file",
+      "system"
+    ],
+    "revision": "cbd6307e60d6c90f14bc955ee334a94d55b79bf4032597d503ee23edb0d3739b",
+    "status": "Lexical lead only",
+    "url": "https://www.ibm.com/docs/POWER6/areah/areah.pdf#page=58"
+  },
+  "Quiz score": {
+    "checked": "2026-12-28",
+    "day": 16,
+    "revision": "8920a81bbb164387c8ed21dbe93e4b247f4902db7dddc40314d5e68e307b2a45",
+    "status": "No lexical match"
+  },
+  "RA": {
+    "checked": "2026-12-28",
+    "day": 35,
+    "overlap": [
+      "function",
+      "registration"
+    ],
+    "revision": "28dd1ca92cd3c688cbc4b5be63f359690566bc9e9acea1023c69f25c08f34f8e",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/glossary/term/registration_authority"
+  },
+  "RADIUS": {
+    "checked": "2026-12-28",
+    "day": 64,
+    "overlap": [
+      "access",
+      "network",
+      "protocol"
+    ],
+    "revision": "c77b1e2b10fdc63591f703ad3958a2a808763a8e10c531e254514273e1370842",
+    "status": "Lexical lead only",
+    "url": "https://www.rfc-editor.org/rfc/rfc6632.html"
+  },
+  "RBAC": {
+    "checked": "2026-12-28",
+    "day": 60,
+    "overlap": [
+      "grouped",
+      "organizational",
+      "permissions",
+      "role"
+    ],
+    "revision": "4773ffb2aa987bfb013d34d1cbf55eeba1a9cf736a178167e363e8e43a74bd32",
+    "status": "Lexical lead only",
+    "url": "https://www.nist.gov/system/files/documents/2018/06/27/no_10_role-based_access_control_2010.pdf#page=62"
+  },
+  "RPO": {
+    "checked": "2026-12-28",
+    "day": 87,
+    "overlap": [
+      "point",
+      "recovery"
+    ],
+    "revision": "f96336d1e2fdce4175faf74917c1cc327232a746d5493eda85c42f7364916f42",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/glossary/term/rpo"
+  },
+  "RTO": {
+    "checked": "2026-12-28",
+    "day": 87,
+    "overlap": [
+      "disruption",
+      "restore"
+    ],
+    "revision": "33cb35b4bf020ebd69f2b10b1e02d18e62b816225a54a21ab6d9f870539d6a20",
+    "status": "Lexical lead only",
+    "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=50901#page=89"
+  },
+  "Raw event count": {
+    "checked": "2026-12-28",
+    "day": 73,
+    "revision": "39a3b8f7bf3034e6a034dbc9fd52817556acae2954d480b8066de67f547f5d87",
+    "status": "No lexical match"
+  },
+  "Readiness review": {
+    "checked": "2026-12-28",
+    "day": 70,
+    "overlap": [
+      "evaluation",
+      "identify"
+    ],
+    "revision": "69860ee15dacf0fb8dbaf2f868b044ea64987812e20d9373dba1b2dc844a3632",
+    "status": "Lexical lead only",
+    "url": "https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-14/documents/705655/438101665087520-service-definition-document-2024-05-06-0958.pdf#page=27"
+  },
+  "Recipient": {
+    "checked": "2026-12-28",
+    "day": 21,
+    "overlap": [
+      "disclosed",
+      "party",
+      "personal"
+    ],
+    "revision": "df3d8d1475b08db90d7eea8cdc71b8eec20ba4331348356a232e72124f5eff2b",
+    "status": "Lexical lead only",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=celex%3A62023CJ0413#page=4"
+  },
+  "Reciprocal agreement": {
+    "checked": "2026-12-28",
+    "day": 88,
+    "overlap": [
+      "mutual",
+      "resources"
+    ],
+    "revision": "09ea3a709c3eb94be7687b0f6b0f5bb5efbbdadf0e57a2e62c831d7b23d789e8",
+    "status": "Lexical lead only",
+    "url": "https://www.notts-fire.gov.uk/media/kijftfne/nottinghamshire-fire-rescue-service-productivity-efficiency-plan-2025-26.pdf#page=10"
+  },
+  "Recording policy": {
+    "checked": "2026-12-28",
+    "day": 52,
+    "revision": "1883737dec73c16deaf4961dd3c33e6ba2fc5003d6ca0a0248ee0a8d4838769f",
+    "status": "No lexical match"
+  },
+  "Recovery": {
+    "checked": "2026-12-28",
+    "day": 83,
+    "overlap": [
+      "operation",
+      "restore",
+      "service",
+      "trustworthy",
+      "verify"
+    ],
+    "revision": "d0279f5b4c9cd53db79ce19e3734ebc0f463fc54050f9753de2b15c8811bf7b2",
+    "status": "Lexical lead only",
+    "url": "https://www.nist.gov/system/files/documents/2026/10/16/Key_Practices_for_Incident_Readiness_and_Response_in_Super_Intelligence%20_Training_and_Evaluation.pdf"
+  },
+  "Recovery code": {
+    "checked": "2026-12-28",
+    "day": 65,
+    "overlap": [
+      "account",
+      "saved",
+      "secret"
+    ],
+    "revision": "b6b424cfddd014c35d86161c5e3ec435d1e465e1f4d245d041a9df69f62a3390",
+    "status": "Lexical lead only",
+    "url": "https://pages.nist.gov/800-63-4-Implementation-Resources/account-recovery/index.html"
+  },
+  "Recovery testing": {
+    "checked": "2026-12-28",
+    "day": 72,
+    "overlap": [
+      "failure"
+    ],
+    "revision": "7477265332bde7311ca1f0a41850e2312f3d70dd5f838267d1520c8c1189b193",
+    "status": "Lexical lead only",
+    "url": "https://publibz.boulder.ibm.com/epubs/pdf/da61a106.pdf#page=68"
+  },
+  "Redaction": {
+    "checked": "2026-12-28",
+    "day": 25,
+    "overlap": [
+      "removal"
+    ],
+    "revision": "703f15b55a4261b44a00bafc74cf6cddf295408ce3f35531caf2d81b0eb5cf34",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/glossary/term/redaction"
+  },
+  "Redundant power": {
+    "checked": "2026-12-28",
+    "day": 49,
+    "overlap": [
+      "electrical",
+      "independent",
+      "supplies"
+    ],
+    "revision": "36bd6b1438b08d88bd9053717fe85c6faf3b773be072fdd641b7de2f6515efc0",
+    "status": "Lexical lead only",
+    "url": "https://www.cisco.com/c/en/us/td/docs/wireless/asr_900/hardware/installation/b-asr903u-hig/overview.pdf#page=3"
+  },
+  "Referential integrity": {
+    "checked": "2026-12-28",
+    "day": 94,
+    "overlap": [
+      "references",
+      "relationships",
+      "valid"
+    ],
+    "revision": "f1635981dc2d63fb687b8ba10e452f17e7a43c76516307516b2a94e0687b1903",
+    "status": "Lexical lead only",
+    "url": "https://www.ibm.com/docs/en/SSEPEK_13.0.0/pdf/db2z_13_introbook.pdf#page=146"
+  },
+  "Regression testing": {
+    "checked": "2026-12-28",
+    "day": 72,
+    "overlap": [
+      "changes",
+      "expected"
+    ],
+    "revision": "4c75625fa63c350a53bc052ff5de0c966ff5ef885ec9dde9c064f07badce3fb4",
+    "status": "Lexical lead only",
+    "url": "https://www.nist.gov/system/files/documents/2018/07/17/best_practice_recommendation_for_validation_of_forensic_dna_software.pdf#page=5"
+  },
+  "Regulatory inquiry": {
+    "checked": "2026-12-28",
+    "day": 6,
+    "overlap": [
+      "oversight"
+    ],
+    "revision": "cd9294a786746a4be84484973eeeeb1de8e86fbd2342ec2c2a3c9b9c8724dd0f",
+    "status": "Lexical lead only",
+    "url": "https://www.justice.gov/eoir/media/1412391/dl?inline=#page=6"
+  },
+  "Release management": {
+    "checked": "2026-12-28",
+    "day": 91,
+    "overlap": [
+      "deployment",
+      "versions"
+    ],
+    "revision": "675462a2f4a2309b1971ba943084f041047a2fec06dacdff0ae175492ef6f415",
+    "status": "Lexical lead only",
+    "url": "https://tfl.gov.uk/cdn/static/cms/documents/onl-gui-016-release-management.pdf#page=2"
+  },
+  "Remediation retest": {
+    "checked": "2026-12-28",
+    "day": 76,
+    "revision": "2945f139ecae1e3e36455104a4a84b88850b62b3cdf1a46d390609f953e04a5f",
+    "status": "No lexical match"
+  },
+  "Reperformance": {
+    "checked": "2026-12-28",
+    "day": 69,
+    "overlap": [
+      "control",
+      "independently"
+    ],
+    "revision": "94266d53fbd2320d72dbba2e3718fbce728e0997b89a4a19d614c7120d91305d",
+    "status": "Lexical lead only",
+    "url": "https://find-and-update.company-information.service.gov.uk/company/00015454/filing-history/MzIwMTYyNDEwMWFkaXF6a2N4/document#page=20"
+  },
+  "Report distribution": {
+    "checked": "2026-12-28",
+    "day": 76,
+    "overlap": [
+      "results",
+      "stakeholders"
+    ],
+    "revision": "7cd1eb56c95d3e2c6ed55f9d7d97abd8fbd308d5549c8e364951bc0ae00b7dd4",
+    "status": "Lexical lead only",
+    "url": "https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-14/documents/92362/645081405945468-service-definition-document-2024-04-25-0853.pdf#page=23"
+  },
+  "Reporting latency": {
+    "checked": "2026-12-28",
+    "day": 16,
+    "revision": "baee72c2dbb5962031727cb40e4855e064d304c78f674c7e575f1aadd3812501",
+    "status": "No lexical match"
+  },
+  "Requirements analysis": {
+    "checked": "2026-12-28",
+    "day": 39,
+    "overlap": [
+      "constraints",
+      "needs"
+    ],
+    "revision": "2db8a1c12771ee46c37a1000f4a1802e9fef1f30b6f015b41f8a70912ad36713",
+    "status": "Lexical lead only",
+    "url": "https://nvlpubs.nist.gov/nistpubs/specialpublications/nist.sp.800-160.pdf#page=241"
+  },
+  "Requirements coverage": {
+    "checked": "2026-12-28",
+    "day": 71,
+    "overlap": [
+      "tests"
+    ],
+    "revision": "96ca62958602a4c1beafb171f03761b011ef3e7ce23d689aec39ddc17bd26207",
+    "status": "Lexical lead only",
+    "url": "https://public.dhe.ibm.com/software/rational/web/whitepapers/analyst-reports/yphise.pdf#page=18"
+  },
+  "Resource owner": {
+    "checked": "2026-12-28",
+    "day": 59,
+    "overlap": [
+      "access",
+      "grant",
+      "party",
+      "protected"
+    ],
+    "revision": "50f92e2ae6ea3750d5421ba50549a981d9837290846064b408532f309b02cbfe",
+    "status": "Lexical lead only",
+    "url": "https://www.rfc-editor.org/info/rfc7521/"
+  },
+  "Resource server": {
+    "checked": "2026-12-28",
+    "day": 59,
+    "overlap": [
+      "access",
+      "protected",
+      "resources",
+      "token"
+    ],
+    "revision": "7f61f2649953cc5151af6299d761107b7062bae0d1ec158571d1f9d39553f8c0",
+    "status": "Lexical lead only",
+    "url": "https://www.rfc-editor.org/rfc/rfc9202.html"
+  },
+  "Retention order": {
+    "checked": "2026-12-28",
+    "day": 78,
+    "overlap": [
+      "records",
+      "specified"
+    ],
+    "revision": "a2fb887c6691c1f3012dde1f0a8fcd165232d2610aaf6ec2fef485ca1ee5ac39",
+    "status": "Lexical lead only",
+    "url": "https://www.ibm.com/investor/att/pdf/BCG_Feb_2011_English_CE.pdf#page=16"
+  },
+  "Retention schedule": {
+    "checked": "2026-12-28",
+    "day": 19,
+    "overlap": [
+      "disposing",
+      "records"
+    ],
+    "revision": "f17487e7eb8821065286943774fff8001bcf6d54b2f62a36ee3107239ff28387",
+    "status": "Lexical lead only",
+    "url": "https://www.lichfielddc.gov.uk/freedom-information/retention-schedule"
+  },
+  "Retirement phase": {
+    "checked": "2026-12-28",
+    "day": 91,
+    "overlap": [
+      "product"
+    ],
+    "revision": "89706830fdd1ef1f8762c59dd6ec5ebe98a7b470b48f79af62d55e103d39c533",
+    "status": "Lexical lead only",
+    "url": "https://www.nist.gov/system/files/documents/2025/04/29/61012-1990.pdf#page=63"
+  },
+  "Risk appetite": {
+    "checked": "2026-12-28",
+    "day": 4,
+    "overlap": [
+      "amount",
+      "broad",
+      "organization",
+      "will"
+    ],
+    "revision": "e8066d9514a5e1a118d5ca5d6ed726706aa85adc218943a05b76d08d4dc1125a",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/glossary/term/risk_appetite"
+  },
+  "Risk owner": {
+    "checked": "2026-12-28",
+    "day": 3,
+    "overlap": [
+      "accountable",
+      "exposure"
+    ],
+    "revision": "eeee92c86690f7dcb3037f4a561469562eb10f6384e6b5a03c0c0b83df1274cd",
+    "status": "Lexical lead only",
+    "url": "https://www.westsussex.gov.uk/media/kydc2oa0/wscc_risk_management_strategy.pdf#page=20"
+  },
+  "Risk ranking": {
+    "checked": "2026-12-28",
+    "day": 76,
+    "overlap": [
+      "order"
+    ],
+    "revision": "0b3d60ea9275ee8d1f87df6ffdacee21d18afa70f63e997a4209802fb3ef83fb",
+    "status": "Lexical lead only",
+    "url": "https://moderngov.dorsetcouncil.gov.uk/documents/s20717/risk%20management%20strategy%20august%202020.pdf#page=16"
+  },
+  "Risk register": {
+    "checked": "2026-12-28",
+    "day": 67,
+    "overlap": [
+      "owners"
+    ],
+    "revision": "a959a568a74c4d9577b637c53ca63869a7887f07dcd073e8ad0ea8fe89794563",
+    "status": "Lexical lead only",
+    "url": "https://lb.local.gov.uk/publications/must-know-guide-risk-management"
+  },
+  "Risk tolerance": {
+    "checked": "2026-12-28",
+    "day": 4,
+    "overlap": [
+      "objective",
+      "variation"
+    ],
+    "revision": "8405509d9ef8962017fb64ea7b1351b8fb21054a28d113b540cf30f68da7c341",
+    "status": "Lexical lead only",
+    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-161r1.pdf#page=285"
+  },
+  "Rollback plan": {
+    "checked": "2026-12-28",
+    "day": 86,
+    "overlap": [
+      "change",
+      "steps"
+    ],
+    "revision": "0c587325bfcf15c4ce4b27b7bc9a008045041eba128e18ea896cacdcce0aac6d",
+    "status": "Lexical lead only",
+    "url": "https://learn.microsoft.com/entra/global-secure-access/reference-change-request-template"
+  },
+  "Rules of engagement": {
+    "checked": "2026-12-28",
+    "day": 67,
+    "overlap": [
+      "assessment",
+      "conduct",
+      "constraints"
+    ],
+    "revision": "10a7bf49cbb86355cc88d075d0cf97ec9095cf2234977b1a8c8594e45c8b6cbb",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/glossary/term/rules_of_engagement"
+  },
+  "SAML": {
+    "checked": "2026-12-28",
+    "day": 58,
+    "overlap": [
+      "access",
+      "assertions",
+      "based",
+      "exchanging",
+      "identity"
+    ],
+    "revision": "b8e275bf80c8ff651e917782842f11480a1287729ed24321b9cd0bfcf264d34b",
+    "status": "Lexical lead only",
+    "url": "https://learn.microsoft.com/entra/architecture/auth-saml"
+  },
+  "SAST": {
+    "checked": "2026-12-28",
+    "day": 95,
+    "overlap": [
+      "application",
+      "code",
+      "static",
+      "testing"
+    ],
+    "revision": "d0aadcf9abccb146b637809a0701a2e3459c208919773f2916464f6927574089",
+    "status": "Lexical lead only",
+    "url": "https://wiki.owasp.org/?title=Special%3ARedirect%2Ffile%2FSoftware_Composition_Analysis_OWASP_Stammtisch_-_Stanislav_Sivak.pdf#page=30"
+  },
+  "SBOM": {
+    "checked": "2026-12-28",
+    "day": 97,
+    "overlap": [
+      "components",
+      "inventory",
+      "machine",
+      "readable",
+      "software"
+    ],
+    "revision": "7dfa19a40f6975751d7e05cee36cae0108366a5a4e3cac5b51807fa5f14752e1",
+    "status": "Lexical lead only",
+    "url": "https://www.cisa.gov/sites/default/files/2024-10/SBOM%20Framing%20Software%20Component%20Transparency%202024.pdf#page=7"
+  },
+  "SCA": {
+    "checked": "2026-12-28",
+    "day": 95,
+    "overlap": [
+      "components",
+      "party",
+      "software",
+      "third"
+    ],
+    "revision": "e10887bb72f467962156ba09d0560bac54dcca1ece85a78a2dbb6456cca98f32",
+    "status": "Lexical lead only",
+    "url": "https://community.owasp.org/Free_for_Open_Source_Application_Security_Tools"
+  },
+  "SCIM": {
+    "checked": "2026-12-28",
+    "day": 58,
+    "overlap": [
+      "identity",
+      "interface",
+      "managing",
+      "resources",
+      "standard"
+    ],
+    "revision": "449f125c5dff8c14cbbc9265f6bcc817bdf6ac7909b1fda5564135ca89bba22d",
+    "status": "Lexical lead only",
+    "url": "https://www.ibm.com/docs/en/vdi/11.0.0?topic=management-overview"
+  },
+  "SD-WAN": {
+    "checked": "2026-12-28",
+    "day": 45,
+    "overlap": [
+      "area",
+      "connectivity",
+      "policy",
+      "wide"
+    ],
+    "revision": "38506d6612afa1d18ace9b48afe72e4be81ea8d0d2b81440d8dd1d7a83e759a2",
+    "status": "Lexical lead only",
+    "url": "https://docs.aws.amazon.com/pdfs/network-manager/latest/cloudwan/cloudwan.pdf#page=134"
+  },
+  "SFTP": {
+    "checked": "2026-12-28",
+    "day": 50,
+    "overlap": [
+      "file",
+      "protocol",
+      "transfer"
+    ],
+    "revision": "6f94ba9f09e4ac5e838d6c4e83a615078ad0cb69dae2bfe653b5ef9ee409d148",
+    "status": "Lexical lead only",
+    "url": "https://www.rfc-editor.org/rfc/rfc913.html"
+  },
+  "SIEM": {
+    "checked": "2026-12-28",
+    "day": 79,
+    "overlap": [
+      "analysis",
+      "correlation",
+      "event"
+    ],
+    "revision": "aa0f604134a5b4d6569a2ef243bbc266b063ea465acfffa9b35f6e6e7ff0d67e",
+    "status": "Lexical lead only",
+    "url": "https://learn.microsoft.com/en-us/security/benchmark/azure/mcsb-logging-threat-detection"
+  },
+  "SMS code": {
+    "checked": "2026-12-28",
+    "day": 65,
+    "overlap": [
+      "phone",
+      "secret",
+      "through"
+    ],
+    "revision": "cf22cb23103177d284b0894888632ca0911c553d66b2ba6e2cd00fed5a45afd8",
+    "status": "Lexical lead only",
+    "url": "https://docs.verify.ibm.com/verify/docs/user-authentication-multi-factor-authentication"
+  },
+  "SOAR": {
+    "checked": "2026-12-28",
+    "day": 79,
+    "overlap": [
+      "orchestration",
+      "response",
+      "workflows"
+    ],
+    "revision": "d27bef0d2079a149aeb45a71178ae9f71a4ca0c0b42ed0a57a044208763cb61c",
+    "status": "Lexical lead only",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/migration-qradar-automation"
+  },
+  "SOC 1": {
+    "checked": "2026-12-28",
+    "day": 77,
+    "overlap": [
+      "controls",
+      "entities",
+      "financial",
+      "relevant",
+      "report",
+      "reporting",
+      "user"
+    ],
+    "revision": "3e86cf01d5c94ed29a2040b166b803745d4eb36d1c1b32af457b6a79209ee116",
+    "status": "Lexical lead only",
+    "url": "https://www.aicpa-cima.com/cpe-learning/publication/reporting-on-an-examination-of-controls-at-a-service-organization-relevant-to-user-entities-internal-control-over-financial-reporting-soc-1-guide-OPL"
+  },
+  "SOC 2 Type I": {
+    "checked": "2026-12-28",
+    "day": 77,
+    "revision": "4142a47f2a20c5c1ac94fa29e3a4cb85db6e578b1b8debb1f5213160d30ec335",
+    "status": "No lexical match"
+  },
+  "SOC 2 Type II": {
+    "checked": "2026-12-28",
+    "day": 77,
+    "overlap": [
+      "period",
+      "report",
+      "services",
+      "trust"
+    ],
+    "revision": "628636e9dce5eda43b99933218ada1734063cba0d99e1fc9b02bfb2fbb4ff5ec",
+    "status": "Lexical lead only",
+    "url": "https://cloud.google.com/security/compliance/soc-2?hl=en-GB"
+  },
+  "SOC 3": {
+    "checked": "2026-12-28",
+    "day": 77,
+    "overlap": [
+      "general",
+      "report",
+      "services",
+      "trust"
+    ],
+    "revision": "da88818ecdd3dacc43042ea1c3fa558ae8c490db3d6531b2178d7cd1d3068c34",
+    "status": "Lexical lead only",
+    "url": "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-3"
+  },
+  "SRTP": {
+    "checked": "2026-12-28",
+    "day": 50,
+    "overlap": [
+      "media",
+      "real",
+      "streams"
+    ],
+    "revision": "d0e9582906fd4ee18009889a49d55a8781991a58db5266eb5d183044fae7a86f",
+    "status": "Lexical lead only",
+    "url": "https://www.rfc-editor.org/info/rfc8827/"
+  },
+  "SSH": {
+    "checked": "2026-12-28",
+    "day": 50,
+    "overlap": [
+      "protocol",
+      "remote",
+      "shell",
+      "tunneling"
+    ],
+    "revision": "661b9911cb59503d3417ef2e15fb5c1383c5cbf37b8c0286cb79a3a870fbcf56",
+    "status": "Lexical lead only",
+    "url": "https://www.rfc-editor.org/rfc/pdfrfc/rfc6272.txt.pdf#page=18"
+  },
+  "SaaS": {
+    "checked": "2026-12-28",
+    "day": 32,
+    "overlap": [
+      "application",
+      "provider"
+    ],
+    "revision": "d5a2378e38216a18cd8a83b3a903be8eace06ecd97339dcfcc29b1497eac1d0f",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/glossary/term/Software_as_a_Service"
+  },
+  "Safety interlock": {
+    "checked": "2026-12-28",
+    "day": 33,
+    "overlap": [
+      "independent"
+    ],
+    "revision": "72f2e6f342477452eeefb79ed559549dbe355e6b30587f90d54c0f7d9a81db42",
+    "status": "Lexical lead only",
+    "url": "https://nvlpubs.nist.gov/nistpubs/specialpublications/NIST.SP.800-82r3.ipd.pdf#page=182"
+  },
+  "Sandboxing": {
+    "checked": "2026-12-28",
+    "day": 84,
+    "overlap": [
+      "environment",
+      "execution",
+      "isolate"
+    ],
+    "revision": "71b96fa82e026e9b7eeb45985d4fb82458571ba547d7fbd50667872d32a369e2",
+    "status": "Lexical lead only",
+    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-102e2026.ipd.pdf#page=157"
+  },
+  "Scope review": {
+    "checked": "2026-12-28",
+    "day": 70,
+    "overlap": [
+      "assessment",
+      "confirm"
+    ],
+    "revision": "619c072385ec210e99c2d4d3b383195aa1cf5cd6fee22ddcbc815c9ad7326902",
+    "status": "Lexical lead only",
+    "url": "https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-14/documents/701263/123610113404463-service-definition-document-2024-05-02-1048.pdf#page=8"
+  },
+  "Screen sharing restriction": {
+    "checked": "2026-12-28",
+    "day": 52,
+    "revision": "b7581ef44a66ee0e3f40b753f72adbc794355e26d35955ddf226045adc9ccdd1",
+    "status": "No lexical match"
+  },
+  "Screening": {
+    "checked": "2026-12-28",
+    "day": 9,
+    "overlap": [
+      "checks",
+      "permitted",
+      "suitability"
+    ],
+    "revision": "58b51cb5f4b5ef695f2879d650b86d260a670da81149df84beef59ad25eb883b",
+    "status": "Lexical lead only",
+    "url": "https://nvlpubs.nist.gov/nistpubs/specialpublications/nist.sp.800-46r2.pdf#page=27"
+  },
+  "Scrum": {
+    "checked": "2026-12-28",
+    "day": 92,
+    "overlap": [
+      "defined",
+      "framework",
+      "sprints"
+    ],
+    "revision": "80675db85f43cb8d0838368135135355cff4207606d51c4d1dfe145df6835e39",
+    "status": "Lexical lead only",
+    "url": "https://www.atlassian.com/agile/kanban/kanban-vs-scrum"
+  },
+  "Secret scanning": {
+    "checked": "2026-12-28",
+    "day": 93,
+    "overlap": [
+      "accidentally",
+      "credentials",
+      "included"
+    ],
+    "revision": "2f54c309a4c814b3647c87619073f4ea4c819443aede7a683c938a979161bba2",
+    "status": "Lexical lead only",
+    "url": "https://docs.github.com/en/code-security/tutorials/secret-scanning-partner-program"
+  },
+  "Secure error handling": {
+    "checked": "2026-12-28",
+    "day": 100,
+    "overlap": [
+      "messages"
+    ],
+    "revision": "b660087148a0f5d8e8a75e89c0ae10e92f935153546a2a461a5b7acc3369f772",
+    "status": "Lexical lead only",
+    "url": "https://www.owasp.org/images/1/19/OTGv4.pdf#page=22"
+  },
+  "Security requirements": {
+    "checked": "2026-12-28",
+    "day": 91,
+    "overlap": [
+      "outcomes",
+      "protection"
+    ],
+    "revision": "21be78f28fb638b9b1f9a8256ee2a7490cc3caf3ff41674e5df6238fc60345ba",
+    "status": "Lexical lead only",
+    "url": "https://nvlpubs.nist.gov/nistpubs/specialpublications/nist.sp.800-160v1r1.pdf#page=41"
+  },
+  "Selection": {
+    "checked": "2026-12-28",
+    "day": 30,
+    "overlap": [
+      "choosing",
+      "initial"
+    ],
+    "revision": "e7a2efeaf80b371e0bf6336dca6a8c6058820dface9d4f88cd73a0a4355eb993",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/CSRC/media/Projects/risk-management/documents/03-Select%20Step/NIST%20RMF%20Select%20Step-FAQs.pdf#page=4"
+  },
+  "Self-assessment": {
+    "checked": "2026-12-28",
+    "day": 66,
+    "overlap": [
+      "activity",
+      "responsible",
+      "review"
+    ],
+    "revision": "7b038d67e1af566b6085b294f1a41cc0af93825a813234fadfa3035b562e9c16",
+    "status": "Lexical lead only",
+    "url": "https://www.theiia.org/globalassets/documents/standards/implementation-guides-gated/ig-for-standards/ig1311-2016-12.pdf#page=5"
+  },
+  "Separation of duties": {
+    "checked": "2026-12-28",
+    "day": 81,
+    "overlap": [
+      "conflicting",
+      "roles"
+    ],
+    "revision": "cce1f1f269b73db6c257c3a1748de8a49fb39aa37009a4fdd282cdd5a8b0e3f5",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/glossary/term/Separation_of_Duty"
+  },
+  "Separation of privilege": {
+    "checked": "2026-12-28",
+    "day": 28,
+    "overlap": [
+      "multiple",
+      "require",
+      "sensitive"
+    ],
+    "revision": "d167a290ca9450981141991771e50b91febd9a0c377d49bf634d1f8191d4e06d",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/CSRC/media/Projects/risk-management/800-53%20Downloads/800-53r5/SP_800-53_v5_1-derived-OSCAL.pdf#page=269"
+  },
+  "Serve principals": {
+    "checked": "2026-12-28",
+    "day": 2,
+    "revision": "3c939975a37e1262fbfbda7261e17a9c8911be19675219fc891ff1bb319bd3bc",
+    "status": "No lexical match"
+  },
+  "Service continuity": {
+    "checked": "2026-12-28",
+    "day": 90,
+    "overlap": [
+      "business",
+      "operations"
+    ],
+    "revision": "1b17af56045e074ab7702e42bd0cca09ff4c9913fdabb7455c8e46a9435ba626",
+    "status": "Lexical lead only",
+    "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8576.pdf#page=72"
+  },
+  "Service credit": {
+    "checked": "2026-12-28",
+    "day": 15,
+    "overlap": [
+      "levels"
+    ],
+    "revision": "35829f613eea8bc50f6f64a7ab0825a32b1c60b05808c766bb6822150af6725b",
+    "status": "Lexical lead only",
+    "url": "https://www.contractsfinder.service.gov.uk/Notice/Attachment/f325c353-212a-41ba-ba88-d03f2587ff1e#page=1"
+  },
+  "Service level agreement": {
+    "checked": "2026-12-28",
+    "day": 73,
+    "overlap": [
+      "commitment",
+      "expected"
+    ],
+    "revision": "32c6c00d2e3c8f7c5539a07fed7f06c29194a55503a6f18be626ca70ccea1dc6",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/glossary/term/sla"
+  },
+  "Service provider": {
+    "checked": "2026-12-28",
+    "day": 59,
+    "overlap": [
+      "application",
+      "consuming"
+    ],
+    "revision": "0d6f97555b8eeca426eeca8153b48b3769cc8b4125487e746b1353f2154ca179",
+    "status": "Lexical lead only",
+    "url": "https://www.rfc-editor.org/rfc/pdfrfc/rfc8225.txt.pdf#page=18"
+  },
+  "Session recording": {
+    "checked": "2026-12-28",
+    "day": 63,
+    "overlap": [
+      "activity",
+      "review"
+    ],
+    "revision": "602e41a64ba183c22ce0c2f3746ab33d0bcafc304e680e54738533bbe6d300fe",
+    "status": "Lexical lead only",
+    "url": "https://learn.microsoft.com/en-us/azure/app-testing/playwright-cloud-browsers/capabilities/session-recording"
+  },
+  "Session termination": {
+    "checked": "2026-12-28",
+    "day": 54,
+    "overlap": [
+      "connection",
+      "logical"
+    ],
+    "revision": "024eeca7e5ed03161d309db7f325de4c230e6dc16553d7d159a58622a5928a39",
+    "status": "Lexical lead only",
+    "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=957840#page=24"
+  },
+  "Shared administrator account": {
+    "checked": "2026-12-28",
+    "day": 57,
+    "overlap": [
+      "identity",
+      "privileged"
+    ],
+    "revision": "2974e6b7669f960b19e083437928d044aa24df20453819aed929b854279b3c64",
+    "status": "Lexical lead only",
+    "url": "https://learn.microsoft.com/power-bi/guidance/powerbi-implementation-planning-auditing-monitoring-tenant-level-auditing"
+  },
+  "Signature detection": {
+    "checked": "2026-12-28",
+    "day": 84,
+    "overlap": [
+      "known",
+      "patterns"
+    ],
+    "revision": "4013d9c21e6dd893f923f53a4b8857e04725ad5252e6c582514b7cbacaeb887e",
+    "status": "Lexical lead only",
+    "url": "https://www.nist.gov/publications/micro-signatures-effectiveness-known-bad-n-grams-network-anomaly-detection"
+  },
+  "Simple random sampling": {
+    "checked": "2026-12-28",
+    "day": 68,
+    "overlap": [
+      "equal",
+      "population",
+      "selection"
+    ],
+    "revision": "8e8949fd180aa641d5763585e68059248baadd8cbf31e7d815938f42f92ebe69",
+    "status": "Lexical lead only",
+    "url": "https://assets.publishing.service.gov.uk/media/6a3157a0141f0690ad5fa438/CCS0126982978-001_PN10541411_Magenta_Book_Update_V2_Accessible_2__1_.pdf#page=105"
+  },
+  "Single loss expectancy": {
+    "checked": "2026-12-28",
+    "day": 11,
+    "overlap": [
+      "occurrence"
+    ],
+    "revision": "a88b9921896785349dfae7fec447812a60fb2554218dc952db2e1f269b9bbac9",
+    "status": "Lexical lead only",
+    "url": "https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8286Ar1.ipd.pdf#page=47"
+  },
+  "Single sign-on": {
+    "checked": "2026-12-28",
+    "day": 63,
+    "overlap": [
+      "authentication",
+      "multiple",
+      "services"
+    ],
+    "revision": "b7286086a47d8ca1561392d63c526e3e4258534930cbffbeefe1b0d1c2e5f67e",
+    "status": "Lexical lead only",
+    "url": "https://learn.microsoft.com/en-us/biztalk/core/understanding-sso"
+  },
+  "Site survey": {
+    "checked": "2026-12-28",
+    "day": 37,
+    "overlap": [
+      "before",
+      "conditions",
+      "physical",
+      "selection"
+    ],
+    "revision": "76ef62700e62606b358cc910354f03e7220d1d93eaf4708ea53fc715270fc0dd",
+    "status": "Lexical lead only",
+    "url": "https://www.cisco.com/E-Learning/bulk/guest/celc/fwl/ch9/9_1_2/content.html"
+  },
+  "Snapshot": {
+    "checked": "2026-12-28",
+    "day": 82,
+    "overlap": [
+      "point",
+      "state",
+      "storage"
+    ],
+    "revision": "2dcd21be2cc404b2170c378bb0b64ba74086e7dfa8a52d8b574e2b015a563e79",
+    "status": "Lexical lead only",
+    "url": "https://www.redbooks.ibm.com/redbooks/pdfs/sg247129.pdf#page=180"
+  },
+  "Software inventory": {
+    "checked": "2026-12-28",
+    "day": 80,
+    "overlap": [
+      "applications",
+      "installed"
+    ],
+    "revision": "e6f3f5400735f1570db0f75bc8a482eff1c1b35e4a1fdf6a9709e662ec9ecb51",
+    "status": "Lexical lead only",
+    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-167.pdf"
+  },
+  "Source escrow": {
+    "checked": "2026-12-28",
+    "day": 15,
+    "revision": "aa1c2e620ccb3bf6a31a3b79f519ef3b4e75854362611a22a321e1f3f33da367",
+    "status": "No lexical match"
+  },
+  "Spiral": {
+    "checked": "2026-12-28",
+    "day": 92,
+    "overlap": [
+      "analysis",
+      "development",
+      "driven",
+      "iterative",
+      "risk"
+    ],
+    "revision": "403ebbb47549cfbba4b0b97d93ca400b9d14375433807bd345cf30f84e13767f",
+    "status": "Lexical lead only",
+    "url": "https://niccs.cisa.gov/sites/default/files/documents/pdf/intro%20to%20assured%20sw%20engr_instr_notes.pdf#page=36"
+  },
+  "Split knowledge": {
+    "checked": "2026-12-28",
+    "day": 36,
+    "revision": "fcd22fc426ff94ef55e9a7a7dee3541e06c6facb89254785d4737b62d5cd1415",
+    "status": "No lexical match"
+  },
+  "Split tunneling": {
+    "checked": "2026-12-28",
+    "day": 51,
+    "overlap": [
+      "only",
+      "through",
+      "traffic",
+      "tunnel"
+    ],
+    "revision": "cf7315cb3cbd65d468c4e708aac2eb4ffac88f495876f8afbeaeb233ee2f83fb",
+    "status": "Lexical lead only",
+    "url": "https://www.rfc-editor.org/rfc/rfc9872.pdf#page=5"
+  },
+  "Standard": {
+    "checked": "2026-12-28",
+    "day": 7,
+    "overlap": [
+      "policy",
+      "specific",
+      "supporting"
+    ],
+    "revision": "8dc734ff579116da473a92e5c1e1d5222c654a24fc208111a145ed3f1d25bd28",
+    "status": "Lexical lead only",
+    "url": "https://www.hfea.gov.uk/media/2266/attachment.pdf#page=19"
+  },
+  "Statement coverage": {
+    "checked": "2026-12-28",
+    "day": 71,
+    "overlap": [
+      "executable",
+      "statements"
+    ],
+    "revision": "40821d646782ff63366a12c37b84198a2b50478ff83081fb2206ebe31f5e35ec",
+    "status": "Lexical lead only",
+    "url": "https://istqb.org/wp-content/uploads/sdm-uploads/ISTQB_CTFL_v4.0_Sample-Exam-D-Answers_v1.5.pdf#page=25"
+  },
+  "Static password": {
+    "checked": "2026-12-28",
+    "day": 65,
+    "overlap": [
+      "secret"
+    ],
+    "revision": "c95d046ae1fa5be5957a0737110b7c815fed7b7a8ed1c3d7b6a34df64fbc8f1d",
+    "status": "Lexical lead only",
+    "url": "https://research.ibm.com/publications/remote-client-authentication"
+  },
+  "Storage limitation": {
+    "checked": "2026-12-28",
+    "day": 22,
+    "overlap": [
+      "keep",
+      "long",
+      "needed",
+      "only"
+    ],
+    "revision": "055ab5d4f67d9c800e98a972c883d4cc494e187f524b0f47d927217485a09a4a",
+    "status": "Lexical lead only",
+    "url": "https://www.bedford.gov.uk/files/appropriate-policy-document-apd.pdf/download?inline=#page=5"
+  },
+  "Store-and-forward": {
+    "checked": "2026-12-28",
+    "day": 46,
+    "overlap": [
+      "before",
+      "frame",
+      "transmit"
+    ],
+    "revision": "375e676e0ac820263d9e39f88af08bca2ac1248c8d36df675ca65deec7771dcf",
+    "status": "Lexical lead only",
+    "url": "https://www.cisco.com/c/dam/global/fr_ca/training-events/pdfs/Next_Generation_Storage_Area_Networks.pdf#page=4"
+  },
+  "Strategic alignment": {
+    "checked": "2026-12-28",
+    "day": 4,
+    "overlap": [
+      "business",
+      "objectives",
+      "priorities"
+    ],
+    "revision": "0e75695390bf7d1a065aa43c72cbcfd08df689ba9db1e6cb9479804d34a90f5d",
+    "status": "Lexical lead only",
+    "url": "https://www.cisa.gov/sites/default/files/publications/Cybersecurity%20and%20Physical%20Security%20Convergence_508_01.05.2021.pdf#page=3"
+  },
+  "Stratified sampling": {
+    "checked": "2026-12-28",
+    "day": 68,
+    "overlap": [
+      "groups",
+      "population",
+      "sample",
+      "within"
+    ],
+    "revision": "c804623d85713ea12df9276225e463b0c756d2e8931e3d932a9ed71a9ddc3655",
+    "status": "Lexical lead only",
+    "url": "https://cdn.forestresearch.gov.uk/2022/03/pof2020ni.pdf#page=22"
+  },
+  "Stress testing": {
+    "checked": "2026-12-28",
+    "day": 72,
+    "overlap": [
+      "beyond",
+      "evaluate",
+      "limits"
+    ],
+    "revision": "37d115e3daa2c212fb8e3b2867ab04cff576b0001b54494fbf3f95bfc7be43ea",
+    "status": "Lexical lead only",
+    "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB-CT-PT_Syllabus_v1.0_2018.pdf#page=12"
+  },
+  "Strict Biba": {
+    "checked": "2026-12-28",
+    "day": 29,
+    "revision": "2d9f9201a35008ce80f2074ff513b850da643a5da37d9b0532ea1793efd9c599",
+    "status": "No lexical match"
+  },
+  "Subprocessor": {
+    "checked": "2026-12-28",
+    "day": 21,
+    "overlap": [
+      "party",
+      "processing",
+      "processor"
+    ],
+    "revision": "07329ed34d6517322b91fe7ac2ccd32f4f97166b9dca584f19f166f578cfb990",
+    "status": "Lexical lead only",
+    "url": "https://public.dhe.ibm.com/software/passportadvantage/PAO_Reseller/Passport_Advantage_2018_FAQ_BP.pdf#page=8"
+  },
+  "Subscriber": {
+    "checked": "2026-12-28",
+    "day": 59,
+    "overlap": [
+      "individual",
+      "service"
+    ],
+    "revision": "dc6870416ca3c8e75a7098381b9faba4bb2a2e2f2b689d1526533577ab1a4392",
+    "status": "Lexical lead only",
+    "url": "https://www.rfc-editor.org/pdfrfc/rfc7398.txt.pdf#page=5"
+  },
+  "Supervision": {
+    "checked": "2026-12-28",
+    "day": 81,
+    "overlap": [
+      "oversight",
+      "person",
+      "responsible"
+    ],
+    "revision": "a08af670c6d61d73f55e91fee2cf6ac07668b1ec3ef821c7da59aaf41711d665",
+    "status": "Lexical lead only",
+    "url": "https://www.hertfordshire.gov.uk/media-library/documents/about-the-council/data-and-information/childrens-services/supervision-strategy.pdf#page=5"
+  },
+  "Supervisory authority": {
+    "checked": "2026-12-28",
+    "day": 21,
+    "overlap": [
+      "body",
+      "compliance",
+      "overseeing",
+      "public"
+    ],
+    "revision": "99a714979071d9dc9589ab63f56c28f3de520e8ced6b6d2cf0a8740657d74c39",
+    "status": "Lexical lead only",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CONSIL%3AST_9356_2023_INIT#page=168"
+  },
+  "Support policy": {
+    "checked": "2026-12-28",
+    "day": 97,
+    "overlap": [
+      "assistance",
+      "maintenance"
+    ],
+    "revision": "10d9eafa3e2eaee5966414dc78aa593f3cbbae113e3f4c0e30d8c48697bf072a",
+    "status": "Lexical lead only",
+    "url": "https://www.cisco.com/c/dam/en/us/support/docs/services/sntc/MWS-RCA-Clarify.pdf#page=1"
+  },
+  "Surge suppressor": {
+    "checked": "2026-12-28",
+    "day": 38,
+    "overlap": [
+      "protection",
+      "voltage"
+    ],
+    "revision": "6adc4444b06ed2c498d1df5e9206030cd32dd959ff0b0c13db63ab5e3dfb7190",
+    "status": "Lexical lead only",
+    "url": "https://www.nist.gov/system/files/documents/pml/div684/All_papersPart8.pdf#page=139"
+  },
+  "Symmetric encryption": {
+    "checked": "2026-12-28",
+    "day": 34,
+    "overlap": [
+      "confidentiality",
+      "secret",
+      "shared"
+    ],
+    "revision": "76cb385d1bf915d4f28a16a5493e318b9de48e92624d550613ce2bd58a062dc0",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/csrc/media/projects/supply-chain-risk-management/documents/ssca/2016-fall/wed_am1-industrial_internet_of_things_security_framework_bob_martin.pdf#page=49"
+  },
+  "System administrator": {
+    "checked": "2026-12-28",
+    "day": 17,
+    "overlap": [
+      "maintaining",
+      "technical"
+    ],
+    "revision": "4d28dec53211ede0bac4660c8c7d6f6b50a6e7bba06c834e6e42ba70b4a3b0c3",
+    "status": "Lexical lead only",
+    "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=923472#page=112"
+  },
+  "System authorization": {
+    "checked": "2026-12-28",
+    "day": 30,
+    "overlap": [
+      "decision",
+      "operation",
+      "risk"
+    ],
+    "revision": "b620d84962fdee40b35ab541f2505ecd31f964e2028d6046a2cd1639bce2ffc5",
+    "status": "Lexical lead only",
+    "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=906396#page=48"
+  },
+  "System disposal": {
+    "checked": "2026-12-28",
+    "day": 39,
+    "overlap": [
+      "including",
+      "resources"
+    ],
+    "revision": "0a97b9d0631ae8fe13a9e25292b139ba0edfca25b6b801c61a76afa4cc5d7d8d",
+    "status": "Lexical lead only",
+    "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=906720#page=142"
+  },
+  "Systematic sampling": {
+    "checked": "2026-12-28",
+    "day": 68,
+    "overlap": [
+      "interval",
+      "start"
+    ],
+    "revision": "d928266c3f362c4fac91084280214fa59de44fc3cf3eb2e39331e411aff916ba",
+    "status": "Lexical lead only",
+    "url": "https://www.rfc-editor.org/pdfrfc/rfc5475.txt.pdf#page=31"
+  },
+  "TACACS+": {
+    "checked": "2026-12-28",
+    "day": 64,
+    "overlap": [
+      "administration",
+      "device",
+      "protocol"
+    ],
+    "revision": "8167c9eefa2ac4f275516cda0075ea0de4c6a96058ea360f6b2e4ead2e52e7be",
+    "status": "Lexical lead only",
+    "url": "https://www.rfc-editor.org/rfc/rfc9887.html"
+  },
+  "TLS": {
+    "checked": "2026-12-28",
+    "day": 50,
+    "overlap": [
+      "authenticated",
+      "protected",
+      "transport"
+    ],
+    "revision": "fe92fe57c513ba1c5c9d6129e69441d4d01139a3b3f5ec1fb01c7d5258f33359",
+    "status": "Lexical lead only",
+    "url": "https://www.rfc-editor.org/rfc/rfc9147.html"
+  },
+  "TOTP": {
+    "checked": "2026-12-28",
+    "day": 64,
+    "overlap": [
+      "based",
+      "password"
+    ],
+    "revision": "bb0fd1dbf582a178688cbc9b4093722896d9a61c4383593d6e75be1a17ffe808",
+    "status": "Lexical lead only",
+    "url": "https://www.rfc-editor.org/rfc/inline-errata/rfc6238.html"
+  },
+  "TPM": {
+    "checked": "2026-12-28",
+    "day": 31,
+    "overlap": [
+      "keys",
+      "module",
+      "platform",
+      "trusted"
+    ],
+    "revision": "0593a92f74e494d18eaacdb76a35eb227854cb07aebe9ae37d70ab3af0ad526b",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/glossary/term/trusted_platform_module"
+  },
+  "Tabletop exercise": {
+    "checked": "2026-12-28",
+    "day": 89,
+    "overlap": [
+      "decisions",
+      "discussion",
+      "facilitated",
+      "scenario"
+    ],
+    "revision": "a790f83fd473753457aeecdc62979d4cac4dac7d10e2c71f50ef610ae75945c7",
+    "status": "Lexical lead only",
+    "url": "https://www.cisa.gov/sites/default/files/publications/2%2520-%2520CTEP%2520Exercise%2520Planner%2520Handbook%2520%25282020%2529%2520FINAL_508.pdf#page=5"
+  },
+  "Tailoring": {
+    "checked": "2026-12-28",
+    "day": 30,
+    "overlap": [
+      "circumstances",
+      "control",
+      "specific"
+    ],
+    "revision": "496e09a9478aa8a35a6021a32e5189a4db1c40157b33e01cada6c427303c3fe6",
+    "status": "Lexical lead only",
+    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53B.pdf#page=23"
+  },
+  "Technical restore test": {
+    "checked": "2026-12-28",
+    "day": 89,
+    "revision": "4cee303832f17b6abcc6996ea86ef76a09179fba9cb9d9476a050d7668d21b52",
+    "status": "No lexical match"
+  },
+  "Technical white paper": {
+    "checked": "2026-12-28",
+    "day": 98,
+    "overlap": [
+      "design"
+    ],
+    "revision": "bfce1c1c0c661d0a6b88e50b486e93d17d018e2f84e030f3c087b361cd03a265",
+    "status": "Lexical lead only",
+    "url": "https://public.dhe.ibm.com/systems/support/system_x_pdf/enttelco.pdf#page=8"
+  },
+  "Threat assessment": {
+    "checked": "2026-12-28",
+    "day": 8,
+    "overlap": [
+      "sources"
+    ],
+    "revision": "6b591d85e4e687556e64d1facd88d0c899044a0fb08c920c86154bff03551129",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/glossary/term/threat_analysis"
+  },
+  "Threat event": {
+    "checked": "2026-12-28",
+    "day": 10,
+    "overlap": [
+      "causing"
+    ],
+    "revision": "cad769e6b03bfab8ef13aee81f83d65753e8a6fc527e705e58c99b7422242c6f",
+    "status": "Lexical lead only",
+    "url": "https://us-cert.cisa.gov/sites/default/files/c3vp/framework_guidance/HPH_Framework_Implementation_Guidance.pdf#page=40"
+  },
+  "Throughput": {
+    "checked": "2026-12-28",
+    "day": 42,
+    "overlap": [
+      "delivery",
+      "rate"
+    ],
+    "revision": "1e9fc233f7d5ff9771b5f9c9ce21b608047ede56b5154eb8cd287162cc499f1f",
+    "status": "Lexical lead only",
+    "url": "https://www.cisco.com/c/dam/en/us/td/docs/wireless/ultra-reliable-wireless-backhaul/outdoor-devices/cisco-urwb-fm-ponte50-kit-usermanual.pdf#page=54"
+  },
+  "Throughput rate": {
+    "checked": "2026-12-28",
+    "day": 56,
+    "overlap": [
+      "processed",
+      "unit"
+    ],
+    "revision": "07f8f258c60cfa22d50cfa3fb138ebafaa8c83432a12ba941faa06b7340845d2",
+    "status": "Lexical lead only",
+    "url": "https://www.redbooks.ibm.com/redbooks/pdfs/sg248292.pdf#page=50"
+  },
+  "Tokenization": {
+    "checked": "2026-12-28",
+    "day": 25,
+    "overlap": [
+      "replacement",
+      "sensitive",
+      "values"
+    ],
+    "revision": "0f7bcea7ea0b70028df78d134b8de7b4446a055cf9c4585c085d965baead40ba",
+    "status": "Lexical lead only",
+    "url": "https://docs.cloud.google.com/sensitive-data-protection/docs/pseudonymization"
+  },
+  "Trade secret": {
+    "checked": "2026-12-28",
+    "day": 5,
+    "overlap": [
+      "confidential",
+      "know",
+      "measures",
+      "reasonable",
+      "valuable"
+    ],
+    "revision": "1248fbc69d6c59e5e4fc85981a5b2892fc63a759568dc719a46941d664a78af7",
+    "status": "Lexical lead only",
+    "url": "https://www.law.cornell.edu/wex/Trade_secret"
+  },
+  "Traffic shaping": {
+    "checked": "2026-12-28",
+    "day": 46,
+    "overlap": [
+      "buffer",
+      "rate",
+      "transmission"
+    ],
+    "revision": "0ceb0424162d504789d2e7417bfe2c8b33364a6c029c77c5dd60e53a3cd33071",
+    "status": "Lexical lead only",
+    "url": "https://www.cisco.com/c/en/us/support/docs/quality-of-service-qos/qos-policing/19645-policevsshape.pdf#page=3"
+  },
+  "Training data governance": {
+    "checked": "2026-12-28",
+    "day": 33,
+    "revision": "106603928af9605722ce1279c9b524c388f6dda9b6e4918710d382db839dc5c6",
+    "status": "No lexical match"
+  },
+  "Transaction isolation": {
+    "checked": "2026-12-28",
+    "day": 94,
+    "overlap": [
+      "concurrent",
+      "other",
+      "transactions"
+    ],
+    "revision": "248ca53f22b04c3a40fcc6dadacc381d4c04dffe12997ae7515e0ad0c61d9473",
+    "status": "Lexical lead only",
+    "url": "https://www.postgresql.org/docs/15/transaction-iso.html"
+  },
+  "Transfer": {
+    "checked": "2026-12-28",
+    "day": 12,
+    "overlap": [
+      "another",
+      "consequences",
+      "financial",
+      "party"
+    ],
+    "revision": "e4cbc07ccd2448c86c28ccfcaf0743c9b987fbbd3b530b1dfb7eb6425fead638",
+    "status": "Lexical lead only",
+    "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=936295#page=44"
+  },
+  "Transfer receipt": {
+    "checked": "2026-12-28",
+    "day": 19,
+    "overlap": [
+      "completed"
+    ],
+    "revision": "99ae465eef7cdd9587a52df0b238797e006b54d705d14d4712c4bf12f50b9292",
+    "status": "Lexical lead only",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/application/base-application/page/microsoft.inventory.transfer.posted-transfer-receipts"
+  },
+  "Transfer switch": {
+    "checked": "2026-12-28",
+    "day": 38,
+    "overlap": [
+      "power",
+      "sources"
+    ],
+    "revision": "62514a7924afa893b7018451d9c7e263a78b26e90132898b24374ec5646e684e",
+    "status": "Lexical lead only",
+    "url": "https://www.redbooks.ibm.com/redbooks/pdfs/sg247659.pdf#page=96"
+  },
+  "Transparency": {
+    "checked": "2026-12-28",
+    "day": 22,
+    "overlap": [
+      "affected",
+      "explain",
+      "individuals",
+      "processing"
+    ],
+    "revision": "c4cc435ba9faf281c294bf5c1e700b857f6953861d9bc59d0e5efd16f95f6716",
+    "status": "Lexical lead only",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=celex%3A52018DC0638#page=8"
+  },
+  "Transport encryption": {
+    "checked": "2026-12-28",
+    "day": 25,
+    "overlap": [
+      "endpoints"
+    ],
+    "revision": "8a246ba76f4d351f98d3fef65de37a227fe79ff9647d9e27255dde98ca87ecb2",
+    "status": "Lexical lead only",
+    "url": "https://docs.aws.amazon.com/pdfs/wellarchitected/latest/healthcare-industry-lens/healthcare-industry-lens.pdf#page=32"
+  },
+  "Transport layer": {
+    "checked": "2026-12-28",
+    "day": 40,
+    "overlap": [
+      "ports"
+    ],
+    "revision": "c6cfec1e86939722d3152e77ce1a8ad300364589d8cf2a7371ca203f0864138e",
+    "status": "Lexical lead only",
+    "url": "https://www.cisco.com/web/TH/assets/docs/seminar/20080401_handout1.pdf#page=10"
+  },
+  "Trend analysis": {
+    "checked": "2026-12-28",
+    "day": 74,
+    "overlap": [
+      "across"
+    ],
+    "revision": "c7e56de36d3aeb6db6e6c0d741b2cf54b36be9e8d569a0cc62b886bc1b7d8db8",
+    "status": "Lexical lead only",
+    "url": "https://www.ibm.com/docs/en/esa/10.1.0?topic=analytics-trend"
+  },
+  "True negative": {
+    "checked": "2026-12-28",
+    "day": 75,
+    "overlap": [
+      "absent",
+      "correct"
+    ],
+    "revision": "11e628a4822fbb0d9b5e0b2ff5ce77525822b457d15b2528dd71b28f86495c69",
+    "status": "Lexical lead only",
+    "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/512832/The_Management_of_Grading.pdf#page=61"
+  },
+  "True positive": {
+    "checked": "2026-12-28",
+    "day": 75,
+    "overlap": [
+      "correctly",
+      "reported"
+    ],
+    "revision": "3d6baa1b0780f51eaf12b6977d44f7833fb3703b36083ab16bbef48ae49730a9",
+    "status": "Lexical lead only",
+    "url": "https://www.nist.gov/system/files/documents/2021/03/24/CAS%202012%20Static%20Analysis%20Tool%20Study%20Methodology.pdf#page=14"
+  },
+  "Trust boundary": {
+    "checked": "2026-12-28",
+    "day": 14,
+    "overlap": [
+      "change",
+      "point",
+      "where"
+    ],
+    "revision": "43acf6581315a04ec7f97b835df6711a57f32e4426e9928e8b6ec1a0a66f981f",
+    "status": "Lexical lead only",
+    "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=962361.#page=59"
+  },
+  "Two-person integrity": {
+    "checked": "2026-12-28",
+    "day": 81,
+    "overlap": [
+      "authorized",
+      "individuals"
+    ],
+    "revision": "368c0967e35b2b152d41c7ca32401466645b804b8001e6860a1c3fab945dbd26",
+    "status": "Lexical lead only",
+    "url": "https://nvlpubs.nist.gov/nistpubs/ir/2013/NIST.IR.7298r2.pdf#page=211"
+  },
+  "UPS": {
+    "checked": "2026-12-28",
+    "day": 38,
+    "overlap": [
+      "energy",
+      "power",
+      "providing",
+      "stored"
+    ],
+    "revision": "3281a18a2da18b39b380e516b2ae1101d52cf87c3bd68f22c0661ab87364f780",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/CSRC/media/Projects/risk-management/800-53%20Downloads/800-53r5/SP_800-53_v5_1-derived-OSCAL.pdf#page=193"
+  },
+  "Underlay": {
+    "checked": "2026-12-28",
+    "day": 43,
+    "overlap": [
+      "carrying",
+      "network",
+      "underlying",
+      "virtual"
+    ],
+    "revision": "3d561e94e9545d8977a2d47c6082f1289630b1229f9683f75577dc1dda7b62fa",
+    "status": "Lexical lead only",
+    "url": "https://www.rfc-editor.org/pdfrfc/rfc7365.txt.pdf#page=5"
+  },
+  "Unicast": {
+    "checked": "2026-12-28",
+    "day": 41,
+    "overlap": [
+      "interface",
+      "single"
+    ],
+    "revision": "44124173042fb43e4a225245ea9029e2ec5e600f94ec7d752be1eb47181812d8",
+    "status": "Lexical lead only",
+    "url": "https://www.cisco.com/web/CN/partners/tools/tools_tec/res/pdf/ita_book.pdf#page=263"
+  },
+  "Unit test": {
+    "checked": "2026-12-28",
+    "day": 96,
+    "overlap": [
+      "component",
+      "isolation"
+    ],
+    "revision": "1762cd981d9015811be71d28b5f03640f616e9e28bdbae6bba3eaa4357c337cc",
+    "status": "Lexical lead only",
+    "url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+  },
+  "Unkeyed digest": {
+    "checked": "2026-12-28",
+    "day": 34,
+    "revision": "d2bf9e6b4be3b03881eef24504581f0047170ef0a953040dbab25966e329bc3f",
+    "status": "No lexical match"
+  },
+  "Usability testing": {
+    "checked": "2026-12-28",
+    "day": 72,
+    "overlap": [
+      "evaluate",
+      "users"
+    ],
+    "revision": "a10a46f5d7583aacdeff9188a896ab787300c9317d179ba90dc8db0f75ac755e",
+    "status": "Lexical lead only",
+    "url": "https://istqb.org/wp-content/uploads/2026/11/ISTQB_CT-UT_Syllabus_GA_v2.0.pdf#page=16"
+  },
+  "VEX": {
+    "checked": "2026-12-28",
+    "day": 97,
+    "overlap": [
+      "product",
+      "statement",
+      "vulnerability"
+    ],
+    "revision": "34009fb772514a4105ba80ab241aa47881022d18950a2549db5f2f64e281da18",
+    "status": "Lexical lead only",
+    "url": "https://www.cisa.gov/sites/default/files/2024-07/SBOM%20FAQ%202024.pdf#page=13"
+  },
+  "VLAN": {
+    "checked": "2026-12-28",
+    "day": 44,
+    "overlap": [
+      "broadcast",
+      "domains",
+      "layer",
+      "logical"
+    ],
+    "revision": "8ad99e0adb75e9c007b7aee725129d23f510ab39ffa872e556df287049eeb16a",
+    "status": "Lexical lead only",
+    "url": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/sw/nx-os/layer2/configuration/guide/b_Cisco_Nexus_7000_Series_NX-OS_Layer_2_Switching_Configuration_Guide/config_vlans.pdf#page=2"
+  },
+  "VPC": {
+    "checked": "2026-12-28",
+    "day": 45,
+    "overlap": [
+      "cloud",
+      "environment",
+      "isolated",
+      "logically",
+      "networking"
+    ],
+    "revision": "abf3812d7c59bc2b04f2cf8a6f0f1f0f5d48e01349a1d144f5a8e2f928ede965",
+    "status": "Lexical lead only",
+    "url": "https://docs.aws.amazon.com/us_us/vpc/latest/userguide/configure-your-vpc.html"
+  },
+  "VPN": {
+    "checked": "2026-12-28",
+    "day": 45,
+    "overlap": [
+      "logical",
+      "protected"
+    ],
+    "revision": "903087f1efd7d5a1dedd02ec5c0c1653df5a11bf67bc0557ab3a4f3f6b1ebedb",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/glossary/term/vpn"
+  },
+  "VRF": {
+    "checked": "2026-12-28",
+    "day": 44,
+    "overlap": [
+      "forwarding",
+      "independent",
+      "routing",
+      "shared",
+      "table"
+    ],
+    "revision": "83977f95d9737d037ab9f12ad541542889e557b569bd7a09914460eece4368ae",
+    "status": "Lexical lead only",
+    "url": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_mp-multi-vrf-vrf-lite.html"
+  },
+  "Vendor lock-in": {
+    "checked": "2026-12-28",
+    "day": 15,
+    "overlap": [
+      "barriers",
+      "switching"
+    ],
+    "revision": "9b0f48a87b639b9394a7e43cc7cae74390497a0c7414bde3f1640b7b2a6dffe2",
+    "status": "Lexical lead only",
+    "url": "https://www.nist.gov/system/files/documents/2024/10/21/The%20IoT%20of%20Things%20Oct%202024%20508%20FINAL_1.pdf#page=42"
+  },
+  "Version control": {
+    "checked": "2026-12-28",
+    "day": 100,
+    "overlap": [
+      "material",
+      "source",
+      "track"
+    ],
+    "revision": "d7045fb6392e100579c8d8ee524a0c3f0a4603125374063487b731f1107e1221",
+    "status": "Lexical lead only",
+    "url": "https://scs.owasp.org/handbooks/08-sdk-security-testing/part2-testing-methodology/"
+  },
+  "Vulnerability": {
+    "checked": "2026-12-28",
+    "day": 10,
+    "overlap": [
+      "threat",
+      "weakness"
+    ],
+    "revision": "5f2342c37c539988af14536b14ebb8465590f5e5dfe4672239fedf3842ede45c",
+    "status": "Lexical lead only",
+    "url": "https://csrc.nist.gov/glossary/term/vulnerability"
+  },
+  "Waiting room": {
+    "checked": "2026-12-28",
+    "day": 52,
+    "overlap": [
+      "admission",
+      "area"
+    ],
+    "revision": "95a63e6987b74f6f97de1a934f72e75d8ca9164d9956fbc76909850a8b7629fe",
+    "status": "Lexical lead only",
+    "url": "https://prisonsinspectoratescotland.gov.uk/sites/default/files/publication_files/0065340.pdf#page=23"
+  },
+  "Walkthrough": {
+    "checked": "2026-12-28",
+    "day": 70,
+    "overlap": [
+      "steps"
+    ],
+    "revision": "f8ca71ee0b16e77d9f397d631514302ecf654090ff366add2d319727454abcb6",
+    "status": "Lexical lead only",
+    "url": "https://www.redbooks.ibm.com/redbooks/pdfs/sg247509.pdf#page=323"
+  },
+  "Warm site": {
+    "checked": "2026-12-28",
+    "day": 88,
+    "overlap": [
+      "facility",
+      "partially",
+      "prepared",
+      "restoration"
+    ],
+    "revision": "b16f4139c88a352b8b5041a2f2744cdcfb10d44761e69b770b4d43f55653fe5d",
+    "status": "Lexical lead only",
+    "url": "https://nvlpubs.nist.gov/nistpubs/ir/2013/NIST.IR.7298r2.pdf#page=217"
+  },
+  "Waterfall": {
+    "checked": "2026-12-28",
+    "day": 92,
+    "overlap": [
+      "defined",
+      "phases",
+      "progression",
+      "sequential"
+    ],
+    "revision": "97fd24f26b1b5bd711a1747628cf84b0c65a4639c3ef31ee2572dd826768e99c",
+    "status": "Lexical lead only",
+    "url": "https://www.atlassian.com/agile/project-management/waterfall-methodology/"
+  },
+  "WebAuthn": {
+    "checked": "2026-12-28",
+    "day": 64,
+    "overlap": [
+      "authentication",
+      "browser"
+    ],
+    "revision": "ab4f214f514e3ef8e4859116630590d962f9d485d0469b72d0a235f88bb31b0c",
+    "status": "Lexical lead only",
+    "url": "https://www.rfc-editor.org/rfc/rfc10027.html"
+  },
+  "Wireless roaming": {
+    "checked": "2026-12-28",
+    "day": 49,
+    "overlap": [
+      "access",
+      "moving",
+      "points"
+    ],
+    "revision": "6ec3a8c6a3121a826b48300fd0d2f6c1a09ef909e06a3d5c1a81884a757ad572",
+    "status": "Lexical lead only",
+    "url": "https://community.cisco.com/t5/wireless/optimal-settings-for-wireless-roaming/m-p/5481115"
+  }
+}

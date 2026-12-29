@@ -16,7 +16,7 @@ print(json.dumps(dict(days=s.DAYS,bank=s.BANK,profile=s.PROFILE,domains=s.DOMAIN
 initialize(payload);
 const nodes = graph(m);
 assert.equal(nodes.length, 500);
-assert.equal(new Set(nodes.flatMap((n) => n.keys)).size, 1400);
+assert.equal(new Set(nodes.flatMap((n) => n.keys)).size, 1500);
 for (const n of nodes) {
   assert.equal(n.prerequisites.length, 2);
   assert.ok(n.keys.includes(recommend([n])[0]));
@@ -137,7 +137,7 @@ for(let i=0;i<200;i++){
   const q=m.bank[outstanding.shift().key];
   const choice=Object.keys(q.choices).filter(o=>o!==q.answer)[i%3];
   outstanding=repair(m,q,choice,outstanding);
-  assert.ok(outstanding.length<=14);
+  assert.ok(outstanding.length<=15);
   assert.equal(new Set(outstanding.map(step=>step.key)).size,outstanding.length);
   assert.equal(outstanding.at(-1).key,q.id);
 }
@@ -162,7 +162,7 @@ for(const future of [false,true]){
   }
   assert.equal(domains.size,8);
 }
-console.log('Tutor checked all 4,200 wrong choices, nested misses, learning direction and both editions');
+console.log('Tutor checked all 4,500 wrong choices, nested misses, learning direction and both editions');
 
 import {trace,estimate,adaptiveOrder} from '../packages/learning-engine/evidence.mjs';
 initialize({...payload,events:[]});
@@ -217,3 +217,9 @@ const oldFinals=m.days.map((d,i)=>({...trials[i],value:trials[i].value.replace(d
 assert.equal(firstAttempts(m.days,oldFinals).size,100);
 const damaged='[Final '+m.days[0].legacyCode+'] incomplete\n';
 assert.equal(firstAttempts(m.days,[{...trials[0],value:damaged+trials[0].value}]).size,1);
+for (const d of m.days) {
+  const ids = decisionKeys(m, d.day, []);
+  assert.equal(ids.length, 5);
+  assert.ok(!ids.includes(d.final.id));
+  assert.deepEqual(new Set(ids.map(id => m.bank[id].answer)), new Set(d.terms.map(([term]) => term)));
+}

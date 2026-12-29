@@ -5,7 +5,7 @@ Install jsonschema 4.25.1 in a development environment and run python3 tools/con
 | Requirements | Commands and checks |
 |---|---|
 | S01–10 | python3 tools/governance.py, npm ci --ignore-scripts, npm run check, npm audit --omit=dev --audit-level=high, bash check-install.sh |
-| S11–20 | node tests/engine.mjs and node journey.js. Check all 500 concept pairs, 1,400 routine and 100 reserved items, both dates, overdue, high-confidence error and delayed success |
+| S11–20 | node tests/engine.mjs and node journey.js. Check all 500 concept pairs, 1,500 routine and 100 reserved items, both dates, overdue, high-confidence error and delayed success |
 | S21–30 | python3 quality.py, python3 quality.py --strict, python3 monitor.py, python3 tools/audit.py day-1. Inspect the exact missing reviews and source changes |
 | S31–50 | python3 smoke.py after installing Playwright Chromium. Review desktop-screens, ratings, navigation, keyboard, notebook, chart and backup behavior |
 | S51–60 | python3 -m unittest -v. Include age-keygen. Verify rejected collisions, offline restore, corrupt snapshots, schema refusal, redaction and retained event IDs |
@@ -58,3 +58,7 @@ The maintainer AI must use this protocol even for content-only revisions. GitHub
 ### 3.0 installation regression
 
 The development tree could import item_design.py while the installation allowlist omitted it. Reproduced in both Python compatibility jobs and locally in infrastructure/verify.sh. Keep the install smoke isolated from PYTHONPATH and all account directories. Compare installed modules with source, fetch ui/actions.mjs from the installed server, and check a decision item through the API. Validate both the source install and downloaded archive. Add similar coverage whenever introducing a runtime module.
+
+## 3.1 evidence regressions
+
+Run python3 tools/coverage.py, python3 tools/item_gate.py and python3 -m unittest discover -s tests -p test_sources.py. Check 500 unique decision targets by lesson, reserved isolation, author key comparisons and missing, malformed or mismatched option evidence. In the leadership browser journey expand Check the four choices after submitting, confirm the review limit appears and exit the session. Treat a strict academic failure separately from software results.

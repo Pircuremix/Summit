@@ -29,3 +29,7 @@ A previously untried routine case receives 1.25 extra ranking points when its co
 ## 3.0 interpretation
 
 Both timed selectors exclude recall and the reserved pool for new sessions. Prior sessions resume their original selection. The 400 routine cases include 16 action or role variants. Workshop ranks last misses before unseen items, then last successes, oldest first. A fixed test can repeat material. Rehearsal accuracy reflects practice, prior exposure and wording. No equating, official scoring or predicted passing probability is available.
+
+## Applied coverage in 3.1
+
+Routine .10–.14 supply five decisions with distinct targets per day. The adaptive engine ranks target matches first. A correct related decision is practice evidence. It cannot complete a reserved case. The transfer item exercises the same concept as the held-out case, so even an unseen stem is not evidence of independent domain mastery.

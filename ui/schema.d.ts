@@ -7,7 +7,7 @@ export interface BookPlan {
 }
 export interface Knowledge {
   books?:BookPlan;
-  terms:{term:string;alias:string;ids:string[];research?:{title:string;url:string}}[];
+  terms:{term:string;alias:string;ids:string[];authority?:{url:string;section:string;point:string;checked:string};research?:{title:string;url:string}}[];
   theory:string; prompt:string; response:string; related:number;
   reference:{title:string;url:string}; section:string; chapter:number; page:number;
   accessed:string; contents:string; sample:string; practice:string;

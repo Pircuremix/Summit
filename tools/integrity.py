@@ -71,7 +71,7 @@ def inspect(days,bank):
                 issues.append([key,"conflicting definition"])
     for d in days:
         n=d['day']
-        cases=[bank[f'{n}.{i}'] for i in range(10,14)]+[d['final']]
+        cases=[bank[f'{n}.{i}'] for i in range(10,15)]
         if len({q['answer'] for q in cases})!=5 or set(dict(d['terms']))!={q['answer'] for q in cases}:
             issues.append([n,'case coverage'])
         for i in range(5):
@@ -97,7 +97,7 @@ def report():
     for d in s.DAYS:
         n=d['day']
         k=d['knowledge']
-        assignments=[f'{n}.{i}' for i in range(14)]+[d['final']['id']]
+        assignments=[f'{n}.{i}' for i in range(15)]+[d['final']['id']]
         lessons.append(dict(day=n,items=assignments,objectives=d['obj'],revision=education.revision(d),
             incident=next(h[5] for h in s.PROFILE['history'] if n in h[0]),prerequisites=d['parents'],
             worked=k['books']['artifact'],research=k['reference'],section=k['section']))

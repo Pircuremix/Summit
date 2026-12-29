@@ -41,3 +41,11 @@ Read chronologically. This record supplements the [full release history](../CHAN
 - **Evidence** The previous packaged install failed to import item_design. The new test boots it and reads a decision and the actions module.
 - **Recovery** Reinstall the verified corrected build and keep the learner directory intact.
 - **Remaining** Check the actual published asset on main and retain the separate academic gate.
+
+## 3.1.0 · Decision transfer and passage review
+
+- **Intent** Give each daily concept a routine application before the reserved assessment and make source limitations visible.
+- **Behavior** Introduce .14, concept notes, expanded option feedback and passage fields in strict review.
+- **Evidence** Compare quality/COVERAGE.md, the item gate, author responses, tutor simulations and the browser feedback disclosure.
+- **Recovery** Back up before upgrade and update all peers. Keep new records for forward repair and isolate older snapshots offline.
+- **Remaining** Resolve absent notes, independently verify all options and edition rows and retain the external scope boundary.

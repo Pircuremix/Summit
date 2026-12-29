@@ -115,3 +115,7 @@ Open **Library → Explore concepts**. Search a term, expanded abbreviation, les
 After predicting an answer, select **Save & study concepts**. Read the mechanism, answer the changed assumption aloud and compare with the worked response. Follow the reading trail for the relevant standard and a print-page starting point in the Official Study Guide, 10th edition. Under **Study with the official books**, open the public publisher samples in a browser. The app does not bundle proprietary publications. Use the effective issuer outline for the exam date. Page assignments are based on the contents, not full-book verification. See [source workflow](quality/RESEARCH.md).
 
 Open Library → Browse incidents to search the 100 reports. Identify the decision owner, write a response in Notebook and compare your test with the worked example. Distinguish the source account from the suggested action. All hospital records are fictional.
+
+## Apply the lesson
+
+Use practice to distinguish five decisions per day. After answering, open **Check the four choices**. State the fact that rules out your closest alternative, then try another decision without looking. Check [daily coverage](quality/COVERAGE.md) and [evidence limits](quality/STATUS.md) before relying on results. The bank is original supplemental practice.

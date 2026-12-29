@@ -21,6 +21,23 @@ export function example(q, option) {
     const term = Object.hasOwn(c.examples, option) ? option : q.choices[option];
     return esc(c.examples[term]);
 }
+export function sourceNotes(q) {
+    const d = m.days[q.day - 1];
+    const knowledge = d.knowledge;
+    if (!knowledge)
+        return '';
+    const rows = Object.entries(q.choices).map(([choice, pair]) => {
+        const term = Object.hasOwn(d.coach?.examples ?? {}, choice) ? choice : pair;
+        const source = knowledge.terms.find(t => t.term === term)?.authority;
+        return '<p><b>' + esc(q.labels?.[choice] ?? choice) + '</b> · ' + esc(pair) + '<br>' +
+            (source ? link([source.section, source.url]) + ' · ' + esc(source.point) :
+                '<small>Concept source still under review</small>') + '</p>';
+    });
+    return '<details><summary>Check the four choices</summary>' +
+        '<p>These notes explain the concepts. Independent question review is pending.</p>' +
+        rows.join('') + '<p>Lesson context · ' + link([knowledge.reference.title, knowledge.reference.url]) +
+        ' · ' + esc(knowledge.section) + '</p></details>';
+}
 export function feedback(q, selected) {
     const d = m.days[q.day - 1];
     if (!d.coach)
@@ -29,7 +46,7 @@ export function feedback(q, selected) {
     const contrast = selected === q.answer ? '' :
         '<p><b>When your choice would fit</b> · ' + example(q, selected) + '.</p>';
     return '<p><b>Example of the answer</b> · ' + best + '.</p>' + contrast +
-        (q.id === q.day + '.11' ? '<p>' + esc(d.contrast) + '</p>' : '');
+        (q.id === q.day + '.11' ? '<p>' + esc(d.contrast) + '</p>' : '') + sourceNotes(q);
 }
 // This optional unscored drill never writes a guessed answer into the learner ledger.
 export function normalizeTerm(value) {
