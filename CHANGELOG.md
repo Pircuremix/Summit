@@ -1,3 +1,10 @@
+# Summit 3.1.0 · Apply every daily concept
+
+- Added one original scenario per lesson. Each of the five concepts now has its own routine decision before the reserved test. The 100 reserved cases remain separate.
+- Open Check the four choices after an answer to see definitions, source notes where available and explicit gaps. Day 69 now distinguishes repeating the whole control from checking arithmetic.
+- Supplemental practice only. Independent review remains open for all 1,600 questions and both outline mappings. No score prediction.
+- Back up before updating and upgrade sync peers together. Older clients cannot interpret .14 events. Preserve new journals and restore only isolated pre-update snapshots offline.
+
 # Summit 3.0.0 · Student rehearsal and decision practice
 
 - Clean installer includes the item design module and verifies installed decision and quick action resources.

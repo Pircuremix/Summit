@@ -45,6 +45,28 @@ def examine(q, day):
     return errors
 
 
+def sourced(q, record):
+    """All four rationales must have independently recorded passage references."""
+    from urllib.parse import urlsplit
+    evidence = record.get("option_sources") if isinstance(record, dict) else None
+    if not isinstance(evidence,dict) or set(evidence) != set(q["choices"]):
+        return False
+    for raw, row in evidence.items():
+        if not isinstance(row,dict) or not all(isinstance(row.get(k),str) and row[k].strip()
+                for k in ("url","section","claim","rendered","edition","accessed")):
+            return False
+        try:
+            from datetime import date
+            date.fromisoformat(row["accessed"])
+            url = urlsplit(row["url"])
+            if (url.scheme != "https" or not url.hostname or url.username or url.password
+                    or row["rendered"] != q.get("labels",{}).get(raw,raw)):
+                return False
+        except ValueError:
+            return False
+    return True
+
+
 def adjudicated(q, record):
     # Even an affirmative decision still needs the independent factual review.
     if not isinstance(record, dict):
@@ -87,13 +109,19 @@ def main():
         raise SystemExit(errors[:15])
     pool = {**s.BANK, **{d["final"]["id"]:d["final"] for d in s.DAYS}}
     meta = catalogue.describe(pool, s.DAYS, reviews)
+    screen = json.loads((quality.ROOT/"term-screen.json").read_text())
+    if set(screen) != {term for d in s.DAYS for term,_ in d["terms"]}:
+        raise ValueError("Source screening inventory changed")
     rows = {}
     for key, q in pool.items():
         d = s.DAYS[q["day"]-1]
         options = {}
         for raw, meaning in q["choices"].items():
             term = raw if raw in d["coach"]["examples"] else meaning
-            options[raw] = dict(shown=q.get("labels", {}).get(raw, raw), correct=raw==q["answer"],
+            record = next(t for t in d["knowledge"]["terms"] if t["term"] == term)
+            if screen[term]["revision"] != education.revision([term,dict(d["terms"])[term]]):
+                raise ValueError("Stale term screen " + term)
+            options[raw] = dict(screen=screen[term],annotation=record.get("authority"),shown=q.get("labels", {}).get(raw, raw), correct=raw==q["answer"],
                                 term=term, definition=dict(d["terms"])[term], example=d["coach"]["examples"][term])
         if meta[key]["flags"]:
             raise SystemExit("Resolve wording risk " + key)
@@ -101,7 +129,9 @@ def main():
                          objective=d["obj"], stem=q["stem"], rule=q["why"], options=options,
                          source=d["knowledge"]["reference"], section=d["knowledge"]["section"],
                          approved=quality.reviewed(q,reviews.get(key)))
-    print(json.dumps(dict(forms=Counter(q["form"] for q in pool.values()), items=rows)))
+    annotated=sum(bool(o["annotation"]) for row in rows.values() for o in row["options"].values())
+    complete=sum(all(o["annotation"] for o in row["options"].values()) for row in rows.values())
+    print(json.dumps(dict(annotated_options=annotated,all_concepts_annotated=complete,forms=Counter(q["form"] for q in pool.values()), items=rows)))
 
 
 if __name__ == "__main__":

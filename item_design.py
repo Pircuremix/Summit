@@ -43,7 +43,7 @@ def refresh(days, bank):
         n = d['day']
         terms = dict(d['terms'])
         d['legacyCode'] = d['finalCode']
-        for q in [*(bank[f'{n}.{i}'] for i in range(14)), d['final']]:
+        for q in [*(bank[f'{n}.{i}'] for i in range(15)), d['final']]:
             raw = q['answer']
             q["form"] = "retrieval" if q["kind"] == "Recall" else "scenario"
             term = raw if raw in terms else q['choices'][raw]

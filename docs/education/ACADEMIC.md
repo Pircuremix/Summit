@@ -21,7 +21,7 @@ Read the [teaching plan](../../quality/EDUCATION.md), [evidence register](../../
 | 3 | Repeated substitutions and confident misses in Expedition and Review. Validate diagnoses |
 | 4 | Contrast, retrieval, alternate decision and retry. Expand instructor-specific interventions |
 | 5 | Experimental one-parameter difficulty model. Item calibration and discrimination estimates remain open |
-| 6 | 1,400 routine questions. Target 5,000 independently authored and reviewed. Generated drills excluded |
+| 6 | 1,500 routine questions. Target 5,000 independently authored and reviewed. Generated drills excluded |
 | 7 | Blind and keyed pipelines, flags, revision checks and review ledgers. Approval outstanding |
 | 8 | Management cases, decision owner and acceptance tests. Additional management bank needed |
 | 9 | Distractor examples and contrast feedback. Individual rationale verification remains open |
@@ -39,9 +39,9 @@ Read the [teaching plan](../../quality/EDUCATION.md), [evidence register](../../
 
 Before expanding counts, migrate fixed loader, item IDs, cross-links, event validation, exam quotas, pack schema, installer and update tests together. Never inflate counts with permutations. Follow [learning research guidance](https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/20072004.pdf) and [testing standards](https://www.testingstandards.net/) as starting references. Validate any proposed score interpretation with its intended population.
 
-## Review protocol for course 1.6.0
+## Review protocol for course 1.8.0
 
-1. Run python3 tools/review.py and keep the result separate from blind work. The integrity section lists 100 lessons, 500 term links, 1,500 decisions and 124 edition assignments. Inspect the evidence URL and section in context. A related source or vocabulary match is a research lead. For each edition compare every issuer example with the linked instruction, retrieval, decision and feedback. Record uncovered exceptions explicitly. Leave unmapped rows open.
+1. Run python3 tools/review.py and keep the result separate from blind work. The integrity section lists 100 lessons, 500 term links, 1,600 decisions and 124 edition assignments. Inspect the evidence URL and section in context. A related source or vocabulary match is a research lead. For each edition compare every issuer example with the linked instruction, retrieval, decision and feedback. Record uncovered exceptions explicitly. Leave unmapped rows open.
 2. Send only the output of python3 tools/review.py --blind to an independent subject specialist. Require one JSON object per line with code, choice (exact displayed text), solver, reason, section and ambiguity. Record “none” only when no ambiguity remains. Freeze responses before revealing keys. Keep identifying details private.
 3. Pipe the responses to python3 tools/compare_review.py. It rejects duplicate or stale codes and empty evidence. Resolve every adjudicate ID, including any ambiguous agreement, and every missing response. Compare the reasoning and primary passage manually. Map displayed choices back to their underlying keys for the signed ledgers. The tool never writes approvals. Confirm conflicts of interest and preserve the original decision outside the public repo.
 4. Investigate token overlap at Jaccard 0.52 or higher with at least three distinct tokens after aliasing. Check false positives caused by opposite directions and antonyms. Also search manually for equivalent ideas using different words. Inspect all four options and explain the one fact that makes each competing concept fail here. Category and example hints are author guidance only.
@@ -60,3 +60,10 @@ Before expanding counts, migrate fixed loader, item IDs, cross-links, event vali
 7. Commit reviewed digest changes in quality/lock.json and quality/reserved-lock.json after inspecting old and new prompts side by side. Check first-attempt journal codes and event values. Rerun all gates. With consent, pilot on unseen learners. Check discrimination, distractor selection, item difficulty, completion time and delayed transfer by population. Investigate poor performance before reuse. Keep approval separate from empirical calibration.
 
 CI stores option-audit.json alongside teaching.json. Never give that keyed artifact to blind solvers. An automatic pass verifies consistency and presentation only. Strict academic clearance still requires the independent ledgers, both edition assignments and complete mapping.
+
+## 1.8 option review and source selection
+
+1. Confirm exam date against the [issuer](https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline). Review current and April 15, 2027 objectives separately. Record the exact subtopic, jurisdiction and applicable edition. A domain match alone earns no credit.
+2. Prioritize [days without notes](../../quality/COVERAGE.md) and terms with no result in quality/term-screen.json. Search official terminology plus the distinguishing condition in the scenario. Read adjacent clauses and exceptions in the applicable standard. Discard unrelated hits, superseded requirements and summaries that omit the qualifier. Keep licensed text private. Write an original distinction with URL, section, checked date and term-definition binding in readings.json. Recheck when either side changes.
+3. For each displayed option require option_sources indexed by its raw choice key. Each entry needs url (HTTPS), section, edition, accessed (ISO date), rendered (exact learner label) and claim (why it fits or fails given a specific fact). Verify every passage directly. Record a counterexample that would make the nearest alternative correct. If two options survive, repair the stem and repeat the blind review. A valid data shape cannot assess whether a citation entails the claim.
+4. Check 100 lesson rows with python3 tools/coverage.py. Regenerate using --write after checking changes. quality/author-check.txt is an author regression fixture only. Keep it and keyed reports away from blind solvers. Do not treat duplicate concept exposure as independent evidence. Block academic promotion while either review queue is open.

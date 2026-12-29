@@ -17,8 +17,8 @@ class Education(unittest.TestCase):
         self.assertEqual(len(report["tasks"]), 124)
         self.assertEqual({t["objective"] for t in report["tasks"].values()
                           if not t["lessons"]}, {"3.7"})
-        self.assertEqual(len(report["items"]), 1400)
-        self.assertEqual(sum(len(q["alternatives"]) for q in report["items"].values()), 4200)
+        self.assertEqual(len(report["items"]), 1500)
+        self.assertEqual(sum(len(q["alternatives"]) for q in report["items"].values()), 4500)
         packet = list(review.packet())
         self.assertEqual({p["code"] for p in packet}, {quality.digest(q) for q in s.BANK.values()})
         self.assertTrue(all(set(p) == {"code", "prompt", "options"} for p in packet))
@@ -74,7 +74,7 @@ class Academy(unittest.TestCase):
         report = review.report()
         self.assertEqual(len(report["reserved"]), 100)
         self.assertEqual(len(report["concepts"]), 500)
-        self.assertEqual(len(list(review.packet(include_final=True))),1500)
+        self.assertEqual(len(list(review.packet(include_final=True))),1600)
         for d in s.DAYS:
             q = d["final"]
             self.assertNotIn(q["id"], s.BANK)

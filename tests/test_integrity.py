@@ -8,7 +8,7 @@ class Integrity(TestCase):
     def test_report(self):
         rows = integrity.report()
         self.assertEqual([len(rows[k]) for k in ('lessons','concepts','decisions','scope')],
-                         [100,500,1500,124])
+                         [100,500,1600,124])
         self.assertEqual(len({v['case'] for v in rows['concepts'].values()}),500)
         for row in rows['decisions'].values():
             self.assertEqual(row['flags'], [])
@@ -33,7 +33,7 @@ class Integrity(TestCase):
 
     def test_blind(self):
         packet = {row['code']:row for row in review.packet(True)}
-        self.assertEqual(len(packet),1500)
+        self.assertEqual(len(packet),1600)
         for q in s.BANK.values():
             row = packet[education.revision(q)]
             self.assertEqual(set(row),{'code','prompt','options'})

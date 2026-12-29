@@ -224,7 +224,7 @@ def exercise(page, url):
         page.get_by_text("Academic audit", exact=True).click()
         page.fill("#query", "")
         page.get_by_label("Question form").select_option(label="decision")
-        visible("400 matches · Showing up to 40")
+        visible("500 matches · Showing up to 40")
 
     click("Practice")
     click("Try ten variations")
@@ -321,6 +321,8 @@ def exercise(page, url):
     click("Practice leadership decisions")
     page.locator(".option").first.click()
     visible("Compare all options")
+    page.get_by_text("Check the four choices", exact=True).first.click()
+    visible("These notes explain the concepts. Independent question review is pending.")
     click("End session")
     assert not page.locator("#error").text_content()
 

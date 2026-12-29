@@ -30,3 +30,7 @@ Run python3 tools/integrity.py for the cross-pool index and python3 quality.py -
 ## 3.0 recovery path
 
 [Open work and merge audit](OPEN.md) → [Student verification](../TESTING.md) → [Item design](education/ACADEMIC.md) → [System recovery](operations/SYSTEM.md). Check latest release, PRs, issue state and ahead counts before changing these records. Do not infer an unmerged feature from a branch name.
+
+## 3.1 learning evidence
+
+Start with [daily results](../quality/COVERAGE.md). Follow the [academic protocol](education/ACADEMIC.md) before interpreting a source pointer or author response as evidence.

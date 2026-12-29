@@ -113,7 +113,7 @@ class Store:
                 or ("previous" in tutor and tutor["previous"] not in self.bank)):
             raise ValueError("Invalid tutor state")
         pending = tutor.get("pending")
-        if not isinstance(pending, list) or len(pending) > 14:
+        if not isinstance(pending, list) or len(pending) > 15:
             raise ValueError("Invalid tutor plan")
         seen = set()
         day = self.bank[session["key"]]["day"]

@@ -1,4 +1,4 @@
-# Summit 3.0.0 · resume here
+# Summit 3.1.0 · resume here
 
 Start with the live main commit, all open PRs, latest release and workflow runs. Read AGENTS.md, PROJECT_STATE.md and the matching rows in REQUIREMENTS.md. Check git status. Keep unrelated modifications. Never rebuild the whole remote from a stale copy.
 
@@ -45,3 +45,7 @@ Back up learner records before upgrading and upgrade every sync peer together. O
 Read docs/OPEN.md first. Reconcile live work, then execute TESTING.md and docs/education/ACADEMIC.md before merging. The two similarity candidates are 29.0/29.1 and 49.5/49.6. Run `env SUMMIT_PROFILE=fresh ~/.local/bin/summit` to create or reopen a local study profile. Use another new lowercase name to start again. Close Summit and launch normally to return to the default account. Named profiles disable folder sync. Back up first. Keep sync peers on one version. Preserve new records for forward recovery. Older versions cannot interpret the new reserved journal codes. Roll back only against an isolated pre-upgrade snapshot with sync off.
 
 Verify installed runtime modules with bash check-install.sh before promoting a build.
+
+## 3.1 source review
+
+Resume with quality/COVERAGE.md and issue #27. Investigate the 36 concepts without a lexical lead first, then resolve missing passage notes and have all four choices adjudicated independently. Treat search results as untrusted. Back up before upgrade, upgrade all peers together and retain new journals separately. Roll back only on an isolated offline snapshot taken before recording .14 events.

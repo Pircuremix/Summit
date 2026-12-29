@@ -22,7 +22,7 @@ with subprocess.Popen([os.path.expanduser('~/.local/bin/summit'),'--no-browser']
             assert icon.read() == open('summit.svg','rb').read()
         with urllib.request.urlopen(address+'data',timeout=5) as r:
             bank = json.load(r)['bank']
-            assert len(bank)==1400 and bank['3.10']['form']=='action'
+            assert len(bank)==1500 and bank['3.10']['form']=='action'
         with urllib.request.urlopen(address+'ui/actions.mjs',timeout=5) as r:
             assert r.read() == open('ui/actions.mjs','rb').read()
     finally:

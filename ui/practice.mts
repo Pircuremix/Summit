@@ -2,7 +2,7 @@ import {adaptiveOrder} from '../packages/learning-engine/evidence.mjs';
 import {advanceTutor,repair} from '../packages/learning-engine/tutor.mjs';
 import {drillLink} from './drills.mjs';
 import {diagnosis} from './academy.mjs';
-import {example, feedback} from './coaching.mjs';
+import {example, feedback, sourceNotes} from './coaching.mjs';
 import {mixedCases, leadership} from '../packages/learning-engine/engine.mjs';
 import type { Study, Round, Exam, Question, Day } from './schema';
 import { model as m, save, record, edition, correct, due } from './model.mjs';
@@ -323,7 +323,7 @@ function tutorQuestion(s:Study) {
         question();
       },'link','aria-pressed="'+starred+'"'))+'</article>'+
     (previous ? '<details><summary>Previous answer · '+s.hits+' / '+s.attempts+' correct</summary><p>'+
-      esc(previous.stem)+'</p><b>'+esc(previous.labels?.[previous.answer]??previous.answer)+'</b><p>'+esc(previous.why)+'</p></details>' : '')+
+      esc(previous.stem)+'</p><b>'+esc(previous.labels?.[previous.answer]??previous.answer)+'</b><p>'+esc(previous.why)+'</p>'+sourceNotes(previous)+'</details>' : '')+
     '<details><summary>Why this question?</summary><p>'+reasons[tutor.phase]+'</p><p>Day '+q.day+
     ' · Domain '+q.domain+' · '+edition().date.slice(0,4)+' outline. Original practice questions. Training results are not an exam score.</p>'+
     button('End tutor',()=>finish(s),'link')+'</details>',true);

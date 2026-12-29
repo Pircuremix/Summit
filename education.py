@@ -88,6 +88,28 @@ def applied_cases(days, bank):
             bank[key] = dict(**item, id=key, day=n, domain=d["domain"], kind="Case", choices=choices)
 
 
+def transfer_cases(days, bank, records):
+    """Require one independent routine decision for the previously reserved target."""
+    if set(records) != {str(d["day"]) for d in days}:
+        raise ValueError("Transfer inventory changed")
+    for d in days:
+        n = d["day"]
+        key = f"{n}.14"
+        row = records[str(n)]
+        terms = dict(d["terms"])
+        target = row["answer"]
+        if (set(row) != {"stem","why","answer"} or target != d["final"]["answer"]
+                or not row["stem"].endswith("?") or row["stem"] == d["final"]["stem"]
+                or min(len(row["stem"]),len(row["why"])) < 60
+                or any(c in row["why"]+row["stem"] for c in "<>")):
+            raise ValueError("Invalid transfer case " + key)
+        # Use a different distractor set from the reserved case.
+        excluded = next(t for t in terms if t not in d["final"]["choices"])
+        others = sorted(set(terms)-{target,excluded},key=lambda t:revision([key,t]))
+        choices = {t:terms[t] for t in sorted([target,excluded,*others[:2]])}
+        bank[key] = dict(**row,id=key,day=n,domain=d["domain"],kind="Case",choices=choices)
+
+
 def audit(days, bank):
     """Cross-check all four choices and link every paired question to its evidence."""
     seen = set()
@@ -101,7 +123,7 @@ def audit(days, bank):
         if coach["prompt"].casefold() in seen:
             raise ValueError(f"Duplicate decision {n}")
         seen.add(coach["prompt"].casefold())
-        for i in range(14):
+        for i in range(15):
             key = f"{n}.{i}"
             q = bank[key]
             lookup = reverse if 5 <= i < 10 else terms
@@ -120,7 +142,7 @@ def audit(days, bank):
                     raise ValueError(f"Recall mismatch {key}")
         if bank[f"{n}.10"]["answer"] == bank[f"{n}.11"]["answer"]:
             raise ValueError(f"Case pair lacks transfer {n}")
-    if len(bank) != len(days) * 14:
+    if len(bank) != len(days) * 15:
         raise ValueError("Unexpected item count")
 
 
@@ -148,7 +170,7 @@ def scope(days, bank, profile, sources, objectives):
     for index, ed in enumerate(profile["editions"]):
         for task in sorted(objectives):
             linked = [d for d in days if task in d.get("tasks", {})]
-            ids = [f"{d['day']}.{i}" for d in linked for i in range(14)]
+            ids = [f"{d['day']}.{i}" for d in linked for i in range(15)]
             key = ed["date"] + "/" + task
             rows[key] = dict(
                 objective=task, effective=ed["date"], source=sources[index][1],
@@ -304,6 +326,9 @@ def knowledge(folder, days, bank, profile):
     known = {term for day in days for term, _ in day["terms"]}
     if set(aliases) - known:
         raise ValueError("Dangling alias")
+    authorities = library.get("authority", {})
+    if set(authorities) - known:
+        raise ValueError("Unbound authority record")
     seen, used = set(), set()
     for d, row in zip(days, rows):
         n, page, ref, section, related, theory, prompt, response = row.split("|")
@@ -322,6 +347,14 @@ def knowledge(folder, days, bank, profile):
             if bank[back]["answer"] != dict(d["terms"])[term]:
                 raise ValueError("Invalid knowledge binding " + front)
             entry = dict(term=term, alias=aliases.get(term, ""), ids=[front, back])
+            if term in authorities:
+                note = authorities[term]
+                parsed = urlsplit(note["url"])
+                if (parsed.scheme != "https" or not parsed.hostname or parsed.username
+                        or not note["section"].strip() or len(note["point"]) < 45
+                        or note["binding"] != revision([term, dict(d["terms"])[term]])):
+                    raise ValueError("Stale authority record " + front)
+                entry["authority"] = note
             if front in research:
                 lead = research.pop(front)
                 source = urlsplit(lead["url"])
@@ -351,12 +384,13 @@ def knowledge(folder, days, bank, profile):
                     lesson["case"] = q["stem"]
         reserved(days, bank)
         applied_cases(days, bank)
+        transfer_cases(days,bank,library["transfer"])
         names = library["displayNames"]
         for d in days:
             n = d["day"]
             if str(n) in library["previousFinal"]:
                 d["previousFinal"] = library["previousFinal"][str(n)]
-            for q in (bank[f"{n}.12"], bank[f"{n}.13"], d["final"]):
+            for q in (bank[f"{n}.12"], bank[f"{n}.13"], bank[f"{n}.14"], d["final"]):
                 labels = {a:names[a] for a in q["choices"] if a in names}
                 if labels:
                     q["labels"] = labels
