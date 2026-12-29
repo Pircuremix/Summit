@@ -54,3 +54,7 @@ The adaptive tutor uses packages/learning-engine/tutor.mts and persisted Mixed s
 ## Every content revision
 
 Run tools/integrity.py and compare the keyed report with the last release. Review every new similarity candidate and every label in the UI. Require stable event values and test previous final codes. Follow docs/education/ACADEMIC.md for separate blind reconciliation. Preserve learner data as specified in HANDOFF.md.
+
+## Mandatory student release loop
+
+Start with docs/OPEN.md. Follow the 3.0 protocol in TESTING.md on every update. Run tools/item_gate.py on both pools. Check 6,000 displayed choices at this baseline. Run tests/student_browser.py on disposable data after building the client. Block release for a new failure, reproduce it, write a failing regression, repair the cause, rerun the smallest test and the entire workflow, then record the evidence on the PR. Never submit synthetic reviewer evidence. Never use the real learner account to test.

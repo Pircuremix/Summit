@@ -35,6 +35,12 @@ def check(root):
         assert pkg[key] == lock[key] and all(
             re.fullmatch(r"\d+\.\d+\.\d+", x) for x in pkg[key].values()
         )
+    workflow=(root/".github/workflows/check.yml").read_text()
+    for command in ("python3 tests/student_browser.py","python3 tools/item_gate.py",
+                    "env SUMMIT_LONG_TEST=1 node tests/engine.mjs","bash check-install.sh",
+                    "python3 tests/replicas.py","python3 tests/accessibility.py"):
+        if not any(command in line.split("#",1)[0] for line in workflow.splitlines()):
+            raise ValueError("Missing release check " + command)
     print("Governance checks passed", version, len(entries), "requirements")
 
 

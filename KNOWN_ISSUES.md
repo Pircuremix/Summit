@@ -2,7 +2,7 @@
 
 - S07 · The client is compiled from TypeScript. Python still owns storage. Initial sync and large restores can delay startup. JS indexes all events in memory. Full native migration and large-history pagination remain open.
 - S11–S20 · Current mastery, difficulty, local prerequisite and misconception rules are heuristics. The 100-lesson prerequisite map is a study recommendation. It has no independent signoff or calibrated FSRS model. New Game+ uses a soft decision clock.
-- S21, S27, S30 · Heuristic distractor flags require review. Independent publication and upgrade are implemented but have no approved pack for a live round trip. The main-only signed rehearsal is deliberately ineligible for promotion. Simulated signature success, rejection, stale version and incompatible ID changes are tested. The current CISSP pack has 1,200 pending reviews and objective 3.7 remains external.
+- S21, S27, S30 · Heuristic distractor flags require review. Independent publication and upgrade are implemented but have no approved pack for a live round trip. The main-only signed rehearsal is deliberately ineligible for promotion. Simulated signature success, rejection, stale version and incompatible ID changes are tested. The current CISSP pack has 1,500 pending item reviews and objective 3.7 remains external.
 - S31, S43–S50 · Domain trophies use individual symbols and rank colors. Dashboard customization includes level, plan, weekly chart, summaries and target settings. Markdown disables remote resources, links and raw HTML. Safe mode has a smaller preview. Highlights share a 3,000-character daily budget. Letter shortcuts can be disabled. The focus timer lasts for the current page lifetime.
 - S59 · Folder exchange is client-managed. Colliding IDs require explicit reconciliation. Local files remain plaintext. Do not mix 1.x clients with new rating, journal and highlight events.
 - S64–S75 · CI tests deterministic hero pixels across reload, regional differences on six screens and the primary navigation accessibility trees. Long-run soak, native downloads and external links, physical CachyOS/Wayland, real dual-monitor scaling and independent accessibility review remain open. Use browser mode for file transfers. The npm and OSV lockfile checks exclude system packages and privately installed tools. Performance targets are budgets pending full machine benchmarks.
@@ -24,3 +24,7 @@
 ## 2.9 compatibility
 
 Back up learner records before upgrading and upgrade every sync peer together. Older builds cannot interpret new .12 and .13 attempts. After recording these, preserve the current database and replicas for forward recovery. For rollback, use only an isolated pre-upgrade snapshot with sync disabled. First-attempt statistics follow stable IDs across wording changes. Opening Studio or the public source exposes answers. Reserved cases are separated for study discipline and are readable in local files.
+
+## 3.0
+
+See [open work](docs/OPEN.md). Named profiles stay local. Tutor and workshop examples can prime later responses. Historical answers span wording changes. For a clean baseline start a new profile. Back up first. Keep sync peers on one version. Preserve new records for forward recovery. Older versions cannot interpret the new reserved journal codes. Roll back only against an isolated pre-upgrade snapshot with sync off.

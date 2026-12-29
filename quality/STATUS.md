@@ -77,3 +77,7 @@ The 41 retained flags are unresolved. This triage by the author supplies no blin
 The 41 previous wording flags have hash-bound replacements. All 1,500 items now clear the three lexical screens. Five overlap pairs require contextual review. Check 13.1 and 13.2 for control timing, 29.0 and 29.1 for direction, 49.5 and 49.6 for channel placement and 55.0 and 55.1 against 55.2 for authentication factors. All 4,500 distractors have a concept and example. No independent approval is implied.
 
 The 200 new cases are original applications of the lesson definitions and linked reading leads in readings.json. Sections in the keyed report require passage verification. All 1,400 routine and 100 reserved items plus 124 scope rows await independent clearance. Objective 3.7 is external. No claim of syllabus completeness or score calibration.
+
+## 3.0 baseline · 2026-12-28
+
+The revised pack has 1,000 retrieval prompts and 500 contextual decisions, including 16 action or role variants. Of the 500, 100 remain reserved. The refreshed build changes 1,018 stems and all 1,500 rationales relative to 2.9. All 6,000 options have a bound term, definition and example. All original stored choices and reserved scoring positions are preserved. Two similarity candidates remain for independent inspection, 29.0/29.1 and 49.5/49.6. The first contrasts information-flow directions and the second management channels. 1,500 item approvals and 124 edition rows are pending. Objective 3.7 remains external. See docs/OPEN.md and the PR for the current evidence.

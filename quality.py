@@ -10,6 +10,7 @@ import random
 import re
 import summit
 import education
+from tools import item_gate
 
 ROOT=Path(__file__).resolve().parent/'quality'
 
@@ -19,7 +20,7 @@ def digest(obj):
 
 
 def reviewed(q,r):
-    return (isinstance(r,dict) and r.get('revision')==digest(q) and r.get('answer')==q['answer']
+    return (item_gate.adjudicated(q,r) and r.get('revision')==digest(q) and r.get('answer')==q['answer']
             and all(isinstance(r.get(k),str) and r[k].strip() for k in ('reviewer','section','rationale','source'))
             and r['source'].startswith('https://') and isinstance(r.get('alternatives'),dict)
             and set(r['alternatives'])==set(q['choices'])-{q['answer']}
@@ -89,6 +90,8 @@ def main():
     missing=objectives-covered
     from tools.integrity import inspect
     issues.extend(map(str,inspect(days,bank)))
+    locks = {k:v for name in ("lock", "reserved-lock") for k,v in json.loads((ROOT/(name+".json")).read_text()).items()}
+    issues.extend(item_gate.inspect(days,bank,locks))
     education.audit(days,bank)
     education.lab_check(summit.LABS)
     assignments=education.scope(days,bank,summit.PROFILE,summit.SOURCES,objectives)

@@ -4,23 +4,24 @@ import { home, statistics, goals } from './ui/stats.mjs';
 import { course, review, labs, library, settings } from './ui/study.mjs';
 import { practice, resume, openTutor } from './ui/practice.mjs';
 import { expedition, notebook, recovery, insights, timerPage, studio } from './ui/workspace.mjs';
+import { actions } from './ui/actions.mjs';
 mount({
     Today: home,
     Course: course,
     Practice: practice,
     Review: review,
     Labs: labs,
-    Statistics: statistics,
-    Goals: goals,
-    Library: library,
-    Settings: settings,
     Expedition: expedition,
+    Goals: goals,
+    Statistics: statistics,
     Insights: insights,
+    Library: library,
     Notebook: notebook,
     Timer: timerPage,
     Recovery: recovery,
     Studio: studio,
-});
+    Settings: settings,
+}, actions);
 try {
     await load();
     if (model.state.session?.type === 'exam')

@@ -12,9 +12,9 @@ from urllib.parse import urlsplit
 
 
 @contextlib.contextmanager
-def launch(home, folder, safe=False):
+def launch(home, folder, safe=False, profile=""):
     env = {**os.environ, "HOME":str(home), "SUMMIT_HOME":str(home),
-           "SUMMIT_SYNC":str(folder),"SUMMIT_SAFE":str(int(safe)),
+           "SUMMIT_PROFILE":profile,"SUMMIT_SYNC":str(folder),"SUMMIT_SAFE":str(int(safe)),
            "SUMMIT_AGE_KEY":"","SUMMIT_AGE_RECIPIENTS":"","SUMMIT_COURSE":"cissp",
            "SUMMIT_OFFLINE":"1","XDG_DATA_HOME":str(home/"data")}
     p = subprocess.Popen([sys.executable, "updater.py", "--no-browser"],
@@ -64,3 +64,11 @@ with tempfile.TemporaryDirectory() as tmp:
         assert b()["events"]==a()["events"]
         assert len(a("snapshots"))>=4
     print("Two launchers converged after offline study and restart")
+    with launch(base/"a", shared, profile="fresh") as fresh:
+        assert not fresh()["shared"] and fresh()["events"]==[]
+        commit(fresh,4)
+    with launch(base/"a", shared, profile="fresh") as fresh:
+        assert [e["value"] for e in fresh()["events"]]==["revision-4"]
+    with launch(base/"a", shared) as original:
+        assert len(original()["events"])==3
+    print("Named profile reopened without altering the synced account")

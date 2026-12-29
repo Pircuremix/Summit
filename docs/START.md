@@ -26,3 +26,7 @@ The latest authorized product requirements govern intent. The released tree and 
 ## Reproducing the 2.9 baseline
 
 Run python3 tools/integrity.py for the cross-pool index and python3 quality.py --strict for the independent evidence boundary. Keep keyed files away from blind solvers. The current release adds practice IDs, so check [recovery](operations/SYSTEM.md) before changing versions.
+
+## 3.0 recovery path
+
+[Open work and merge audit](OPEN.md) → [Student verification](../TESTING.md) → [Item design](education/ACADEMIC.md) → [System recovery](operations/SYSTEM.md). Check latest release, PRs, issue state and ahead counts before changing these records. Do not infer an unmerged feature from a branch name.

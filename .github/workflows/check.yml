@@ -27,6 +27,7 @@ jobs:
       - run: |
           python3 tools/audit.py > evidence.json
           python3 tools/review.py > teaching.json
+          python3 tools/item_gate.py > option-audit.json
           python3 tools/research.py > research.json
           python3 tools/review.py --blind > blind.jsonl
       - uses: actions/upload-artifact@v4
@@ -40,6 +41,7 @@ jobs:
           path: |
             evidence.json
             teaching.json
+            option-audit.json
             research.json
           retention-days: 14
       - uses: actions/upload-artifact@v4
@@ -50,7 +52,7 @@ jobs:
       - run: pip install jsonschema==4.25.1 && python3 tools/contracts.py
       - run: python3 tools/governance.py && python3 tests/mutate.py && python3 tests/soak.py
       - run: python3 tests/replicas.py
-      - run: node tests/engine.mjs && node tests/load.mjs
+      - run: env SUMMIT_LONG_TEST=1 node tests/engine.mjs && node tests/load.mjs
       - run: python3 -m unittest -v
       - run: python3 quality.py
       - name: Record editorial clearance separately from software checks
@@ -60,6 +62,9 @@ jobs:
       - run: node journey.js
       - run: pip install playwright && python3 -m playwright install chromium --with-deps
       - run: python3 smoke.py
+      - name: Complete 100 checkpoints and the reserved assessment
+        run: python3 tests/student_browser.py
+        timeout-minutes: 8
       - run: python3 tests/visual.py
       - run: python3 tests/benchmark.py
       - run: python3 tests/accessibility.py

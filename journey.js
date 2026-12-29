@@ -120,6 +120,7 @@ async function main() {
       library();
       assert.equal((nodes.main.innerHTML.match(/Practice [1-8]\.\d+ cases/g)||[]).length,61);
       const ids = examPool();
+      assert.ok(ids.every(id=>m.bank[id].kind==="Case"));
       assert.equal(new Set(ids).size, date.endsWith('15') ? 125 : 100);
       edition().weights.forEach((w, i) =>
         assert.equal(

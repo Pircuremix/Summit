@@ -43,7 +43,7 @@ def stage(archive,tag,folder):
         raise ValueError('Version mismatch')
     with tempfile.TemporaryDirectory() as isolated:
         subprocess.run([sys.executable,"-m","unittest","-q"],cwd=app,timeout=60,check=True,
-                       env={**os.environ,"SUMMIT_HOME":isolated,"SUMMIT_SYNC":"","SUMMIT_COURSE":"cissp",
+                       env={**os.environ,"SUMMIT_PROFILE":"", "SUMMIT_HOME":isolated,"SUMMIT_SYNC":"","SUMMIT_COURSE":"cissp",
                             "SUMMIT_AGE_KEY":"","SUMMIT_AGE_RECIPIENTS":""})
     return app
 
@@ -68,7 +68,7 @@ def update(active):
         dest=CACHE/tag
         from packages.storage.recovery import rotate
         root=Path(os.environ.get("SUMMIT_HOME",Path.home()/".local/share/summit"))
-        for db in root.glob("*-v1.sqlite3"):
+        for db in (*root.glob("*-v1.sqlite3"), *root.glob("profiles/*/*-v1.sqlite3")):
             rotate(db,upgrade=True)
         candidate.rename(dest)
         print('Installed verified Summit',tag,flush=True)

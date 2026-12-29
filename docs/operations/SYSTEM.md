@@ -38,3 +38,9 @@ Review the [check workflow](../../.github/workflows/check.yml) and [course workf
 ## 2.9 event compatibility
 
 Back up learner records before upgrading and upgrade every sync peer together. Older builds cannot interpret new .12 and .13 attempts. After recording these, preserve the current database and replicas for forward recovery. For rollback, use only an isolated pre-upgrade snapshot with sync disabled. Raw choice identifiers and question IDs remain stable for existing practice. Labels change only presentation. The reserved journal accepts the recorded prior revision prefix for affected days because option indices and scoring are unchanged. Never carry that equivalence across a key or position change.
+
+## Profile and answer compatibility
+
+Run `env SUMMIT_PROFILE=fresh ~/.local/bin/summit` to create or reopen a local study profile. Use another new lowercase name to start again. Close Summit and launch normally to return to the default account. Named profiles disable folder sync. Named roots are under profiles/NAME inside SUMMIT_HOME or the default Summit data root. The 3.0 updater snapshots databases in those folders. An older installed updater may not snapshot named roots, so use the current installer before depending on that behavior. No schema conversion. Reserved scoring accepts the current, 2.9 and recorded pre-2.9 hashes when positions match. Back up first. Keep sync peers on one version. Preserve new records for forward recovery. Older versions cannot interpret the new reserved journal codes. Roll back only against an isolated pre-upgrade snapshot with sync off.
+
+The installer explicitly copies item_design.py. Browser modules travel with ui/. Verify installed inputs independently of the checkout in check-install.sh and every signed archive.

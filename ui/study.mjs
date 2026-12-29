@@ -235,7 +235,7 @@ export function labs() {
             '</article>')
             .join(''), true);
 }
-function incidents() {
+export function incidents() {
     start('Library');
     const cases = m.days.map(d => {
         const report = m.profile.history.find(([ids]) => ids.includes(d.day));
@@ -383,6 +383,10 @@ export function settings() {
         button('Merge backup', importFile) +
         '<p role="status" id="restored"></p>' +
         '<p>Folder sync shares answers, notes, labs and completed days on reload. Preferences, bookmarks and live sessions stay on this device. Set SUMMIT_SYNC to a private synced folder before launch.</p></article>' +
+        '<article><h2>Fresh study profile</h2><p>Current profile · ' + esc(m.studyProfile || 'Default') +
+        '</p><p>Close Summit and run this in your terminal to start or reopen a separate local course. Replace fresh with a new name for another attempt.</p>' +
+        '<code>env SUMMIT_PROFILE=fresh ~/.local/bin/summit</code>' +
+        '<p>Named profiles have separate progress and backups. Folder sync stays off. Launch normally to return to your default records.</p></article>' +
         '<article><h2>Versions</h2><p>Summit ' + esc(m.version) + ' · ' + esc(m.profile.name) + ' ' + esc(m.courseVersion) +
         ' · Outline ' + esc(edition().date) + ' · Engine 2 · Database ' + m.dbVersion + ' · API ' + m.apiVersion + '</p></article>' +
         '<article><h2>Keyboard</h2><p><kbd>Ctrl K</kbd> Actions and navigation shortcuts · <kbd>/</kbd> Find a lesson · <kbd>1–4</kbd> Choose an answer · <kbd>Enter</kbd> Next question after feedback</p></article>', true);

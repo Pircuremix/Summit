@@ -1,4 +1,4 @@
-# Model registry · Software 2.9
+# Model registry · Software 3.0
 
 Use [the original tutor decision](adaptive-tutor.md) for the 2.7 baseline. Sources of truth are [tutor](../../packages/learning-engine/tutor.mts), [evidence](../../packages/learning-engine/evidence.mts), [graph](../../packages/learning-engine/engine.mts) and [client](../../ui/practice.mts). Parameters are provisional teaching assumptions. Nothing here is an issuer algorithm.
 
@@ -6,7 +6,7 @@ Use [the original tutor decision](adaptive-tutor.md) for the 2.7 baseline. Sourc
 
 Replay the latest 1,500 regular answers plus a pending success. The logistic model shares evidence across domain, lesson, concept, type and item. Decrease training weight with age and same-day repetition. Only the active routine bank is eligible. Score each candidate by due status, errors and confidence, unseen material, recent domain deficit, challenge, estimated uncertainty, memory need, repeated substitutions and earlier lesson needs. Recent prompts and lessons receive penalties. More recent wins increase the case target. The selected exam date controls weights. Committed remediation precedes free ranking.
 
-A miss creates a bounded plan from permanent IDs. Contrast the chosen term and retrieve the keyed term. If a prior miss exists and the pending queue is empty, add a different same-day case when available. Retry the original. Nested misses preserve previous promises and append unused forms. The maximum distinct plan length is 12. Persistent failure can keep a learner on the same topic. Pause or open the lesson to inspect the relevant conditions.
+A miss creates a bounded plan from permanent IDs. Contrast the chosen term and retrieve the keyed term. If a prior miss exists and the pending queue is empty, add a different same-day case when available. Retry the original. Nested misses preserve previous promises and append unused forms. The maximum distinct plan length is 14. Persistent failure can keep a learner on the same topic. Pause or open the lesson to inspect the relevant conditions.
 
 ## Knowledge and memory
 
@@ -16,7 +16,7 @@ Review shows full-history evidence for 500 concepts. Recognition requires a non-
 
 ## Adaptive rehearsal
 
-Choose a 150-item unanswered routine pool with largest-remainder domain quotas from the effective edition. Refuse a deficient pool. Preserve weights for the session. A provisional one-parameter logistic model assigns offsets of −.45 to forward recall, zero to reverse recall and .65 to cases. Estimate ability from responses by six bounded Newton steps with a unit normal prior. Choose the largest remaining domain deficit plus four times p times (1−p). Only the unanswered suffix changes. Stop from 100 at approximate standard error ≤.20 with minimum domain coverage or at 150, deadline or manual exit. The standard error is an internal stopping heuristic. Viewing keys in Studio is not detected. The separate reserved pool never enters the selector.
+Choose a 150-item unanswered routine scenario pool with largest-remainder domain quotas from the effective edition. Refuse a deficient pool. Preserve weights for the session. A provisional one-parameter logistic model assigns offsets of −.45 to forward recall, zero to reverse recall and .65 to cases. Estimate ability from responses by six bounded Newton steps with a unit normal prior. Choose the largest remaining domain deficit plus four times p times (1−p). Only the unanswered suffix changes. Stop from 100 at approximate standard error ≤.20 with minimum domain coverage or at 150, deadline or manual exit. The standard error is an internal stopping heuristic. Viewing keys in Studio is not detected. The separate reserved pool never enters the selector.
 
 ## Validation
 
@@ -25,3 +25,7 @@ Run node tests/engine.mjs and env SUMMIT_LONG_TEST=1 node tests/engine.mjs. Four
 ## Applied transfer in 2.9
 
 A previously untried routine case receives 1.25 extra ranking points when its concept was last encountered at least 24 hours ago and has level two or above. Repeated-miss bridges and paired practice prefer cases targeting the expected concept, then the chosen one, then another case within the lesson. The four routine cases never draw from the reserved set. Leadership practice prioritizes last misses, then unseen decisions, then correct ones, oldest first within a group. Select the best candidate from each eligible lesson before taking eight. This practice is targeted and unsuitable for estimating population performance.
+
+## 3.0 interpretation
+
+Both timed selectors exclude recall and the reserved pool for new sessions. Prior sessions resume their original selection. The 400 routine cases include 16 action or role variants. Workshop ranks last misses before unseen items, then last successes, oldest first. A fixed test can repeat material. Rehearsal accuracy reflects practice, prior exposure and wording. No equating, official scoring or predicted passing probability is available.
