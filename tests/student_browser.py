@@ -13,6 +13,9 @@ import summit as s
 def run(page, url):
     page.goto(url)
     page.locator(".hero").wait_for()
+    page.get_by_role("navigation").get_by_role("button",name="Practice",exact=True).click()
+    page.locator(".paths").wait_for()
+    page.screenshot(path="screens/practice-paths.png")
     page.keyboard.press("Control+k")
     page.get_by_label("Find action").fill("workshop decision")
     page.keyboard.press("Enter")

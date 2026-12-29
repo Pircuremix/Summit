@@ -106,12 +106,12 @@ The fingerprint is the first 16 hex digits of SHA-256 for drift detection. Relea
 | [apps/desktop/logo.svg](../apps/desktop/logo.svg) | `002c89f3e8a5f19e` |
 | [apps/desktop/src/main.rs](../apps/desktop/src/main.rs) | `c79c12ecfb492f6a` |
 | [apps/desktop/tauri.conf.json](../apps/desktop/tauri.conf.json) | `02cfbaa0cef9ba75` |
-| [check-install.sh](../check-install.sh) | `59facd48cdc4ab58` |
+| [check-install.sh](../check-install.sh) | `7b69ce1935190796` |
 | [course_update.py](../course_update.py) | `e548db0965285b25` |
 | [infrastructure/desktop-smoke.sh](../infrastructure/desktop-smoke.sh) | `2c95e26e5b0f23db` |
 | [infrastructure/package.sh](../infrastructure/package.sh) | `7f948c09541d30f8` |
 | [infrastructure/verify.sh](../infrastructure/verify.sh) | `3931023ec8528e6e` |
-| [install.sh](../install.sh) | `bbe76bdf177f506d` |
+| [install.sh](../install.sh) | `b353b38eeffcdb51` |
 | [item_design.py](../item_design.py) | `f47623b85cd0018d` |
 | [launch](../launch) | `2e1c6a3c94af51d1` |
 | [monitor.py](../monitor.py) | `36d0f398f73a0110` |
@@ -158,7 +158,7 @@ The fingerprint is the first 16 hex digits of SHA-256 for drift detection. Relea
 | [tests/regions.json](../tests/regions.json) | `d93b512735af45ef` |
 | [tests/replicas.py](../tests/replicas.py) | `b2d3c6de001ac78a` |
 | [tests/soak.py](../tests/soak.py) | `466bb588c84e0c27` |
-| [tests/student_browser.py](../tests/student_browser.py) | `afc62cd48afb9da4` |
+| [tests/student_browser.py](../tests/student_browser.py) | `3d66bef63484b80b` |
 | [tests/students.mjs](../tests/students.mjs) | `e525347e0b44456b` |
 | [tests/test_clinic.py](../tests/test_clinic.py) | `d47dcbb38a5173d5` |
 | [tests/test_education.py](../tests/test_education.py) | `f26d3ff927bc7d33` |
@@ -176,7 +176,7 @@ The fingerprint is the first 16 hex digits of SHA-256 for drift detection. Relea
 | [tools/compare_review.py](../tools/compare_review.py) | `c30a336421666484` |
 | [tools/contracts.py](../tools/contracts.py) | `343fbd1a394aa1c8` |
 | [tools/dependencies.py](../tools/dependencies.py) | `61bb5e051fa9f1cd` |
-| [tools/governance.py](../tools/governance.py) | `8492d3f2866a35e3` |
+| [tools/governance.py](../tools/governance.py) | `86304bc4410b3e34` |
 | [tools/handbook.py](../tools/handbook.py) | `b53de8b49b0a99b3` |
 | [tools/impact.py](../tools/impact.py) | `dfa3f548de8795d9` |
 | [tools/integrity.py](../tools/integrity.py) | `a2654397b02f9561` |
@@ -191,10 +191,10 @@ The fingerprint is the first 16 hex digits of SHA-256 for drift detection. Relea
 |---|---|
 | [AGENTS.md](../AGENTS.md) | `f91d83051437f3f6` |
 | [ARCHITECTURE.md](../ARCHITECTURE.md) | `c1680bbe8a42f3f0` |
-| [CHANGELOG.md](../CHANGELOG.md) | `95b2a07c1f3ad0ea` |
+| [CHANGELOG.md](../CHANGELOG.md) | `9a32c0ca7946e9d3` |
 | [CONTENT_STANDARDS.md](../CONTENT_STANDARDS.md) | `fea8149724684b39` |
 | [COURSE_DEVELOPMENT.md](../COURSE_DEVELOPMENT.md) | `37e99a0013b83156` |
-| [HANDOFF.md](../HANDOFF.md) | `45d25a7c49c1272e` |
+| [HANDOFF.md](../HANDOFF.md) | `a2f01cc2e06c6e43` |
 | [KNOWN_ISSUES.md](../KNOWN_ISSUES.md) | `7e23812e010e5af2` |
 | [PRIVACY.md](../PRIVACY.md) | `9ad86b4c9dd3dec5` |
 | [PROJECT_STATE.md](../PROJECT_STATE.md) | `84b2b64b02f145d3` |
@@ -206,8 +206,8 @@ The fingerprint is the first 16 hex digits of SHA-256 for drift detection. Relea
 | [ROADMAP.md](../ROADMAP.md) | `64ecdbf04ce351ed` |
 | [SECURITY.md](../SECURITY.md) | `bd66405fa4cb146b` |
 | [SOURCE_POLICY.md](../SOURCE_POLICY.md) | `57072572da5ff8c4` |
-| [TESTING.md](../TESTING.md) | `8cd15e2329c107e6` |
-| [docs/MEMORY.md](../docs/MEMORY.md) | `fff341b41655e9f7` |
+| [TESTING.md](../TESTING.md) | `125a960d81c6c1c6` |
+| [docs/MEMORY.md](../docs/MEMORY.md) | `60086c439c55ac54` |
 | [docs/OPEN.md](../docs/OPEN.md) | `31d874ba98e6e813` |
 | [docs/PRODUCT.md](../docs/PRODUCT.md) | `cadb8d90d29fde4c` |
 | [docs/START.md](../docs/START.md) | `85ec13ca824fc368` |
@@ -216,7 +216,7 @@ The fingerprint is the first 16 hex digits of SHA-256 for drift detection. Relea
 | [docs/education/MODELS.md](../docs/education/MODELS.md) | `33741defc9354bd6` |
 | [docs/education/adaptive-tutor.md](../docs/education/adaptive-tutor.md) | `ba96b634604c5487` |
 | [docs/education/mastery.md](../docs/education/mastery.md) | `a3f56d5b74c6b22b` |
-| [docs/operations/SYSTEM.md](../docs/operations/SYSTEM.md) | `29901fb5164a4697` |
+| [docs/operations/SYSTEM.md](../docs/operations/SYSTEM.md) | `e70ad53da7db0fbc` |
 | [docs/operations/checklist.md](../docs/operations/checklist.md) | `5db9a05d178ff253` |
 | [packages/course-engine/README.md](../packages/course-engine/README.md) | `5549e9f18b0313c3` |
 | [packages/sync/README.md](../packages/sync/README.md) | `5df99f96c7eb8cf1` |

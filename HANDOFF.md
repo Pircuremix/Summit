@@ -43,3 +43,5 @@ Back up learner records before upgrading and upgrade every sync peer together. O
 ## 3.0 supersedes earlier counts and rollback guidance
 
 Read docs/OPEN.md first. Reconcile live work, then execute TESTING.md and docs/education/ACADEMIC.md before merging. The two similarity candidates are 29.0/29.1 and 49.5/49.6. Run `env SUMMIT_PROFILE=fresh ~/.local/bin/summit` to create or reopen a local study profile. Use another new lowercase name to start again. Close Summit and launch normally to return to the default account. Named profiles disable folder sync. Back up first. Keep sync peers on one version. Preserve new records for forward recovery. Older versions cannot interpret the new reserved journal codes. Roll back only against an isolated pre-upgrade snapshot with sync off.
+
+Verify installed runtime modules with bash check-install.sh before promoting a build.

@@ -54,3 +54,7 @@ Run python3 -m unittest tests.test_integrity and node tests/engine.mjs. Detect a
 7. After merge check the tested head against the merge tree. Verify main jobs, actual release tag, attestation, downloaded digest, smoke install, preserved synthetic data, and independent course rehearsal. Append links and residual risks to the PR. Reopen defects on regression. If a deployed release is broken, publish a corrected higher version and preserve recovery copies. Never rewrite a tag.
 
 The maintainer AI must use this protocol even for content-only revisions. GitHub runs the automated portion. The issue log, screenshot inspection, adjudication and correction loop remain the responsibility of the active maintainer.
+
+### 3.0 installation regression
+
+The development tree could import item_design.py while the installation allowlist omitted it. Reproduced in both Python compatibility jobs and locally in infrastructure/verify.sh. Keep the install smoke isolated from PYTHONPATH and all account directories. Compare installed modules with source, fetch ui/actions.mjs from the installed server, and check a decision item through the API. Validate both the source install and downloaded archive. Add similar coverage whenever introducing a runtime module.

@@ -33,3 +33,11 @@ Read chronologically. This record supplements the [full release history](../CHAN
 - **Evidence** Run tools/item_gate.py, tests/test_release.py through unittest, the extended student simulation, tests/student_browser.py, replica tests, both quality commands and the complete release matrix. See TESTING.md.
 - **Recovery** Back up first. Keep sync peers on one version. Preserve new records for forward recovery. Older versions cannot interpret the new reserved journal codes. Roll back only against an isolated pre-upgrade snapshot with sync off.
 - **Remaining** docs/OPEN.md tracks independent study validation, pending reviews, physical compatibility, course publication and operational gaps.
+
+## 3.0.0 · Verify installed runtime dependencies
+
+- **Intent** Catch differences between the development checkout and a new user installation.
+- **Behavior** Install the decision module and isolate the install smoke from existing profiles and Python paths.
+- **Evidence** The previous packaged install failed to import item_design. The new test boots it and reads a decision and the actions module.
+- **Recovery** Reinstall the verified corrected build and keep the learner directory intact.
+- **Remaining** Check the actual published asset on main and retain the separate academic gate.

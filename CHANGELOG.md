@@ -1,5 +1,6 @@
 # Summit 3.0.0 · Student rehearsal and decision practice
 
+- Clean installer includes the item design module and verifies installed decision and quick action resources.
 - Run `env SUMMIT_PROFILE=fresh ~/.local/bin/summit` to create or reopen a local study profile. Use another new lowercase name to start again. Close Summit and launch normally to return to the default account. Named profiles disable folder sync.
 - Press Ctrl+K to find a lesson, tutor, incident, assessment or decision workshop. Both timed modes now select routine cases. Recall drills remain in the tutor and study sessions.
 - Updated explanations for all 1,500 items. Added a workshop with 16 action and responsibility problems. Existing choice IDs are preserved.
