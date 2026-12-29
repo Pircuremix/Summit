@@ -111,6 +111,8 @@ def main():
     from tools import academic
     expected = academic.answer_map()
     academic.reconcile(pool)
+    from tools import passages
+    evidence = passages.evidence(pool)
     meta = catalogue.describe(pool, s.DAYS, reviews)
     screen = json.loads((quality.ROOT/"term-screen.json").read_text())
     if set(screen) != {term for d in s.DAYS for term,_ in d["terms"]}:
@@ -124,11 +126,11 @@ def main():
             record = next(t for t in d["knowledge"]["terms"] if t["term"] == term)
             if screen[term]["revision"] != education.revision([term,dict(d["terms"])[term]]):
                 raise ValueError("Stale term screen " + term)
-            options[raw] = dict(screen=screen[term],annotation=record.get("authority"),shown=q.get("labels", {}).get(raw, raw), correct=raw==q["answer"],
+            options[raw] = dict(passage=evidence[key]["choices"][raw],screen=screen[term],annotation=record.get("authority"),shown=q.get("labels", {}).get(raw, raw), correct=raw==q["answer"],
                                 term=term, definition=dict(d["terms"])[term], example=d["coach"]["examples"][term])
         if meta[key]["flags"]:
             raise SystemExit("Resolve wording risk " + key)
-        rows[key] = dict(author_answer=expected[key],
+        rows[key] = dict(case_constraint=evidence[key]["constraint"],author_answer=expected[key],
                          check_method="paired definition" if q["form"] == "retrieval" else "author solution",
                          revision=locks[key], lesson=education.revision(d), form=q["form"],
                          objective=d["obj"], stem=q["stem"], rule=q["why"], options=options,

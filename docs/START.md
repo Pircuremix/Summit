@@ -38,3 +38,7 @@ Start with [daily results](../quality/COVERAGE.md). Follow the [academic protoco
 ## 3.2 evidence
 
 Read the [edition table](../quality/EDITION-REVIEW.md) beside the [daily report](../quality/COVERAGE.md). Follow the academic protocol before attributing coverage to any topic.
+
+## Passage review
+
+Use the [source report](../quality/PASSAGE-AUDIT.md) for named authorities, section locators and the current queue. The author packet contains assessment answers and must stay outside the blind review workflow.

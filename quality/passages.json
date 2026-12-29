@@ -1,0 +1,1028 @@
+{
+  "1": {
+    "cases": {
+      "1.10": "unauthorized change to a dose",
+      "1.11": "one identity shared by several doctors",
+      "1.12": "failed retrieval by authorized users",
+      "1.13": "origin of the instruction",
+      "1.14": "a contractor can identify individual salaries",
+      "final.1": "a private referral on a public display"
+    },
+    "checked": "2026-12-29",
+    "concepts": {
+      "Accountability": {
+        "distinction": "A shared login can leave an action in the log without showing which individual performed it. The missing link is attribution.",
+        "section": "RFC 4949 §2 Accountability",
+        "url": "https://www.rfc-editor.org/rfc/rfc4949.html"
+      },
+      "Authenticity": {
+        "distinction": "Check whether the alleged source is genuine. A valid origin does not guarantee correct data or establish nonrepudiation.",
+        "section": "RFC 4949 §2 Authenticity",
+        "url": "https://www.rfc-editor.org/rfc/rfc4949.html"
+      },
+      "Availability": {
+        "distinction": "Look for a legitimate user unable to get the service when needed. A readable but inaccurate chart can still be available.",
+        "section": "FIPS 199 §2 Availability",
+        "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.199.pdf"
+      },
+      "Confidentiality": {
+        "distinction": "Exposure to an unauthorized person is decisive even when every value remains correct. Reidentification can expose an ostensibly anonymous record.",
+        "section": "FIPS 199 §2 Confidentiality",
+        "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.199.pdf"
+      },
+      "Integrity": {
+        "distinction": "An unauthorized edit defeats the protection even if everyone entitled to read the chart still can.",
+        "section": "FIPS 199 §2 Integrity",
+        "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.199.pdf"
+      }
+    },
+    "items": {
+      "1.0": "cb7a7efd85295935fd0fdf6c2718acf07504e95e4a2578a7a93d0b539603f3bb",
+      "1.1": "48d5a3c94653edf420b81d4de228cccf32bf9b041e25ef4c54367d49c48f051c",
+      "1.10": "775ce60454dd5f8e59682ef920f40bbe8f7d0cf01038d9313e3b77323cadfa55",
+      "1.11": "e81ae040c7104d0ca531be22988a51ba49d76701158bed38b8705e3a4a35fe9d",
+      "1.12": "2342dbff0708048a2f45a363f051f1cf56478ab9eed9c2642e8731821c706eef",
+      "1.13": "a2eb78dad7ef162475763e9fa4a2844a366a80de9696373e9a624bd8e8a23eaf",
+      "1.14": "a05726b8bd6666138052078eabee76c80ed7c40ab9280908b1816399d6120dd7",
+      "1.2": "6033cd9046498854fe830aa09bef10d974c26f5e48ec72e0b35899332961003d",
+      "1.3": "f0e04fd762e1893b647f23ecb843d548d6192e86423b0e6a718f4649bb298bb9",
+      "1.4": "d4cc968d1c7b79fd822efe06daabdba470a05e8212c4fdf7c841c4c8ca8225f1",
+      "1.5": "11e4a1a7047ee0a8eef5e4942d236a770cffc04ecc4ff56b0cea70752e0cff26",
+      "1.6": "6f09a0b33ee9f8aada11332bfbf5e96c981d4a5e8b0584d48bb20068da0fb1af",
+      "1.7": "1b2928b5980062a5ade6b4819d8b238f363965f4c199e2d9f739465354c445f5",
+      "1.8": "0d694206c7f6e26c630fecde393d91cb904d78b2df468fa4742eca3701388edf",
+      "1.9": "3e5037ae62a718403fc073f52c99cbfb9aa4f4ae736d3376cd25ef6e3bd8a509",
+      "final.1": "225d629a89868aa43e39fa79196c6c6b8d5233431b7b564f64e07f8f7087d716"
+    },
+    "revision": "96f9935e97547b168dcda3cc0569c359c6b89966074d60af17bd6fce02794382"
+  },
+  "10": {
+    "cases": {
+      "10.10": "maintenance neglected before flooding",
+      "10.11": "probability already fixed and harm still unknown",
+      "10.12": "a regional power failure",
+      "10.13": "a proprietary formula being valued",
+      "10.14": "different flood frequencies at equal loss",
+      "final.10": "a one-year probability estimate"
+    },
+    "checked": "2026-12-29",
+    "concepts": {
+      "Asset": {
+        "distinction": "Identify the resource the business values. The adverse event and the harm it might cause are separate.",
+        "section": "CSRC glossary · asset",
+        "url": "https://csrc.nist.gov/glossary/term/asset"
+      },
+      "Impact": {
+        "distinction": "Assess consequences assuming the event occurs. This is a different input from its probability.",
+        "section": "CSRC glossary · impact",
+        "url": "https://csrc.nist.gov/glossary/term/impact"
+      },
+      "Likelihood": {
+        "distinction": "Estimate the chance of the event over the relevant interval. Historical frequency can inform probability without being identical to it.",
+        "section": "CSRC glossary · likelihood",
+        "url": "https://csrc.nist.gov/glossary/term/likelihood"
+      },
+      "Threat event": {
+        "distinction": "Identify an occurrence capable of harm. A power outage is the event, while delayed deliveries are a consequence.",
+        "section": "CSRC glossary · threat event",
+        "url": "https://csrc.nist.gov/glossary/term/threat_event"
+      },
+      "Vulnerability": {
+        "distinction": "Find a weakness that makes harm possible. A maintenance lapse is a condition distinct from the storm.",
+        "section": "CSRC glossary · vulnerability",
+        "url": "https://csrc.nist.gov/glossary/term/vulnerability"
+      }
+    },
+    "items": {
+      "10.0": "bec96002bfd87c07a2f27c651f5763415c5e4db26811572be46dfe19c028b8bf",
+      "10.1": "e5b2d4fbe240a0ffec46ac741f953ac2a4a315a0d5bac0b83e36d6a0089fcb26",
+      "10.10": "3f6e91f9fd3bbb821ba942ab76ca559dc7da8beaec9e0dbf13df9303a253ef5c",
+      "10.11": "44ca162e27efea7ada1282f35c112a9c84b5a69c121f38f74f8461e2a924d7cc",
+      "10.12": "77d1c2a42cfced4425c4462d9530d9bf94a91fa412246630c252ecf9654afb2e",
+      "10.13": "3695c2cb7521846827bb6f123f20df3b79fe27e48197fd6e36b910614172a4c1",
+      "10.14": "c77642f4617b1024ea6b1240435644fcb2cbc8812bf2a10008b652f76d4707e3",
+      "10.2": "ece086900c49f6c6c1e7281fe5f9f1d5fcfc82f9dc096f3ac71362e7196537f6",
+      "10.3": "4d2b54e7b53f25872adfda2118ba33a81a980d5aeea4ec754fd12dd27eaaea26",
+      "10.4": "06422fdedc6eecfbb2df1d8f162a249eeb0686604484ac4b88e88a6133e83600",
+      "10.5": "9601f5a21e9ba6b0b48e180e05f0130e2c00ccd51b1868420e14987ff7d18785",
+      "10.6": "2212606061e6b3fdf234e3241cc0f582108865f31d3a983ca379b265bea60270",
+      "10.7": "2870301ca6c4eff8b95f8dcdd3defb88d9adad53ecc0844da0f5f2f9f6ea13fb",
+      "10.8": "fb8e7ace4dc8bcf39450287c7d2df56ee1539e9e8802dfc7bed01fd42f049f5a",
+      "10.9": "4737f13207baf0945805661d0c84263bbcecd6d97dbb335b1a97a0515e09fc33",
+      "final.10": "597f591fafd733493e6692c7b3a34291233fbf391c1f8a6b2cd170abe450b2d4"
+    },
+    "revision": "877e3e2961a802ca40253db12a6a6fa4422085f96c0bf975381c82697396f00a"
+  },
+  "21": {
+    "cases": {
+      "21.10": "the retailer chooses purpose and means",
+      "21.11": "the mailing provider follows instructions",
+      "21.12": "an independent public oversight mandate",
+      "21.13": "a private recipient described only by disclosure",
+      "21.14": "delegation by the payroll processor",
+      "final.21": "a second provider engaged by the first processor"
+    },
+    "checked": "2026-12-29",
+    "concepts": {
+      "Controller": {
+        "distinction": "Deciding purposes and means alone or jointly is the distinguishing fact. A party may also process or receive data.",
+        "section": "GDPR Art. 4(7)",
+        "url": "https://gdpr-info.eu/art-4-gdpr/"
+      },
+      "Processor": {
+        "distinction": "Acting on behalf of a controller is decisive. A processor may also receive the information but that fact alone does not capture its task.",
+        "section": "GDPR Art. 4(8)",
+        "url": "https://gdpr-info.eu/art-4-gdpr/"
+      },
+      "Recipient": {
+        "distinction": "Disclosure describes a recipient relationship without deciding control. Certain public authorities receiving information in a lawful particular inquiry are excluded.",
+        "section": "GDPR Art. 4(9), both sentences",
+        "url": "https://gdpr-info.eu/art-4-gdpr/"
+      },
+      "Subprocessor": {
+        "distinction": "Another processor hired by the processor for delegated processing is commonly called a subprocessor. This remains a processor and engagement requires appropriate authorization.",
+        "section": "GDPR Art. 28(2), (4)",
+        "url": "https://gdpr-info.eu/art-28-gdpr/"
+      },
+      "Supervisory authority": {
+        "distinction": "Look for an independent public body established by a Member State, rather than any public agency that receives personal information.",
+        "section": "GDPR Art. 4(21) and Art. 51",
+        "url": "https://gdpr-info.eu/art-4-gdpr/"
+      }
+    },
+    "items": {
+      "21.0": "9e4f6b533297f38a58528c4e53db7f07273b1905c5ba87c97aaa8a5d745d0ed4",
+      "21.1": "4e5ca472ae25066d3e66fb7d7e0f6280bb6e175890279cb747c6d46e555a4a08",
+      "21.10": "cc9ae7db20a9f6a18894c6f45472e11b0c0e4637eb012b763666152d5f460d32",
+      "21.11": "dfe28f7c3da4d13783d402f77cd7b9e6a3b8c7d34ec1866024b492d599230b43",
+      "21.12": "e1c678569d38a85268cacb4eab0dd19adb43423e91918ef1bd091e8124b3a2a1",
+      "21.13": "13b3da7d0e89d796fe3ffad0564fb0dec39d62ccf08f2566d52f44c006d4cf5a",
+      "21.14": "beb356581437594b9e893caa9609e75c66d2933d1ef071c6dfa55da9cf6c4b18",
+      "21.2": "05eb9ba04c27dae5b56caf9011a7a02a1be253b4806b478656b17f350ecad478",
+      "21.3": "916d1d80acc3c43bcaa56687f3e7a73a3612582249ec955cb52d9197d0344c12",
+      "21.4": "f636eaee7dd9e38643694a5fe545cf71e7ce8dccb898c5910a36d175f579386c",
+      "21.5": "4e1ae4583915c8f61eb95253c83ff9a705e509fac29766b6f21a0e6a3a220e79",
+      "21.6": "6cb84f0f9abf295c81f16f3ae730809b7b4913fb4347113b447cdbb0cf398bfe",
+      "21.7": "f8bda9bca3a6ba633124dc480eee86f6c4209671107e3bdb920c4510b2d25e2a",
+      "21.8": "cb0e78612edcba232f85ea7443d1b56f8ef44be8df5f8783a4b49eb30085c5c6",
+      "21.9": "f00bddb2b59050f50971a15fb2a73d97da84709a57cce22a79b5635028ccc86d",
+      "final.21": "7993e0fb9d352064df2ff31a85a87ce23438f013d69af94bb9c5767becde8d7f"
+    },
+    "revision": "afb8c7919ffa907e96e6cead31125c644ff36240edf488f19937de33550c6a76"
+  },
+  "22": {
+    "cases": {
+      "22.10": "an eligibility flag suffices",
+      "22.11": "continued retention after the need ends",
+      "22.12": "no intelligible explanation of collection",
+      "22.13": "a known incorrect address",
+      "22.14": "reuse for unrelated marketing",
+      "final.22": "reuse of delivery details for profiling"
+    },
+    "checked": "2026-12-29",
+    "concepts": {
+      "Accuracy": {
+        "distinction": "Determine whether records are accurate for their use and whether reasonable steps were taken to correct inaccuracies promptly.",
+        "section": "GDPR Art. 5(1)(d)",
+        "url": "https://gdpr-info.eu/art-5-gdpr/"
+      },
+      "Data minimization": {
+        "distinction": "Determine what information is actually necessary. An eligibility flag can avoid collecting the underlying date of birth.",
+        "section": "GDPR Art. 5(1)(c)",
+        "url": "https://gdpr-info.eu/art-5-gdpr/"
+      },
+      "Purpose limitation": {
+        "distinction": "Examine compatibility of a further use with the specified purpose. A new use is not automatically prohibited merely because it differs.",
+        "section": "GDPR Art. 5(1)(b)",
+        "url": "https://gdpr-info.eu/art-5-gdpr/"
+      },
+      "Storage limitation": {
+        "distinction": "Ask how long identification remains necessary. Consider applicable retention duties and the specific safeguarded exceptions.",
+        "section": "GDPR Art. 5(1)(e)",
+        "url": "https://gdpr-info.eu/art-5-gdpr/"
+      },
+      "Transparency": {
+        "distinction": "Consider whether affected people can understand processing. Accurate records alone do not explain why information is collected.",
+        "section": "GDPR Art. 5(1)(a)",
+        "url": "https://gdpr-info.eu/art-5-gdpr/"
+      }
+    },
+    "items": {
+      "22.0": "9b0d3460d6323fa0fc3c678251f3272dfd385564a0bac1391ffbd6344ce1798b",
+      "22.1": "c45b4492ff5dea2a5fbf4b43efd7d78c0f9a988fec8e51d268808cecec32823b",
+      "22.10": "e732b3637ee36a1fdf244ec8b51aab14c887566a26fd6928e5f0e7ed5cd78fb1",
+      "22.11": "ee890c6d3ce59c60f5ea2931afee23ed41608b3c7bf9319a277bc2535352c93f",
+      "22.12": "182d9d021d1d221b648f450d43a4ddce4252d2efc116164dc080f88b0733f340",
+      "22.13": "73cf8beb7732dc7a5bc86ed24480cff424ec43470be3997c0194bcb3a054de60",
+      "22.14": "3db10730da231f9aee6119e597fd9a463efaa78a498ee9fbafebcd2de9ead952",
+      "22.2": "6065742187910a377bc28a0b9b0ef40b0fedf886d994d497e850eb073476e53f",
+      "22.3": "c4379341b244ca38c3b9aaa0e3ee81a45db1ee26a3efe3c59eece2ddcff796bc",
+      "22.4": "76d969d6fcaa0e19e16bd3df6ec5ce0ade376bf50eceaf86ad819131e2c98dc0",
+      "22.5": "651c7a63632be7468ec9908325768881751fae7964e23cfd1dc5317663b0dd23",
+      "22.6": "e646763bc1c0158a06fcf4dc65398780dce42cc67cf05ba9e5553f342bc64fc7",
+      "22.7": "f36061de0b97941ea8f24ac62f16e5fa6672e12f0dc08ca813b7f4becbf59657",
+      "22.8": "201c07ef46e5e2665f39fe64fae0a758d0bd8d94923557df3f956c08ecb7343c",
+      "22.9": "5eb50a6714d9c77360e5da21448dfab1f17337a02f36b34ac502ed036fc88031",
+      "final.22": "b0d28ad98d0a13e4275bf30519336aa7f5cb8b1ac715fd9ceb33920c79aa72c2"
+    },
+    "revision": "7bdd29f5f0ede9959990887340c7d1cff03221bc4a51b3bd7483bf1630d11701"
+  },
+  "27": {
+    "cases": {
+      "27.10": "permission cannot be confirmed during a timeout",
+      "27.11": "reporting does not require administration",
+      "27.12": "several complementary controls",
+      "27.13": "a reviewable architecture",
+      "27.14": "one decision path with equivalent rules",
+      "final.27": "simplification of equivalent rules"
+    },
+    "checked": "2026-12-29",
+    "concepts": {
+      "Defense in depth": {
+        "distinction": "Look for complementary layers. Merely repeating a shared failing dependency may add little protection.",
+        "section": "CSRC glossary · defense in depth",
+        "url": "https://csrc.nist.gov/glossary/term/defense_in_depth"
+      },
+      "Economy of mechanism": {
+        "distinction": "When security behavior is equivalent, fewer interacting rules make assurance easier. This concerns complexity, not user permissions.",
+        "section": "Saltzer and Schroeder (1975) principle a",
+        "url": "https://web.mit.edu/saltzer/www/publications/protection/Basic.html"
+      },
+      "Fail secure": {
+        "distinction": "The failure must preserve the required protection. Denial is appropriate for this records policy but is not a universal safe response.",
+        "section": "CSRC glossary · fail secure",
+        "url": "https://csrc.nist.gov/glossary/term/fail_secure"
+      },
+      "Least privilege": {
+        "distinction": "Limit rights to the work required. A short policy could still grant unnecessarily broad rights.",
+        "section": "Saltzer and Schroeder (1975) principle f",
+        "url": "https://web.mit.edu/saltzer/www/publications/protection/Basic.html"
+      },
+      "Open design": {
+        "distinction": "A disclosed design should remain secure. Operational secrets can still be protected.",
+        "section": "Saltzer and Schroeder (1975) principle d",
+        "url": "https://web.mit.edu/saltzer/www/publications/protection/Basic.html"
+      }
+    },
+    "items": {
+      "27.0": "18ce8fa9e4669425bcc1ce53084a5d800c53a2fecb720e9f4db822552fff0747",
+      "27.1": "a9be0e7c82232f05dcc84bcbe16bf8e72ef73978683169387950b5c34bd4d70d",
+      "27.10": "38a74ea43c1ce525a6552bdfa2534f7138b8692a73c8f087156f55b53d967688",
+      "27.11": "2cdcfdc78b0e87d2a4bc2991f1b8ec7676bb459f2c6ed0928e3be062b50683b1",
+      "27.12": "efce5260f4f5214ba61f3531c5b1869cdb1796af6593acdb85013c3e12280c32",
+      "27.13": "5d72579c3fe24a18cb8255a7e336141f4996bc937280fd690a1c006ea8c2fcbe",
+      "27.14": "15ef1ea46bf32f186fb084e62df1bffa2201a8bdd8d0d5a2fecec3d3e88e7909",
+      "27.2": "13c92080fe3ba677b59f5fb1e8d0356129ad6fd9d31c5242c3bd32efbe688a55",
+      "27.3": "3ab218f6450443f2ca6e29812a7b8a8267adce744a228af0f7d6133dd9820b3f",
+      "27.4": "a2c34f764c6dd128141300255105ede5dc36a9314e7e42be52fe3112431c8dfe",
+      "27.5": "ba7617ef1ab427cf0149683b5537d47989d4896bab625b8316e40a8ca5777bce",
+      "27.6": "294f212f66b4ed3fba93dedc0926ceee50d05be9df22d13a1b80566fec17be5f",
+      "27.7": "147df49aacbe98ae8d4066ca0110e26935e7e83bdbc4215923f752527c8e4904",
+      "27.8": "869af25608abd102f386283369441c99461108e390d99a707e774d7847e18d71",
+      "27.9": "4252273683c48caa4de7e18f0be3802cce33c84720b7b7ecc9f8db7cc0e1c745",
+      "final.27": "aa228afd6547dc9358cfdb7ae17b38d4dd8f6b426dfb3069debca91c4bfbc964"
+    },
+    "revision": "b02d1db068850b2523a583b2d62769524b926fc41ee4ab4f05c07166770c9005"
+  },
+  "28": {
+    "cases": {
+      "28.10": "a stale decision after revocation",
+      "28.11": "separate address spaces",
+      "28.12": "a shared privileged helper",
+      "28.13": "staff avoiding a confusing interface",
+      "28.14": "two independently controlled approvals",
+      "final.28": "approval by both finance and a supervisor"
+    },
+    "checked": "2026-12-29",
+    "concepts": {
+      "Complete mediation": {
+        "distinction": "Every access needs valid authorization. A check at login alone cannot account for a subsequent revocation.",
+        "section": "Saltzer and Schroeder (1975) principle c",
+        "url": "https://web.mit.edu/saltzer/www/publications/protection/Basic.html"
+      },
+      "Isolation": {
+        "distinction": "Separate execution spaces limit cross-process interference. This differs from requiring several approvals for one operation.",
+        "section": "SP 800-53 Rev. 5 SC-39",
+        "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf"
+      },
+      "Least common mechanism": {
+        "distinction": "Reduce unnecessary dependencies shared by different users. A shared privileged helper can couple unrelated services.",
+        "section": "Saltzer and Schroeder (1975) principle g",
+        "url": "https://web.mit.edu/saltzer/www/publications/protection/Basic.html"
+      },
+      "Psychological acceptability": {
+        "distinction": "A usable interface makes secure behavior practical. Reducing internal complexity alone may not help the operator.",
+        "section": "Saltzer and Schroeder (1975) principle h",
+        "url": "https://web.mit.edu/saltzer/www/publications/protection/Basic.html"
+      },
+      "Separation of privilege": {
+        "distinction": "Require more than one independently controlled condition to exercise authority. Checking a single permission repeatedly does not achieve this.",
+        "section": "Saltzer and Schroeder (1975) principle e",
+        "url": "https://web.mit.edu/saltzer/www/publications/protection/Basic.html"
+      }
+    },
+    "items": {
+      "28.0": "8cc8dd5ec26fbc9b73d0021dd8a1c5435a4363e831483279b1bc30c0f24e8e4e",
+      "28.1": "2203e4937ed2b326edfc0320204faa8d9191aafcccfc51726fc7e13368f56517",
+      "28.10": "6eb677df1490d39354871af9414eeedc31f64cdc9751a12ab16aa5350cb00db7",
+      "28.11": "2431904c3acaa1240f5439dd9510ed3a34dc4bd28409377acea274840595692b",
+      "28.12": "8fab7861ef986e67705e7ad3fae79849e7a469124c7ff4e2902b9dec469471e0",
+      "28.13": "b2e306e4ed3013f2b16cee57a1f176cff96bc20aa30ee5701456e84e5909282a",
+      "28.14": "e5310e1958fab57a49a4553519f5af3bfdc03a27a7239a06a88443452d1465cc",
+      "28.2": "064a3b64f0723326ce2b4f84f9f916f3baf693971d888e37bb8a960c71622d92",
+      "28.3": "020b9614bccc2a2482e1ec28d39084a917b0bfabc4b0bb24aa3907b0c2722b47",
+      "28.4": "5b5b15c3ed62e23719bce80db87690b47b705f3dcc67d1d6f9f83c07e7a98e9d",
+      "28.5": "497e2358c64518a03f438a091d6139f12288d2de6e5d29709c28511d852560e2",
+      "28.6": "b85c177ad456fc6024fad94fee8040d9c2663d6f3f15cc629d384ed7cf7a2000",
+      "28.7": "56f410cb994f53bf3856bd409abb897f9148eef2dbe88e9c4c9c368d68e2f37c",
+      "28.8": "66f642c6fb94997e57ff393a73fb290dc8fad2e2fdd005eaa0319158c803af2c",
+      "28.9": "707cee1b46d653061ef24144a66ceebc7673a686ae189d183ce3da6f5ea11eb9",
+      "final.28": "1599a57b749026388001653cecede0ec0fc19e7c3bcec0631045d6c298665efe"
+    },
+    "revision": "59aa4a21aff41636ecbd99cd3d0147d01b4c1ed38d5ad623848d01a84a0aadd2"
+  },
+  "30": {
+    "cases": {
+      "30.10": "adapting an existing baseline for a headless device",
+      "30.11": "formal permission based on residual exposure",
+      "30.12": "choosing the starting set before any adjustment",
+      "30.13": "configuring and documenting safeguards",
+      "30.14": "review of changes after authorization",
+      "final.30": "recurring evidence of control effectiveness"
+    },
+    "checked": "2026-12-29",
+    "concepts": {
+      "Continuous monitoring": {
+        "distinction": "Look for continuing evaluation as conditions change. A prior authorization does not supply fresh operating evidence.",
+        "section": "NIST RMF · Monitor",
+        "url": "https://csrc.nist.gov/projects/risk-management/about-rmf"
+      },
+      "Implementation": {
+        "distinction": "Put controls in place and record how they are deployed. An agreed list alone has not changed the system.",
+        "section": "NIST RMF · Implement",
+        "url": "https://csrc.nist.gov/projects/risk-management/about-rmf"
+      },
+      "Selection": {
+        "distinction": "Identify the starting controls. The broader RMF step also contains tailoring, so ask which particular activity is being described.",
+        "section": "NIST RMF · Select, initial choice",
+        "url": "https://csrc.nist.gov/projects/risk-management/about-rmf"
+      },
+      "System authorization": {
+        "distinction": "Identify the accountable official’s risk-based operating decision. Providing evidence for that decision is a different task.",
+        "section": "NIST RMF · Authorize",
+        "url": "https://csrc.nist.gov/projects/risk-management/about-rmf"
+      },
+      "Tailoring": {
+        "distinction": "Modify an existing baseline to fit the environment. This is a specific task within the broader Select step.",
+        "section": "SP 800-37 Rev. 2 Task S-2",
+        "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-37r2.pdf"
+      }
+    },
+    "items": {
+      "30.0": "7c9f893564944997776b784b8a3a8ab3bb86ada1dc0974b6a9948242a439ce95",
+      "30.1": "616c5db8a44c41cc264a47b5191aaac3a33a74613c429e2f6393f9f4535233af",
+      "30.10": "8a47f1ad94833e6cffc81b6abe65b3bfc758925de9273a9603a691a91d08253c",
+      "30.11": "4f837e2ccc90aa7498d342a67ce65583cd7b1f2e21fec5fb6f4b26e777aed610",
+      "30.12": "c5bf6bbcf42521e86e40fb58e29f324afdc40e9188c796527d066176e6f3dfca",
+      "30.13": "8c3e8da98479502a533dea4fc4c9256f59a2d7eae310346adbd2b28bb77d22d1",
+      "30.14": "bc33b0591fc32ba2fc5b523269eff3f42eefcd986cf63315ee76b323f5ed8ab8",
+      "30.2": "48f45c1780e693b96aebe3b5cf03b832fbcefc23c07e3b3a15f41911330022ca",
+      "30.3": "2a0abbd7059f29bf58e091daae30f866b321eb9ed660f58674bd00dd6870d9da",
+      "30.4": "a2a205b88aa0d9e8ae7d71d7d894bf3ee47ebdf60d3c5718fb2324094e1841a4",
+      "30.5": "cf456a5dec8e5d24afe3ecef8713902e77e2e58b77ffb5f12e722bb997e71f66",
+      "30.6": "d0b1e347831d8deececba5d8c0d1add4ad4afeb8e36b125dc7c488179ed8ab3d",
+      "30.7": "49d5f6b6fff2dcc9d812a75198f743fa4a9d450a6f329fa9bf728a13279dcb7e",
+      "30.8": "835f5cf19f34db8fe993387263fa73461198eee76d799b6a040451c2c459057a",
+      "30.9": "68c49894284ecbb6f6cda5efa24a53115f269f0ebda0ff88569d773b49cc98e4",
+      "final.30": "7250126e44441d6cb65f3602457ab3b0da376869a6308cc8ac47c1a0afbe0f8f"
+    },
+    "revision": "0260abb24230e575bb6df9e194010d255eaa5e4d89836fbaa1899d2416696995"
+  },
+  "32": {
+    "cases": {
+      "32.10": "customer-managed guest patching",
+      "32.11": "a finished payroll application",
+      "32.12": "a long-running application on a managed runtime",
+      "32.13": "a handler invoked by storage events",
+      "32.14": "customer-owned machines in rented space",
+      "final.32": "customer servers with rented rack space and utilities"
+    },
+    "checked": "2026-12-29",
+    "concepts": {
+      "Colocation": {
+        "distinction": "Customer hardware in rented facility space distinguishes this arrangement from provider-supplied compute.",
+        "section": "Equinix · colocation costs and tenant control",
+        "url": "https://www.equinix.com/what-is-colocation"
+      },
+      "FaaS": {
+        "distinction": "The more specific event-triggered handler model fits when offered beside a broader managed platform. It is not a fourth named SP 800-145 model.",
+        "section": "AWS What is serverless computing · Function as a service",
+        "url": "https://aws.amazon.com/what-is/serverless-computing/"
+      },
+      "IaaS": {
+        "distinction": "The customer can operate guest systems and applications on provider infrastructure. Guest patching distinguishes this case.",
+        "section": "SP 800-145 §2 Infrastructure as a Service",
+        "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf"
+      },
+      "PaaS": {
+        "distinction": "The customer deploys application code on a managed platform. Compare a general application runtime with event-driven functions.",
+        "section": "SP 800-145 §2 Platform as a Service",
+        "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf"
+      },
+      "SaaS": {
+        "distinction": "The customer uses the finished application. Configuration options do not necessarily transfer operation of the platform.",
+        "section": "SP 800-145 §2 Software as a Service",
+        "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf"
+      }
+    },
+    "items": {
+      "32.0": "f0d4afd1fb28f2038005bf0c8c47d50f48e681b09299226034d61de0ede6bb20",
+      "32.1": "e1e1ba07f869ee4ae89d41f44ca6813a57dc202aebb3b8d5cc4d5612a10a257a",
+      "32.10": "8b7137e3b78c3d45d2db8dafe6325361e5f3fbec2e728671483236b44de5e49e",
+      "32.11": "1213d8145755c1db92ef55676cd540614f23ac22fb27edc146e303cdcfaecd7e",
+      "32.12": "f16d58d85967f49fb8097a8e763e677352dbc06896750158884616919038fc2f",
+      "32.13": "086151291ce596990adce9a2eed0d369f6c79d3beeb4c4685028507c8b104bb1",
+      "32.14": "deb68d6b774105dd3a0d22c4aec805da78d52499d653bead7a75141cfc62dd10",
+      "32.2": "2d887aeb16bad526f3fa3f7113c8a601cd5f3e5e7d72423fd7a84dfd518f4875",
+      "32.3": "cd7ef7a0caab041094c167b776f7c82f49e3dc87005ef407a61750fbc0f338a5",
+      "32.4": "1bc8b209433336453a7dcb25d37e315451d7ee519818d6fa9d87aaabdc174507",
+      "32.5": "d678197ea9d2e78b556f6e784c7cf90b92116b9ee624da57d1f4303512cbe790",
+      "32.6": "d4e467f4c094823a5ad312ef5f8e1c1cc0e86bda508b5e708c382dce54ca4af7",
+      "32.7": "ccea90b37a9a24e724811bc3b14874b2b1c109a65fe9a7a5b1b585309a5aaec6",
+      "32.8": "6466b5aa24540adb33c89f91385a388cb3026be846fc73f217bf19e165387edf",
+      "32.9": "99ce077d00e7db96b683a970d43b8eeb091e1eea684a54001a05606b0e786cfa",
+      "final.32": "746cff75c52138d14e134dee41a714387db5e40ccbc222ae5f0e9b7547529a32"
+    },
+    "revision": "d0756f0045a951623abdb2444a0acdfc6d49aaf7ce65bd434c293dfccc8927f4"
+  },
+  "35": {
+    "cases": {
+      "35.10": "a signed individual status response",
+      "35.11": "enrollment checks before issuance",
+      "35.12": "the party signing the issued certificate",
+      "35.13": "the signed application for a certificate",
+      "35.14": "an updated list used while disconnected",
+      "final.35": "a batch of revoked serial numbers"
+    },
+    "checked": "2026-12-29",
+    "concepts": {
+      "CA": {
+        "distinction": "Issuing and signing the certificate distinguishes this actor from the function checking the application.",
+        "section": "RFC 5280 §3 CA",
+        "url": "https://www.rfc-editor.org/rfc/rfc5280.html"
+      },
+      "CRL": {
+        "distinction": "A signed list identifies revoked certificates by serial number in issuer context. Offline use still requires freshness checks.",
+        "section": "RFC 5280 §§3.3 and 5.1.2.6",
+        "url": "https://www.rfc-editor.org/rfc/rfc5280.html"
+      },
+      "CSR": {
+        "distinction": "An enrollment request carries public-key information and a signature. A request is neither a granted certificate nor a status decision.",
+        "section": "RFC 2986 §4",
+        "url": "https://www.rfc-editor.org/rfc/rfc2986.html"
+      },
+      "OCSP": {
+        "distinction": "An individual status response is different from distributing an entire revocation list. Check freshness and responder authority.",
+        "section": "RFC 6960 §2",
+        "url": "https://www.rfc-editor.org/rfc/rfc6960.html"
+      },
+      "RA": {
+        "distinction": "Registration duties may be delegated by an issuer. Validating enrollment evidence alone does not establish who signs the certificate.",
+        "section": "RFC 5280 §3 RA",
+        "url": "https://www.rfc-editor.org/rfc/rfc5280.html"
+      }
+    },
+    "items": {
+      "35.0": "e83797a50671754b441f6af5bc4d442378474d1bcba35889f58c200771995ae0",
+      "35.1": "324746af099e6764705bc6981df171d8e3ee13e2b5238ddabf9c2435ed329aaa",
+      "35.10": "a477b1be868b190f8aa999cdbbf0f96f4bb5eb6b7d1371c31da8bc659d83136e",
+      "35.11": "787d8c418c441579c014b28c6cba883f1578b70d97670a67c588ce415f474002",
+      "35.12": "0ba29865e601ac4f3c213002df54ddd875ba2b9ea8980f8e0756b74de18e4819",
+      "35.13": "c7910effad289d5ef629dfe85dcee7bab2b8cc9fd72721ac455ceb4eb4c98972",
+      "35.14": "972cc379fb08b8da359d2656ce0f8c8419652af457bd19d6b3c67cc90197939a",
+      "35.2": "6247326ef6b11eab638b025a34b09f4155ef45e1f14f6f9d33d27cfa037dae7a",
+      "35.3": "be069f39d6a3957cc57855213870a502c13fcd239c1bad576e70da052490ee9d",
+      "35.4": "50f846d8b2cd2746061e178d1a549818dff81b1ce70fe2d1a8d4581d23d2d478",
+      "35.5": "5afcf3da1ed59683fa69b383c35ba1bcb4a41644c493820fd2b06d53805cfd61",
+      "35.6": "29189d04bcc052eb858448fc887e437ff41b4ea0bb13d122d47e727ce70e3052",
+      "35.7": "cf48a460e9c5f19628dadc7bb1cd648996221d43d2f03798bfde43245672458a",
+      "35.8": "0252f60ebf070d52fa76919156df3b7716e6e47d9ca0cd1cb3faf96695cdb7d0",
+      "35.9": "a69f9b3617b00987528cc4f333e64cd00ace58d324380d1da8ac52ea5902d6a2",
+      "final.35": "da528466c2c8278a186b29549f6bf3ac81b7eeadd854b7e5aca9c245bab1b553"
+    },
+    "revision": "15d7e51cd662ef35171490cc8a436154b130240a985961846a7e98026a5a8f6f"
+  },
+  "50": {
+    "cases": {
+      "50.10": "protecting a web session",
+      "50.11": "verifying signed DNS data",
+      "50.12": "a protected remote administrative shell",
+      "50.13": "a file-specific protocol over SSH",
+      "50.14": "protecting audio rather than call setup",
+      "final.50": "protecting packets in an RTP stream"
+    },
+    "checked": "2026-12-29",
+    "concepts": {
+      "DNSSEC": {
+        "distinction": "Origin authentication and integrity apply to DNS data. This does not provide secrecy for general application traffic.",
+        "section": "RFC 4033 §3",
+        "url": "https://www.rfc-editor.org/rfc/rfc4033.html"
+      },
+      "SFTP": {
+        "distinction": "A file transfer service using SSH is more specific than its underlying protected channel.",
+        "section": "OpenBSD sftp(1) Description",
+        "url": "https://man.openbsd.org/sftp"
+      },
+      "SRTP": {
+        "distinction": "Real-time media protection applies to RTP traffic. Protecting call setup alone does not establish protection of the stream.",
+        "section": "RFC 3711 §1",
+        "url": "https://www.rfc-editor.org/rfc/rfc3711.html"
+      },
+      "SSH": {
+        "distinction": "A secure remote login or forwarded channel is the core use. A dedicated file protocol over this channel answers a narrower requirement.",
+        "section": "RFC 4251 §1",
+        "url": "https://www.rfc-editor.org/rfc/rfc4251.html"
+      },
+      "TLS": {
+        "distinction": "An authenticated protected application channel supports HTTPS. The use case still requires checking that the authenticated identity is the intended server.",
+        "section": "RFC 8446 §1",
+        "url": "https://datatracker.ietf.org/doc/html/rfc8446"
+      }
+    },
+    "items": {
+      "50.0": "239184ee9c5dbd56114f6028a1bf99e791c73613ab9b7e7a635244fdc2cc1f38",
+      "50.1": "b03d4247241318fb735e6b6658b363d7a95e1854054787cefc7bac32fd9e1808",
+      "50.10": "dc4b7dc91b19c03d5b6bbe93ba211bc6c7bfd5a1ed90a62df144ba3bcc6da576",
+      "50.11": "963fcda3a10752e9dfd4594a04e1d8c8305b3bd46f7bfd6beaebd77acb9ccb66",
+      "50.12": "862e6d7fe3709f8c9c917d539bf332bad567f9c5d225feebd74e2d74b45892c8",
+      "50.13": "904fa8be741b7dd704dc4eff34f4cc1de306298d708ba8ffa1cb7e74c85ec96c",
+      "50.14": "eaad3deec8c29dd7df8dcc7e72a8f71b08693c4376bbbe2c3e4a9790a6954b78",
+      "50.2": "8a3378dc731ae3ef50b42f52b648fd0ea1079e332058567cef70e6a0f2ebb009",
+      "50.3": "868940780412f5dcda987655103875149dfbd9a78b511c9228ff696b84cbd299",
+      "50.4": "bb3b23c8cdc82015d6690442384c3d3bf6f76d966e8db0cd63c55886e05fe951",
+      "50.5": "420e3e562c75d2c61dd3820e19f5843f232d0cb0ac877065c873d6d934a7d8d7",
+      "50.6": "f5504309eba29bfcce59d1664516a8417b82b80e95dd26663e57efd85b2d2f88",
+      "50.7": "8a8df59ad12e9f6a04786f36b74fc3f355ac55d2a8496a74853f3690289676db",
+      "50.8": "addab37ca0167f686bb4976f4dbbff5a69d6d42b880659eeaa58a51369af5908",
+      "50.9": "59fac11f17a32c28ad79182ef0c34a0970e108e5cc76bf578c98da768d02666d",
+      "final.50": "c11b0f2abe23436386dbb54a83b167f18e631af06759f500ce52ed883937c85a"
+    },
+    "revision": "65f4ff8638c912da310d3fec2e152238abf612f507eff77ae36b7c37abd0a54a"
+  },
+  "58": {
+    "cases": {
+      "58.10": "delegating limited access to a calendar",
+      "58.11": "synchronizing account lifecycles",
+      "58.12": "an identity layer on OAuth",
+      "58.13": "searching a directory hierarchy",
+      "58.14": "an XML assertion at a partner service",
+      "final.58": "browser-based single sign-on using XML assertions"
+    },
+    "checked": "2026-12-29",
+    "concepts": {
+      "LDAP": {
+        "distinction": "Directory searches retrieve entries matching specified criteria. This does not describe issuing a federated sign-in assertion.",
+        "section": "RFC 4511 §4.5",
+        "url": "https://www.rfc-editor.org/rfc/rfc4511.html"
+      },
+      "OAuth 2.0": {
+        "distinction": "Delegated authorization permits a client to gain limited access. A separate identity layer is needed for a standardized sign-in result.",
+        "section": "RFC 6749 §§1–1.1",
+        "url": "https://www.rfc-editor.org/rfc/rfc6749.html"
+      },
+      "OpenID Connect": {
+        "distinction": "The identity layer authenticates a user to a client. Delegated access by itself does not supply this identity assertion.",
+        "section": "OpenID Connect Core 1.0 §1",
+        "url": "https://openid.net/specs/openid-connect-core-1_0.html"
+      },
+      "SAML": {
+        "distinction": "An XML assertion with authentication or attribute statements distinguishes this format from an OAuth access token.",
+        "section": "SAML Core 2.0 §2 Assertions",
+        "url": "https://docs.oasis-open.org/security/saml/v2.0/saml-core-2.0-os.pdf"
+      },
+      "SCIM": {
+        "distinction": "Creating and managing identity resources is provisioning. Logging in does not itself synchronize an account lifecycle.",
+        "section": "RFC 7644 §3",
+        "url": "https://www.rfc-editor.org/rfc/rfc7644.html"
+      }
+    },
+    "items": {
+      "58.0": "fb27b7c8a692fceaaa5b37f72d96f359060268f242c0713c162452e1bc3c0306",
+      "58.1": "09be99fe7ff8dd32bf1343fab14c71e1c4bf9c16a3bc6a6239907d3f21412888",
+      "58.10": "94eb38b5c1c93132d2cc576b023b41e38c0695413b65397c30225668c810d2c6",
+      "58.11": "fa76d0d0cc90060c61a119619a24d0e64df4adff9852c5ed51a35ef0889b103e",
+      "58.12": "3a444891ca5da81bca294331c371b83bc2d356b4ef2506b6328fdecbc44dce6b",
+      "58.13": "d0931de473cecb5043958e410c7495669d2e2e9dbbebe09accd180917c7a914b",
+      "58.14": "dd3aba38e8f985a2e736df09d705671a36a7e3240f425aee867c32a1ddd9e4d5",
+      "58.2": "9c8cdf9fae6923a13ea62b0513a002fe6f79a0d867e3ee114ca26671250f47b4",
+      "58.3": "cdb844052dc0915c8350cf85f81731d7b0be1dd60e1ae04c3306248c58617d72",
+      "58.4": "e5d312e4becd67966915760501d4053d6c3acdba48b6537cbac99393a3597d39",
+      "58.5": "6ac3e66080a0c050a7dc46203bb82d7d623f84e7393c2c34b9c300297cd3b14b",
+      "58.6": "9c70c297f64d6c8d9e6494e7c4f93658436717768b48eaa77b7e5880a092afa3",
+      "58.7": "2d6f445b344b8a6d9f0d23d949c261e6a709ef683784048f42b9d3aedcd249d3",
+      "58.8": "007cbf4b4b38a1780bd3f114022354802dd35adfa86ee6a9b8052e4e74b93f6c",
+      "58.9": "47c08f09ac7bb346f19bbd3a2c22f28389b4fcf8d92357756b9c3f145044c650",
+      "final.58": "1383530a31d6447dca2156c065850aaf9f4e03cc595672163e49df4715516070"
+    },
+    "revision": "e88dc39d28a4ae6dbc29bb9656c0ad98f990281a061d562f580a6beb245d112a"
+  },
+  "59": {
+    "cases": {
+      "59.10": "the university issuing the identity assertion",
+      "59.11": "the library consuming an assertion",
+      "59.12": "the person empowered to grant access",
+      "59.13": "enrollment in a credential service",
+      "59.14": "the calendar endpoint checking the token",
+      "final.59": "the file API serving protected content"
+    },
+    "checked": "2026-12-29",
+    "concepts": {
+      "Identity provider": {
+        "distinction": "The party conveying an authentication result through an assertion differs from the application relying on that result.",
+        "section": "SP 800-63C-4 §1",
+        "url": "https://pages.nist.gov/800-63-4/sp800-63c/introduction/"
+      },
+      "Resource owner": {
+        "distinction": "Authority to grant access is decisive. The party granting permission may be different from the service hosting the data.",
+        "section": "RFC 6749 §1.1 Resource owner",
+        "url": "https://www.rfc-editor.org/rfc/rfc6749.html"
+      },
+      "Resource server": {
+        "distinction": "Look for the endpoint hosting protected resources and responding to authorized requests using access tokens.",
+        "section": "RFC 6749 §1.1 Resource server",
+        "url": "https://www.rfc-editor.org/rfc/rfc6749.html"
+      },
+      "Service provider": {
+        "distinction": "In this SAML exchange the application consumes the assertion and supplies a service. Provider labels depend on which protocol role is in question.",
+        "section": "SAML Glossary 2.0 Service Provider",
+        "url": "https://docs.oasis-open.org/security/saml/v2.0/saml-glossary-2.0-os.pdf"
+      },
+      "Subscriber": {
+        "distinction": "Enrollment establishes the relationship between a person and an identity service. It need not convey authority over any particular resource.",
+        "section": "SP 800-63-4 Glossary Subscriber",
+        "url": "https://pages.nist.gov/800-63-4/sp800-63/glossary/"
+      }
+    },
+    "items": {
+      "59.0": "d447a2b6780ef461b04a3fdef074c8921fba30adeb228c1f36da29c58239bd05",
+      "59.1": "d2fb1969594e743340ae3d2580c8047cd307ccfc8a3fe6b3b1994719d84c87cb",
+      "59.10": "026f81c4b9b7af9656660997362f5524fed978737ef77af6e68902f5f0639809",
+      "59.11": "b18632830fb459a9e53cb9462952aa2e57f6026a94befb9008cc47df7729e9b9",
+      "59.12": "a1545767fd3db8eb4af97bada47c3e62dec1805c211b2e848ce0814a7916f10f",
+      "59.13": "bf12d6063618b0def26335f544d1104e88993acd72b49989a98fe14e78b7028f",
+      "59.14": "00cee5643596fdc25a531e77c67f05cfc1a4d46665dfc90d300f8a21c027cbcd",
+      "59.2": "30bacef56cb0951bd4e2830e5754116bbd66bee8902bc91cc59544450184f6bf",
+      "59.3": "b19309405a2db52f802e03e09e1d638f4819c37aed5e9d632cb474704b572b5e",
+      "59.4": "d6db99e479981f6285251b6c9ab6a51e9f8d330e3522f3da07c302f22b61a6e4",
+      "59.5": "f4aed76b67aff5ca465f6f70308cc12cca5f534f30254f58a510ee964bd01883",
+      "59.6": "db329140391e1b787c533092b908728c3fd46978fddf095be9f229efdf34d5b0",
+      "59.7": "750c33c961a0a9e559fac02852d4ef72cbc6d4da9e4b20092f3a415c69958fa9",
+      "59.8": "4f4bc6c61dfde6840e58eecc4059404dd993fcab0395007e424ce04238338024",
+      "59.9": "7b49fc61f148e2483f38c46fb538fea01db5171b0b9111e2878f2e7d3b6e2cc6",
+      "final.59": "3ff35aacc7cc4fc4e978eaa8af19f0e08cf5495e59e322c88555cfc0099a51b7"
+    },
+    "revision": "76b3e75c15dd2ed93edafd061514ddc45cbb6f602c92dbff03d01b8b9916c5e5"
+  },
+  "60": {
+    "cases": {
+      "60.10": "context including patient assignment and device status",
+      "60.11": "permissions assigned to job functions",
+      "60.12": "mandatory centrally controlled labels",
+      "60.13": "a protected reference carrying authority",
+      "60.14": "file creators selecting readers",
+      "final.60": "the owner deciding who may access a document"
+    },
+    "checked": "2026-12-29",
+    "concepts": {
+      "ABAC": {
+        "distinction": "Evaluate relevant properties of requester, resource, environment and action. A role can be one input without being the whole rule.",
+        "section": "NIST CSRC glossary · attribute based access control",
+        "url": "https://csrc.nist.gov/glossary/term/attribute_based_access_control"
+      },
+      "Capability-based access": {
+        "distinction": "Authority attaches to holding the protected capability for an operation. A plain identifier does not establish authority.",
+        "section": "RFC 4949 §2 Capability token",
+        "url": "https://www.rfc-editor.org/rfc/rfc4949.html"
+      },
+      "DAC": {
+        "distinction": "Look for a grant at the discretion of the owner. System limits can still apply.",
+        "section": "NIST CSRC glossary · discretionary access control",
+        "url": "https://csrc.nist.gov/glossary/term/discretionary_access_control"
+      },
+      "MAC": {
+        "distinction": "Central label and clearance rules constrain even the owner. A mere central server is insufficient to identify this model.",
+        "section": "NIST CSRC glossary · mandatory access control",
+        "url": "https://csrc.nist.gov/glossary/term/mandatory_access_control"
+      },
+      "RBAC": {
+        "distinction": "Permissions assigned to job roles flow to their members. A dynamic context check is not necessary to establish this grouping.",
+        "section": "NIST CSRC glossary · role based access control",
+        "url": "https://csrc.nist.gov/glossary/term/role_based_access_control"
+      }
+    },
+    "items": {
+      "60.0": "afcfd1a132308c6d3d7c14b2748be14b9b0ee3f14b467218a2dc385d4f81eb9d",
+      "60.1": "9717833dbee2aa2788ea530b7e28e20b6dd81695c96b85f4b93d51c64ef2a6aa",
+      "60.10": "c1928b17c6827a5f8e9eebfc62aa595997c4a96efaec98b0269f0a1f42832b8f",
+      "60.11": "33d6bd3a467eda32f3f82fe32717b0b5ccd4ab0181d0b961e5fcc677762a95c4",
+      "60.12": "22b265c92471767661506a28c2c19810cce625f6371f920f14c8d2c35d0b867c",
+      "60.13": "10b0433425209e816a7ca5b9278151e0a890e774af803cadcdaa63d9875cc81b",
+      "60.14": "88ae9d845e6f0803887d83c229e07cd1ae70d89b08bf45b558d75f3205121704",
+      "60.2": "6d6fb000414eeded2c292e3521471b7efad31456f73802af9df693eed332bac3",
+      "60.3": "58be8766a0f5c559753ede29bc9bcc42e4a97eede4a474bf039e6cc88d17be08",
+      "60.4": "3869ef4eecbae8ca9bf5e7564dee4408ab3f4f2a626adf6f983c9843a2ef1dfc",
+      "60.5": "599ff2739f4680c41fe4379a7189cf6ac4b7c998d77986f882f21dfb38d09ddd",
+      "60.6": "8235165ecc2e1413be9ffea4df68544e901c9336f0c575426ef12b9c2a433bce",
+      "60.7": "fa4847964d5aa8405df07c70536b97e8553614e287331970a8bf59d37fedecd5",
+      "60.8": "feded048956afab348b0d14a23070bb1939e2d0cf1c3f53ea3229769290d460f",
+      "60.9": "f6619708a174bba50590853573c436d2c7e50c4bdfca01886f1a7fb8a13762ed",
+      "final.60": "4c5583f15c3f730950c0ed34b069c0763f67997dd3fd122492c84b06db5a379b"
+    },
+    "revision": "ce54a218c6f7f89f15656ce2963ce4aa9f1da5e353d13b3ac746cca187cf8b83"
+  },
+  "61": {
+    "cases": {
+      "61.10": "a gateway applying another service’s decision",
+      "61.11": "a directory supplying attributes",
+      "61.12": "the component evaluating a policy",
+      "61.13": "durable access history",
+      "61.14": "authoring policy for another engine",
+      "final.61": "maintaining the rules an evaluator uses"
+    },
+    "checked": "2026-12-29",
+    "concepts": {
+      "Audit repository": {
+        "distinction": "Stored logs support later review. This repository is a supporting facility, separate from XACML decision and enforcement points.",
+        "section": "SP 800-53 Rev. 5 AU-9 · audit information",
+        "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf"
+      },
+      "Policy administration point": {
+        "distinction": "Creating and maintaining policy is distinct from evaluating a request. The term is specific to this model.",
+        "section": "XACML 3.0 §1.3 PAP",
+        "url": "https://docs.oasis-open.org/xacml/3.0/xacml-3.0-core-spec-os-en.html"
+      },
+      "Policy decision point": {
+        "distinction": "The evaluator issues the authorization decision. Merely applying a result returned by another service is a different function.",
+        "section": "XACML 3.0 §1.3 PDP",
+        "url": "https://docs.oasis-open.org/xacml/3.0/xacml-3.0-core-spec-os-en.html"
+      },
+      "Policy enforcement point": {
+        "distinction": "This function requests and applies the authorization decision. The evaluator can be a separate service.",
+        "section": "XACML 3.0 §1.3 PEP",
+        "url": "https://docs.oasis-open.org/xacml/3.0/xacml-3.0-core-spec-os-en.html"
+      },
+      "Policy information point": {
+        "distinction": "Identify the source of attribute values. It can inform a decision without deciding or enforcing it.",
+        "section": "XACML 3.0 §1.3 PIP",
+        "url": "https://docs.oasis-open.org/xacml/3.0/xacml-3.0-core-spec-os-en.html"
+      }
+    },
+    "items": {
+      "61.0": "f529b651f72d89262bdca7fd7ec82d3b39a0b66634fe7b805620c75ed1b49297",
+      "61.1": "64e2409dba4f7a3ff0a5e8a2f8cc78695be3e2304576ba127f4a4b61aee53780",
+      "61.10": "658858d9619c26a07905c353c80b46b6927e2d084c11b4ba90f5c31a9812d741",
+      "61.11": "90b6b84cbdff0e14610761e9c5dc3eb7a1560063c3db50e10aec9f2aa889bb65",
+      "61.12": "487b0578aabf99929b094d44581cafb04a0f0cd7e57a67ea4b5661aca943d9fb",
+      "61.13": "b1ddda586cfa2d236288caef40b287947e9fbc30f143b2e967690a4853826cbe",
+      "61.14": "a8bae1ba1517019ee30cc06a0b259f6c255ec1522dcdbac2a92ef9dcc9f733c5",
+      "61.2": "d3c913d51987720f61b6a62f5cf6743f34056a12d956a93a2e7022d0377b3a2c",
+      "61.3": "d2f305116fa4b54c3eba88e8ef06753eba50cea5663a0b92d32b46a570752ff0",
+      "61.4": "752a1c558536ccab0f5242f73fdaa88fabe5cb9f47dde2d7d32c19f766604cc1",
+      "61.5": "51c6e9f8e6153abc3f52223d2cbaae77873a70d8f18dfe4d96ef733cc32cef9e",
+      "61.6": "674dd04b1fa8b5b5a313eca8234f68128ac94027a247adf0e64250cb7cee08a4",
+      "61.7": "1e6fe1060557d8e766917348972b55b50a9b1a73bd8dfc0d460c93cb8d4e0ccf",
+      "61.8": "2eee35373ae28eb96bf3461a5f2546b674ea48e5df380dfb7e06980aabc1388a",
+      "61.9": "b514d4d834cad91db75dbaa2132f451802713f90876c6593613b24dfb9685e8b",
+      "final.61": "fd15ca421258dd0c81a7d7701d39459d82480a9d7611ea6e8b13ca6effbf30d1"
+    },
+    "revision": "ce07355261b4a0f0869635314d15e1365eaa66a9647b8eec9289392626eb3c31"
+  },
+  "64": {
+    "cases": {
+      "64.10": "a ticket-granting exchange",
+      "64.11": "a wireless controller sending an Access-Request",
+      "64.12": "separate device administration exchanges",
+      "64.13": "a browser public-key credential interface",
+      "64.14": "time steps with clock drift",
+      "final.64": "a numeric value derived from time and a shared secret"
+    },
+    "checked": "2026-12-29",
+    "concepts": {
+      "Kerberos": {
+        "distinction": "The trusted distribution service and ticket-granting exchange identify Kerberos. Time dependence alone does not imply a numeric password.",
+        "section": "RFC 4120 §§1 and 3.3",
+        "url": "https://www.rfc-editor.org/rfc/rfc4120.html"
+      },
+      "RADIUS": {
+        "distinction": "An Access-Request from a network access device points to RADIUS. Accounting has a separate specification in RFC 2866.",
+        "section": "RFC 2865 §§1 and 4.1",
+        "url": "https://www.rfc-editor.org/rfc/rfc2865.html"
+      },
+      "TACACS+": {
+        "distinction": "Device administration with separate authentication, authorization and accounting exchanges identifies this protocol. This is a role distinction, not a blanket deployment recommendation.",
+        "section": "RFC 8907 §§1 and 3",
+        "url": "https://www.rfc-editor.org/rfc/rfc8907.html"
+      },
+      "TOTP": {
+        "distinction": "The moving input comes from a time step. Clock agreement matters and the verifier checks a short-lived code.",
+        "section": "RFC 6238 §4",
+        "url": "https://www.rfc-editor.org/rfc/rfc6238.html"
+      },
+      "WebAuthn": {
+        "distinction": "The browser mediates a relying-party-scoped public-key credential. A rotating shared-secret code is a different method.",
+        "section": "WebAuthn Level 2 §§4–5",
+        "url": "https://www.w3.org/TR/webauthn-2/"
+      }
+    },
+    "items": {
+      "64.0": "4557775f802b8e3ba7c102ac21a29ad4866919fd9aa4aa0a3858d8452a98e9e0",
+      "64.1": "3f41e154032b1f7ff332134498e9fba0b4bc06cd6e180b2a4681dc1aba11a2cb",
+      "64.10": "cc11643f421f74facb7945c49ebdc563fdb8cdc17dc73fde7bdca389b61fa1bf",
+      "64.11": "1257cb55a829d127538408395401f59514eb75b19abae4d891df8cf8edbbf808",
+      "64.12": "e2927f54bfc934a712ec3e0e18dac9abd09565c8744928e3b5b37576f501069a",
+      "64.13": "7fb48cd8846fed8514db1964132c1b35f7492b334427ee35dfb40df5a21b6ec1",
+      "64.14": "4b0a50074c35ad2daeda04639b8e7ba935847388c22f66129da7d43cc61e5aea",
+      "64.2": "9a6e3cfb82d8a6ec833c95bc18c354c5b9beb4dce58d7d247c0428efc92c15c9",
+      "64.3": "2c007a4d71d3281d68888edbdd437738dccf6a3625e42cd97c8dfa05e1090235",
+      "64.4": "76ebab28a20ec923de54f223aa328e676e060c521de3e57199cad33f3918ea60",
+      "64.5": "f7ece39b7d8381714babe5eb3a74f323ac92f2bc7821eaae8a1d3df1d256ccd6",
+      "64.6": "09ace63f41dce473614010c0971c7a2361af0b0a12c48a7440888741a6f102e6",
+      "64.7": "7ffe674804c0a6185d7a75beed71838413a26f394fe5ae588435a89dcaaee697",
+      "64.8": "032ab94a74f719e708ba2d6d44e2802925cc7b5b81fc62bcab272e136778371b",
+      "64.9": "2a49005f832140d8dfce2161f465628d5de1a616a439cbc59ddb1452a39c08f9",
+      "final.64": "c94575f6c1f95a41bb887101aa6c287f5554bbfb1c9e967cb79a1568102cc385"
+    },
+    "revision": "92160997be92c942f4f321f8b84809b266f1d49a9fa4b2566771ebb4f704949d"
+  },
+  "69": {
+    "cases": {
+      "69.10": "watching a backup operator",
+      "69.11": "independently repeating the control",
+      "69.12": "asking a manager",
+      "69.13": "examining signed records",
+      "69.14": "ticket volume compared with turnover",
+      "final.69": "overtime compared with staffing"
+    },
+    "checked": "2026-12-29",
+    "concepts": {
+      "Analytical review": {
+        "distinction": "Compare observed results with plausible expectations or related data. This broader internal-audit example is not confined to financial information.",
+        "section": "Global Internal Audit Standards 2024 Standard 14.2 p.106",
+        "url": "https://www.theiia.org/globalassets/site/standards/globalinternalauditstandards_2024january9.pdf#page=106"
+      },
+      "Inquiry": {
+        "distinction": "Seeking an explanation from knowledgeable people supplies testimonial evidence. It does not demonstrate actual execution.",
+        "section": "PCAOB AS 1105 ¶17",
+        "url": "https://pcaobus.org/oversight/standards/auditing-standards/details/AS1105"
+      },
+      "Inspection": {
+        "distinction": "Examine existing documents or artifacts. A signed form shows recorded evidence, distinct from seeing the activity occur.",
+        "section": "PCAOB AS 1105 ¶15",
+        "url": "https://pcaobus.org/oversight/standards/auditing-standards/details/AS1105"
+      },
+      "Observation": {
+        "distinction": "Watch another person execute the procedure. Seeing one instance does not establish sustained effectiveness.",
+        "section": "PCAOB AS 1105 ¶16",
+        "url": "https://pcaobus.org/oversight/standards/auditing-standards/details/AS1105"
+      },
+      "Reperformance": {
+        "distinction": "Independently repeat the control itself. Checking arithmetic alone is recalculation.",
+        "section": "PCAOB AS 1105 ¶¶19–20",
+        "url": "https://pcaobus.org/oversight/standards/auditing-standards/details/AS1105"
+      }
+    },
+    "items": {
+      "69.0": "0ade5a19c1ff6f62353da7d2d611b21395037d76723c9e251174310679182ca7",
+      "69.1": "b48a46630321be5a3ee8728be6f32f4a0eb3e0bec7da8f9794ff3e6410885cbd",
+      "69.10": "6a2d4adb3fc9bda534d793bcf0ddcd122a0cd614add7afc8083d3be8dfd281a4",
+      "69.11": "a101e72cd52ef51fad24820fbcceb24dd9c8b042121ea91caf6e6c28b6fd3ba9",
+      "69.12": "16ab746fe0d8e22cf83d4b1bcd4d969d5d0bb21d8686f01b777f00128c8e088e",
+      "69.13": "ef5f7b2498d340ae7d63671758e29e11da3ded588be8401451a5f819bdd3773d",
+      "69.14": "c762675b40ebfc40dc7160515d9b80fd0b894db99798059c3c25ce6994900359",
+      "69.2": "ac8ba22eaf53fca2fda67835889da740c69889610c126eef0382382bbbfc403a",
+      "69.3": "f91484133e8915d5d4f51a86a1ed05c3a2185f959ecc91a61934f725efc8ec9e",
+      "69.4": "3ffd7b83909442f003da187afa55294db68c43082a880f01d0cf517ed9a934ba",
+      "69.5": "3ce0348c06a722eaf74d661a2acc810da35875ddedcf48b7bbfea2a17333d7c9",
+      "69.6": "b7fea7ee4fcad475ddcb3cd21b9b422fc233aff4d12db8b766ffc6a25c2cf719",
+      "69.7": "27e0e1d800f6c1968c1d144d1f11bca2b9a650eca71301e7a68b39713b945c4b",
+      "69.8": "c54dd2659fa1d2af9975f2324d66954debf7e486d4911daafc55275180a99511",
+      "69.9": "17bb6c24b52be4a5a13a4d52c89d5bfff5a220a25db50e3424e9d45ba7084f19",
+      "final.69": "4b9d1c7f53f8965c5c4733ab8a61240d94b6c2453b337873c763dfa5ad26ff5c"
+    },
+    "revision": "f9382fb0d91dd18c2a6b1137050384dfdd7d1d0b5e45e33ec20f327e8b6df680"
+  },
+  "75": {
+    "cases": {
+      "75.10": "alert despite a present control",
+      "75.11": "a clean result despite a violation",
+      "75.12": "no alert on confirmed benign activity",
+      "75.13": "insufficient reference evidence",
+      "75.14": "alert confirmed by independent evidence",
+      "final.75": "an alert matching the confirmed condition"
+    },
+    "checked": "2026-12-29",
+    "concepts": {
+      "False negative": {
+        "distinction": "The condition was present but the test missed it. The negative describes the test output.",
+        "section": "Google ML Crash Course · confusion matrix FN",
+        "url": "https://developers.google.com/machine-learning/crash-course/classification/thresholding"
+      },
+      "False positive": {
+        "distinction": "A positive prediction conflicts with verified absence. Start by determining what event counts as positive.",
+        "section": "Google ML Crash Course · confusion matrix FP",
+        "url": "https://developers.google.com/machine-learning/crash-course/classification/thresholding"
+      },
+      "Inconclusive result": {
+        "distinction": "Without a reference outcome a binary prediction cannot be assigned a confirmed cell. Inconclusive is a workflow status outside the four cells.",
+        "section": "Google ML Crash Course · confusion matrix axes, inference",
+        "url": "https://developers.google.com/machine-learning/crash-course/classification/thresholding"
+      },
+      "True negative": {
+        "distinction": "A negative prediction agrees with verified absence. An unresolved case does not belong here.",
+        "section": "Google ML Crash Course · confusion matrix TN",
+        "url": "https://developers.google.com/machine-learning/crash-course/classification/thresholding"
+      },
+      "True positive": {
+        "distinction": "A positive prediction agrees with confirmed presence. A second unverified alert is insufficient confirmation.",
+        "section": "Google ML Crash Course · confusion matrix TP",
+        "url": "https://developers.google.com/machine-learning/crash-course/classification/thresholding"
+      }
+    },
+    "items": {
+      "75.0": "59f63e8a810db83ee973a659f806d93bb8340eedb2aa9d321c2427ed80fe9f9f",
+      "75.1": "52ffbdeb733745e245a135f0233757a10e46421d23256ae04452fcd3216677f2",
+      "75.10": "26c58ce158fcf430ef26b242a26f623f1e75a87277d6ae9aa264d211f3249aee",
+      "75.11": "fff78c4e24cc9458ff11069f35704f85af7d4bb2f096a289c0a713a38684338c",
+      "75.12": "c4e116928e450cc9cd40dd476c564eb90f3f5e416feb8204bdf13d0fe16bbc54",
+      "75.13": "e7d814843956bc65c2194e643ba72d3eebf0d20bfc1fc5ae2b42f8c754f1ee0e",
+      "75.14": "d2daca49c6d0706b7bdf44d255fa83a76b3347a44f0be51ec70ef921ae82eaf5",
+      "75.2": "13b69870062ccb40cf97bf5b7a24e85f209040f0613822c1141388d3b070e470",
+      "75.3": "b65bfde1a258adc61c2c5940600e5a205ae06e04eca39d277186557263d5d7a3",
+      "75.4": "9efe1f46b5e08514b556a44a4f33d8d50206fb4aceec3b5868e01a2a4e77228f",
+      "75.5": "2bcc6965a0e1f5d11ef655381cd404ac0bb771c4d20c5b0e1ea7234b85ffc562",
+      "75.6": "301c3126e0bfeb7887dd879a06e739487f646a33e066738280390454487c790a",
+      "75.7": "8f001f197d5a4faaaf74b266db40abb44dd9928b865cafbc00db9469d8db3f81",
+      "75.8": "687d512d96142c351e84828a7336220aab1333e504520f93efbafc5c129620da",
+      "75.9": "3d9ab3ca8437fda1041c7c027028f9351f921328ae769528f6ee80657139df6f",
+      "final.75": "1244cce37f2ed024a70fd02ce1d2aadd356b92fffe12219f2873ab0446d09c05"
+    },
+    "revision": "fce768e4af6736d8b92850ee52286fdeacf2b1e1eead301bcc7267c666453ee7"
+  },
+  "94": {
+    "cases": {
+      "94.10": "both transfer legs or neither",
+      "94.11": "a committed change surviving failure",
+      "94.12": "all declared invariants at completion",
+      "94.13": "visibility across concurrent transactions",
+      "94.14": "preventing dangling order references",
+      "final.94": "a missing customer referenced by an invoice"
+    },
+    "checked": "2026-12-29",
+    "concepts": {
+      "Atomicity": {
+        "distinction": "An incomplete transfer must not leave a partial debit. This is about grouping changes, even if each operation is individually valid.",
+        "section": "PostgreSQL glossary · atomicity",
+        "url": "https://www.postgresql.org/docs/current/glossary.html"
+      },
+      "Consistency": {
+        "distinction": "All required invariants hold at the relevant transaction boundary. A particular reference constraint is only one example.",
+        "section": "PostgreSQL glossary · consistency",
+        "url": "https://www.postgresql.org/docs/current/glossary.html"
+      },
+      "Durability": {
+        "distinction": "An acknowledged commit should survive the failures covered by the storage and commit configuration. This is a persistence property.",
+        "section": "PostgreSQL glossary · durability",
+        "url": "https://www.postgresql.org/docs/current/glossary.html"
+      },
+      "Referential integrity": {
+        "distinction": "A required foreign key must match a referenced row. Deleting a referenced parent can be restricted. Broader consistency also includes unrelated rules.",
+        "section": "PostgreSQL §5.5.5 Foreign Keys",
+        "url": "https://www.postgresql.org/docs/current/ddl-constraints.html"
+      },
+      "Transaction isolation": {
+        "distinction": "Consider visibility between concurrent transactions. The exact guarantees depend on the isolation level.",
+        "section": "PostgreSQL glossary · isolation",
+        "url": "https://www.postgresql.org/docs/current/glossary.html"
+      }
+    },
+    "items": {
+      "94.0": "ed0156e3ef5d90c31a4dbe8c95e7a644d254be64f3b79a5ab740312a5f3c3807",
+      "94.1": "7c2319a5f374814cbe4980fb507fce63f38b6eabe605714471aa8bcb2b069288",
+      "94.10": "9e6ba1caec9f6882311d72ba4e0954cf51c2767004dbffa86719b66974803e49",
+      "94.11": "e530dff0c32f08feee8d01849a0b6c120c2f2d88b804fa72ce9f5bf591c3e5c7",
+      "94.12": "4d34f88cfecaf573b284cbfa466d6826bd30a1e19343adb7b020780d2a0f0f85",
+      "94.13": "d692f562c2fd5d80ce804b3f4c25f5a6e869eead86983e5fab16005ce23c02df",
+      "94.14": "090d891bcf12d93872ff8dcb814fdac7eb2334d447eb73e1e2a44fe5851064bb",
+      "94.2": "3beddd0ad0b2a0e787c0ed0f102246a9f8a290dd2898e1256345703977af7b0b",
+      "94.3": "e088a193e238692d2874633291efa9b6a83003e0595260cd2fd525e33031a479",
+      "94.4": "53df0cd817ffe6360f283508326acc9c4c8a24d270c12ef608ba7a1473a08199",
+      "94.5": "f29ecece3f608adc8ac7d9aab942ffa0832faca3a1228e96d021934451778e61",
+      "94.6": "8178cb68803b717232f0d83f32ed6b5de91f021df62665af208581f2af776382",
+      "94.7": "abcaa33acd8bd5f44a677e28aa7104e502f43f015de2d5a7161cd36c926b14b3",
+      "94.8": "1bb1922d7039e5f976411d14e749f99f4c57fff13133f5daac491c76fbbed1ab",
+      "94.9": "6385d00932b232bcc7fa34bdf6d5afd638c98a96e180d2f4e8182b00b18f87a6",
+      "final.94": "67467410ca508dd8990fdd6963303cad5e5345052bd3af39d6644259f9963275"
+    },
+    "revision": "9de4802f66297f8c11c2c6adb0712124ed507a31fe56cae898ab3b7cef5bd899"
+  }
+}

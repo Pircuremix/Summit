@@ -1,4 +1,4 @@
-# Summit 3.2.0 · resume here
+# Summit 3.2.1 · resume here
 
 Start with the live main commit, all open PRs, latest release and workflow runs. Read AGENTS.md, PROJECT_STATE.md and the matching rows in REQUIREMENTS.md. Check git status. Keep unrelated modifications. Never rebuild the whole remote from a stale copy.
 
@@ -53,3 +53,7 @@ Resume with quality/COVERAGE.md and issue #27. Investigate the 36 concepts witho
 ## 3.2 recovery point
 
 Follow issue #27 and quality/EDITION-REVIEW.md. Run tools/academic.py and inspect the strict count. The 357 missing term links are filled by comparative notes, with some shared sources and limited scope. The next evidence needed is independent passage adjudication. Preserve the unchanged event identities and answer keys. Keep backups isolated during rollback.
+
+## 3.2.1 evidence boundary
+
+Start at quality/PASSAGE-AUDIT.md. Only the named 18 lessons have author passage comparisons. For the other 82 lessons investigate missing evidence before using search candidates. Do not sign approvals on behalf of another reviewer. Upgrade peers together. No event migration. Test old snapshots offline.

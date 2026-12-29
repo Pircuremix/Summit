@@ -1,0 +1,2071 @@
+{
+  "802.11": {
+    "binding": "ec4d07046d8bdac5abe8379be9db800993a51a8dd4743ac1ed028e7846acb1b7",
+    "locator": "L8",
+    "shared": [
+      "family",
+      "local",
+      "network",
+      "wireless"
+    ],
+    "url": "https://technav.ieee.org/topic/wireless-fidelity/"
+  },
+  "802.1AE": {
+    "binding": "7dc00c282fabb474e03e9bb5932e823cb1871c94602d647dc58461a24991a767",
+    "locator": "L541",
+    "shared": [
+      "layer",
+      "link",
+      "macsec",
+      "security"
+    ],
+    "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/26-x/configuration_guide/sec/b_26x_sec_9300_cg/eEdge_integration_with_MACsec/c_information_about_eedge_integration_with_macsec.html"
+  },
+  "802.1Q": {
+    "binding": "53301f715ade2aee702342a26f56eff837740128405dff934315c8e1e86a7702",
+    "locator": "L63@P2",
+    "shared": [
+      "virtual"
+    ],
+    "url": "https://grouper.ieee.org/groups/802/16/netman/contrib/C80216g-06_019.pdf"
+  },
+  "802.1X": {
+    "binding": "03abec7311e9b10e9c75a25a8f41c75477ab75db03c6fadc1c86b1388b670685",
+    "locator": "L419",
+    "shared": [
+      "access",
+      "based",
+      "control",
+      "network",
+      "port"
+    ],
+    "url": "https://standards.ieee.org/ieee/802/4158/"
+  },
+  "802.3": {
+    "binding": "1f9c338aeb17675c46e809757b9b322e916f215e66953cdc5443a088e79fa53a",
+    "locator": "L9",
+    "shared": [
+      "ethernet",
+      "family",
+      "standards"
+    ],
+    "url": "https://technav.ieee.org/topic/802-standards/"
+  },
+  "Account lockout": {
+    "binding": "6dd28e393ca4d82a9df461abd021026611c0e43d45787b4d395354abce58e792",
+    "locator": "L42",
+    "shared": [
+      "after",
+      "authentication",
+      "specified"
+    ],
+    "url": "https://learn.microsoft.com/windows/security/threat-protection/security-policy-settings/account-lockout-threshold"
+  },
+  "Advance the profession": {
+    "binding": "933693d71a2a72746044205f5f29956eee23ce790719fe22e25f2ad2a2b44d9d",
+    "locator": "L129@P3",
+    "shared": [
+      "support"
+    ],
+    "url": "https://www.nist.gov/system/files/documents/2017/06/01/040813_peregrine_technical_solutions.pdf"
+  },
+  "Air gap": {
+    "binding": "2622a151f7583903dc60eedc0be3cf630d3d90cedb5e59a961edd8276ecd6fdf",
+    "locator": "L25",
+    "shared": [
+      "network",
+      "physical",
+      "separation"
+    ],
+    "url": "https://www.ibm.com/think/topics/air-gap"
+  },
+  "Annualized loss expectancy": {
+    "binding": "78a6e5da6466a439cac97b299a62ba5205360687cf743cae7d2e9f4471bd3e8e",
+    "locator": "L2907@P47",
+    "shared": [
+      "frequency"
+    ],
+    "url": "https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8286Ar1.ipd.pdf"
+  },
+  "Anomaly detection": {
+    "binding": "fbab4f8701fa3e5f056c2cc79c557851ddcd29ca2641ef88fe563411c2b14858",
+    "locator": "L21",
+    "shared": [
+      "behavior",
+      "identify"
+    ],
+    "url": "https://math.nist.gov/mcsd/Seminars/2005/2005-12-06-tolani.html"
+  },
+  "Anycast": {
+    "binding": "fdb70add1ab2fcf3769cc97092d38d3ef12264992db0a047f3917c1498cbf6d2",
+    "locator": "L277",
+    "shared": [
+      "address"
+    ],
+    "url": "https://www.rfc-editor.org/rfc/rfc7094.html"
+  },
+  "Application layer": {
+    "binding": "953fec9b84c5311fd9307ddc25cb9ed4e606016c046d0fb75d7547d0b6d10ed6",
+    "locator": "L37",
+    "shared": [
+      "applications",
+      "network",
+      "services"
+    ],
+    "url": "https://www.cisco.com/site/us/en/learn/topics/networking/what-are-network-services.html"
+  },
+  "Archiving": {
+    "binding": "d13e298d92a702e5512e89cbbd0af52f91d6cede75893604635a46b4ad91f78a",
+    "locator": "L1216@P59",
+    "shared": [
+      "information",
+      "storage",
+      "term"
+    ],
+    "url": "https://www.archives.gov/files/records-mgmt/resources/self-assessment-2011.pdf"
+  },
+  "Artifact retention": {
+    "binding": "45d9f66cb9f8c232743ac2249e4a3f0d1293752f4c7cf1f47b3d5e6a3d2d12d2",
+    "locator": "L87",
+    "shared": [
+      "build",
+      "keep"
+    ],
+    "url": "https://public.dhe.ibm.com/software/rationalsdp/documentation/product_doc/UrbanCode/AnthillPro/anthillPro_3/content/ManagingLifecycleModels.html"
+  },
+  "Attestation": {
+    "binding": "f9c99c05f5ae8c05b0f145f63c13e39f63ca9b2501f910be54e4a370d9ddfb98",
+    "locator": "L115",
+    "shared": [
+      "providing"
+    ],
+    "url": "https://csrc.nist.gov/glossary/term/attestation"
+  },
+  "Authentication": {
+    "binding": "d6b2a71b31d4ff7cf21248214a8af23a08e9d8ecdb11f7407d8b4c3c4920836e",
+    "locator": "L191",
+    "shared": [
+      "identity",
+      "presented",
+      "verifying"
+    ],
+    "url": "https://csrc.nist.gov/glossary/term/authenticate"
+  },
+  "Authorization": {
+    "binding": "6c2ffd1231290f60508f017f84d82ec0c509c2fda045118458901e89712508bb",
+    "locator": "L108@P2",
+    "shared": [
+      "subject"
+    ],
+    "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=916542"
+  },
+  "Avoidance": {
+    "binding": "9d44725ac4ad0e8e34146c1ec35a01ee6348e94c3732f81241ebeca44677dbd4",
+    "locator": "L1321@P30",
+    "shared": [
+      "activity",
+      "exposure"
+    ],
+    "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=959558"
+  },
+  "Bandwidth": {
+    "binding": "1599f4fbc94ceb7e04653e52e94fae10b71450c078474c34e9f30a58978d322c",
+    "locator": "L2641@P59",
+    "shared": [
+      "link",
+      "nominal"
+    ],
+    "url": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs560/interfaces/25xx/b-interfaces-hardware-component-cg-25xx-ncs560/configuring_ethernet_oam.pdf"
+  },
+  "Benchmark": {
+    "binding": "9136646a8e1300b70d9ec788db8606c2035d1870dc6687c8ce243e8a72c660ae",
+    "locator": "L5@P1",
+    "shared": [
+      "point",
+      "reference",
+      "used"
+    ],
+    "url": "https://www.nist.gov/system/files/documents/itl/iad/mig/15_Benchmarking_Breakout_Introduction.pdf"
+  },
+  "Branch coverage": {
+    "binding": "38fd18af44ae5681d30c8692ccbe4650de5457b1f79ce34ad6bd101fea694b8e",
+    "locator": "L450@P14",
+    "shared": [
+      "decision",
+      "exercised"
+    ],
+    "url": "https://istqb.org/?download_id=3359&sdm_process_download=1"
+  },
+  "Brewer-Nash": {
+    "binding": "b9f5fb6e8dbeaf9a644eb123e141a1bb460e5615e15b170faf70589705da6603",
+    "locator": "L16113@P506",
+    "shared": [
+      "access",
+      "conflicts",
+      "interest"
+    ],
+    "url": "https://www.redbooks.ibm.com/redbooks/pdfs/sg246776.pdf"
+  },
+  "Build provenance": {
+    "binding": "d3101cb444f44eb1dd469c5ee0b165adc7cfceaf7fc4bc4a1392210504d4a253",
+    "locator": "L208",
+    "shared": [
+      "artifact",
+      "evidence",
+      "produced"
+    ],
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Dependency_Graph_SBOM_Cheat_Sheet.html"
+  },
+  "Business criticality": {
+    "binding": "227c3b1ee4df92ccc56cec4bcebf81f94195c5cd5215b4265e86f5ba53e19ddf",
+    "locator": "L207",
+    "shared": [
+      "mission",
+      "outcomes"
+    ],
+    "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/sovereignty/planning-readiness"
+  },
+  "Business impact analysis": {
+    "binding": "b7199746269fe81b28dbbb57e81e9bf417bfc3d23f95a75de5d522f2f392834e",
+    "locator": "L362@P11-12",
+    "shared": [
+      "sensitivity"
+    ],
+    "url": "https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8286D-upd1.pdf"
+  },
+  "CASB": {
+    "binding": "99b133c560ad1cde1aa93dc8b606dfcf1cb3bc1ed4ac6ba7c508fcef39c4f0df",
+    "locator": "L40",
+    "shared": [
+      "broker",
+      "cloud"
+    ],
+    "url": "https://learn.microsoft.com/en-us/office365/securitycompliance/office-365-cas-overview"
+  },
+  "CDN": {
+    "binding": "6e8d3f2cdbeefa7095f82facd79d3dd6724ec3ed873c7e30df32f33cb02b99ea",
+    "locator": "L7176@P243",
+    "shared": [
+      "content",
+      "delivery"
+    ],
+    "url": "https://docs.aws.amazon.com/pdfs/mediapackage/latest/userguide/mediapackage-guide.pdf"
+  },
+  "CNAPP": {
+    "binding": "12cb1283e057dfd330010cb8fd645970f04311c21ba93c538c12263e8838dbaf",
+    "locator": "L32",
+    "shared": [
+      "application",
+      "cloud",
+      "native",
+      "platform",
+      "protection"
+    ],
+    "url": "https://learn.microsoft.com/en-us/security/zero-trust/integrate/infrastructure"
+  },
+  "CSPM": {
+    "binding": "978e3596ee4cf801d15914b881c99088b0775d0993a920332c87051b2fd0cee4",
+    "locator": "L59",
+    "shared": [
+      "cloud",
+      "management",
+      "posture",
+      "security"
+    ],
+    "url": "https://learn.microsoft.com/hi-in/azure/defender-for-cloud/concept-cloud-security-posture-management"
+  },
+  "Capacity forecast": {
+    "binding": "6093c38ec755f36a43506d378ee2c0dfbb1744e7f2e54568f0f00bff1e73fb01",
+    "locator": "L34",
+    "shared": [
+      "future"
+    ],
+    "url": "https://learn.microsoft.com/en-us/xandr/yield-analytics-ui/yield-analytics-seasonality-faqs"
+  },
+  "Certificate renewal": {
+    "binding": "528cfb00363330c4988691d79b380db50fde7a168b43ae194eeb898634187097",
+    "locator": "L608",
+    "shared": [
+      "expiring",
+      "replacement"
+    ],
+    "url": "https://www.nccoe.nist.gov/publication/1800-16/VolB/index.html"
+  },
+  "Chain of custody": {
+    "binding": "ad0c5e3918cea65a502c8b79fa30fc8d25c872f3d643efdfaa4605fc877097fa",
+    "locator": "L16@P0",
+    "shared": [
+      "chronological",
+      "handling",
+      "record"
+    ],
+    "url": "https://www.nist.gov/system/files/documents/2020/11/24/OSAC%20Preferred%20Terms_November%202020.pdf"
+  },
+  "Change calendar": {
+    "binding": "fa65904a234ab19d35bc32f66226fa3b7d3f6a8eff1c6daf17231ac9605a346a",
+    "locator": "L7",
+    "shared": [
+      "planned",
+      "schedule"
+    ],
+    "url": "https://docs.aws.amazon.com/wellarchitected/2023-10-03/framework/ops_org_culture_effective_comms.html"
+  },
+  "Clear": {
+    "binding": "877ae07a64a215684fa09f56804038ddd01006f94ef98863c96d9671510640d2",
+    "locator": "L115",
+    "shared": [
+      "against",
+      "logical",
+      "recovery",
+      "sanitization",
+      "simple"
+    ],
+    "url": "https://csrc.nist.gov/glossary/term/clear"
+  },
+  "Click rate": {
+    "binding": "eb7496e90ce5ff7ef7c6a842a7dee4565b2fa551fece4bc1b97fbd0c54533aa3",
+    "locator": "L1046@P45",
+    "shared": [
+      "link"
+    ],
+    "url": "https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.2276.pdf"
+  },
+  "Code formatting": {
+    "binding": "a3ef2beb5c444faa3b8b143925d0f041caf204fab375ac6a07dadf835dca244c",
+    "locator": "L20",
+    "shared": [
+      "layout",
+      "source"
+    ],
+    "url": "https://www.postgresql.org/docs/19/source-format.html"
+  },
+  "Commit signing": {
+    "binding": "3b58eb85fa803ad8a7a427a442d16b6e69a3f7af756e504cfbed8bb3513d25db",
+    "locator": "L7",
+    "shared": [
+      "origin"
+    ],
+    "url": "https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/dl.cs.4-enhance-traceability-using-commit-signing.html"
+  },
+  "Compensating control": {
+    "binding": "99a777fa7d8b3538979088a50dafdea615681bb58b529390d3c4833219fe7134",
+    "locator": "L1883@P53",
+    "shared": [
+      "alternative"
+    ],
+    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63-4.pdf"
+  },
+  "Concentration risk": {
+    "binding": "06e7f3bff8ad1690f4f1554420c5ca6ffc45a0f042e5b72681b66d5bdb7b0b74",
+    "locator": "L95",
+    "shared": [
+      "dependency",
+      "provider"
+    ],
+    "url": "https://learn.microsoft.com/en-us/compliance/assurance/assurance-fsi-resilience"
+  },
+  "Confidential computing": {
+    "binding": "b8bde5d9842549a36c337c1b5d92f935ffd6900be78b5dc26c95ac32be4c845a",
+    "locator": "L695@P20",
+    "shared": [
+      "data",
+      "hardware"
+    ],
+    "url": "https://nvlpubs.nist.gov/nistpubs/ir/2022/Nist.IR.8320.pdf"
+  },
+  "Containment": {
+    "binding": "e45be0ad5763fdca699534156f66bf2cd94899f304fd5a66bc9e96edaad34b15",
+    "locator": "L10",
+    "shared": [
+      "incident",
+      "limit",
+      "scope"
+    ],
+    "url": "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/operations.html"
+  },
+  "Contractual duty": {
+    "binding": "602b2dc5f3b2b8f45bd12e78e9993a79115446602c53c96fc35a2ad65b376e36",
+    "locator": "L66",
+    "shared": [
+      "created",
+      "obligation"
+    ],
+    "url": "https://www.law.cornell.edu/supremecourt/text/460/289"
+  },
+  "Control assessment": {
+    "binding": "58c3c46c38d6d9d377ba85cf44f11e60dd7f1372776a059d3c014db2393e49a5",
+    "locator": "L164",
+    "shared": [
+      "evaluation"
+    ],
+    "url": "https://csrc.nist.gov/glossary/term/security_control_assessment"
+  },
+  "Control plane": {
+    "binding": "c5809a7ae8c7ece47de05efdd3a7be777e45c541f561a45addfd317318cb6033",
+    "locator": "L1212@P26",
+    "shared": [
+      "traffic"
+    ],
+    "url": "https://www.rfc-editor.org/rfc/rfc9522.pdf"
+  },
+  "Copyright": {
+    "binding": "2de12cad9d90c2b84137bfd0cde0a82fc4e6755ee4eafc91626b5e57dccde0b9",
+    "locator": "L9",
+    "shared": [
+      "expression",
+      "original",
+      "protection"
+    ],
+    "url": "https://www.law.cornell.edu/wex/copyright"
+  },
+  "Corrective control": {
+    "binding": "7c9ac2ecb007ee156cb1cf6d617b130bbabd422c3948604b5cb577845b01d75c",
+    "locator": "L2783",
+    "shared": [
+      "detected"
+    ],
+    "url": "https://www.isaca.org/resources/glossary"
+  },
+  "Cut-through": {
+    "binding": "1e2a5232b699f1119f3ad89263a41683702883a49bd0777f2a9e090517092838",
+    "locator": "L16@P0",
+    "shared": [
+      "before",
+      "forwarding"
+    ],
+    "url": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus3400s/sw/922/layer2/configuration/guide/b_Cisco_Nexus_3400-S_Series_NX-OS_Layer_2_Switching_Configuration_Guide_922/b_Cisco_Nexus_3400-S_Series_NX-OS_Layer_2_Switching_Configuration_Guide_chapter_0111.pdf"
+  },
+  "DLP": {
+    "binding": "5925ba91d035c8724028d881a17f2c0728e901322f676b1af794d7dc576b0fcf",
+    "locator": "L253",
+    "shared": [
+      "controls",
+      "data",
+      "sensitive"
+    ],
+    "url": "https://www.isaca.org/resources/isaca-journal/past-issues/2014/key-considerations-in-protecting-sensitive"
+  },
+  "DRM": {
+    "binding": "19b9d33020dd276cc3e83fb1f3017a924bfff7b4135aefdd0efba73644517f2c",
+    "locator": "L47",
+    "shared": [
+      "content",
+      "protected"
+    ],
+    "url": "https://learn.microsoft.com/windows-hardware/drivers/audio/drm-overview"
+  },
+  "Data flow": {
+    "binding": "e5ccf903a4163984388a3cef213ac3484ccf179d90e6a27c103069f223a7536b",
+    "locator": "L238",
+    "shared": [
+      "between"
+    ],
+    "url": "https://learn.microsoft.com/th-th/azure/data-factory/frequently-asked-questions"
+  },
+  "Data link layer": {
+    "binding": "28e89bd688bb44dbbfac13c181c91ff4a6a77ed2ec6c6fae7275e5ef823720c8",
+    "locator": "L28@P1",
+    "shared": [
+      "local"
+    ],
+    "url": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/710x/b-ip-addresses-cg-8k-710x/configuring-arp.pdf"
+  },
+  "Data plane": {
+    "binding": "3d7973776dc09c27fcfcbd7bca7dfbff0fa8e747a74a75d21df38cdf7e07f5ae",
+    "locator": "L541@P12",
+    "shared": [
+      "forwarding",
+      "packet"
+    ],
+    "url": "https://www.rfc-editor.org/rfc/rfc9912.pdf"
+  },
+  "Data residency": {
+    "binding": "4b3337baaa44f78c8088effc66fdf15a8f307ce2b82f21fd4dd3202fc6968df7",
+    "locator": "L79",
+    "shared": [
+      "information",
+      "location",
+      "stored",
+      "where"
+    ],
+    "url": "https://learn.microsoft.com/hi-in/microsoft-365/enterprise/m365-dr-overview?view=o365-worldwide"
+  },
+  "Data steward": {
+    "binding": "93783a3b0d624307991e0d38a290ac1643d0ccd8be7867db9f1f8983a14e54db",
+    "locator": "L115",
+    "shared": [
+      "definitions",
+      "quality"
+    ],
+    "url": "https://csrc.nist.gov/glossary/term/data_steward"
+  },
+  "Data store": {
+    "binding": "0ebca2d89a5e55b948ddd317c94802be8c7dc48957791ee7b39333b5c2202751",
+    "locator": "L199",
+    "shared": [
+      "location"
+    ],
+    "url": "https://learn.microsoft.com/en-za/azure/data-share/subscribe-to-data-share"
+  },
+  "Data subject": {
+    "binding": "fa2b5176c4796472a04867994ace91e647a224d355507e4683afb58db8bae9e8",
+    "locator": "L144",
+    "shared": [
+      "person",
+      "personal"
+    ],
+    "url": "https://csrc.nist.gov/glossary/term/personal_information"
+  },
+  "Design review": {
+    "binding": "5a53af18696a5c3d30c10f0368854d3ee5e3fd6e26f650a82fe7a55bfe22432c",
+    "locator": "L37@P6",
+    "shared": [
+      "architecture",
+      "evaluation"
+    ],
+    "url": "https://www.nist.gov/system/files/documents/2021/05/06/LundyCISA%20BriefingSpace%20Cyber%20Symposium%20Access%20for%20Start-Ups.pdf"
+  },
+  "Destroy": {
+    "binding": "b738b3f4d0dafa26310fce8b3d42b75c573acda5719cf891f3d5e3bd8a169217",
+    "locator": "L1130@P36",
+    "shared": [
+      "media",
+      "sanitization",
+      "storage"
+    ],
+    "url": "https://nvlpubs.nist.gov/nistpubs/specialpublications/nist.sp.800-88r1.pdf"
+  },
+  "Detection": {
+    "binding": "a8ced21f8d44f35b2f79c08c5e59559c4b5654970030be4403ac3c941d26126f",
+    "locator": "L80",
+    "shared": [
+      "incident"
+    ],
+    "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+  },
+  "Detective control": {
+    "binding": "ccae6921752e82e27f472ac3da820b55e5676a1f05a5ce4ba73a5490453ebbe5",
+    "locator": "L1128@P40",
+    "shared": [
+      "event"
+    ],
+    "url": "https://docs.aws.amazon.com/pdfs/whitepapers/latest/aws-security-incident-response-guide/aws-security-incident-response-guide.pdf"
+  },
+  "Differential backup": {
+    "binding": "67f5b43e749bab670e0cc5b497996b314043aa77ead849ffe85dc1503b5f2831",
+    "locator": "L56",
+    "shared": [
+      "changes",
+      "full",
+      "most",
+      "recent",
+      "since"
+    ],
+    "url": "https://www.ibm.com/think/topics/backup-as-a-service/jcr%3Acontent"
+  },
+  "Digital signature": {
+    "binding": "3220047ef68b34947a77339f6df6988a0a2cb7632d0cfd1ad78f64048b3f18e3",
+    "locator": "L134",
+    "shared": [
+      "authentication",
+      "integrity",
+      "origin"
+    ],
+    "url": "https://csrc.nist.gov/glossary/term/dsig"
+  },
+  "Disposition": {
+    "binding": "8862a050047a6db24ed1bd85f2b7866c3a3449b27c6221e94eb57ee2a38872de",
+    "locator": "L98",
+    "shared": [
+      "authorized",
+      "final",
+      "record",
+      "treatment"
+    ],
+    "url": "https://www.archives.gov/records-mgmt/policy/electronic-signature-technology.html"
+  },
+  "Dormant account": {
+    "binding": "768c5417db40d09fae82c69810743e7dffc4a9aadf0d5b3c51f25fff1db7c536",
+    "locator": "L532@P24",
+    "shared": [
+      "identity"
+    ],
+    "url": "https://www.cisco.com/c/en/us/td/docs/security/identity/understanding-check-failures/understanding-check-failures.pdf"
+  },
+  "Drift monitoring": {
+    "binding": "fbf3e78e091a4cb2db0b4bfbf1f6d68fb41de238dcb8837785865bb06ed20781",
+    "locator": "L1012@P24",
+    "shared": [
+      "data",
+      "performance"
+    ],
+    "url": "https://www.nist.gov/system/files/documents/2021/08/23/ai-rmf-rfi-0039-2.pdf"
+  },
+  "EDR": {
+    "binding": "2e0355baa588a1cfb1f7b0bd24cd109992a6ec971f7c6a10b48f2e6a0da2cf61",
+    "locator": "L57",
+    "shared": [
+      "detection",
+      "endpoint",
+      "response"
+    ],
+    "url": "https://learn.microsoft.com/en-us/microsoft-365/security/defender-endpoint/edr-in-block-mode"
+  },
+  "End of life": {
+    "binding": "69d163ee14ccf227e7b69b77c4866034baf438a83c5ed623428510a4e4da3f9a",
+    "locator": "L145",
+    "shared": [
+      "lifecycle",
+      "milestone",
+      "product"
+    ],
+    "url": "https://developer.cisco.com/docs/bcs-operational-insights/product-alerts/"
+  },
+  "End of support": {
+    "binding": "8b3e23bc50b8787e0f209c835f23ec683ec31b1a8d465b944c6080b73d8f2189",
+    "locator": "L73",
+    "shared": [
+      "updates"
+    ],
+    "url": "https://learn.microsoft.com/en-us/lifecycle/definitions"
+  },
+  "Environmental monitoring": {
+    "binding": "6471e1a1be27c0378417b86dd28c19ccb0448185b7046de3b67c1e5d8c9067a5",
+    "locator": "L23",
+    "shared": [
+      "conditions",
+      "observation",
+      "such"
+    ],
+    "url": "https://www.ibm.com/think/topics/environmental-monitoring/jcr%3Acontent"
+  },
+  "Equal error rate": {
+    "binding": "ad3403a3abeb9e0f6f1ff9bfc7ebb834bbc17f04a26a041b2116d9f7f3909c71",
+    "locator": "L1039@P31",
+    "shared": [
+      "false",
+      "operating",
+      "point",
+      "where"
+    ],
+    "url": "https://www.nist.gov/system/files/documents/2022/11/08/OSAC-SR-Technical-Guidance-Document-Data-Processing-Relevant-Population-Selection-Final.pdf"
+  },
+  "Escalation": {
+    "binding": "8cff7d3ce73d02f138be1695ae12173f0d44afed404321aab0d3a4aac7b04a92",
+    "locator": "L2317@P29",
+    "shared": [
+      "authority",
+      "beyond"
+    ],
+    "url": "https://www.nist.gov/system/files/documents/2021/08/23/ai-rmf-rfi-0037.pdf"
+  },
+  "Evidence index": {
+    "binding": "0e25de3cea348f9aeb87c153d06e7b47677e0a576690d529ab5beeab0373b76e",
+    "locator": "L240",
+    "shared": [
+      "artifacts",
+      "linking"
+    ],
+    "url": "https://www.isaca.org/resources/news-and-trends/industry-news/2025/isoiec-42001-and-eu-ai-act-a-practical-pairing-for-ai-governance"
+  },
+  "Executive summary": {
+    "binding": "3740e4469fcf1e75d9bde7a073cb86aa291448a3aaad06d0d715d84d4cd8dbb4",
+    "locator": "L126@P4",
+    "shared": [
+      "findings",
+      "high",
+      "level"
+    ],
+    "url": "https://www.nist.gov/system/files/documents/itl/vote/Guidelines_CIF_Template_Manufacturers-2.pdf"
+  },
+  "Exposure factor": {
+    "binding": "42e3aec71f04f1453b947612c4d4c26692879f65d781bf857062adee8ea70991",
+    "locator": "L152@P36",
+    "shared": [
+      "asset",
+      "value"
+    ],
+    "url": "https://www.nist.gov/system/files/documents/2017/01/19/d3_trk1_zhdanov_good_people_bad_decisions.pdf"
+  },
+  "External audit": {
+    "binding": "9474ff3e3c5086a1cbe6c4035fd4b346b3c2decc22038c02b260999e6909a5bc",
+    "locator": "L118",
+    "shared": [
+      "criteria",
+      "examination",
+      "independent",
+      "party"
+    ],
+    "url": "https://csrc.nist.gov/glossary/term/audit"
+  },
+  "External entity": {
+    "binding": "252cf33b1a947d2a2e88d08282e8d3b0210cb5ba25596d16a32da4d4bbae220e",
+    "locator": "L55",
+    "shared": [
+      "system"
+    ],
+    "url": "https://learn.microsoft.com/en-us/openspecs/ie_standards/ms-xml/4ef3a272-c583-4349-a7b3-336b534aac6b"
+  },
+  "Failure to enroll rate": {
+    "binding": "d5feac3dc063318f8e8029dbd5c82e7f724494039956e2b6e4e9fdb5dc005155",
+    "locator": "L2710@P60",
+    "shared": [
+      "fraction"
+    ],
+    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-76-2.pdf"
+  },
+  "False acceptance rate": {
+    "binding": "0bef909d561fb910f05164f551342868e189ce1b6a7d647bf5ceb1e12e409f91",
+    "locator": "L2878@P79",
+    "shared": [
+      "attempts",
+      "impostor"
+    ],
+    "url": "https://nvlpubs.nist.gov/nistpubs/ir/2013/NIST.IR.7298r2.pdf"
+  },
+  "False rejection rate": {
+    "binding": "645e6064df26845f9129c4f21bf7ff6fb32ab59ee7316fc22bbcde669fa8db90",
+    "locator": "L2906@P80",
+    "shared": [
+      "attempts"
+    ],
+    "url": "https://nvlpubs.nist.gov/nistpubs/ir/2013/nist.ir.7298r2.pdf"
+  },
+  "Flooding": {
+    "binding": "dc69d11d5c2f9f670f246303ddf85b19af59d0039a6f72bb9735a6dd5f5747eb",
+    "locator": "L9@P0",
+    "shared": [
+      "forwarding"
+    ],
+    "url": "https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6000-series-switches/23563-143.pdf"
+  },
+  "Flow collector": {
+    "binding": "254dd95ce61ad119bcbfdb2759c86cbe3749e7ea5822d3fdb0d02a20a5f53162",
+    "locator": "L268@P8",
+    "shared": [
+      "metadata"
+    ],
+    "url": "https://www.cisco.com/c/dam/en/us/td/docs/solutions/CVD/Campus/eta-design-guide-2019oct.pdf"
+  },
+  "Full backup": {
+    "binding": "d98aff266ab61922b285b6b57e803b3592aa53d650fc4bfbea7fe389761cfd4b",
+    "locator": "L1769@P107",
+    "shared": [
+      "data"
+    ],
+    "url": "https://public.dhe.ibm.com/software/dw/db2/express-c/wiki/Getting_Started_with_IBM_Data_Studio_for_DB2_p3.pdf"
+  },
+  "Full disk encryption": {
+    "binding": "490cfef109898ae4b84afda5b6bbff06606746d2bc5388656afd16e98817c258",
+    "locator": "L584@P18",
+    "shared": [
+      "protection"
+    ],
+    "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=51257"
+  },
+  "Guest account": {
+    "binding": "a3d6b318cb6b410ded8ec60107c8f97e2797fcc3bb02f8f5b123ee555cc042cc",
+    "locator": "L99",
+    "shared": [
+      "access",
+      "limited"
+    ],
+    "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-default-user-accounts"
+  },
+  "Guideline": {
+    "binding": "b24f2c06d1d36a7967fa1665856d72cd49729bd6e1fcd3c2e8696febae9385d3",
+    "locator": "L117",
+    "shared": [
+      "practice",
+      "recommended"
+    ],
+    "url": "https://www.nist.gov/glossary-term/24811"
+  },
+  "HSM": {
+    "binding": "b4f20e2de62dcd3309fc68cdb103253051b182ce1a6366c47a8dbe4d8eb04004",
+    "locator": "L248@P10",
+    "shared": [
+      "cryptographic",
+      "module",
+      "operations"
+    ],
+    "url": "https://csrc.nist.gov/CSRC/media/projects/cryptographic-module-validation-program/documents/security-policies/140sp3373.pdf"
+  },
+  "Hardening": {
+    "binding": "65265406c0e5d49a85af089acce99f5433e3cc49a099a7f94ed003c0ef16c920",
+    "locator": "L155@P4",
+    "shared": [
+      "unnecessary"
+    ],
+    "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=908647"
+  },
+  "Hypervisor": {
+    "binding": "3b2465454e48978d42e421bc51f068c0efb7c8178ba32ed1fa095e28c081c398",
+    "locator": "L127",
+    "shared": [
+      "execution",
+      "machine",
+      "virtual"
+    ],
+    "url": "https://csrc.nist.gov/glossary/term/hypervisor"
+  },
+  "IOMMU": {
+    "binding": "24f4454c8c2aa2b53e82b61f6680ab2369adbb3f6640eab608033c4cbb9ef671",
+    "locator": "L798@P21",
+    "shared": [
+      "access",
+      "device",
+      "hardware",
+      "memory"
+    ],
+    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-125Ar1.pdf"
+  },
+  "IPS": {
+    "binding": "a934ea64db2eb13c848d25f762d53d7cc11d239ddc279a2b44a0d7d363f5629b",
+    "locator": "L43@P1",
+    "shared": [
+      "traffic"
+    ],
+    "url": "https://www.cisco.com/en/US/docs/solutions/Enterprise/Mobility/emob30dg/SecInteg.pdf"
+  },
+  "IPsec AH": {
+    "binding": "16e93972e3a40a4ecdfc57eb580a5b95ebae55807abcfcf2b3c6257a8b0fa671",
+    "locator": "L4095@P112",
+    "shared": [
+      "authentication",
+      "packet",
+      "without"
+    ],
+    "url": "https://www.redbooks.ibm.com/redbooks/pdfs/sg248195.pdf"
+  },
+  "IPsec ESP transport": {
+    "binding": "ae5bdfe0a2b1149b35d3d6aa192c39f6e7c718b4609f866947536c50320ab725",
+    "locator": "L491",
+    "shared": [
+      "content",
+      "header"
+    ],
+    "url": "https://www.rfc-editor.org/info/rfc3788/"
+  },
+  "Identification": {
+    "binding": "f76a5b65f32cf9f6fba8ed93e3149a3dc1021e52ded8f9374352b476aef6908b",
+    "locator": "L119",
+    "shared": [
+      "claimed",
+      "identity"
+    ],
+    "url": "https://www.nist.gov/glossary-term/39101"
+  },
+  "Identity proofing": {
+    "binding": "e270a408c2ebe5db7f0321addabf6bf864ea5f3f8a2de78ca35d3954b09f0833",
+    "locator": "L120",
+    "shared": [
+      "applicant"
+    ],
+    "url": "https://csrc.nist.gov/glossary/term/identity_proofing"
+  },
+  "Imaging": {
+    "binding": "572ff650897b42807f3957c9f19423cef7fb162dee57513afb0e6365609bd4da",
+    "locator": "L143",
+    "shared": [
+      "capturing",
+      "system"
+    ],
+    "url": "https://www.nist.gov/glossary-term/39531"
+  },
+  "Implementation plan": {
+    "binding": "ca6822d9fa788486c137ed40e782c84058fe30e27c4685e846e6899565c10319",
+    "locator": "L997@P70",
+    "shared": [
+      "proposed"
+    ],
+    "url": "https://www.nist.gov/system/files/documents/2017/05/09/2010_pc_slides_final_gburgweb.pdf"
+  },
+  "In-band management": {
+    "binding": "62a450f92c3e5c62db57046c6d3e118502dab12c2d366028a5b9567e7e408f14",
+    "locator": "L47@P2",
+    "shared": [
+      "network"
+    ],
+    "url": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/aci/apic/sw/5-x/basic-configuration/cisco-apic-basic-configuration-guide-50x/management-50x.pdf"
+  },
+  "Incremental backup": {
+    "binding": "7b2b714d53955c1f4a453ff305c4a19dc905712f9d74ca386c99175eadaea0e6",
+    "locator": "L4512@P148",
+    "shared": [
+      "changes"
+    ],
+    "url": "https://www.redbooks.ibm.com/redbooks/pdfs/sg246299.pdf"
+  },
+  "Independent review": {
+    "binding": "0f8d7ebe8198f1b3ddf77c569eb5bc8304dfc74d408635734452e39531f4fbda",
+    "locator": "L31",
+    "shared": [
+      "approval",
+      "different",
+      "require",
+      "reviewer"
+    ],
+    "url": "https://docs.aws.amazon.com/zh_tw/wellarchitected/latest/agentic-ai-lens/agentsec07-bp03.html"
+  },
+  "Inherence factor": {
+    "binding": "e5dc5b9583bc0e11dc0bf13b9b8140c93808243fae35db1ed5808e7fcdeb24c3",
+    "locator": "L1170@P40",
+    "shared": [
+      "something"
+    ],
+    "url": "https://www.cisco.com/security/pki/policies/CiscoRXCR2-CPS.pdf"
+  },
+  "Integration test": {
+    "binding": "d0bb23826c8041ad3265b7441d622251e848a06d6fd277b20caf6bbee8d8de5d",
+    "locator": "L1176@P38",
+    "shared": [
+      "behavior",
+      "component"
+    ],
+    "url": "https://www.istqb.org/wp-content/uploads/2025/02/ISTQB_STE_Syllabus_v1.0.pdf"
+  },
+  "Internal audit": {
+    "binding": "a0d79ba032fe162347a4d6c845f698d8ee7213e53e3f6330b88f9481c0989748",
+    "locator": "L183@P2",
+    "shared": [
+      "assurance",
+      "function",
+      "organization",
+      "within"
+    ],
+    "url": "https://www.theiia.org/globalassets/site/about-us/advocacy/the-iias-corporate-governance-engagement-program/extracted-from-public-company-series.pdf"
+  },
+  "Internal auditor": {
+    "binding": "4fe316c0d8943ae8f3b359465d6bac2f33019d13f2c38b5572d7ad768ff4a466",
+    "locator": "L170",
+    "shared": [
+      "organization"
+    ],
+    "url": "https://www.nist.gov/mep/successstories/2023/internal-auditor-training-leads-investment"
+  },
+  "Inventory": {
+    "binding": "83501c2e34d48fcab027a0731b7fd0837c641752409efbe7196fa67f3051a7a4",
+    "locator": "L1577@P42",
+    "shared": [
+      "assets",
+      "attributes"
+    ],
+    "url": "https://nvlpubs.nist.gov/nistpubs/ir/2015/NIST.IR.7966.pdf"
+  },
+  "Jitter": {
+    "binding": "611a91c41bd3c14b3356747144b03ba5833f62a90fe6dd0a5330433d6544de99",
+    "locator": "L372@P8",
+    "shared": [
+      "delay",
+      "variation"
+    ],
+    "url": "https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/uc_system/UC8-5-1/system_description/SDIPC.pdf"
+  },
+  "Job rotation": {
+    "binding": "a0fa0c1825fbee540050b0dd3b6639aa39fa420ff1407bfe9ef4141c4072123d",
+    "locator": "L107@P14",
+    "shared": [
+      "periodic"
+    ],
+    "url": "https://www.nist.gov/document/upskillreskillwebinarfinalpdf"
+  },
+  "Jurisdiction": {
+    "binding": "bfa34db552980957d041eb74e98efef1b0eb1c45f4e3b969849ccbc9e4194709",
+    "locator": "L5",
+    "shared": [
+      "authority",
+      "legal",
+      "parties",
+      "scope"
+    ],
+    "url": "https://www.law.cornell.edu/wex/territorial_jurisdiction"
+  },
+  "Just-in-time access": {
+    "binding": "1978c2a1d2e62dfb02cb3fff260ba21ef3ae735ad3a67006446e2755e1c376d0",
+    "locator": "L158",
+    "shared": [
+      "grant",
+      "needed"
+    ],
+    "url": "https://learn.microsoft.com/th-th/entra/fundamentals/zero-trust-protect-identities"
+  },
+  "Key agreement": {
+    "binding": "7f1a07f53bb56d2cfe9ab86b2d9356747b47bc1f7d39e70d168723d8f2b3251f",
+    "locator": "L2288@P59",
+    "shared": [
+      "establishment",
+      "material",
+      "participants",
+      "shared"
+    ],
+    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-175Br1.pdf"
+  },
+  "Key destruction": {
+    "binding": "2ee631ab7e15e9c3a25476786b442f50da3b00d5476d064afde959619767a5bd",
+    "locator": "L851@P24",
+    "shared": [
+      "material"
+    ],
+    "url": "https://nvlpubs.nist.gov/nistpubs/specialpublications/nist.sp.800-57pt1r5.pdf"
+  },
+  "Key escrow": {
+    "binding": "b4151a1e7e8b147ea295b6b50c85fb081a96ddbc6b1174004567a4d1d32b7afa",
+    "locator": "L348@P10",
+    "shared": [
+      "controlled"
+    ],
+    "url": "https://public.dhe.ibm.com/software/security/keyworks/library/publications/kr_spi.pdf"
+  },
+  "Key performance indicator": {
+    "binding": "d154c9fa0e0665fe5e2c1a6a9e2137049f2ab299d63bfa359e098baf648edbb8",
+    "locator": "L830@P31",
+    "shared": [
+      "measure",
+      "progress",
+      "toward"
+    ],
+    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-55v2.pdf"
+  },
+  "Labeling": {
+    "binding": "4bb10da4afa56420480f2f0c8dc4acda52305592c03c804d59a7d5a23f8bfa00",
+    "locator": "L9589@P219",
+    "shared": [
+      "marking"
+    ],
+    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf?4d18fa22_page=9&b542f830_page=6"
+  },
+  "Latency": {
+    "binding": "201b399fd67d031a5c4b3fb5d307589bea03af05b5b3448a84313ffff186ded0",
+    "locator": "L352@P13",
+    "shared": [
+      "delivery",
+      "time"
+    ],
+    "url": "https://www.cisco.com/c/dam/global/en_au/products/pdfs/cloud_rfp.pdf"
+  },
+  "Least functionality": {
+    "binding": "481cf078650c1e8d23ed20c003983d1b084f455c74e4cf9a22fe2a0a387d32f6",
+    "locator": "L733@P20",
+    "shared": [
+      "capabilities",
+      "essential",
+      "provide",
+      "system"
+    ],
+    "url": "https://nvlpubs.nist.gov/nistpubs/specialpublications/nist.sp.800-171.pdf?feed=rss"
+  },
+  "License agreement": {
+    "binding": "b2e8d69ebb36bc0ab1155c6656524c54bdce15d9d1864a9dce2cd21adeb9fcc7",
+    "locator": "L32",
+    "shared": [
+      "permitted",
+      "software",
+      "terms"
+    ],
+    "url": "https://learn.microsoft.com/en-us/legal/termsofuse"
+  },
+  "Load testing": {
+    "binding": "d9b8334f1f90982f39c7238d29d445e690ae8d84123a77391a28286cba653578",
+    "locator": "L321@P11",
+    "shared": [
+      "anticipated"
+    ],
+    "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB-CT-PT_Syllabus_v1.0_2018.pdf"
+  },
+  "Log rotation": {
+    "binding": "cd29f8f849efafc0cc171bf38c7623829cc704e330ff5b18327153f8ba51c1c3",
+    "locator": "L9",
+    "shared": [
+      "logs",
+      "stored"
+    ],
+    "url": "https://www.ibm.com/docs/en/rpa/21.0.x?topic=logs-log-rotation-policy"
+  },
+  "MMU": {
+    "binding": "1eed050acfa60afde63c83abfd6b27faa91a0fe6969627f388b2104236f7028f",
+    "locator": "L148@P8",
+    "shared": [
+      "addresses",
+      "hardware",
+      "memory",
+      "translating"
+    ],
+    "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=927335"
+  },
+  "MTBF": {
+    "binding": "868592e0aa32f0dc195a4e3545f686f6d4fec24f9ac782ed4e9e3421ac046992",
+    "locator": "L28",
+    "shared": [
+      "failures"
+    ],
+    "url": "https://www.itl.nist.gov/div898/handbook/apr/section4/apr451.htm"
+  },
+  "MTTR": {
+    "binding": "52c3d8ea987153e3290b41e3229e916dbfd21fa1620cf942db8f1b27c2b408f5",
+    "locator": "L43@P2",
+    "shared": [
+      "average",
+      "repair",
+      "time"
+    ],
+    "url": "https://docs.aws.amazon.com/pdfs/whitepapers/latest/availability-and-beyond-improving-resilience/availability-and-beyond-improving-resilience.pdf"
+  },
+  "Maintenance phase": {
+    "binding": "3b3c9281237d3b0939da9e5876648c06206252acb5eb794e8e5c27cf806bd605",
+    "locator": "L4554@P135",
+    "shared": [
+      "system"
+    ],
+    "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=906720"
+  },
+  "Managed workload identity": {
+    "binding": "7b2834daac139a2b4e60b5c70397a49bcbc1aea1991b9552811d1309c5cce979",
+    "locator": "L131",
+    "shared": [
+      "running",
+      "service"
+    ],
+    "url": "https://docs.cloud.google.com/agent-registry/identity-and-identifiers"
+  },
+  "Management plane": {
+    "binding": "a0e57f67d0bca48e9f7ca35102581575e569502e1f9a15ee8bd6a68e84821fc9",
+    "locator": "L820",
+    "shared": [
+      "configuration"
+    ],
+    "url": "https://www.rfc-editor.org/info/rfc4139/"
+  },
+  "Management review": {
+    "binding": "67c2c95b83645be10830dabad7d5888774144775c06f4254cc90570fd9bc50ef",
+    "locator": "L715@P10",
+    "shared": [
+      "leadership",
+      "results"
+    ],
+    "url": "https://www.nist.gov/system/files/documents/2017/10/11/Pals_Application_Summary.pdf"
+  },
+  "Median": {
+    "binding": "8e3021b373dd2f811aa733a7b02a2357bf471b7776bbb51dd1be543c81206c5a",
+    "locator": "L6@P0",
+    "shared": [
+      "middle",
+      "ordered"
+    ],
+    "url": "https://itl.nist.gov/div898/software/dataplot/refman1/ch2/median.pdf"
+  },
+  "Message authentication code": {
+    "binding": "4db03c538b9feeaf40c7173019a78a908410162490fedf88a69d0332f1d071d0",
+    "locator": "L73",
+    "shared": [
+      "authenticity",
+      "integrity",
+      "secret"
+    ],
+    "url": "https://csrc.nist.gov/projects/message-authentication-codes"
+  },
+  "Microsegmentation": {
+    "binding": "8526674e2db7e6a9159583f8e21b67ee798bc32686b7de140ae19d6933e20d86",
+    "locator": "L90@P4",
+    "shared": [
+      "individual",
+      "workloads"
+    ],
+    "url": "https://www.cisco.com/c/en/us/td/docs/security/workload_security/secure_workload/use-case/m-zero_trust_microsegmentation.pdf"
+  },
+  "Mirror": {
+    "binding": "58a21df918ba24e58ae3297a1b749dbb1ef988913bb061c4d97113f83eee679d",
+    "locator": "L31@P1",
+    "shared": [
+      "source"
+    ],
+    "url": "https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/ucs-director/ibm-storwize/management-guide/6-0/b_UCSD_IBM_Storwize_Management_Guide-60/b_UCSD_IBM_Storwize_Management_Guide-60_chapter_01010.pdf"
+  },
+  "Mirroring": {
+    "binding": "f315a92ec872c2938ea4e22ac208fb5bff4c10d5065f94d2ab39f8bccd17a4e3",
+    "locator": "L28",
+    "shared": [
+      "copy",
+      "port",
+      "traffic"
+    ],
+    "url": "https://www.cisco.com/web/fw/tools/cisco-business/emulators/switch/cbs/cbs220/2-0-0-17/i18n/en-US/help/span-rspan.html"
+  },
+  "Mitigation": {
+    "binding": "8af73e9c053bf9d66fa7bc35841b450f3b11dbc1f83344ed43273ccc10b1440b",
+    "locator": "L670@P26",
+    "shared": [
+      "reduce"
+    ],
+    "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=861560"
+  },
+  "Multicast": {
+    "binding": "fe3da3bf18b4e8a6c1b189a467cb2fd21c1b279d8674fb16a059a812479bfd89",
+    "locator": "L7312@P188",
+    "shared": [
+      "group",
+      "members"
+    ],
+    "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/multicast/multicast-configuration-guide.pdf"
+  },
+  "NAT": {
+    "binding": "02f27fda17040c2c6577f6320cad1f9b7b3dc1877a6ef2e83c4084dcb686d2e2",
+    "locator": "L7",
+    "shared": [
+      "address",
+      "information",
+      "network",
+      "translation"
+    ],
+    "url": "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_NAT_Instance.html"
+  },
+  "NTP": {
+    "binding": "108e21240d878f71bd81c62a065eab9246c1d6413588256c796686752b8b0078",
+    "locator": "L81",
+    "shared": [
+      "clocks",
+      "protocol",
+      "synchronizing"
+    ],
+    "url": "https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/how-the-windows-time-service-works"
+  },
+  "Network tap": {
+    "binding": "25c85d8236a029f672070113704fdd656ada24cc00e0d02c73f17c9af9044646",
+    "locator": "L96@P6",
+    "shared": [
+      "traffic"
+    ],
+    "url": "https://www.ibm.com/support/pages/system/files/inline-files/IBM_Guardium_Discover_and_Classify-V4.1.1-General-IGDC_Discovery_Overview.pdf"
+  },
+  "Nondisclosure agreement": {
+    "binding": "0e797cb345baf8a2aa89dcedd0b880d6f6c0d762256f999334c30d611c48c10a",
+    "locator": "L6@P0",
+    "shared": [
+      "information",
+      "protect"
+    ],
+    "url": "https://www.nist.gov/system/files/documents/2019/03/18/nist_model_nda_disclosure_of_nist_information_pdf_form.pdf"
+  },
+  "Normalization": {
+    "binding": "ac1a79ad510660baae1c250c9d1ffbca468db422146dce64f34297581fd5b776",
+    "locator": "L126",
+    "shared": [
+      "common",
+      "relative"
+    ],
+    "url": "https://www.nist.gov/publications/uncertainties-relative-spectral-data"
+  },
+  "Operational maintenance": {
+    "binding": "d907c5d39b6ba21a0a80e6c559882ee7ddf97c7cac6e3fcd6f4bc8f4a484cbdd",
+    "locator": "L67",
+    "shared": [
+      "ongoing"
+    ],
+    "url": "https://learn.microsoft.com/en-us/azure/azure-arc/resource-bridge/overview"
+  },
+  "Orphan account": {
+    "binding": "ce84b5ccca5d43e11f195af9088409afbc96fc537f34875c39128ba0940ebbe0",
+    "locator": "L15669@P432",
+    "shared": [
+      "owner",
+      "without"
+    ],
+    "url": "https://public.dhe.ibm.com/software/security/products/isim/im/6.0.0.18/isim_administering_pdf_60.pdf"
+  },
+  "Out-of-band management": {
+    "binding": "d743a1b9cac529066e50d4178ac013d91c8db49b8884af40cc4d0423b8df6369",
+    "locator": "L6443@P157",
+    "shared": [
+      "independent"
+    ],
+    "url": "https://www.cisco.com/c/en/us/td/docs/routers/nfvis/config/3-12/nfvis-config-guide-3-12.pdf"
+  },
+  "Output encoding": {
+    "binding": "a5847610e27b30a643e1cbe8679a9d4018b058e76fb9c9d030aff8f0790ce695",
+    "locator": "L255",
+    "shared": [
+      "context",
+      "data",
+      "safely",
+      "specific"
+    ],
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html"
+  },
+  "Overlay": {
+    "binding": "0b0927a2ea804db8e2df74d06a3658197360c4ef5b5e00904787a42b3d91aeec",
+    "locator": "L414",
+    "shared": [
+      "another",
+      "built",
+      "logical",
+      "network"
+    ],
+    "url": "https://www.rfc-editor.org/rfc/rfc7890.html"
+  },
+  "Packet loss": {
+    "binding": "accd76a1318f34a5c82aa323f707ad2f168ac96723c280f4f27a1e92f72e5b45",
+    "locator": "L4641@P116",
+    "shared": [
+      "fraction",
+      "packets"
+    ],
+    "url": "https://www.cisco.com/c/en/us/td/docs/cable/serv_exch/serv_control/broadband_app/rel355/scabbrg/scabbrg.pdf"
+  },
+  "Parallel test": {
+    "binding": "e7e371caea5835cdf00825b259ff0f18160ec5862a02fd1f3a4030f903d4492e",
+    "locator": "L131",
+    "shared": [
+      "capability"
+    ],
+    "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/test/parallel-testing-vstest"
+  },
+  "Parameterized queries": {
+    "binding": "a5f17788c312f016f619b7e16ef83b2e89c5b10af2f1e47074aa43676eae0e3c",
+    "locator": "L225",
+    "shared": [
+      "statement"
+    ],
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Query_Parameterization_Cheat_Sheet.html"
+  },
+  "Passive IDS": {
+    "binding": "8977aeb3daf93f80a0effe508812891048ace2a2c604cfd065bcd77251602395",
+    "locator": "L6963@P192",
+    "shared": [
+      "suspicious",
+      "traffic"
+    ],
+    "url": "https://www.redbooks.ibm.com/redbooks/pdfs/sg248568.pdf"
+  },
+  "Password reset": {
+    "binding": "1c0c31621883867250500773b321fee56b0cbf20e47c5156647cc7b3fde17dbf",
+    "locator": "L39",
+    "shared": [
+      "memorized",
+      "secret"
+    ],
+    "url": "https://pages.nist.gov/800-63-FAQ/"
+  },
+  "Peering": {
+    "binding": "9017cbcbda8ba99a3b14ea3b7cbaf81ca01038c9658c9c9139f4fa21e9559377",
+    "locator": "L27@P1",
+    "shared": [
+      "between",
+      "networks",
+      "traffic"
+    ],
+    "url": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-route-server.pdf"
+  },
+  "Percentile": {
+    "binding": "920b48f6e0d9b16a3a1b8de39e8187abb62416467022a6736da9ecb74c7183df",
+    "locator": "L33",
+    "shared": [
+      "distribution",
+      "value"
+    ],
+    "url": "https://itl.nist.gov/div898/handbook/eda/section3/eda351.htm"
+  },
+  "Perimeter security": {
+    "binding": "e22db235aee11a9e00b41325f3756178cb01fcd3a8f8d49541782bc6207aa054",
+    "locator": "L44@P3",
+    "shared": [
+      "control",
+      "entry"
+    ],
+    "url": "https://www.cisco.com/c/dam/en/us/td/docs/solutions/Verticals/Industrial_Security/Physical_Perimeter_Security/Physical-Perimeter-Security-Solution-Brief_01.pdf"
+  },
+  "Periodic recertification": {
+    "binding": "af17623147844458e2c9b7070d966003f09bd94b56a9df356eb936c2ec2968e0",
+    "locator": "L203",
+    "shared": [
+      "entitlements"
+    ],
+    "url": "https://www.isaca.org/resources/isaca-journal/issues/2017/volume-2/importance-of-recertification-completeness-in-the-control-environment"
+  },
+  "Personal account": {
+    "binding": "981fa405b81b7e6ac8fc3af9ea430f67defefc95d7e43237fef96daef2f67d3e",
+    "locator": "L391@P15",
+    "shared": [
+      "identity"
+    ],
+    "url": "https://docs.aws.amazon.com/pdfs/amazonq/latest/qdeveloper-ug/amazonq-developer-ug.pdf"
+  },
+  "Policing": {
+    "binding": "38e34a23ad5ccedbf292b9d37f054e27530f7356c79ce900637b699c067e2556",
+    "locator": "L545@P14",
+    "shared": [
+      "drop",
+      "traffic"
+    ],
+    "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3850/software/release/16-6/configuration_guide/qos/b_166_qos_3850_cg/b_166_qos_3850_cg_chapter_01.pdf"
+  },
+  "Policy": {
+    "binding": "4ea1fa771d2aa76b5c53510300c74d9b31a2cbc034c240b3d9343f3b75477981",
+    "locator": "L1104@P44",
+    "shared": [
+      "direction",
+      "high",
+      "level"
+    ],
+    "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=906567"
+  },
+  "Privacy officer": {
+    "binding": "5875d19940fa8f00fde7e74199836da93d32fa0374f40a4667c3c5410a040702",
+    "locator": "L583@P21",
+    "shared": [
+      "overseeing"
+    ],
+    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-50r1.pdf"
+  },
+  "Procedure": {
+    "binding": "13390ab025951642a7a667d80e1d22dd9207a017959377a9688f22e5db106259",
+    "locator": "L117",
+    "shared": [
+      "performing",
+      "task"
+    ],
+    "url": "https://www.nist.gov/glossary-term/50676"
+  },
+  "Protect society": {
+    "binding": "5296a715e19cd158128e84a03e1749afa4747eb7ec90b34bee0e0e0f80ebd57b",
+    "locator": "L57",
+    "shared": [
+      "infrastructure",
+      "public"
+    ],
+    "url": "https://www.isc2.org/exams/after-your-exam"
+  },
+  "Provisioning delay": {
+    "binding": "fdcc46bcc2495f6cc86b0b682e7303ea45239383750d419d219ec3c120954d73",
+    "locator": "L2571@P91",
+    "shared": [
+      "before"
+    ],
+    "url": "https://docs.aws.amazon.com/pdfs/securityagent/latest/userguide/securityagent.pdf"
+  },
+  "Purge": {
+    "binding": "332384f139b410ab2d4acb66e963fe87aa36d2f067e0b4d53b448116e2d725cf",
+    "locator": "L739@P23",
+    "shared": [
+      "media",
+      "sanitization",
+      "strong"
+    ],
+    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-209.pdf"
+  },
+  "Quarantine": {
+    "binding": "c795b710f84f6c1446b74bc3b52fa76a49347c914a86a2423296ca6cae5b3f5c",
+    "locator": "L557",
+    "shared": [
+      "resources"
+    ],
+    "url": "https://pages.nist.gov/zero-trust-architecture/VolumeD/FunctionalDemonstrationResultSummaries.html"
+  },
+  "RTO": {
+    "binding": "33cb35b4bf020ebd69f2b10b1e02d18e62b816225a54a21ab6d9f870539d6a20",
+    "locator": "L6668@P164",
+    "shared": [
+      "disruption",
+      "time"
+    ],
+    "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=50901"
+  },
+  "Recovery": {
+    "binding": "d0279f5b4c9cd53db79ce19e3734ebc0f463fc54050f9753de2b15c8811bf7b2",
+    "locator": "L238@P8",
+    "shared": [
+      "operation",
+      "restore",
+      "service",
+      "trustworthy",
+      "verify"
+    ],
+    "url": "https://www.nist.gov/system/files/documents/2026/10/16/Key_Practices_for_Incident_Readiness_and_Response_in_Super_Intelligence%20_Training_and_Evaluation.pdf"
+  },
+  "Recovery code": {
+    "binding": "b6b424cfddd014c35d86161c5e3ec435d1e465e1f4d245d041a9df69f62a3390",
+    "locator": "L27",
+    "shared": [
+      "access",
+      "account",
+      "saved"
+    ],
+    "url": "https://pages.nist.gov/800-63-4-Implementation-Resources/account-recovery/index.html"
+  },
+  "Redundant power": {
+    "binding": "36bd6b1438b08d88bd9053717fe85c6faf3b773be072fdd641b7de2f6515efc0",
+    "locator": "L58@P2",
+    "shared": [
+      "electrical",
+      "independent",
+      "supplies"
+    ],
+    "url": "https://www.cisco.com/c/en/us/td/docs/wireless/asr_900/hardware/installation/b-asr903u-hig/overview.pdf"
+  },
+  "Regression testing": {
+    "binding": "4c75625fa63c350a53bc052ff5de0c966ff5ef885ec9dde9c064f07badce3fb4",
+    "locator": "L85@P4",
+    "shared": [
+      "changes"
+    ],
+    "url": "https://www.nist.gov/system/files/documents/2018/07/17/best_practice_recommendation_for_validation_of_forensic_dna_software.pdf"
+  },
+  "Retirement phase": {
+    "binding": "89706830fdd1ef1f8762c59dd6ec5ebe98a7b470b48f79af62d55e103d39c533",
+    "locator": "L4922@P62",
+    "shared": [
+      "product"
+    ],
+    "url": "https://www.nist.gov/system/files/documents/2025/04/29/61012-1990.pdf"
+  },
+  "Risk appetite": {
+    "binding": "e8066d9514a5e1a118d5ca5d6ed726706aa85adc218943a05b76d08d4dc1125a",
+    "locator": "L115",
+    "shared": [
+      "amount",
+      "broad",
+      "organization"
+    ],
+    "url": "https://csrc.nist.gov/glossary/term/risk_appetite"
+  },
+  "Risk tolerance": {
+    "binding": "8405509d9ef8962017fb64ea7b1351b8fb21054a28d113b540cf30f68da7c341",
+    "locator": "L11625@P284",
+    "shared": [
+      "objective",
+      "variation"
+    ],
+    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-161r1.pdf"
+  },
+  "Rollback plan": {
+    "binding": "0c587325bfcf15c4ce4b27b7bc9a008045041eba128e18ea896cacdcce0aac6d",
+    "locator": "L107",
+    "shared": [
+      "change"
+    ],
+    "url": "https://learn.microsoft.com/entra/global-secure-access/reference-change-request-template"
+  },
+  "SBOM": {
+    "binding": "7dfa19a40f6975751d7e05cee36cae0108366a5a4e3cac5b51807fa5f14752e1",
+    "locator": "L190",
+    "shared": [
+      "components",
+      "machine",
+      "readable",
+      "relationships",
+      "software"
+    ],
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Dependency_Graph_SBOM_Cheat_Sheet.html"
+  },
+  "SD-WAN": {
+    "binding": "38506d6612afa1d18ace9b48afe72e4be81ea8d0d2b81440d8dd1d7a83e759a2",
+    "locator": "L1150@P42",
+    "shared": [
+      "policy"
+    ],
+    "url": "https://docs.aws.amazon.com/pdfs/network-manager/latest/cloudwan/cloudwan.pdf"
+  },
+  "SIEM": {
+    "binding": "aa0f604134a5b4d6569a2ef243bbc266b063ea465acfffa9b35f6e6e7ff0d67e",
+    "locator": "L296",
+    "shared": [
+      "analysis",
+      "event",
+      "security"
+    ],
+    "url": "https://learn.microsoft.com/en-us/security/benchmark/azure/mcsb-logging-threat-detection"
+  },
+  "SMS code": {
+    "binding": "cf22cb23103177d284b0894888632ca0911c553d66b2ba6e2cd00fed5a45afd8",
+    "locator": "L18",
+    "shared": [
+      "phone"
+    ],
+    "url": "https://docs.verify.ibm.com/verify/docs/user-authentication-multi-factor-authentication"
+  },
+  "SOAR": {
+    "binding": "d27bef0d2079a149aeb45a71178ae9f71a4ca0c0b42ed0a57a044208763cb61c",
+    "locator": "L31",
+    "shared": [
+      "orchestration",
+      "response",
+      "workflows"
+    ],
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/migration-qradar-automation"
+  },
+  "SOC 1": {
+    "binding": "3e86cf01d5c94ed29a2040b166b803745d4eb36d1c1b32af457b6a79209ee116",
+    "locator": "L37",
+    "shared": [
+      "controls",
+      "entities",
+      "financial",
+      "relevant",
+      "report",
+      "reporting",
+      "user"
+    ],
+    "url": "https://www.aicpa-cima.com/cpe-learning/publication/reporting-on-an-examination-of-controls-at-a-service-organization-relevant-to-user-entities-internal-control-over-financial-reporting-soc-1-guide-OPL"
+  },
+  "SOC 2 Type II": {
+    "binding": "628636e9dce5eda43b99933218ada1734063cba0d99e1fc9b02bfb2fbb4ff5ec",
+    "locator": "L47",
+    "shared": [
+      "period",
+      "report",
+      "services"
+    ],
+    "url": "https://cloud.google.com/security/compliance/soc-2?hl=en-GB"
+  },
+  "SOC 3": {
+    "binding": "da88818ecdd3dacc43042ea1c3fa558ae8c490db3d6531b2178d7cd1d3068c34",
+    "locator": "L3",
+    "shared": [
+      "detail",
+      "general",
+      "report",
+      "services",
+      "trust"
+    ],
+    "url": "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-3"
+  },
+  "Sandboxing": {
+    "binding": "71b96fa82e026e9b7eeb45985d4fb82458571ba547d7fbd50667872d32a369e2",
+    "locator": "L10899@P156",
+    "shared": [
+      "environment",
+      "execution",
+      "isolate"
+    ],
+    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-102e2026.ipd.pdf"
+  },
+  "Screening": {
+    "binding": "58b51cb5f4b5ef695f2879d650b86d260a670da81149df84beef59ad25eb883b",
+    "locator": "L941@P26",
+    "shared": [
+      "checks",
+      "permitted",
+      "suitability"
+    ],
+    "url": "https://nvlpubs.nist.gov/nistpubs/specialpublications/nist.sp.800-46r2.pdf"
+  },
+  "Secret scanning": {
+    "binding": "2f54c309a4c814b3647c87619073f4ea4c819443aede7a683c938a979161bba2",
+    "locator": "L32",
+    "shared": [
+      "accidentally",
+      "credentials",
+      "included"
+    ],
+    "url": "https://docs.github.com/en/code-security/tutorials/secret-scanning-partner-program"
+  },
+  "Security requirements": {
+    "binding": "21be78f28fb638b9b1f9a8256ee2a7490cc3caf3ff41674e5df6238fc60345ba",
+    "locator": "L2980@P82",
+    "shared": [
+      "protection",
+      "specify"
+    ],
+    "url": "https://nvlpubs.nist.gov/nistpubs/specialpublications/nist.sp.800-160v1r1.pdf"
+  },
+  "Self-assessment": {
+    "binding": "7b038d67e1af566b6085b294f1a41cc0af93825a813234fadfa3035b562e9c16",
+    "locator": "L99@P3",
+    "shared": [
+      "activity"
+    ],
+    "url": "https://www.theiia.org/globalassets/documents/standards/implementation-guides-gated/ig-for-standards/ig1311-2016-12.pdf"
+  },
+  "Separation of duties": {
+    "binding": "cce1f1f269b73db6c257c3a1748de8a49fb39aa37009a4fdd282cdd5a8b0e3f5",
+    "locator": "L124",
+    "shared": [
+      "conflicting",
+      "roles"
+    ],
+    "url": "https://csrc.nist.gov/glossary/term/Separation_of_Duty"
+  },
+  "Session recording": {
+    "binding": "602e41a64ba183c22ce0c2f3746ab33d0bcafc304e680e54738533bbe6d300fe",
+    "locator": "L37",
+    "shared": [
+      "activity",
+      "review"
+    ],
+    "url": "https://learn.microsoft.com/en-us/azure/app-testing/playwright-cloud-browsers/capabilities/session-recording"
+  },
+  "Session termination": {
+    "binding": "024eeca7e5ed03161d309db7f325de4c230e6dc16553d7d159a58622a5928a39",
+    "locator": "L703@P23",
+    "shared": [
+      "logical"
+    ],
+    "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=957840"
+  },
+  "Shared administrator account": {
+    "binding": "2974e6b7669f960b19e083437928d044aa24df20453819aed929b854279b3c64",
+    "locator": "L529",
+    "shared": [
+      "identity",
+      "privileged"
+    ],
+    "url": "https://learn.microsoft.com/power-bi/guidance/powerbi-implementation-planning-auditing-monitoring-tenant-level-auditing"
+  },
+  "Signature detection": {
+    "binding": "4013d9c21e6dd893f923f53a4b8857e04725ad5252e6c582514b7cbacaeb887e",
+    "locator": "L125",
+    "shared": [
+      "known",
+      "patterns"
+    ],
+    "url": "https://www.nist.gov/publications/micro-signatures-effectiveness-known-bad-n-grams-network-anomaly-detection"
+  },
+  "Single loss expectancy": {
+    "binding": "a88b9921896785349dfae7fec447812a60fb2554218dc952db2e1f269b9bbac9",
+    "locator": "L2906@P47",
+    "shared": [
+      "occurrence"
+    ],
+    "url": "https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8286Ar1.ipd.pdf"
+  },
+  "Single sign-on": {
+    "binding": "b7286086a47d8ca1561392d63c526e3e4258534930cbffbeefe1b0d1c2e5f67e",
+    "locator": "L42",
+    "shared": [
+      "across",
+      "authentication",
+      "multiple",
+      "services"
+    ],
+    "url": "https://learn.microsoft.com/en-us/biztalk/core/understanding-sso"
+  },
+  "Site survey": {
+    "binding": "76ef62700e62606b358cc910354f03e7220d1d93eaf4708ea53fc715270fc0dd",
+    "locator": "L2",
+    "shared": [
+      "before",
+      "conditions",
+      "physical",
+      "selection"
+    ],
+    "url": "https://www.cisco.com/E-Learning/bulk/guest/celc/fwl/ch9/9_1_2/content.html"
+  },
+  "Snapshot": {
+    "binding": "2dcd21be2cc404b2170c378bb0b64ba74086e7dfa8a52d8b574e2b015a563e79",
+    "locator": "L6",
+    "shared": [
+      "point",
+      "storage",
+      "time"
+    ],
+    "url": "https://docs.aws.amazon.com/en_en/ebs/latest/userguide/ebs-snapshots.html"
+  },
+  "Software inventory": {
+    "binding": "e6f3f5400735f1570db0f75bc8a482eff1c1b35e4a1fdf6a9709e662ec9ecb51",
+    "locator": "L383@P12",
+    "shared": [
+      "applications",
+      "installed"
+    ],
+    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-167.pdf"
+  },
+  "Split tunneling": {
+    "binding": "cf7315cb3cbd65d468c4e708aac2eb4ffac88f495876f8afbeaeb233ee2f83fb",
+    "locator": "L230@P4",
+    "shared": [
+      "traffic",
+      "tunnel"
+    ],
+    "url": "https://www.rfc-editor.org/rfc/rfc9872.pdf"
+  },
+  "Static password": {
+    "binding": "c95d046ae1fa5be5957a0737110b7c815fed7b7a8ed1c3d7b6a34df64fbc8f1d",
+    "locator": "L10",
+    "shared": [
+      "secret"
+    ],
+    "url": "https://research.ibm.com/publications/remote-client-authentication"
+  },
+  "Store-and-forward": {
+    "binding": "375e676e0ac820263d9e39f88af08bca2ac1248c8d36df675ca65deec7771dcf",
+    "locator": "L9@P3",
+    "shared": [
+      "before",
+      "frame",
+      "transmit"
+    ],
+    "url": "https://www.cisco.com/c/dam/global/fr_ca/training-events/pdfs/Next_Generation_Storage_Area_Networks.pdf"
+  },
+  "Stress testing": {
+    "binding": "37d115e3daa2c212fb8e3b2867ab04cff576b0001b54494fbf3f95bfc7be43ea",
+    "locator": "L325@P11",
+    "shared": [
+      "beyond",
+      "evaluate",
+      "limits"
+    ],
+    "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB-CT-PT_Syllabus_v1.0_2018.pdf"
+  },
+  "Surge suppressor": {
+    "binding": "6adc4444b06ed2c498d1df5e9206030cd32dd959ff0b0c13db63ab5e3dfb7190",
+    "locator": "L6355@P117",
+    "shared": [
+      "voltage"
+    ],
+    "url": "https://www.nist.gov/system/files/documents/pml/div684/All_papersPart8.pdf"
+  },
+  "Symmetric encryption": {
+    "binding": "76cb385d1bf915d4f28a16a5493e318b9de48e92624d550613ce2bd58a062dc0",
+    "locator": "L14449",
+    "shared": [
+      "confidentiality",
+      "secret"
+    ],
+    "url": "https://www.rfc-editor.org/rfc/rfc4949.html"
+  },
+  "System administrator": {
+    "binding": "4d28dec53211ede0bac4660c8c7d6f6b50a6e7bba06c834e6e42ba70b4a3b0c3",
+    "locator": "L881@P26",
+    "shared": [
+      "maintaining"
+    ],
+    "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=923472"
+  },
+  "System disposal": {
+    "binding": "0a97b9d0631ae8fe13a9e25292b139ba0edfca25b6b801c61a76afa4cc5d7d8d",
+    "locator": "L4721@P141",
+    "shared": [
+      "data",
+      "resources"
+    ],
+    "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=906720"
+  },
+  "Systematic sampling": {
+    "binding": "d928266c3f362c4fac91084280214fa59de44fc3cf3eb2e39331e411aff916ba",
+    "locator": "L1128@P30",
+    "shared": [
+      "interval",
+      "start"
+    ],
+    "url": "https://www.rfc-editor.org/pdfrfc/rfc5475.txt.pdf"
+  },
+  "TPM": {
+    "binding": "0593a92f74e494d18eaacdb76a35eb227854cb07aebe9ae37d70ab3af0ad526b",
+    "locator": "L115",
+    "shared": [
+      "module",
+      "platform",
+      "trusted"
+    ],
+    "url": "https://csrc.nist.gov/glossary/term/trusted_platform_module"
+  },
+  "Technical white paper": {
+    "binding": "bfce1c1c0c661d0a6b88e50b486e93d17d018e2f84e030f3c087b361cd03a265",
+    "locator": "L141@P5",
+    "shared": [
+      "design"
+    ],
+    "url": "https://public.dhe.ibm.com/systems/support/system_x_pdf/enttelco.pdf"
+  },
+  "Threat assessment": {
+    "binding": "6b591d85e4e687556e64d1facd88d0c899044a0fb08c920c86154bff03551129",
+    "locator": "L130",
+    "shared": [
+      "sources"
+    ],
+    "url": "https://csrc.nist.gov/glossary/term/threat_analysis"
+  },
+  "Throughput": {
+    "binding": "1e9fc233f7d5ff9771b5f9c9ce21b608047ede56b5154eb8cd287162cc499f1f",
+    "locator": "L1433@P52-53",
+    "shared": [
+      "delivery",
+      "rate",
+      "time"
+    ],
+    "url": "https://www.cisco.com/c/dam/en/us/td/docs/wireless/ultra-reliable-wireless-backhaul/outdoor-devices/cisco-urwb-fm-ponte50-kit-usermanual.pdf"
+  },
+  "Throughput rate": {
+    "binding": "07f8f258c60cfa22d50cfa3fb138ebafaa8c83432a12ba941faa06b7340845d2",
+    "locator": "L1357@P49",
+    "shared": [
+      "time",
+      "unit"
+    ],
+    "url": "https://www.redbooks.ibm.com/redbooks/pdfs/sg248292.pdf"
+  },
+  "Tokenization": {
+    "binding": "0f7bcea7ea0b70028df78d134b8de7b4446a055cf9c4585c085d965baead40ba",
+    "locator": "L62",
+    "shared": [
+      "replacement",
+      "sensitive",
+      "values"
+    ],
+    "url": "https://docs.cloud.google.com/sensitive-data-protection/docs/pseudonymization"
+  },
+  "Trade secret": {
+    "binding": "1248fbc69d6c59e5e4fc85981a5b2892fc63a759568dc719a46941d664a78af7",
+    "locator": "L2",
+    "shared": [
+      "confidential",
+      "know",
+      "measures",
+      "reasonable",
+      "secrecy",
+      "valuable"
+    ],
+    "url": "https://www.law.cornell.edu/wex/Trade_secret"
+  },
+  "Traffic shaping": {
+    "binding": "0ceb0424162d504789d2e7417bfe2c8b33364a6c029c77c5dd60e53a3cd33071",
+    "locator": "L38@P1",
+    "shared": [
+      "buffer",
+      "rate",
+      "transmission"
+    ],
+    "url": "https://www.cisco.com/c/en/us/support/docs/quality-of-service-qos/qos-policing/19645-policevsshape.pdf"
+  },
+  "Transfer": {
+    "binding": "e4cbc07ccd2448c86c28ccfcaf0743c9b987fbbd3b530b1dfb7eb6425fead638",
+    "locator": "L1722@P43",
+    "shared": [
+      "another",
+      "consequences",
+      "financial",
+      "party"
+    ],
+    "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=936295"
+  },
+  "Transfer receipt": {
+    "binding": "99ae465eef7cdd9587a52df0b238797e006b54d705d14d4712c4bf12f50b9292",
+    "locator": "L47",
+    "shared": [
+      "completed"
+    ],
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/application/base-application/page/microsoft.inventory.transfer.posted-transfer-receipts"
+  },
+  "Transport encryption": {
+    "binding": "8a246ba76f4d351f98d3fef65de37a227fe79ff9647d9e27255dde98ca87ecb2",
+    "locator": "L809@P31",
+    "shared": [
+      "between",
+      "endpoints"
+    ],
+    "url": "https://docs.aws.amazon.com/pdfs/wellarchitected/latest/healthcare-industry-lens/healthcare-industry-lens.pdf"
+  },
+  "Trust boundary": {
+    "binding": "43acf6581315a04ec7f97b835df6711a57f32e4426e9928e8b6ec1a0a66f981f",
+    "locator": "L2164@P58",
+    "shared": [
+      "change",
+      "point",
+      "security",
+      "where"
+    ],
+    "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=962361."
+  },
+  "Two-person integrity": {
+    "binding": "368c0967e35b2b152d41c7ca32401466645b804b8001e6860a1c3fab945dbd26",
+    "locator": "L7965@P210",
+    "shared": [
+      "authorized",
+      "individuals"
+    ],
+    "url": "https://nvlpubs.nist.gov/nistpubs/ir/2013/NIST.IR.7298r2.pdf"
+  },
+  "UPS": {
+    "binding": "3281a18a2da18b39b380e516b2ae1101d52cf87c3bd68f22c0661ab87364f780",
+    "locator": "L9342@P213",
+    "shared": [
+      "energy",
+      "power",
+      "providing",
+      "stored"
+    ],
+    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf"
+  },
+  "Underlay": {
+    "binding": "3d561e94e9545d8977a2d47c6082f1289630b1229f9683f75577dc1dda7b62fa",
+    "locator": "L908",
+    "shared": [
+      "network",
+      "virtual"
+    ],
+    "url": "https://www.rfc-editor.org/rfc/rfc7365.html"
+  },
+  "Unicast": {
+    "binding": "44124173042fb43e4a225245ea9029e2ec5e600f94ec7d752be1eb47181812d8",
+    "locator": "L11862@P262",
+    "shared": [
+      "interface",
+      "single"
+    ],
+    "url": "https://www.cisco.com/web/CN/partners/tools/tools_tec/res/pdf/ita_book.pdf"
+  },
+  "Unit test": {
+    "binding": "1762cd981d9015811be71d28b5f03640f616e9e28bdbae6bba3eaa4357c337cc",
+    "locator": "L926@P28",
+    "shared": [
+      "component",
+      "isolation"
+    ],
+    "url": "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+  },
+  "VEX": {
+    "binding": "34009fb772514a4105ba80ab241aa47881022d18950a2549db5f2f64e281da18",
+    "locator": "L264@P17",
+    "shared": [
+      "product",
+      "statement"
+    ],
+    "url": "https://csrc.nist.gov/csrc/media/Projects/open-security-controls-assessment-language/images-media/11.06.2024_COBALT.pdf"
+  },
+  "VLAN": {
+    "binding": "8ad99e0adb75e9c007b7aee725129d23f510ab39ffa872e556df287049eeb16a",
+    "locator": "L283@P6",
+    "shared": [
+      "layer"
+    ],
+    "url": "https://www.cisco.com/c/en/us/td/docs/wireless/ucc/upf/2024-01/config-admin/ucc-5g-upf-config-and-admin-guide_2024-01/m_vrf.pdf"
+  },
+  "VPC": {
+    "binding": "abf3812d7c59bc2b04f2cf8a6f0f1f0f5d48e01349a1d144f5a8e2f928ede965",
+    "locator": "L6",
+    "shared": [
+      "cloud",
+      "environment",
+      "isolated",
+      "logically",
+      "networking"
+    ],
+    "url": "https://docs.aws.amazon.com/us_us/vpc/latest/userguide/configure-your-vpc.html"
+  },
+  "VRF": {
+    "binding": "83977f95d9737d037ab9f12ad541542889e557b569bd7a09914460eece4368ae",
+    "locator": "L398",
+    "shared": [
+      "forwarding",
+      "routing",
+      "table"
+    ],
+    "url": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_mp-multi-vrf-vrf-lite.html"
+  },
+  "Walkthrough": {
+    "binding": "f8ca71ee0b16e77d9f397d631514302ecf654090ff366add2d319727454abcb6",
+    "locator": "L6522@P322",
+    "shared": [
+      "process",
+      "steps"
+    ],
+    "url": "https://www.redbooks.ibm.com/redbooks/pdfs/sg247509.pdf"
+  },
+  "Warm site": {
+    "binding": "b16f4139c88a352b8b5041a2f2744cdcfb10d44761e69b770b4d43f55653fe5d",
+    "locator": "L8221@P216",
+    "shared": [
+      "restoration"
+    ],
+    "url": "https://nvlpubs.nist.gov/nistpubs/ir/2013/NIST.IR.7298r2.pdf"
+  }
+}

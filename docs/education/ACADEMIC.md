@@ -73,3 +73,25 @@ CI stores option-audit.json alongside teaching.json. Never give that keyed artif
 Use python3 tools/academic.py to compare the source-order term pairs with 1,000 retrieval keys. For each day quality/author-check.txt contains .10 to .13 and quality/transfer-check.txt contains .14 and the reserved case, separated by vertical bars. These are author records, including replays of earlier work. Keep them out of unkeyed review packets. The option export records the method and preserves the actual key and rationale.
 
 For each edition open the [mapping register](../../quality/EDITION-REVIEW.md), read the issuer examples against the prompt and test the learner explanation against the evidence column. Mapped means there is a teaching exercise. Record gaps at the example level before signing anything. The glossary shows author comparisons. Follow the linked section for its stated subject and obtain additional authority for adjacent terms, applicable law and context. Do not generalize product behavior to all implementations.
+
+## Passage review, 2026-12-29
+
+Use quality/passages.json only for comparisons actually checked against a named reading. Each reviewed day binds all 16 items and the lesson, including each of five reusable concept distinctions and six decisive facts. In the keyed option export read the case constraint, the exact rendered choice and its distinction together. For retrieval prompts compare both directions with the actual text. Inspect exceptions and potential multiple correct answers, even where the stored key agrees. A distinction may be a reasoned application of a source. It is not a separate independent ruling on every use.
+
+The search candidate file stores locators from the December 29 retrieval, shared vocabulary and term bindings. L indicates a retrieval line and P a zero-based PDF page in that retrieval. They can drift. Search again on the exact term, read the surrounding section and confirm document status, edition, jurisdiction and relevant exceptions. Discard unsuitable leads. No matching word, digest or populated field establishes correctness.
+
+The issuer check stores education.revision of the heading after removing its number and joining wrapped lines with spaces, plus the one-based PDF page for the upcoming edition. The web outline uses task numbers. External rows have no teaching claim. Compare the current issuer text manually on every content revision. Re-evaluate every affected lesson if examples move even where headings match. The local check validates content revisions, not live web availability. Never regenerate evidence merely because a test reports drift.
+
+Review priorities across the two editions
+
+| Task | What must be demonstrated beyond recognition |
+|---|---|
+| 1.3 | Show ongoing oversight after an acquisition, including a new owner and a dated tolerance check. |
+| 1.12 | Recalculate the behavior measure with changing participation and explain whether an observed difference supports improvement. |
+| 2.5 | Reconcile a device retirement with unsupported software and a hold on associated records. |
+| 5.1 | Trace both building and system access through grant, review and removal. |
+| 5.6 | Test a valid authentication with an unauthorized operation in each deployment model. |
+| 6.4 | Reconcile a partial retest with the scope of the finding in the audit report. |
+| 7.8 | Justify maintenance priority using exposure and documented evidence after the fix. |
+
+Independent review still requires a separate qualified reviewer, original blind response, passage and counterargument per displayed option, and a separate scope determination. The AI author cannot supply independent identity. Leave unresolved entries open.

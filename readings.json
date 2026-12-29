@@ -918,8 +918,8 @@
         },
         {
           "answer": "Recipient",
-          "stem": "A company sends personal information to another organization. Which term describes the latter simply because it receives the disclosure, without determining its other roles?",
-          "why": "Receiving the information describes the disclosure relationship. It does not establish who determines purposes."
+          "stem": "Under the GDPR, a company discloses personal data to a private retailer. Which term describes the retailer solely because it receives the data, without deciding its other roles?",
+          "why": "Article 4(9) describes the disclosure relationship. It excludes certain public authorities receiving data for a particular lawful inquiry. The retailer is private. Receipt alone does not establish who decides the purposes of processing."
         }
       ]
     },
@@ -1183,8 +1183,8 @@
       "applied": [
         {
           "answer": "Selection",
-          "stem": "A team identifies which baseline safeguards apply and tailors them before building the system. Which risk management activity is this?",
-          "why": "Choosing and tailoring controls precedes putting them in place."
+          "stem": "A team compares available control baselines with the system risk assessment and chooses its initial safeguards. No adjustments have been made yet. Which activity has the team completed?",
+          "why": "NIST SP 800-37 Rev. 2 distinguishes choosing the starting controls (S-1) from tailoring them to local circumstances (S-2). Both belong to the broader Select step. No control has yet been deployed."
         },
         {
           "answer": "Implementation",

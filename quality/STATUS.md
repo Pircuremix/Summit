@@ -95,3 +95,9 @@ Across 100 days all 500 concepts now have a teaching note. The 357 additions sha
 [Both edition tables](EDITION-REVIEW.md) account for 124 assignments. The author supplied 122 distinct response rubrics. Two rows for 3.7 remain external. This is a task-level review. Exact subtopic completeness and the signed clearance of all 124 assignments remain open.
 
 The 1,000 retrieval keys agree with the source vocabulary. Replayed 400 prior routine decisions and 100 reserved answers, and re-solved 100 additional cases using reordered choices. All 600 recorded case solutions match. No independent approval for the 1,600 questions. For 29.0 versus 29.1 the direction and property differ. For 49.5 versus 49.6 channel independence is decisive. Retain those contrasts. At 94.14 the broader consistency distractor also applied, so the question now requests the specific relationship. At 45.14 the explanation identifies port translation within the offered category. Scoring is unchanged.
+
+## 3.2.1 · 2026-12-29
+
+[Passage audit](PASSAGE-AUDIT.md) covers 18 days, 90 concept distinctions, 108 scenario constraints and 288 items. Of 6,400 choice occurrences, 1,152 link to author comparisons, 2,877 have unverified leads and 2,371 require source investigation without a retained lead. Broad teaching notes remain separate. Reviewed 124 issuer task identifiers and mapped the upcoming pages. These are structural checks. Independent approval remains open for 1,600 items and 124 scope rows including two external entries.
+
+21.13 now excludes the special public inquiry context in Article 4(9). For 30.12 the original task also described tailoring, which was offered as a competing option. The new fact pattern ends before adjustments. Compare SP 800-37 Rev. 2 S-1 and S-2. No historical choice or answer was changed.

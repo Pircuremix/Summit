@@ -66,3 +66,7 @@ Run python3 tools/coverage.py, python3 tools/item_gate.py and python3 -m unittes
 ## 3.2 academic checks
 
 Run python3 tools/academic.py and python3 tools/item_gate.py. Require 1,600 matching keys and 6,400 annotated occurrences. Test modified answers across forward, reverse, case and final items. Reject missing, duplicated and short edition rubrics in the bundled pack. Verify the Day 1 evidence text and numbered readings in the browser screenshots. Run python3 quality.py --strict separately and report every open review.
+
+## Passage regressions
+
+Run python3 tools/passages.py, python3 -m unittest tests.test_passages and python3 tools/item_gate.py. Change a retrieval prompt, scenario and reserved case in memory to test stale evidence detection. Reject missing constraints and non-HTTPS evidence. Compare the scenario key and alternatives with their previous release. Keep the keyed output separate from the unkeyed assignment. Report strict results even on a successful build.

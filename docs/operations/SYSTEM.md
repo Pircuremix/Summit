@@ -52,3 +52,7 @@ The bundled data supplies .14 decisions and bound source notes through readings.
 ## 1.9.0 course data
 
 The bundled readings supply optional rubric pairs ordered by edition. A legacy pack can omit this field. A present inventory must cover every mapped task and provide distinct evidence for each date. The bundled-content tests require full rubric coverage. Upgrading does not rewrite sync events. Use isolated snapshots when comparing older software.
+
+## 3.2.1 deployment
+
+The desktop reads the revised bundled scenarios without an event migration. Source fingerprints and passage leads are repository evidence only. The item gate exports comparisons in the keyed artifact. Preserve the separate blind export and keep identifications out of public logs.

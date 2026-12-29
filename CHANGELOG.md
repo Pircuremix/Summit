@@ -1,3 +1,10 @@
+# Summit 3.2.1 · Precise case questions and source review
+
+- Day 21 specifies a private organization and explains the public inquiry exception in GDPR Article 4(9).
+- Day 30 separates choosing the initial controls from tailoring them. No choice, key or progress ID changed.
+- Added a passage audit and stale evidence tests. Reviewers can now distinguish author comparisons from unverified matches in the option export. Course certification is still withheld.
+- Back up before updating. Preserve new records separately and roll back only on an isolated copy.
+
 # Summit 3.2.0 · Evidence and teach-back
 
 - Open Check the four choices for specific examples and numbered readings. All 500 concepts now link to teaching notes. Some readings support one aspect of a comparison.
