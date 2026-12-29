@@ -66,3 +66,7 @@ Run python3 tools/coverage.py and tools/item_gate.py with Python 3. Keep .0–.1
 ## 3.2 academic maintenance
 
 Run python3 tools/academic.py as well as the item gate. Resolve discrepancies before regenerating the edition review with --write. Pair retrieval IDs in course.txt order, never the presentation order. Record author solutions independently of signed ledgers. Verify a specific applicable passage for every claim, including alternatives. Do not treat a group reading, repeated author review or a matching key as an external assessment.
+
+## Source review loop
+
+For each change read quality/PASSAGE-AUDIT.md and follow the protocol in docs/education/ACADEMIC.md. Run python3 tools/passages.py. Revisit changed source sections, rendered labels, assumptions and competing options before updating any fingerprints. Preserve the separation of source candidates, author comparison and independent reviewer decisions.

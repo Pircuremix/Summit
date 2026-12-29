@@ -57,3 +57,11 @@ Read chronologically. This record supplements the [full release history](../CHAN
 - **Evidence** Reconcile raw course order with retrieval keys and compare 600 case decisions with recorded answers. Inspect both education reports, the new browser views and strict results.
 - **Recovery** No answer values or journal identities changed. Back up before upgrade, isolate old snapshots and preserve active records for forward repair.
 - **Remaining** Independent review for 1,600 questions and 124 scope rows is open. Both 3.7 entries remain external.
+
+## 3.2.1 · Passage audit and ambiguity corrections
+
+- **Intent** Separate case-specific source evidence from broad lesson readings and unsupported keyword matches.
+- **Behavior** Clarify 21.13 and 30.12 and expose source distinctions and case constraints in the keyed report.
+- **Evidence** Check 18 reviewed days for drift, both edition inventories, the blind export, the student rehearsal and strict academic result.
+- **Recovery** Preserve new journals and restore only isolated backups. Existing identifiers, options and keys are stable.
+- **Remaining** Investigate 5,248 choice occurrences outside the comparison set. Independent review and the external scope limitation remain open.

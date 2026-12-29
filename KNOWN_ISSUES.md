@@ -32,3 +32,7 @@ See [open work](docs/OPEN.md). Named profiles stay local. Tutor and workshop exa
 ## 3.2 interpretation limits
 
 A comparison can include several concepts and one narrower source. Some readings are worked examples, historical guidance or vendor documentation. Source scope, jurisdiction, supersession and applicability to each option need individual adjudication. The displayed examples are original teaching aids. No independent reviewer identity or approval has been inferred.
+
+## 3.2.1 editorial coverage
+
+The 90 reviewed concept distinctions supply reusable comparisons for 18 lessons. Other terms can have broad readings, weak search candidates or no passage assigned. Recheck current applicability before relying on any candidate. Two edition rows remain external. A software release does not grant academic clearance.

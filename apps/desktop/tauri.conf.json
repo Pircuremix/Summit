@@ -1,7 +1,7 @@
 {
   "productName": "Summit",
   "identifier": "org.summit.study",
-  "version": "3.2.0",
+  "version": "3.2.1",
   "app": {"windows": [], "withGlobalTauri": false},
   "bundle": {"active": false,"icon":["icons/icon.png"]}
 }
