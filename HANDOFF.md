@@ -1,4 +1,4 @@
-# Summit 3.1.0 · resume here
+# Summit 3.2.0 · resume here
 
 Start with the live main commit, all open PRs, latest release and workflow runs. Read AGENTS.md, PROJECT_STATE.md and the matching rows in REQUIREMENTS.md. Check git status. Keep unrelated modifications. Never rebuild the whole remote from a stale copy.
 
@@ -49,3 +49,7 @@ Verify installed runtime modules with bash check-install.sh before promoting a b
 ## 3.1 source review
 
 Resume with quality/COVERAGE.md and issue #27. Investigate the 36 concepts without a lexical lead first, then resolve missing passage notes and have all four choices adjudicated independently. Treat search results as untrusted. Back up before upgrade, upgrade all peers together and retain new journals separately. Roll back only on an isolated offline snapshot taken before recording .14 events.
+
+## 3.2 recovery point
+
+Follow issue #27 and quality/EDITION-REVIEW.md. Run tools/academic.py and inspect the strict count. The 357 missing term links are filled by comparative notes, with some shared sources and limited scope. The next evidence needed is independent passage adjudication. Preserve the unchanged event identities and answer keys. Keep backups isolated during rollback.

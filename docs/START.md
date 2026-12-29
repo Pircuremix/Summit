@@ -34,3 +34,7 @@ Run python3 tools/integrity.py for the cross-pool index and python3 quality.py -
 ## 3.1 learning evidence
 
 Start with [daily results](../quality/COVERAGE.md). Follow the [academic protocol](education/ACADEMIC.md) before interpreting a source pointer or author response as evidence.
+
+## 3.2 evidence
+
+Read the [edition table](../quality/EDITION-REVIEW.md) beside the [daily report](../quality/COVERAGE.md). Follow the academic protocol before attributing coverage to any topic.

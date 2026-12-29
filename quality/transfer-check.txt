@@ -1,0 +1,100 @@
+Confidentiality|Confidentiality
+Advance the profession|Advance the profession
+Assessor|Assessor
+Governance charter|Governance charter
+Trade secret|Trade secret
+Civil action|Civil action
+Guideline|Guideline
+Gap analysis|Gap analysis
+Exit interview|Exit interview
+Likelihood|Likelihood
+Exposure factor|Exposure factor
+Escalation|Escalation
+Deterrent control|Deterrent control
+Data store|Data store
+Vendor lock-in|Vendor lock-in
+Quiz score|Quiz score
+Data subject|Data subject
+Discovery|Discovery
+Retention schedule|Retention schedule
+Imaging|Imaging
+Subprocessor|Subprocessor
+Purpose limitation|Purpose limitation
+Archiving|Archiving
+Clear|Clear
+Redaction|Redaction
+DRM|DRM
+Economy of mechanism|Economy of mechanism
+Separation of privilege|Separation of privilege
+Brewer-Nash|Brewer-Nash
+Continuous monitoring|Continuous monitoring
+Hypervisor|Hypervisor
+Colocation|Colocation
+Drift monitoring|Drift monitoring
+Message authentication code|Message authentication code
+CRL|CRL
+Key escrow|Key escrow
+Perimeter setback|Perimeter setback
+HVAC|HVAC
+Requirements analysis|Requirements analysis
+Transport layer|Transport layer
+Broadcast|Broadcast
+Latency|Latency
+Management plane|Management plane
+Air gap|Air gap
+NAT|NAT
+Mirroring|Mirroring
+802.11|802.11
+Flow collector|Flow collector
+Port aggregation|Port aggregation
+SRTP|SRTP
+Full tunneling|Full tunneling
+Recording policy|Recording policy
+Identification|Identification
+Password reset|Password reset
+Inherence factor|Inherence factor
+Failure to enroll rate|Failure to enroll rate
+Guest account|Guest account
+SAML|SAML
+Resource server|Resource server
+DAC|DAC
+Policy administration point|Policy administration point
+Dormant account|Dormant account
+Periodic recertification|Periodic recertification
+TOTP|TOTP
+Static password|Static password
+Peer review|Peer review
+Evidence index|Evidence index
+Convenience sampling|Convenience sampling
+Analytical review|Analytical review
+Scope review|Scope review
+Function coverage|Function coverage
+Stress testing|Stress testing
+Key performance indicator|Key performance indicator
+Trend analysis|Trend analysis
+True positive|True positive
+Risk ranking|Risk ranking
+SOC 3|SOC 3
+Collection authority|Collection authority
+NTP|NTP
+Capacity forecast|Capacity forecast
+Need to know|Need to know
+Full backup|Full backup
+Lessons learned|Lessons learned
+Signature detection|Signature detection
+Deployment duration|Deployment duration
+Communication plan|Communication plan
+MTD|MTD
+Active-active service|Active-active service
+Technical restore test|Technical restore test
+Service continuity|Service continuity
+Release management|Release management
+Waterfall|Waterfall
+Secret scanning|Secret scanning
+Referential integrity|Referential integrity
+DAST|DAST
+Endurance test|Endurance test
+Build provenance|Build provenance
+Demonstration|Demonstration
+Output encoding|Output encoding
+Version control|Version control

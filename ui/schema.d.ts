@@ -15,6 +15,7 @@ export interface Knowledge {
 export interface Day {
   knowledge?:Knowledge; final?:Question; finalCode?:string; legacyCode?:string; previousFinal?:string;
   coach?:{prompt:string;action:string;evidence:string;examples:Record<string,string>};
+  rubrics?:Record<string,[string,string]>;
   tasks?:Record<string,[string,string,string]>;
   day: number; domain: number; obj: string; title: string; terms: Term[];
   why: string; case: string; workshop: Term[]; reading: string; contrast: string; parents: number[];

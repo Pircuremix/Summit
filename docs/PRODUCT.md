@@ -81,3 +81,7 @@ Practice offers five decisions per workshop from a set of sixteen. Last misses c
 ## Practice with sources
 
 On Day 69, identify what the auditor actually does. Recomputing a total checks arithmetic. Repeating the control independently also requires executing its procedure. Answer before opening Check the four choices. Compare the closest alternative, name the missing fact and change that fact to construct a second case. Visit the Library for concept notes. Missing notes remain labeled in feedback.
+
+## Practice an explanation
+
+Open a lesson and select Teach it back. Answer in your own words before expanding Compare your explanation. Check Evidence to show for the selected edition. In practice, match each choice to its numbered reading and ask which fact would change your decision. Repeated readings appear once per question.

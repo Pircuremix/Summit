@@ -6,7 +6,10 @@ export function application(d:Day) {
   const c=d.coach;
   if (!c) return '';
   const prompts=Object.entries(d.tasks ?? {}).map(([id,pair])=>
-    '<p><b>'+esc(id)+'</b> · '+esc(pair[+m.future])+'</p><details><summary>Compare your explanation</summary>'+esc(pair[2])+'</details>').join('');
+    '<p><b>'+esc(id)+'</b> · '+esc(pair[+m.future])+'</p><details><summary>Compare your explanation</summary>'+
+    '<p>'+esc(pair[2])+'</p>'+
+    (d.rubrics?.[id] ? '<b>Evidence to show</b><p>'+esc(d.rubrics[id][+m.future])+'</p>' : '')+
+    '</details>').join('');
   return '<article class="decision">'+tag('03 · Apply it · Fictional exercise')+
     '<h2>'+esc(c.prompt)+'</h2><p>Name the constraint, choose an action and describe a result you could verify.</p>'+
     button('Write in Notebook',()=>go('Notebook',d.day),'link')+
@@ -28,16 +31,24 @@ export function sourceNotes(q:Question) {
   const d=m.days[q.day-1];
   const knowledge=d.knowledge;
   if(!knowledge) return '';
+  const notes=new Map<string,string>();
   const rows=Object.entries(q.choices).map(([choice,pair])=>{
     const term=Object.hasOwn(d.coach?.examples??{},choice) ? choice : pair;
     const source=knowledge.terms.find(t=>t.term===term)?.authority;
-    return '<p><b>'+esc(q.labels?.[choice]??choice)+'</b> · '+esc(pair)+'<br>'+
-      (source ? link([source.section,source.url])+' · '+esc(source.point) :
-        '<small>Concept source still under review</small>')+'</p>';
+    let reference='Concept source still under review';
+    if(source) {
+      const key=JSON.stringify([source.url,source.section,source.point]);
+      if(!notes.has(key)) notes.set(key,'<li>'+link([source.section,source.url])+
+        '<p>'+esc(source.point)+'</p></li>');
+      reference='Reading '+(Array.from(notes.keys()).indexOf(key)+1);
+    }
+    return '<p><b>'+esc(q.labels?.[choice]??choice)+'</b> · '+esc(pair)+
+      '<br><small>'+reference+' · '+example(q,choice)+'</small></p>';
   });
   return '<details><summary>Check the four choices</summary>'+
     '<p>These notes explain the concepts. Independent question review is pending.</p>'+
-    rows.join('')+'<p>Lesson context · '+link([knowledge.reference.title,knowledge.reference.url])+
+    rows.join('')+'<p>Readings anchor the comparison. Examples and interpretations are Summit’s own.</p>'+
+    '<ol>'+Array.from(notes.values()).join('')+'</ol><p>Lesson context · '+link([knowledge.reference.title,knowledge.reference.url])+
     ' · '+esc(knowledge.section)+'</p></details>';
 }
 

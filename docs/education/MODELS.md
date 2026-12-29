@@ -33,3 +33,7 @@ Both timed selectors exclude recall and the reserved pool for new sessions. Prio
 ## Applied coverage in 3.1
 
 Routine .10–.14 supply five decisions with distinct targets per day. The adaptive engine ranks target matches first. A correct related decision is practice evidence. It cannot complete a reserved case. The transfer item exercises the same concept as the held-out case, so even an unseen stem is not evidence of independent domain mastery.
+
+## 3.2 instructor feedback
+
+Teach-back feedback selects the same edition index as the prompt. The additional rubric is guidance for self-evaluation and does not award mastery. Comparisons group equal source, section and note triples while preserving the individual example for each option.
