@@ -76,7 +76,8 @@ class Quality(TestCase):
         for raw in rows:
             q=json.loads(raw)
             self.assertEqual(set(q),{'id','revision','prompt','options'})
-            self.assertIn(s.BANK[q['id']]['answer'],q['options'])
+            item=s.BANK[q['id']]
+            self.assertCountEqual(q['options'],[item.get('labels',{}).get(o,o) for o in item['choices']])
 
     def test_collision(self):
         with TemporaryDirectory() as tmp,patch.object(s,'DATA',Path(tmp)/'a'),patch.object(s,'SYNC',Path(tmp)/'b'):
@@ -111,5 +112,5 @@ class Quality(TestCase):
             for i,(k,q) in enumerate(s.BANK.items(),1):
                 s.save(s.DATA/s.SPACE,dict(v=1,id=f'{i:032x}',kind='answer',key=k,at=i,value=q['answer']))
             rows=s.sync()
-            self.assertEqual(len(rows),1200)
-            self.assertEqual([r['at'] for r in rows],list(range(1,1201)))
+            self.assertEqual(len(rows),1400)
+            self.assertEqual([r['at'] for r in rows],list(range(1,1401)))

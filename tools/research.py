@@ -23,7 +23,7 @@ def assignments(days):
                    guide=dict(isbn="9781394254699", chapter=k["chapter"], page=k["page"],
                               evidence="print heading" if "books" in k else "contents only", url=k["contents"]),
                    books=k.get("books"), checked=k["accessed"], terms=k["terms"],
-                   cases=[str(d["day"]) + suffix for suffix in (".10", ".11")],
+                   cases=[str(d["day"]) + suffix for suffix in (".10", ".11", ".12", ".13")],
                    status="Independent verification pending")
 
 

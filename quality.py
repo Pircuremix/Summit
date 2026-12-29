@@ -57,10 +57,10 @@ def check(bank,days,lock,reviews):
 def matrix(days):
     output=io.StringIO()
     rows=csv.writer(output,lineterminator="\n")
-    rows.writerow(["Day","Objectives","Topic","Initial","Transfer","Recall range","Related control","Workshop","Lab","History"])
+    rows.writerow(["Day","Objectives","Topic","Initial","Transfer","Applied A","Applied B","Recall range","Related control","Workshop","Lab","History"])
     for d in days:
         n=d["day"]
-        rows.writerow([n,d["obj"],d["title"],f"{n}.10",f"{n}.11",f"{n}.0 to {n}.9",d["reading"],
+        rows.writerow([n,d["obj"],d["title"],f"{n}.10",f"{n}.11",f"{n}.12",f"{n}.13",f"{n}.0 to {n}.9",d["reading"],
                        "workshop" in d,any(lab[0]==n for lab in summit.LABS),
                        ", ".join(h[1] for h in summit.PROFILE["history"] if n in h[0])])
     return output.getvalue()
@@ -74,7 +74,7 @@ def main():
     bank,days=summit.BANK,summit.DAYS
     if args.blind:
         for key,q in bank.items():
-            choices=list(q['choices'])
+            choices=[q.get("labels",{}).get(o,o) for o in q["choices"]]
             random.SystemRandom().shuffle(choices)
             print(json.dumps(dict(id=key,revision=digest(q),prompt=q['stem'],options=choices)))
         return
@@ -87,6 +87,8 @@ def main():
     if covered-objectives:
         issues.append('Unknown objectives')
     missing=objectives-covered
+    from tools.integrity import inspect
+    issues.extend(map(str,inspect(days,bank)))
     education.audit(days,bank)
     education.lab_check(summit.LABS)
     assignments=education.scope(days,bank,summit.PROFILE,summit.SOURCES,objectives)

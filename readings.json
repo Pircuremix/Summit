@@ -309,7 +309,19 @@
         "owner": "Clinical safety lead",
         "decision": "Two of 40 discharge summaries disagree with signed orders. Hold the affected records for reconciliation and report any earlier use to the care team.",
         "test": "Release each held summary only after a clinician verifies the corrected order and records the decision."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Availability",
+          "stem": "Every order is intact and private, but authorized pharmacists cannot retrieve one during a shift. Which property failed?",
+          "why": "The service must be usable when needed even if no data changed."
+        },
+        {
+          "answer": "Authenticity",
+          "stem": "A sender denies issuing an instruction. Investigators first ask whether the message genuinely came from that sender. Which property are they checking?",
+          "why": "Source identity is at issue. An unchanged message could still have a false origin."
+        }
+      ]
     },
     {
       "day": 2,
@@ -327,7 +339,19 @@
         "owner": "Patient safety officer",
         "decision": "A dose warning vanishes on one tablet model. Pause that model’s rollout, notify ward supervisors and protect patient details in the escalation.",
         "test": "Before reuse, reproduce the warning on every supported tablet build and obtain clinical sign-off."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Serve principals",
+          "stem": "An assessor lacks the expertise for a specialized review. Which duty to the client supports bringing in a qualified colleague?",
+          "why": "Competent service includes recognizing the limits of one's expertise."
+        },
+        {
+          "answer": "Honor confidentiality",
+          "stem": "During a public presentation, a consultant removes restricted customer details despite their value as examples. Which obligation directly explains this?",
+          "why": "The client authorized the talk but did not authorize sharing its sensitive records."
+        }
+      ]
     },
     {
       "day": 3,
@@ -345,7 +369,19 @@
         "owner": "Referral director",
         "decision": "A proposed workaround leaves $75,000 of exposure. Local approval stops at $50,000. Escalate to the authorized committee.",
         "test": "Require a dated treatment decision, review date and named owner before the exception begins."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Control operator",
+          "stem": "A policy requires nightly reconciliations. Who should run the comparison and escalate mismatches under the approved procedure?",
+          "why": "Execution belongs to the person operating the safeguard. The auditor evaluates it independently."
+        },
+        {
+          "answer": "Custodian",
+          "stem": "The business owner approves retention rules. Who normally maintains the stored copies and applies those rules on the owner's behalf?",
+          "why": "Day-to-day care of the records is delegated while business accountability stays with the owner."
+        }
+      ]
     },
     {
       "day": 4,
@@ -363,7 +399,19 @@
         "owner": "Procurement director",
         "decision": "A previously approved supplier stops providing assurance reports. Freeze expansion and request current evidence under the contract.",
         "test": "Review the next two reporting periods and escalate missed commitments to the contract owner."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Risk appetite",
+          "stem": "Before considering individual projects, directors define how much uncertainty the organization is willing to pursue for growth. What have they set?",
+          "why": "This is a broad willingness to take risk in pursuit of objectives, before specific operating limits are set."
+        },
+        {
+          "answer": "Strategic alignment",
+          "stem": "Two proposals meet the same control standard. The board funds the one supporting its planned regional expansion. Which governance principle drove the choice?",
+          "why": "The preferred investment directly supports a stated business objective."
+        }
+      ]
     },
     {
       "day": 5,
@@ -381,7 +429,19 @@
         "owner": "Privacy counsel",
         "decision": "Scheduling occurs locally but overnight support is overseas. Add the remote support location and all receiving entities to the processing map.",
         "test": "Trace a test ticket through every recipient and obtain a documented decision on each transfer basis."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Data residency",
+          "stem": "A procurement officer asks where replicas will be physically stored, regardless of who can administer them. Which issue is being examined?",
+          "why": "The question concerns the geographic location of stored information. Applicable law may involve additional factors."
+        },
+        {
+          "answer": "Copyright",
+          "stem": "A training team wants to republish a vendor's original illustrations. Which intellectual property right should it consider first?",
+          "why": "Original expression can be protected separately from the underlying ideas. Confirm reuse permissions."
+        }
+      ]
     },
     {
       "day": 6,
@@ -399,7 +459,19 @@
         "owner": "Compliance director",
         "decision": "An employee complaint may also involve professional misconduct. Separate personnel fact-finding from any authorized external referral.",
         "test": "Document who authorized each inquiry, what it covers and which evidence can be shared."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Administrative inquiry",
+          "stem": "HR investigates a violation of an internal attendance rule to decide employee discipline. Which type of inquiry fits that purpose?",
+          "why": "The mandate is organizational discipline under internal policy."
+        },
+        {
+          "answer": "Criminal proceeding",
+          "stem": "A public prosecutor brings an alleged offense before a court and seeks a statutory penalty following conviction. What process is underway?",
+          "why": "The state is prosecuting an alleged crime. A private claim for damages would have a different purpose."
+        }
+      ]
     },
     {
       "day": 7,
@@ -417,7 +489,19 @@
         "owner": "Endpoint manager",
         "decision": "A clinic’s laptops need encryption before issue. Make the rule mandatory and attach a separate implementation checklist.",
         "test": "Reconcile every issued serial number with an encryption status record and escalate missing evidence."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Policy",
+          "stem": "The board wants a high-level statement requiring protection of customer information without specifying individual settings. Which document fits?",
+          "why": "Management sets direction. Supporting documents translate that direction into specific requirements."
+        },
+        {
+          "answer": "Exception record",
+          "stem": "A legacy service cannot meet a mandatory baseline for 60 days. Where should the approval, compensating safeguards and expiry be recorded?",
+          "why": "A time-limited departure needs explicit scope, authority and an end date."
+        }
+      ]
     },
     {
       "day": 8,
@@ -435,7 +519,19 @@
         "owner": "Continuity lead",
         "decision": "A queue grows by 30 referrals each hour and staff can clear 60 extra per hour. A two-hour outage creates another hour of catch-up.",
         "test": "Exercise the three-hour impact window against the clinical deadline, including reconciliation."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Threat assessment",
+          "stem": "A continuity team has quantified downtime costs. It now examines which natural events could disrupt both sites. What analysis is it performing?",
+          "why": "The focus has shifted from consequences to potential sources of interruption."
+        },
+        {
+          "answer": "Control assessment",
+          "stem": "After installing a standby supply, management asks whether it actually sustains the agreed load. What evaluation answers that question?",
+          "why": "Testing the implemented safeguard against its objective establishes its effectiveness."
+        }
+      ]
     },
     {
       "day": 9,
@@ -453,7 +549,19 @@
         "owner": "Finance lead",
         "decision": "One clerk handles every supplier refund. Assign an independent substitute during leave and remove the original clerk from the live approval route.",
         "test": "Inspect the approvals made during absence and confirm that no individual controlled both submission and payment."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Screening",
+          "stem": "Before granting a sensitive role, HR verifies claimed qualifications under an authorized hiring process. What activity is this?",
+          "why": "Checking suitability and credentials precedes assignment of access."
+        },
+        {
+          "answer": "Nondisclosure agreement",
+          "stem": "A contractor must commit in writing to protecting information after departure. Which instrument directly records this commitment?",
+          "why": "The written promise establishes disclosure restrictions beyond the engagement."
+        }
+      ]
     },
     {
       "day": 10,
@@ -471,7 +579,19 @@
         "owner": "Facilities lead",
         "decision": "Drain failures make a basement archive vulnerable to flooding. Relocate the most sensitive boxes while repairs proceed.",
         "test": "Test drainage under the approved maintenance procedure and reconcile all relocated containers."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Threat event",
+          "stem": "A regional power failure interrupts distribution. In a risk register, how should the occurrence itself be classified?",
+          "why": "The interruption trigger is an occurrence capable of causing harm. The resulting cost is a consequence."
+        },
+        {
+          "answer": "Asset",
+          "stem": "A manufacturer is valuing a proprietary formula before assessing possible losses. What role does the formula play in this analysis?",
+          "why": "The formula is something of value that the organization wants to protect."
+        }
+      ]
     },
     {
       "day": 11,
@@ -489,7 +609,19 @@
         "owner": "Risk analyst",
         "decision": "A $400,000 device would lose 20% of its value in an event expected once every four years. Model $80,000 per loss and $20,000 annually.",
         "test": "Recalculate at twice the assumed frequency and show the board why the annual estimate rises to $40,000."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Annualized rate of occurrence",
+          "stem": "Five qualifying incidents occurred over ten comparable years. Which input to expected annual loss is estimated at 0.5 per year?",
+          "why": "Dividing the event count by the observation period estimates frequency. This is not the loss per event."
+        },
+        {
+          "answer": "Asset value",
+          "stem": "A loss model uses the agreed $600,000 economic worth of a machine before applying a damage fraction. Which input is $600,000?",
+          "why": "This is the value at stake before multiplying by the expected fraction lost."
+        }
+      ]
     },
     {
       "day": 12,
@@ -507,7 +639,19 @@
         "owner": "Insurance manager",
         "decision": "A $30,000 loss has a $10,000 deductible. If the rest is fully covered, the clinic retains $10,000 plus any uninsured disruption.",
         "test": "Obtain a written coverage example and document which operational consequences remain with the clinic."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Mitigation",
+          "stem": "The business keeps offering a service but adds redundant infrastructure to reduce outage impact. Which treatment is illustrated?",
+          "why": "The organization reduces expected harm while retaining the activity."
+        },
+        {
+          "answer": "Acceptance",
+          "stem": "After reviewing the remaining exposure, an authorized executive records a decision to live with it until the next review. What treatment applies?",
+          "why": "An informed decision to retain the remaining exposure is different from overlooking it."
+        }
+      ]
     },
     {
       "day": 13,
@@ -525,7 +669,19 @@
         "owner": "Legacy service owner",
         "decision": "A device cannot run the required agent. Propose isolation and monitored access with a funded replacement date.",
         "test": "Test allowed clinical activity and denied unrelated paths, then have the risk owner review residual gaps."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Preventive control",
+          "stem": "A payroll system blocks a payment before execution if the second approval is absent. What is the control's primary function?",
+          "why": "It stops the undesired transaction before it occurs."
+        },
+        {
+          "answer": "Corrective control",
+          "stem": "After an invalid setting is detected, a service restores the approved value. Which function describes the restoration step?",
+          "why": "Restoration remedies the deviation. Detection has already taken place."
+        }
+      ]
     },
     {
       "day": 14,
@@ -543,7 +699,19 @@
         "owner": "Integration architect",
         "decision": "A referral leaves Clinic A, enters a shared queue and reaches Clinic B. Mark both organizational boundaries and the queue’s retention period.",
         "test": "Trace a synthetic referral and reconcile sender, queue identifier and receiving clinician."
-      }
+      },
+      "applied": [
+        {
+          "answer": "External entity",
+          "stem": "A vendor is outside the modeled system and supplies price updates. How should the vendor be represented in a data-flow diagram?",
+          "why": "The vendor is a source outside the chosen system boundary."
+        },
+        {
+          "answer": "Process",
+          "stem": "A component turns incoming measurements into a risk rating. Which data-flow diagram element represents the transformation?",
+          "why": "The component changes input into output rather than simply storing or transporting it."
+        }
+      ]
     },
     {
       "day": 15,
@@ -561,7 +729,19 @@
         "owner": "Supplier manager",
         "decision": "Two outsourced appointment lines depend on the same call center. Add an independent local callback route.",
         "test": "Exercise the loss of the call center and measure how many urgent requests are returned within target."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Service credit",
+          "stem": "A provider misses the uptime commitment. The contract reduces next month's invoice by 10 percent. What remedy is this?",
+          "why": "The remedy offsets fees. It does not restore service or necessarily cover all losses."
+        },
+        {
+          "answer": "Source escrow",
+          "stem": "A supplier may cease operations. The buyer wants a neutral party to hold code and release it under specified conditions. What arrangement fits?",
+          "why": "Conditional deposit supports continuity if the agreed trigger occurs and use rights are adequate."
+        }
+      ]
     },
     {
       "day": 16,
@@ -579,7 +759,19 @@
         "owner": "Training director",
         "decision": "Ninety-eight staff completed training. Only 12 of 20 sampled staff escalated a simulated error on time. Prioritize observed behavior.",
         "test": "Repeat a comparable exercise after coaching and report the numerator, denominator and response time."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Attendance count",
+          "stem": "A seminar allows repeat visits. Management wants the number of distinct people present, with no claim about learning. What should it report?",
+          "why": "Deduplicated participation measures presence. Demonstrated understanding requires separate evidence."
+        },
+        {
+          "answer": "Click rate",
+          "stem": "Of 500 people who received a simulated message, 25 followed the embedded link. Which behavioral metric is 5 percent?",
+          "why": "The numerator counts recipients who followed the link. The denominator is the delivered population."
+        }
+      ]
     },
     {
       "day": 17,
@@ -597,7 +789,19 @@
         "owner": "Research director",
         "decision": "A file uses study numbers, but the team also holds a linkage table. Classify the combined access path by the potential harm of reidentification.",
         "test": "Verify that a research assistant cannot retrieve both the table and the exported dataset without approval."
-      }
+      },
+      "applied": [
+        {
+          "answer": "System administrator",
+          "stem": "The owner approves a permission change. Who normally applies the setting to the operating system under change control?",
+          "why": "Technical implementation is distinct from business authorization."
+        },
+        {
+          "answer": "Privacy officer",
+          "stem": "A project team needs organizational guidance on personal data obligations and handling an individual's request. Which specialist should coordinate that advice?",
+          "why": "Privacy oversight connects the business process to applicable data protection obligations."
+        }
+      ]
     },
     {
       "day": 18,
@@ -615,7 +819,19 @@
         "owner": "Analytics lead",
         "decision": "Each daily clinic count is harmless alone. Combining it with surgery dates can isolate one patient. Suppress small groups before publishing.",
         "test": "Have a second reviewer test the intended release together with previous releases."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Labeling",
+          "stem": "A file already has a sensitivity class. Staff now add the corresponding visible handling banner. What activity is this?",
+          "why": "The banner communicates an existing decision to handlers."
+        },
+        {
+          "answer": "Inventory",
+          "stem": "A team locates previously unknown document collections and records where they reside. Which activity creates the resulting list?",
+          "why": "Discovery and cataloging establish what is held and where."
+        }
+      ]
     },
     {
       "day": 19,
@@ -633,7 +849,19 @@
         "owner": "Records manager",
         "decision": "Restricted referrals may move between clinics only through approved channels. Require a sender, recipient and handoff time.",
         "test": "Reconcile a sample of dispatches with receipts and investigate overdue acknowledgments."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Asset register",
+          "stem": "A technician needs one authoritative entry linking a laptop's serial number, owner and location. Which record should be consulted?",
+          "why": "The register tracks individual assets and their assigned responsibilities."
+        },
+        {
+          "answer": "Processing inventory",
+          "stem": "A privacy lead wants a record organized by purposes, data categories, recipients and retention periods. What should be consulted?",
+          "why": "The unit of analysis is a use of personal information rather than a physical device."
+        }
+      ]
     },
     {
       "day": 20,
@@ -651,7 +879,19 @@
         "owner": "Asset manager",
         "decision": "The clinic received 60 tablets but only 57 are registered. Keep distribution on hold until the three missing records are reconciled.",
         "test": "Match procurement, physical count and assigned owner by serial number."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Attestation",
+          "stem": "A service supplies signed evidence of its measured startup state to a verifier. What function is being performed?",
+          "why": "The verifier receives evidence supporting a claim about the service state."
+        },
+        {
+          "answer": "Decommissioning",
+          "stem": "An approved server retirement begins with disconnecting the service and removing operational dependencies. What lifecycle activity has begun?",
+          "why": "Withdrawal from operational use is distinct from subsequent disposal or media treatment."
+        }
+      ]
     },
     {
       "day": 21,
@@ -661,7 +901,7 @@
       "answer": "Reassess its role for that separate use. The original processing instructions alone cannot settle the new arrangement.",
       "artifact": "Processing responsibility chart",
       "final": {
-        "stem": "A billing processor engages another organization to perform a delegated processing operation for the controller. Which role fits the downstream organization?",
+        "stem": "A billing company handling personal data on instructions appoints a second firm to carry out part of that processing on its behalf. Which specific GDPR supply-chain role describes the second firm?",
         "answer": "Subprocessor",
         "why": "The downstream provider performs processing on behalf of another processor."
       },
@@ -669,7 +909,19 @@
         "owner": "Privacy lead",
         "decision": "The hospital chooses how appointments are scheduled. The contractor follows instructions but proposes separate analytics. Assess that new purpose independently.",
         "test": "Compare contract instructions with the data actually sent and obtain approval before any additional use."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Supervisory authority",
+          "stem": "An individual asks which independent public body oversees GDPR compliance in the relevant jurisdiction. Which role fits?",
+          "why": "The public oversight body has regulatory functions rather than running the organization's processing."
+        },
+        {
+          "answer": "Recipient",
+          "stem": "A company sends personal information to another organization. Which term describes the latter simply because it receives the disclosure, without determining its other roles?",
+          "why": "Receiving the information describes the disclosure relationship. It does not establish who determines purposes."
+        }
+      ]
     },
     {
       "day": 22,
@@ -687,7 +939,19 @@
         "owner": "Registration manager",
         "decision": "The booking workflow needs an age threshold result. Remove full birth dates from the referral analytics export.",
         "test": "Verify that a synthetic date disappears from outgoing fields, diagnostics and retained analytics."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Transparency",
+          "stem": "A customer can neither discover why location data is collected nor whom to contact. Which privacy principle does a clear notice most directly support?",
+          "why": "People need understandable information about the processing and responsible organization."
+        },
+        {
+          "answer": "Accuracy",
+          "stem": "A benefits system retains a known incorrect address. Which principle most directly supports correcting the record?",
+          "why": "The information must be sufficiently correct and current for its intended use."
+        }
+      ]
     },
     {
       "day": 23,
@@ -705,7 +969,19 @@
         "owner": "Legal liaison",
         "decision": "A preservation notice covers March referrals from one department. Suspend disposal for those records and keep unrelated schedules active.",
         "test": "Test a covered record and an unrelated one, then document the release process."
-      }
+      },
+      "applied": [
+        {
+          "answer": "End of life",
+          "stem": "The manufacturer announces that its product has reached the planned end of its commercial lifecycle. What milestone is being described?",
+          "why": "The product's lifecycle milestone does not automatically authorize destruction of stored records."
+        },
+        {
+          "answer": "Disposition",
+          "stem": "A records officer authorizes transfer to an archive under an approved schedule after reviewing holds. What general records action is this?",
+          "why": "A final handling decision can include archival transfer as well as authorized destruction."
+        }
+      ]
     },
     {
       "day": 24,
@@ -723,7 +999,19 @@
         "owner": "Media custodian",
         "decision": "Twenty drives are retired. Nineteen have verified disposition records. Keep the unmatched drive under controlled custody.",
         "test": "Reconcile serials and approved sanitization outcomes before authorizing any transfer."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Quick format",
+          "stem": "An operator recreates filesystem metadata using the fast option without overwriting every data area. What operation was performed?",
+          "why": "Rebuilding metadata can leave earlier content recoverable. It does not establish sanitization."
+        },
+        {
+          "answer": "File deletion",
+          "stem": "A user removes a document's directory entry while leaving the filesystem in use. What action occurred?",
+          "why": "Removing a file reference does not by itself demonstrate the underlying storage has been sanitized."
+        }
+      ]
     },
     {
       "day": 25,
@@ -741,7 +1029,19 @@
         "owner": "Data protection lead",
         "decision": "A referral is encrypted on disk and in transit but appears in a diagnostic screen. Restrict display and remove unnecessary fields.",
         "test": "Check what users in three different roles can see during an active session."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Full disk encryption",
+          "stem": "A powered-off laptop is stolen. Which safeguard most directly protects the contents of its entire storage volume when the unlock secret is unavailable?",
+          "why": "Volume protection addresses loss of offline media. It may not help once the device is unlocked."
+        },
+        {
+          "answer": "Transport encryption",
+          "stem": "Two clinics must keep referrals private while crossing an untrusted network. Which safeguard addresses that particular data state?",
+          "why": "The exposure exists in transit between endpoints. Stored copies require separate protection."
+        }
+      ]
     },
     {
       "day": 26,
@@ -759,7 +1059,19 @@
         "owner": "Cloud owner",
         "decision": "A supplier operates storage while the clinic sets sharing permissions. Assign one person to review effective permissions after deployments.",
         "test": "Test authorized retrieval and denial to a separate clinic using a synthetic record."
-      }
+      },
+      "applied": [
+        {
+          "answer": "CASB",
+          "stem": "A company wants policy enforcement between employees and several sanctioned cloud applications, including oversight of file sharing. Which broker technology fits?",
+          "why": "The requirement concerns user interactions with cloud services across applications."
+        },
+        {
+          "answer": "CSPM",
+          "stem": "A team wants ongoing assessment of cloud resource settings against approved configuration baselines. Which posture capability most directly fits?",
+          "why": "The key signal is configuration drift across deployed resources."
+        }
+      ]
     },
     {
       "day": 27,
@@ -777,7 +1089,19 @@
         "owner": "Clinical systems lead",
         "decision": "Central authorization is unavailable. Keep routine browsing closed while allowing tightly supervised emergency care through the approved fallback.",
         "test": "Review every emergency access and confirm that the fallback closes when normal service returns."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Defense in depth",
+          "stem": "A portal combines restricted access, record validation and independent monitoring so one failed safeguard leaves other protections. Which principle is illustrated?",
+          "why": "Complementary safeguards address different failure paths."
+        },
+        {
+          "answer": "Open design",
+          "stem": "A product team publishes the architecture for review while protecting operational secrets. Which principle supports that approach?",
+          "why": "A well-designed protection mechanism should remain effective when its design is understood."
+        }
+      ]
     },
     {
       "day": 28,
@@ -795,7 +1119,19 @@
         "owner": "Application owner",
         "decision": "A doctor transfers off a case while a session remains open. Require current authorization for subsequent chart operations.",
         "test": "Measure how long it takes for access to stop across the open session and a fresh login."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Least common mechanism",
+          "stem": "Two unrelated services share a privileged helper without a business need. Which principle supports reducing the shared dependency?",
+          "why": "Reducing shared mechanisms limits unintended interaction and common exposure."
+        },
+        {
+          "answer": "Psychological acceptability",
+          "stem": "Staff routinely avoid a confusing approval screen. Which design principle supports making the secure choice understandable and easy to use?",
+          "why": "Protection is more likely to work when the intended users can follow it correctly."
+        }
+      ]
     },
     {
       "day": 29,
@@ -813,7 +1149,19 @@
         "owner": "Information governance lead",
         "decision": "A reviewer advises two competing suppliers. Record the first engagement and block access to the competing bid until conflicts are resolved.",
         "test": "Test both assignments with a synthetic reviewer and inspect the decision history."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Strict Biba",
+          "stem": "An integrity policy bars a high-integrity process from reading lower-integrity records and prevents lower-integrity subjects from writing upward. Which model fits?",
+          "why": "The subject must avoid contamination from below and cannot modify more trusted objects above its level."
+        },
+        {
+          "answer": "Graham-Denning",
+          "stem": "A researcher needs a formal access model emphasizing rules for creating and deleting subjects and objects and transferring rights. Which model fits?",
+          "why": "The deciding feature is the explicit administration of subjects, objects and rights."
+        }
+      ]
     },
     {
       "day": 30,
@@ -831,7 +1179,19 @@
         "owner": "Device security lead",
         "decision": "A kiosk has no local administration console. Replace the office checklist step with a controlled remote verification procedure.",
         "test": "Capture the approved deviation and demonstrate equivalent protection at a representative kiosk."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Selection",
+          "stem": "A team identifies which baseline safeguards apply and tailors them before building the system. Which risk management activity is this?",
+          "why": "Choosing and tailoring controls precedes putting them in place."
+        },
+        {
+          "answer": "Implementation",
+          "stem": "The project has selected its controls. Engineers now configure them and document how they operate. Which activity is underway?",
+          "why": "The team is putting selected safeguards into operation."
+        }
+      ]
     },
     {
       "day": 31,
@@ -849,7 +1209,19 @@
         "owner": "Platform architect",
         "decision": "A ward terminal reports a boot measurement outside the approved set. Route it for validation before restoring clinical use.",
         "test": "Compare recorded evidence with the signed release inventory and track the disposition."
-      }
+      },
+      "applied": [
+        {
+          "answer": "MMU",
+          "stem": "A CPU executes a user process. Which hardware unit translates its virtual memory addresses and enforces page access permissions?",
+          "why": "The request comes from a processor executing instructions, rather than a peripheral accessing memory."
+        },
+        {
+          "answer": "IOMMU",
+          "stem": "A peripheral needs direct memory access limited to assigned buffers. Which hardware unit provides this translation and isolation?",
+          "why": "The device initiates the access, so protection must cover device memory transactions."
+        }
+      ]
     },
     {
       "day": 32,
@@ -867,7 +1239,19 @@
         "owner": "Cloud service director",
         "decision": "The provider maintains hardware and virtualization. The clinic still owns guest patching. Enter both duties in the operating agreement.",
         "test": "Inspect the latest guest update record separately from the provider’s infrastructure report."
-      }
+      },
+      "applied": [
+        {
+          "answer": "PaaS",
+          "stem": "Developers deploy a long-running web application while the vendor maintains its runtime and OS. Which managed service model best fits?",
+          "why": "The customer supplies the application while the provider runs the application platform."
+        },
+        {
+          "answer": "FaaS",
+          "stem": "A developer uploads a handler that runs on each storage event without administering servers. Which specific model fits?",
+          "why": "The deployment unit is an event-triggered function."
+        }
+      ]
     },
     {
       "day": 33,
@@ -885,7 +1269,19 @@
         "owner": "Safety engineer",
         "decision": "A model recommends prioritizing referrals outside its evaluated population. Require a clinician to handle those cases until reviewed.",
         "test": "Test an out-of-scope case and confirm both the safe fallback and a recorded referral to a clinician."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Data validation",
+          "stem": "An intake system rejects ages below zero before storing the record. Which control checks whether the input meets defined constraints?",
+          "why": "The rule tests an input against its permitted range. It does not establish general model quality."
+        },
+        {
+          "answer": "Training data governance",
+          "stem": "A board requires documented permission, provenance and representation checks for datasets before model fitting. Which practice owns these requirements?",
+          "why": "The controls govern selection and authorized use of examples used for learning."
+        }
+      ]
     },
     {
       "day": 34,
@@ -903,7 +1299,19 @@
         "owner": "Release manager",
         "decision": "A package arrived from the standard distribution site. Require a trusted release signature and separate clinical acceptance before approval.",
         "test": "Check that the approved version is accepted and a controlled altered test fixture is refused."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Unkeyed digest",
+          "stem": "An archive compares a file to a trusted published checksum without using a shared secret. What kind of summary is it using?",
+          "why": "The summary can detect a mismatch against a trusted reference. It cannot independently identify the sender."
+        },
+        {
+          "answer": "Key agreement",
+          "stem": "Two participants use a standard protocol to establish shared secret material with contributions from both. Which function is this?",
+          "why": "The participants jointly establish keying material for subsequent protection."
+        }
+      ]
     },
     {
       "day": 35,
@@ -921,7 +1329,19 @@
         "owner": "Certificate manager",
         "decision": "A replacement certificate was installed on three of four gateways. Keep the change open until all routes present the approved identity.",
         "test": "Check each endpoint from a representative client and verify the renewal alert has an owner."
-      }
+      },
+      "applied": [
+        {
+          "answer": "CA",
+          "stem": "A trusted organization validates an applicant and signs the certificate binding a name to a public key. Which entity performed issuance?",
+          "why": "The issuer signs the certificate after appropriate validation."
+        },
+        {
+          "answer": "CSR",
+          "stem": "A server administrator prepares a signed enrollment request containing a public key and requested identities. Which object is submitted?",
+          "why": "The request asks for certification. The resulting certificate is issued separately."
+        }
+      ]
     },
     {
       "day": 36,
@@ -939,7 +1359,19 @@
         "owner": "Architecture lead",
         "decision": "Two older devices cannot use the planned replacement technology. Separate their retirement decision from the modern client rollout.",
         "test": "Complete a compatibility matrix, including historical records, emergency recovery and the fallback date."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Key rotation",
+          "stem": "A key remains uncompromised but reaches its scheduled usage limit. The service begins protecting new records with a successor. What process is this?",
+          "why": "Routine replacement limits use of the old material while earlier records may still need controlled access."
+        },
+        {
+          "answer": "Key destruction",
+          "stem": "An approved retirement plan requires all remaining usable copies of a key to be rendered irrecoverable. What final lifecycle action is required?",
+          "why": "Disabling use is reversible. The stated requirement is permanent loss of the key material."
+        }
+      ]
     },
     {
       "day": 37,
@@ -957,7 +1389,19 @@
         "owner": "Facilities planner",
         "decision": "Both fiber contracts share one bridge. Seek an alternate route before relying on the second connection for continuity.",
         "test": "Review route evidence and test loss of the shared crossing under a controlled exercise."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Site survey",
+          "stem": "Before choosing a data center, analysts visit the proposed location to verify flood exposure and utility routes. Which activity is this?",
+          "why": "Direct examination of the location establishes its environmental and infrastructure risks."
+        },
+        {
+          "answer": "Load balancing",
+          "stem": "Several healthy application instances share incoming requests according to available capacity. Which function is being performed?",
+          "why": "A distribution decision spreads demand among active resources."
+        }
+      ]
     },
     {
       "day": 38,
@@ -975,7 +1419,19 @@
         "owner": "Facilities engineer",
         "decision": "Standby power takes 40 seconds to stabilize. Tested battery runtime is 70 seconds at current load, leaving 30 seconds before other delays.",
         "test": "Measure transfer time at peak load and record the reserve after realistic battery degradation."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Surge suppressor",
+          "stem": "A facility has brief voltage spikes without an extended power loss. Which component is specifically intended to limit those spikes?",
+          "why": "Transient overvoltage calls for surge protection. A standby supply addresses a different failure."
+        },
+        {
+          "answer": "Generator",
+          "stem": "The batteries can bridge one minute, but a fuel supply is budgeted for a day of electrical output. What equipment provides that sustained output?",
+          "why": "A fuel-driven source can support prolonged operation after startup."
+        }
+      ]
     },
     {
       "day": 39,
@@ -993,7 +1449,19 @@
         "owner": "Service retirement owner",
         "decision": "The old portal is offline but still has a valid integration identity. Revoke unused grants and retain a reader for required archives.",
         "test": "Verify the old service cannot access current records and an authorized archivist can read a retained sample."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Design review",
+          "stem": "Before approving construction, a board examines the proposed architecture against security requirements. Which lifecycle activity fits?",
+          "why": "The review examines the planned system before it is placed in service."
+        },
+        {
+          "answer": "Operational maintenance",
+          "stem": "A live system receives planned patches and component servicing to preserve its intended protection. What activity is this?",
+          "why": "The system remains in production while its safeguards are maintained."
+        }
+      ]
     },
     {
       "day": 40,
@@ -1011,7 +1479,19 @@
         "owner": "Network engineer",
         "decision": "Local printing works but communication with the other clinic fails. Check the intersite route after confirming local link health.",
         "test": "Trace an authorized sample transaction across each network boundary and verify the return path."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Physical layer",
+          "stem": "A technician measures optical signal strength at a fiber connector. Which OSI layer is directly under examination?",
+          "why": "Light levels and transmission media concern the physical signal."
+        },
+        {
+          "answer": "Application layer",
+          "stem": "A support team verifies whether a browser received the expected HTTP status code. Which OSI layer defines that meaning?",
+          "why": "HTTP semantics concern the application protocol used by the endpoints."
+        }
+      ]
     },
     {
       "day": 41,
@@ -1021,7 +1501,7 @@
       "answer": "Routing policy and reachability determine the selected path. A physically nearer instance may lose that decision.",
       "artifact": "Routing destination table",
       "final": {
-        "stem": "An IPv4 sender targets every host in its local broadcast domain with one frame. Which delivery model fits?",
+        "stem": "An IPv4 client sends one frame to the all-ones Ethernet destination address on the local segment. Which delivery model fits?",
         "answer": "Broadcast",
         "why": "The intended audience is the whole local domain rather than a subscribed group."
       },
@@ -1029,7 +1509,19 @@
         "owner": "Imaging network lead",
         "decision": "A teaching feed should reach enrolled training rooms without delivery to every workstation. Specify a receiver group and admission policy.",
         "test": "Confirm reception in an enrolled room and absence at an unrelated device."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Unicast",
+          "stem": "A sender addresses a receipt to one designated workstation. Which delivery mode is intended?",
+          "why": "There is one particular destination rather than a group of interested receivers."
+        },
+        {
+          "answer": "Flooding",
+          "stem": "A switch receives a frame for an unknown individual destination and forwards copies across eligible ports in the same VLAN except the incoming port. Which behavior is this?",
+          "why": "The switch lacks a learned destination port. The original address can still identify an individual host."
+        }
+      ]
     },
     {
       "day": 42,
@@ -1047,7 +1539,19 @@
         "owner": "Voice service owner",
         "decision": "Calls arrive quickly on average but delays vary sharply during handover. Profile delay variation before increasing buffer size.",
         "test": "Compare intelligibility, variation and end-to-end delay before and after a limited pilot."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Bandwidth",
+          "stem": "A conference requires more transmission capacity than the provisioned link supports even under ideal conditions. Which characteristic must increase?",
+          "why": "The limiting factor is the link's capacity to carry data per unit time."
+        },
+        {
+          "answer": "Packet loss",
+          "stem": "At the receiver, sequence records confirm that several transmitted voice packets never arrived. Which impairment is measured by the missing fraction?",
+          "why": "Missing units measure delivery failure. Variations in arrival time describe a different impairment."
+        }
+      ]
     },
     {
       "day": 43,
@@ -1065,7 +1569,19 @@
         "owner": "Network architect",
         "decision": "Operators change configuration, controllers calculate paths and switches forward frames. Assign separate privileges and monitoring to each function.",
         "test": "Withdraw the test controller and document which existing and new flows continue."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Underlay",
+          "stem": "A virtual network fails because physical routers no longer provide reachability between its tunnel endpoints. Which network needs attention first?",
+          "why": "The virtual topology depends on the underlying transport between endpoints."
+        },
+        {
+          "answer": "Overlay",
+          "stem": "Tenants share physical links but operate distinct logical topologies over encapsulated connections. Which network describes a tenant's virtual topology?",
+          "why": "The logical network is constructed over a separate transport fabric."
+        }
+      ]
     },
     {
       "day": 44,
@@ -1083,7 +1599,19 @@
         "owner": "Segmentation owner",
         "decision": "Prescription terminals need the dispensing service but no peer access. Write a positive flow list for both campuses.",
         "test": "Validate the authorized workflow and confirm peer communication remains denied."
-      }
+      },
+      "applied": [
+        {
+          "answer": "VLAN",
+          "stem": "A team wants two groups of switch ports in separate logical broadcast domains on the same hardware. What feature is appropriate?",
+          "why": "Layer-two segmentation separates broadcasts. Traffic between segments still needs appropriate policy enforcement."
+        },
+        {
+          "answer": "Peering",
+          "stem": "Two independent networks agree to exchange their own routes and traffic directly. What relationship is this?",
+          "why": "Direct exchange between networks differs from segmentation within a switch."
+        }
+      ]
     },
     {
       "day": 45,
@@ -1101,7 +1629,19 @@
         "owner": "Web platform owner",
         "decision": "Cache general visiting hours at the edge. Keep personalized appointment responses outside shared caches.",
         "test": "Make two synthetic bookings and confirm neither user can see another person’s response."
-      }
+      },
+      "applied": [
+        {
+          "answer": "VPN",
+          "stem": "A traveling employee needs a protected network tunnel back to an enterprise gateway across public Wi-Fi. Which service fits?",
+          "why": "The requirement is a protected path across an existing network."
+        },
+        {
+          "answer": "VPC",
+          "stem": "A company needs a logically isolated cloud network with its own subnets and route tables. What should it provision?",
+          "why": "The requirement is a private network environment within a provider's infrastructure."
+        }
+      ]
     },
     {
       "day": 46,
@@ -1119,7 +1659,19 @@
         "owner": "Switching lead",
         "decision": "An imaging link values damaged-frame rejection over the smallest forwarding delay. Choose full-frame validation before forwarding.",
         "test": "Use equipment test records to compare rejected frames, throughput and added latency."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Cut-through",
+          "stem": "A switch begins forwarding once it has enough header information without waiting for the entire frame. Which forwarding method is in use?",
+          "why": "Early forwarding reduces latency but may pass a frame before its final integrity check."
+        },
+        {
+          "answer": "Policing",
+          "stem": "A provider measures traffic against a contract and discards excess packets instead of buffering them for later transmission. Which function is this?",
+          "why": "Enforcing a rate by dropping or remarking excess traffic differs from delaying it."
+        }
+      ]
     },
     {
       "day": 47,
@@ -1137,7 +1689,19 @@
         "owner": "Access network lead",
         "decision": "Shared treatment rooms have unattended wired ports. Admit enrolled devices through the approved network access policy.",
         "test": "Confirm a managed workstation receives the intended access and an unknown test device is isolated."
-      }
+      },
+      "applied": [
+        {
+          "answer": "802.3",
+          "stem": "A procurement specification calls for interoperable wired Ethernet framing and media. Which IEEE standards family governs that requirement?",
+          "why": "The requirement concerns Ethernet itself rather than a separate link protection or admission standard."
+        },
+        {
+          "answer": "802.1AE",
+          "stem": "A campus needs MACsec on a supported wired link. Which IEEE standard should the procurement team specify?",
+          "why": "MACsec provides link-layer protection between participating peers."
+        }
+      ]
     },
     {
       "day": 48,
@@ -1155,7 +1719,19 @@
         "owner": "Monitoring lead",
         "decision": "The proposed sensor observes traffic but cannot block it. Decide whether a separate enforcement device is warranted for the clinical path.",
         "test": "Measure both correct blocking and impact on valid care traffic during a supervised trial."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Network tap",
+          "stem": "An analyst needs a dedicated hardware device that supplies a copy of traffic on a physical link to a monitoring appliance. Which fits?",
+          "why": "The device provides observation without requiring the monitoring appliance to forward production traffic."
+        },
+        {
+          "answer": "DNS resolver",
+          "stem": "A workstation needs a service to obtain an address corresponding to a host name. Which component should handle the lookup?",
+          "why": "The component resolves a name to the requested records."
+        }
+      ]
     },
     {
       "day": 49,
@@ -1173,7 +1749,19 @@
         "owner": "Network operations lead",
         "decision": "A routing outage also disables the normal administration portal. Fund an independently reachable recovery path.",
         "test": "Exercise recovery without the primary route and test identity, power and communication dependencies."
-      }
+      },
+      "applied": [
+        {
+          "answer": "In-band management",
+          "stem": "Management traffic and customer traffic depend on the same production network. Which management arrangement creates this shared failure path?",
+          "why": "An outage of the production transport can also interrupt management access."
+        },
+        {
+          "answer": "Wireless roaming",
+          "stem": "A clinician walks between wards while a handheld device moves between access points in the same network. Which capability supports continuity?",
+          "why": "The client changes its access point as coverage changes."
+        }
+      ]
     },
     {
       "day": 50,
@@ -1191,7 +1779,19 @@
         "owner": "Transport owner",
         "decision": "A referral client accepts a service with an unexpected identity. Hold deployment until identity validation is enforced.",
         "test": "Verify a trusted service succeeds and a mismatched test endpoint is rejected."
-      }
+      },
+      "applied": [
+        {
+          "answer": "SSH",
+          "stem": "An administrator needs an encrypted interactive terminal session on a managed server. Which protocol is designed for this purpose?",
+          "why": "The requirement is a remote command session with protected transport."
+        },
+        {
+          "answer": "SFTP",
+          "stem": "A partner requires a dedicated file-transfer subsystem over an existing Secure Shell connection. Which protocol meets that requirement?",
+          "why": "The subsystem handles file operations through the protected session."
+        }
+      ]
     },
     {
       "day": 51,
@@ -1209,7 +1809,19 @@
         "owner": "Connectivity lead",
         "decision": "Remote consultation traffic must cross a protected gateway. Document which destinations enter the tunnel and which remain local.",
         "test": "Confirm routing and name resolution for each approved destination during normal service and failover."
-      }
+      },
+      "applied": [
+        {
+          "answer": "IPsec ESP transport",
+          "stem": "Two hosts need ESP protection of upper-layer data while retaining the original IP header for routing. Which mode fits?",
+          "why": "The original packet header remains in use rather than encapsulating the entire original packet."
+        },
+        {
+          "answer": "IPsec AH",
+          "stem": "A legacy specification calls for payload integrity and authentication of immutable IP header fields without encryption. Which IPsec protocol provides these properties?",
+          "why": "This mechanism covers eligible header fields and payload without providing confidentiality."
+        }
+      ]
     },
     {
       "day": 52,
@@ -1227,7 +1839,19 @@
         "owner": "Telehealth coordinator",
         "decision": "Only the clinician may admit attendees and authorize recording. Restrict presentation rights by default.",
         "test": "Run a synthetic consultation and verify that an invited guest cannot admit others or start recording."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Meeting passcode",
+          "stem": "Invited attendees must enter a separate shared secret before joining an online session. Which meeting setting provides this check?",
+          "why": "The extra secret limits entry by people who possess the link alone. It does not establish individual identity."
+        },
+        {
+          "answer": "Participant mute",
+          "stem": "Background noise from an attendee disrupts a briefing. Which host action stops that audio while keeping the attendee present?",
+          "why": "Restricting audio input preserves attendance and access to the presentation."
+        }
+      ]
     },
     {
       "day": 53,
@@ -1245,7 +1869,19 @@
         "owner": "Identity architect",
         "decision": "A verified nurse requests a record outside the assigned ward. Apply authorization to the individual record and action.",
         "test": "Trace both a permitted and denied request to an individual account."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Authentication",
+          "stem": "A portal checks a user's proof of identity before evaluating the requested action. Which step is underway?",
+          "why": "The portal first establishes confidence in the asserted identity."
+        },
+        {
+          "answer": "Accounting",
+          "stem": "A shared service records session duration and resource usage for later chargeback. Which AAA function performs this task?",
+          "why": "Usage records support attribution and billing after access is granted."
+        }
+      ]
     },
     {
       "day": 54,
@@ -1263,7 +1899,19 @@
         "owner": "Personnel coordinator",
         "decision": "A departing technician has a door badge, directory login and vendor portal session. Assign a closure owner to each channel.",
         "test": "Collect badge refusal, login denial and session termination records after the effective time."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Directory disablement",
+          "stem": "A departing worker retains a physical badge pending collection. Which central account action should immediately block new sign-ins through the organization's identity directory?",
+          "why": "Disabling the directory account addresses new sign-ins. Existing sessions and physical access require separate action."
+        },
+        {
+          "answer": "Certificate renewal",
+          "stem": "A service identity remains authorized but its certificate expires next month. Which planned lifecycle operation preserves certificate validity?",
+          "why": "Issuing a successor before expiry avoids an interruption. This differs from revocation after compromise."
+        }
+      ]
     },
     {
       "day": 55,
@@ -1281,7 +1929,19 @@
         "owner": "Authentication lead",
         "decision": "Two passwords were proposed as separate factors. Require an independently verified possession factor for the pilot.",
         "test": "Test loss and replacement of a device without weakening the recovery channel."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Location signal",
+          "stem": "An identity service raises concern when a sign-in comes from an unexpected country. Which kind of contextual evidence triggered the decision?",
+          "why": "Geographic context informs risk but does not by itself prove identity."
+        },
+        {
+          "answer": "Behavioral signal",
+          "stem": "A service notices that typing cadence differs materially from a user's established pattern. Which risk indicator is in use?",
+          "why": "The observation concerns how an action is performed, rather than a secret supplied by the user."
+        }
+      ]
     },
     {
       "day": 56,
@@ -1299,7 +1959,19 @@
         "owner": "Biometrics lead",
         "decision": "Among 200 legitimate attempts, six fail. Report a 3% false rejection rate and examine the impact on shift entry.",
         "test": "Measure impostor acceptance separately and validate the authorized fallback for rejected staff."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Equal error rate",
+          "stem": "At one biometric threshold the false acceptance and false rejection proportions coincide. What metric is reported at this operating point?",
+          "why": "The two error rates are equal at the specified threshold. It need not be the preferred deployment setting."
+        },
+        {
+          "answer": "Throughput rate",
+          "stem": "Two entrance readers have similar error rates. A facility wants to compare the number of users processed per minute. Which measure matters?",
+          "why": "The comparison concerns processing capacity under a stated workload."
+        }
+      ]
     },
     {
       "day": 57,
@@ -1317,7 +1989,19 @@
         "owner": "Workload owner",
         "decision": "A nightly job runs under a departed analyst’s identity. Assign a scoped workload identity with an accountable service owner.",
         "test": "Confirm the job runs without the personal account and cannot read unrelated datasets."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Shared administrator account",
+          "stem": "Several technicians routinely sign in with the same privileged identity and no individual attribution. What account arrangement creates this audit problem?",
+          "why": "A single identity shared among operators obscures which person performed an action."
+        },
+        {
+          "answer": "Personal account",
+          "stem": "A company assigns each employee a distinct named identity for normal individual work. Which account type is this?",
+          "why": "An individually assigned identity supports attribution without conferring administrative status."
+        }
+      ]
     },
     {
       "day": 58,
@@ -1335,7 +2019,19 @@
         "owner": "Calendar integration owner",
         "decision": "A partner requires availability but no appointment titles. Restrict delegated access to free-busy information.",
         "test": "Inspect returned fields and verify that withdrawing the grant ends subsequent access."
-      }
+      },
+      "applied": [
+        {
+          "answer": "OpenID Connect",
+          "stem": "A portal needs a standardized identity layer that returns an ID token after user sign-in on top of OAuth 2.0. Which protocol provides it?",
+          "why": "The ID token carries claims about authentication for the client. An access token serves a different purpose."
+        },
+        {
+          "answer": "LDAP",
+          "stem": "An application needs to search a hierarchical directory using distinguished names and attribute filters. Which access protocol fits?",
+          "why": "The required operation is a directory lookup rather than federated sign-in."
+        }
+      ]
     },
     {
       "day": 59,
@@ -1353,7 +2049,19 @@
         "owner": "Federation lead",
         "decision": "A partner clinic verifies staff identities. The receiving hospital still determines which records a visitor may view.",
         "test": "Test a valid assertion for a clinician without a local assignment and confirm denial."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Resource owner",
+          "stem": "A person can authorize a client to access their protected photo collection. Which OAuth role does the person play?",
+          "why": "The decisive authority is the ability to permit access to the protected resource."
+        },
+        {
+          "answer": "Subscriber",
+          "stem": "A person enrolls with a digital identity system and receives an account with a bound authenticator. Which role describes this individual?",
+          "why": "The relationship arises from enrollment with the identity service."
+        }
+      ]
     },
     {
       "day": 60,
@@ -1371,7 +2079,19 @@
         "owner": "Clinical authorization lead",
         "decision": "A role grants access too broadly across shifts. Require a current assignment and approved device for routine access.",
         "test": "Exercise the same role on duty and off duty and compare the decision evidence."
-      }
+      },
+      "applied": [
+        {
+          "answer": "MAC",
+          "stem": "Users cannot override centrally enforced sensitivity labels and clearance rules. Which authorization model governs access?",
+          "why": "The central classification policy constrains access regardless of an individual owner's wishes."
+        },
+        {
+          "answer": "Capability-based access",
+          "stem": "A service accepts an unforgeable reference conveying authority for one operation on one object. Which model is exemplified?",
+          "why": "Possession of the valid reference conveys the designated authority."
+        }
+      ]
     },
     {
       "day": 61,
@@ -1389,7 +2109,19 @@
         "owner": "Policy architect",
         "decision": "A central decision engine denies a request that still reaches the record service. Investigate where enforcement was lost.",
         "test": "Reconcile the decision identifier with each gateway outcome and downstream access record."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Policy decision point",
+          "stem": "A gateway submits an access request and receives a permit or deny result from a separate component. Which component evaluates the policy?",
+          "why": "The evaluation component decides. The gateway carries out the result."
+        },
+        {
+          "answer": "Audit repository",
+          "stem": "An investigator needs the durable history of authorization decisions after the fact. Which component should supply it?",
+          "why": "Retained audit records provide evidence of past decisions rather than evaluating a new request."
+        }
+      ]
     },
     {
       "day": 62,
@@ -1407,7 +2139,19 @@
         "owner": "Personnel systems lead",
         "decision": "An accountant moving to purchasing retains payment release rights. Remove incompatible grants before activating the new role.",
         "test": "Review effective permissions across both systems and collect owner confirmation."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Provisioning delay",
+          "stem": "A new employee's access was approved on Monday but did not become usable until Thursday. What interval is being measured?",
+          "why": "The elapsed time is between approval and the availability of the account or entitlement."
+        },
+        {
+          "answer": "Account lockout",
+          "stem": "A threshold of failed attempts temporarily prevents further sign-ins to an otherwise valid account. What condition has occurred?",
+          "why": "The restriction follows repeated failures and is distinct from removing an obsolete identity."
+        }
+      ]
     },
     {
       "day": 63,
@@ -1425,7 +2169,19 @@
         "owner": "Database service owner",
         "decision": "A maintenance task runs from 09:00 to 09:30. Require scoped elevation and loss of privileged capability at expiry.",
         "test": "Test an existing connection at 09:31 as well as a new elevation request."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Password vaulting",
+          "stem": "A team needs central custody, controlled checkout and rotation of privileged passwords. Which capability directly meets that need?",
+          "why": "Managed secret storage controls how credentials are released and replaced."
+        },
+        {
+          "answer": "Single sign-on",
+          "stem": "A worker signs in once and can use several authorized applications without entering credentials again. Which user experience is provided?",
+          "why": "The applications rely on a shared authentication session while retaining their own access rules."
+        }
+      ]
     },
     {
       "day": 64,
@@ -1443,7 +2199,19 @@
         "owner": "Directory architect",
         "decision": "The workstation sign-in succeeds but a specific application cannot establish access. Separate identity, ticket issuance and application permission evidence.",
         "test": "Trace an authorized sign-in to the service-specific result and check the resource decision."
-      }
+      },
+      "applied": [
+        {
+          "answer": "TACACS+",
+          "stem": "A network administrator needs centralized AAA for device administration with separate command authorization, using the protocol associated with TCP port 49. Which fits?",
+          "why": "The combination of network device administration, command authorization and the specified transport identifies the protocol."
+        },
+        {
+          "answer": "WebAuthn",
+          "stem": "A browser application needs a standard API for public-key credentials scoped to the relying party. Which technology supplies that interface?",
+          "why": "The browser interface mediates registration and authentication with a compatible authenticator."
+        }
+      ]
     },
     {
       "day": 65,
@@ -1461,7 +2229,19 @@
         "owner": "Identity assurance lead",
         "decision": "A clinic adopts origin-bound authentication but allows replacement through an unverified phone request. Redesign the recovery decision.",
         "test": "Exercise legitimate recovery and an insufficient-evidence case. Require an independent notification."
-      }
+      },
+      "applied": [
+        {
+          "answer": "SMS code",
+          "stem": "A sign-in service delivers a short-lived numeric secret through the cellular text messaging service. Which method is in use?",
+          "why": "Delivery through a phone number identifies this channel. It does not establish phishing resistance."
+        },
+        {
+          "answer": "Email link",
+          "stem": "A service sends a single-use sign-in URL to the user's registered mailbox. Which method is in use?",
+          "why": "The person follows a mailbox-delivered URL. The security of that mailbox matters."
+        }
+      ]
     },
     {
       "day": 66,
@@ -1479,7 +2259,19 @@
         "owner": "Audit committee chair",
         "decision": "The proposed assessor previously implemented the control. Obtain an independent lead and document safeguards against self-review.",
         "test": "Inspect reporting relationships, operating duties and declared conflicts before relying on the report."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Management review",
+          "stem": "A department head evaluates her own team's performance at a monthly control meeting. What kind of oversight is this?",
+          "why": "The responsible manager is assessing operations within her own authority."
+        },
+        {
+          "answer": "Internal audit",
+          "stem": "An assurance function reporting functionally to the audit committee evaluates another department's controls from within the same organization. Which engagement fits?",
+          "why": "The function is organizationally internal but has separation from the work it examines."
+        }
+      ]
     },
     {
       "day": 67,
@@ -1497,7 +2289,19 @@
         "owner": "Assessment lead",
         "decision": "The payroll cutoff is excluded from testing. Specify permitted services, times, named contacts and an immediate stop trigger.",
         "test": "Have clinical and payroll owners acknowledge the exercise schedule and stop authority."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Network diagram",
+          "stem": "A review team needs a visual representation of connectivity, trust boundaries and network segments to plan scope. Which artifact is most useful?",
+          "why": "A topology view helps reviewers identify paths and boundaries before deciding where evidence is needed."
+        },
+        {
+          "answer": "Executive summary",
+          "stem": "Directors want a short account of material exposures and decisions without technical working papers. Which report component should lead?",
+          "why": "The audience needs the significance and actions in concise business terms."
+        }
+      ]
     },
     {
       "day": 68,
@@ -1515,7 +2319,19 @@
         "owner": "Audit statistician",
         "decision": "One campus has 900 workers and the other 100. Sample both sites. Weight estimated site rates by 90% and 10% for an overall estimate.",
         "test": "Reconcile the sampling frame to the current population and document exclusions."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Simple random sampling",
+          "stem": "An analyst draws a fixed number of tickets so every possible sample of that size has the same probability of selection. Which design is this?",
+          "why": "Equal probability for all samples of the chosen size is the defining selection rule."
+        },
+        {
+          "answer": "Judgmental sampling",
+          "stem": "An auditor deliberately selects unusual high-value transactions using professional expertise. Which sampling approach is illustrated?",
+          "why": "Selection rests on the auditor's assessment of significance. It does not provide random coverage."
+        }
+      ]
     },
     {
       "day": 69,
@@ -1533,7 +2349,19 @@
         "owner": "Evidence lead",
         "decision": "An operator demonstrates one successful restore. Add historical records and an independent repeat before concluding the process works routinely.",
         "test": "Select a past backup independently and reconcile its contents after recovery."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Inquiry",
+          "stem": "A reviewer asks a manager how emergency access approvals are documented. Which evidence method has been used so far?",
+          "why": "The reviewer has obtained a verbal account. Corroborating it requires additional evidence."
+        },
+        {
+          "answer": "Inspection",
+          "stem": "An auditor examines signed approvals in a set of completed requests without executing the process. Which evidence method is used?",
+          "why": "The auditor is examining existing records rather than independently performing the control."
+        }
+      ]
     },
     {
       "day": 70,
@@ -1551,7 +2379,19 @@
         "owner": "Controls assessor",
         "decision": "An approval rule appears adequate on paper. Verify that it operated on nights and weekends throughout the quarter.",
         "test": "Sample dated changes across shifts and reconcile them to independent approvals."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Walkthrough",
+          "stem": "An auditor follows a single purchase from initiation to posting with the staff involved to understand handoffs. What exercise is this?",
+          "why": "Following a transaction end to end reveals how the process works but cannot establish sustained performance alone."
+        },
+        {
+          "answer": "Readiness review",
+          "stem": "A team wants to identify missing evidence before commissioning a formal assurance engagement. Which preliminary evaluation fits?",
+          "why": "The objective is preparation and gap identification before the formal engagement."
+        }
+      ]
     },
     {
       "day": 71,
@@ -1569,7 +2409,19 @@
         "owner": "Testing lead",
         "decision": "Every statement executed, but the refusal outcome was never evaluated. Add a case that requires denial.",
         "test": "Confirm the expected result and inspect outcome coverage rather than relying on line counts."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Statement coverage",
+          "stem": "A test report measures the proportion of executable statements exercised at least once. What metric is it reporting?",
+          "why": "Execution of statements is measured. Exercising every possible branch is a separate requirement."
+        },
+        {
+          "answer": "Line count",
+          "stem": "A manager counts source lines in a release without running it. What raw size measurement is obtained?",
+          "why": "The result describes code volume. It does not establish behavior or test quality."
+        }
+      ]
     },
     {
       "day": 72,
@@ -1587,7 +2439,19 @@
         "owner": "Release tester",
         "decision": "A billing correction changes rounding. Preserve earlier invoice examples and retest export totals and regional formats.",
         "test": "Reconcile known totals before and after the correction and investigate every new difference."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Usability testing",
+          "stem": "Staff repeatedly misunderstand a consent screen. Which evaluation observes representative users attempting the task?",
+          "why": "The key evidence concerns whether people can understand and operate the interface."
+        },
+        {
+          "answer": "Recovery testing",
+          "stem": "A team deliberately interrupts a test service and verifies restoration within the agreed time and data limits. Which test has it performed?",
+          "why": "The exercise verifies restoration outcomes following disruption."
+        }
+      ]
     },
     {
       "day": 73,
@@ -1605,7 +2469,19 @@
         "owner": "Risk reporting lead",
         "decision": "The board needs warning when critical exceptions remain overdue. Define numerator, reporting interval and escalation owner.",
         "test": "Recreate the indicator from source tickets and verify the alert fires at the authorized threshold."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Benchmark",
+          "stem": "A security leader compares the current response time to a documented peer reference value. What role does that reference value serve?",
+          "why": "The external reference supplies a comparison point rather than a local measurement."
+        },
+        {
+          "answer": "Raw event count",
+          "stem": "A dashboard shows 18,420 alerts before deduplication or normalization. What type of measurement is shown?",
+          "why": "The number records observed events without adjustment for exposure or repeated reports."
+        }
+      ]
     },
     {
       "day": 74,
@@ -1623,7 +2499,19 @@
         "owner": "Analytics director",
         "decision": "One site has 15 misses in 300 reviews and another 10 in 100. Compare 5% against 10% using a common review period.",
         "test": "Check both denominators and record raw counts alongside rates."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Aggregation of counts",
+          "stem": "Regions report distinct, nonoverlapping incident totals for the same week. How should the enterprise total be computed?",
+          "why": "With consistent definitions and disjoint populations, summing the totals avoids double counting."
+        },
+        {
+          "answer": "Percentile",
+          "stem": "A service reports the response time at or below which 95 percent of observations fall. Which statistic is this?",
+          "why": "The value describes a ranked position rather than a typical arithmetic average."
+        }
+      ]
     },
     {
       "day": 75,
@@ -1641,7 +2529,19 @@
         "owner": "Assurance analyst",
         "decision": "The monitor raised 30 alerts and eight were disproved. Report the fraction of disputed alerts separately from the false positive rate.",
         "test": "Obtain the population of actual negative cases before calculating that rate."
-      }
+      },
+      "applied": [
+        {
+          "answer": "True negative",
+          "stem": "A detector produces no alert for an event independently confirmed as benign. How should that result be classified?",
+          "why": "The detector correctly reported absence of the condition being tested."
+        },
+        {
+          "answer": "Inconclusive result",
+          "stem": "Missing evidence prevents a reviewer from deciding whether a reported finding is real. Which outcome is defensible?",
+          "why": "Insufficient evidence does not justify either confirming or rejecting the finding."
+        }
+      ]
     },
     {
       "day": 76,
@@ -1659,7 +2559,19 @@
         "owner": "Remediation lead",
         "decision": "An owner marks a finding closed after issuing a procedure. Keep it open pending direct evidence of operation.",
         "test": "Retest the original condition, document the result and escalate any remaining exception."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Report distribution",
+          "stem": "A final assurance report has been approved. Which activity sends the appropriate version to each authorized stakeholder?",
+          "why": "The remaining task concerns controlled communication of results."
+        },
+        {
+          "answer": "Action planning",
+          "stem": "A finding is accepted. The team now specifies treatment steps, dates, resources and success criteria. What activity is this?",
+          "why": "The work defines how the issue will be addressed before implementation and retesting."
+        }
+      ]
     },
     {
       "day": 77,
@@ -1677,7 +2589,19 @@
         "owner": "Supplier assurance lead",
         "decision": "A report covers the prior year but excludes a newly acquired clinic. Record the gap and request additional evidence.",
         "test": "Compare service names, locations, dates, excluded providers and customer obligations against the contract."
-      }
+      },
+      "applied": [
+        {
+          "answer": "SOC 2 Type I",
+          "stem": "A customer wants a service auditor's report on the design of relevant controls as of a single specified date. Which SOC 2 form fits?",
+          "why": "A point-in-time design opinion does not establish operating effectiveness throughout a period."
+        },
+        {
+          "answer": "ISO 27001 certificate",
+          "stem": "A procurement team requests evidence that an organization's scoped information security management system has been certified against ISO/IEC 27001. Which document should it examine?",
+          "why": "Verify the certificate's scope, issuer and validity. Certification does not cover every service by implication."
+        }
+      ]
     },
     {
       "day": 78,
@@ -1695,7 +2619,19 @@
         "owner": "Incident evidence custodian",
         "decision": "A drive moves from a clinic to an approved evidence store. Record the item, handlers, times and seal condition.",
         "test": "Reconcile every transfer with a receipt and preserve an explanation for any custody gap."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Evidence digest",
+          "stem": "A custodian records a cryptographic summary of a collected file for later comparison. Which record helps detect a changed copy?",
+          "why": "A matching independently protected reference supports integrity. Custody documentation remains separately necessary."
+        },
+        {
+          "answer": "Retention order",
+          "stem": "An authorized directive suspends routine disposal of records relevant to an investigation. What instruction takes precedence over the deletion schedule?",
+          "why": "Preservation instructions keep relevant records available until an authorized release."
+        }
+      ]
     },
     {
       "day": 79,
@@ -1713,7 +2649,19 @@
         "owner": "Operations analyst",
         "decision": "Two logs show contradictory event times. Retain original timestamps, record clock offsets and compare normalized time windows.",
         "test": "Corroborate a shared event identifier and document where timing remains uncertain."
-      }
+      },
+      "applied": [
+        {
+          "answer": "EDR",
+          "stem": "Analysts need endpoint telemetry and the ability to isolate a managed workstation using an installed agent. Which tool category best fits?",
+          "why": "The primary requirement combines host-level observation with response actions."
+        },
+        {
+          "answer": "Log rotation",
+          "stem": "A server closes its active log at midnight, archives it and starts a new file. What maintenance operation is this?",
+          "why": "Rollover manages individual log files. A separate retention policy determines how long archives remain."
+        }
+      ]
     },
     {
       "day": 80,
@@ -1731,7 +2679,19 @@
         "owner": "Configuration lead",
         "decision": "A server differs from its approved image after maintenance. Reconcile the variance against authorized changes before classifying it.",
         "test": "Capture the actual setting, applicable baseline, approved exception and next review date."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Software inventory",
+          "stem": "A newly announced product issue requires a list of installed packages, versions and affected machines. Which record is most useful?",
+          "why": "An installation register identifies where the product and relevant versions reside."
+        },
+        {
+          "answer": "Architecture roadmap",
+          "stem": "A technology leader needs the planned sequence for moving from the current architecture to a target design over three years. Which artifact fits?",
+          "why": "The artifact describes a future transition rather than current installed state."
+        }
+      ]
     },
     {
       "day": 81,
@@ -1749,7 +2709,19 @@
         "owner": "Pharmacy director",
         "decision": "Controlled stock requires two authorized people physically present for release. Two approvals entered hours apart are insufficient.",
         "test": "Compare entry and release evidence for overlapping presence and distinct identities."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Supervision",
+          "stem": "A shift lead observes an employee carrying out a task and provides direction, but no second approval is required. Which safeguard is operating?",
+          "why": "Oversight of work does not necessarily require two people to perform the operation together."
+        },
+        {
+          "answer": "Least functionality",
+          "stem": "A kiosk is configured with unused services and unnecessary features removed. Which principle guided the build?",
+          "why": "Reducing available capabilities limits the system to what its purpose requires."
+        }
+      ]
     },
     {
       "day": 82,
@@ -1767,7 +2739,19 @@
         "owner": "Backup operator",
         "decision": "A Sunday full copy and Wednesday differential should recover the Wednesday state. Prepare both and verify availability of required readers.",
         "test": "Perform an isolated restore and reconcile the last committed order with the source record."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Mirror",
+          "stem": "A second storage system continuously reflects changes to the first, including accidental deletions. Which arrangement explains the behavior?",
+          "why": "A synchronized replica can propagate unwanted changes. It need not preserve an earlier version."
+        },
+        {
+          "answer": "Snapshot",
+          "stem": "A storage administrator captures a point-in-time view of a volume before maintenance. Which mechanism fits?",
+          "why": "The view represents a specific moment and may still depend on the original storage."
+        }
+      ]
     },
     {
       "day": 83,
@@ -1785,7 +2769,19 @@
         "owner": "Incident commander",
         "decision": "An affected workstation is isolated. Confirm the care team has a safe replacement before extending containment.",
         "test": "Verify isolation, continuity of care and authority for each further intervention."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Detection",
+          "stem": "Monitoring first identifies an abnormal pattern and alerts the response team. Which response function has just occurred?",
+          "why": "Recognition of a potential incident precedes decisions about limiting its effects."
+        },
+        {
+          "answer": "Eradication",
+          "stem": "After isolating affected systems, responders remove the confirmed cause from those systems before return to service. Which activity is this?",
+          "why": "Eliminating the cause differs from limiting its spread and restoring service."
+        }
+      ]
     },
     {
       "day": 84,
@@ -1803,7 +2799,19 @@
         "owner": "Detection lead",
         "decision": "A vaccination campaign triples legitimate bookings. Account for seasonality without suppressing all unusual activity.",
         "test": "Compare known campaign traffic with controlled abnormal events and check escalation timeliness."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Quarantine",
+          "stem": "A security service separates a suspicious attachment from user mailboxes pending review. Which action has it taken?",
+          "why": "The object is held apart to prevent normal access while analysts assess it."
+        },
+        {
+          "answer": "Sandboxing",
+          "stem": "A product evaluates the behavior of unknown content in a restricted, isolated environment. Which capability is described?",
+          "why": "The defining property is observation inside a constrained execution environment."
+        }
+      ]
     },
     {
       "day": 85,
@@ -1821,7 +2829,19 @@
         "owner": "Patch manager",
         "decision": "Two updates have equal severity. Prioritize exposure, care impact and available safeguards, then agree on a safe deployment window.",
         "test": "Verify the effective version and a representative clinical workflow after deployment."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Patch age",
+          "stem": "A report shows how many days have elapsed since a vendor published a relevant update. Which metric is this?",
+          "why": "Elapsed time since publication measures age. It does not capture business consequence."
+        },
+        {
+          "answer": "Inventory identifier",
+          "stem": "Two machines have identical model names. Which field should uniquely distinguish them in the asset register?",
+          "why": "A stable unique record key distinguishes otherwise similar devices."
+        }
+      ]
     },
     {
       "day": 86,
@@ -1839,7 +2859,19 @@
         "owner": "Change authority",
         "decision": "A new release fails transaction health checks. Pause rollout and apply the approved fallback with data compatibility checks.",
         "test": "Verify the previous version reads new records and reconciles a real transaction before declaring recovery."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Implementation plan",
+          "stem": "A change is approved. Operators need the exact execution sequence, dependencies and rollback triggers. Which document should they use?",
+          "why": "The operators need an actionable procedure for carrying out the approved work."
+        },
+        {
+          "answer": "Change request",
+          "stem": "A team proposes replacing a database and submits its scope, justification and impact for authorization. Which record initiates the formal review?",
+          "why": "The proposal seeks authorization before work begins."
+        }
+      ]
     },
     {
       "day": 87,
@@ -1857,7 +2889,19 @@
         "owner": "Continuity coordinator",
         "decision": "Failure occurred at 14:00. The latest consistent record is 13:52 and service resumed at 14:40. Report eight minutes of loss and 40 minutes of downtime.",
         "test": "Compare each result to its own target and add reconciliation time to the business impact review."
-      }
+      },
+      "applied": [
+        {
+          "answer": "MTBF",
+          "stem": "A repairable service operates for 900 hours across three failure intervals. Which reliability measure is estimated at 300 operating hours?",
+          "why": "Operating time divided by the number of failures estimates the mean interval between failures."
+        },
+        {
+          "answer": "MTTR",
+          "stem": "Three incidents take two, three and four hours to restore under the same measurement convention. Which metric equals three hours?",
+          "why": "The mean restoration duration is nine hours divided by three incidents."
+        }
+      ]
     },
     {
       "day": 88,
@@ -1875,7 +2919,19 @@
         "owner": "Recovery planner",
         "decision": "The alternate site has equipment but depends on the primary directory. Require independent access before accepting recovery claims.",
         "test": "Run a representative shift without the primary directory and record usable capacity."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Warm site",
+          "stem": "A standby location has installed equipment and connectivity, but current data must be restored before operations can resume. Which site category best fits?",
+          "why": "Preinstalled infrastructure shortens activation relative to an empty facility, but additional recovery work remains."
+        },
+        {
+          "answer": "Reciprocal agreement",
+          "stem": "Two organizations agree to provide each other workspace after a disaster. Which arrangement creates this dependency?",
+          "why": "Mutual support can reduce cost but availability during simultaneous disruptions must be assessed."
+        }
+      ]
     },
     {
       "day": 89,
@@ -1893,7 +2949,19 @@
         "owner": "Exercise director",
         "decision": "Managers completed a tabletop but have no observed recovery duration. Plan a controlled technical exercise.",
         "test": "Record the first successful business transaction, data consistency and discrepancies from the plan."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Checklist review",
+          "stem": "A coordinator sends each team its recovery task list to verify names and contact details without convening a scenario discussion. Which review is underway?",
+          "why": "Participants verify documented items individually without exercising the recovery environment."
+        },
+        {
+          "answer": "Full interruption test",
+          "stem": "With explicit authorization and safety arrangements, a team stops normal production and relies on the alternate environment for real operations. Which exercise is this?",
+          "why": "Actual interruption of primary operations makes this a higher-impact exercise than parallel testing."
+        }
+      ]
     },
     {
       "day": 90,
@@ -1911,7 +2979,19 @@
         "owner": "Safety coordinator",
         "decision": "Smoke is reported while an archive transfer is incomplete. Follow the emergency plan and account for people before protecting records.",
         "test": "Verify evacuation accountability through the designated safety lead before permitting re-entry."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Asset protection",
+          "stem": "Everyone has been evacuated and responders have authorized safe entry. Which priority is directly served by moving undamaged equipment away from a water leak?",
+          "why": "Once safety is assured, preventing further property damage protects organizational resources."
+        },
+        {
+          "answer": "Evidence preservation",
+          "stem": "After immediate dangers are handled, the incident lead secures original records against alteration for a later inquiry. Which objective does this serve?",
+          "why": "Maintaining trustworthy originals supports subsequent investigation."
+        }
+      ]
     },
     {
       "day": 91,
@@ -1929,7 +3009,19 @@
         "owner": "Product owner",
         "decision": "A referral viewer must hide unrelated notes. Write acceptance criteria before the interface is designed.",
         "test": "Use synthetic patient records to test allowed and excluded fields for every supported role."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Implementation phase",
+          "stem": "A software team translates an approved design into executable code and configuration. Which lifecycle stage best describes the work?",
+          "why": "The design is being realized in a working system."
+        },
+        {
+          "answer": "Retirement phase",
+          "stem": "A replacement system is operational. Teams revoke old service access and complete final data disposition for the outgoing system. Which lifecycle stage applies?",
+          "why": "Closing access and disposing of old resources completes withdrawal from use."
+        }
+      ]
     },
     {
       "day": 92,
@@ -1947,7 +3039,19 @@
         "owner": "Engineering manager",
         "decision": "The greatest uncertainty is compatibility with an older clinic system. Build a limited prototype before committing to rollout.",
         "test": "Compare observed compatibility with agreed criteria and document the next investment decision."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Scrum",
+          "stem": "A team organizes work in sprints with a product owner, a facilitator and a sprint review. Which framework is illustrated?",
+          "why": "The combination of accountabilities and sprint events identifies this framework."
+        },
+        {
+          "answer": "DevSecOps",
+          "stem": "Developers, operations and security staff share responsibility for automated safeguards across delivery and runtime. Which approach does this exemplify?",
+          "why": "Security is incorporated into the shared delivery and operations workflow."
+        }
+      ]
     },
     {
       "day": 93,
@@ -1965,7 +3069,19 @@
         "owner": "Delivery lead",
         "decision": "A contributor can approve a personal change through a second account. Require independent approval linked to a distinct person and revision.",
         "test": "Reconcile reviewer identity and approval evidence with the exact delivered artifact."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Commit signing",
+          "stem": "A repository verifies a contributor's signature over a specific recorded change. Which practice directly supplies this evidence?",
+          "why": "A valid signature binds the change to a signing key. Reviewer approval is still separate."
+        },
+        {
+          "answer": "Artifact retention",
+          "stem": "An organization preserves prior release packages for an approved period so auditors can inspect what was delivered. Which practice applies?",
+          "why": "Keeping released outputs permits later examination even if the build environment changes."
+        }
+      ]
     },
     {
       "day": 94,
@@ -1983,7 +3099,19 @@
         "owner": "Database architect",
         "decision": "A transfer must update both balances together. A partial commit would make the combined total wrong.",
         "test": "Verify rollback on an interrupted test transaction and preservation of both changes after a completed commit."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Consistency",
+          "stem": "A transaction completes with every declared database constraint still satisfied. Which ACID property concerns preservation of those invariants?",
+          "why": "A valid transaction takes the database from one valid state to another under the defined rules."
+        },
+        {
+          "answer": "Transaction isolation",
+          "stem": "Two transactions execute concurrently. Which ACID property governs the visibility of their intermediate changes to each other?",
+          "why": "The selected isolation level determines permitted interactions between concurrent transactions."
+        }
+      ]
     },
     {
       "day": 95,
@@ -2001,7 +3129,19 @@
         "owner": "Application assurance lead",
         "decision": "The team needs early review of source and separate evidence from the deployed service. Assign each test to the stage it can observe.",
         "test": "Map findings to the reviewed revision and deployment configuration before closing them."
-      }
+      },
+      "applied": [
+        {
+          "answer": "IAST",
+          "stem": "A test platform observes instrumented application internals while functional tests run. Which approach uses this combined evidence?",
+          "why": "Runtime instrumentation provides internal context during execution."
+        },
+        {
+          "answer": "Manual code review",
+          "stem": "A senior developer reads a proposed change to judge whether its business authorization rule is appropriate. Which assessment method is being used?",
+          "why": "A person is examining implementation logic against the intended business rule."
+        }
+      ]
     },
     {
       "day": 96,
@@ -2019,7 +3159,19 @@
         "owner": "Integration lead",
         "decision": "One clinic reports time in seconds and the other expects milliseconds. Define a shared contract including units and time zone.",
         "test": "Send a reference appointment end to end and compare the exact interpreted instant."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Acceptance test",
+          "stem": "Business representatives execute agreed workflows to decide whether the delivered system meets their needs. Which test supports that decision?",
+          "why": "The business evaluates the delivered behavior against agreed acceptance criteria."
+        },
+        {
+          "answer": "Accessibility test",
+          "stem": "A team checks keyboard navigation, screen reader announcements and contrast against applicable requirements. What type of evaluation is this?",
+          "why": "The checks concern barriers experienced by people using different interaction methods."
+        }
+      ]
     },
     {
       "day": 97,
@@ -2037,7 +3189,19 @@
         "owner": "Component owner",
         "decision": "A supplier inventory lists a retired dependency. Request the deployed version, support decision and product-specific applicability assessment.",
         "test": "Reconcile the inventory to the released build and track any unsupported dependency to an accountable exception."
-      }
+      },
+      "applied": [
+        {
+          "answer": "License agreement",
+          "stem": "A team must determine whether it may redistribute a third-party component with its product. Which document specifies the granted permissions and conditions?",
+          "why": "The component's applicable license defines use and redistribution terms."
+        },
+        {
+          "answer": "Support policy",
+          "stem": "A customer wants to know which product versions receive maintenance and for how long. Which supplier publication should it examine first?",
+          "why": "Lifecycle support information identifies covered versions and dates. Binding commitments may require contract review."
+        }
+      ]
     },
     {
       "day": 98,
@@ -2055,7 +3219,19 @@
         "owner": "Contract manager",
         "decision": "The proposed supplier notification clock starts only after confirmation. Define escalation for suspected impact and the cadence of updates.",
         "test": "Run a scenario with incomplete initial facts and record when each notice reaches the correct contact."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Marketing statement",
+          "stem": "A vendor advertisement promises unmatched protection without describing controls or agreeing to remedies. How should procurement classify the statement?",
+          "why": "A promotional assertion needs corroboration before it can support an assurance decision."
+        },
+        {
+          "answer": "Technical white paper",
+          "stem": "A supplier publishes an engineering explanation of its architecture and design assumptions without making a contractual commitment. What document is this?",
+          "why": "A technical explanation can inform due diligence but does not by itself establish operating effectiveness."
+        }
+      ]
     },
     {
       "day": 99,
@@ -2073,7 +3249,19 @@
         "owner": "Development lead",
         "decision": "A booking accepts between one and thirty visits. Bind the value separately from the query and enforce the business range.",
         "test": "Check both valid endpoints and adjacent invalid numbers using the approved test dataset."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Exception handling",
+          "stem": "A failed transaction must be handled in a controlled path without showing implementation details to the user. Which programming practice addresses the failure path?",
+          "why": "Structured handling allows safe recovery and appropriate internal recording of the failure."
+        },
+        {
+          "answer": "Data masking",
+          "stem": "A support screen displays the last four characters of an account identifier while concealing the rest. Which presentation control is this?",
+          "why": "The visible representation is limited. Access to the underlying value must still be governed."
+        }
+      ]
     },
     {
       "day": 100,
@@ -2091,7 +3279,19 @@
         "owner": "Release authority",
         "decision": "A portal displays internal details on failure. Return a support reference and retain restricted diagnostics with minimal personal data.",
         "test": "Verify a user sees a safe next step, support can trace the event and neither output includes secrets."
-      }
+      },
+      "applied": [
+        {
+          "answer": "Code formatting",
+          "stem": "A team automatically standardizes indentation and spacing before review. What activity is performed?",
+          "why": "Consistent layout helps readability without establishing that the logic is secure."
+        },
+        {
+          "answer": "Data compression",
+          "stem": "A service reduces the size of a report for transmission by encoding repeated patterns more efficiently. Which transformation applies?",
+          "why": "A more compact representation reduces storage or transmission requirements without providing confidentiality."
+        }
+      ]
     }
   ],
   "research": {
@@ -2915,5 +4115,414 @@
       "term": "Feature flagging",
       "url": "https://learn.microsoft.com/en-us/azure/azure-app-configuration/manage-feature-flags"
     }
+  },
+  "revisions": {
+    "7.0": {
+      "previous": "403a891b71450717695101648f44428a5e9384a609b47129af92a1c6126f1361",
+      "reason": "Check wording for clues",
+      "stem": "A mandatory, measurable rule specifies the minimum screen lock settings for every office workstation. Which document typically defines that rule?",
+      "replacement": "8c01b398c541b14558ce1f95d1ea830cb7748ef76bafe5c4f20ebfc0bc1cc4e7"
+    },
+    "21.1": {
+      "previous": "2e1a79f74d3da73ca7036724dc35c9420053f2bbea4b5cfc431a18f13436307b",
+      "reason": "Check wording for clues",
+      "stem": "Under the GDPR, which role handles personal data on documented instructions from the organization that decides the purposes and means, without deciding its own purposes?",
+      "replacement": "0f73710d949deb8039f63dfe59236d812f25bd275000f8deb1da72aaf7387b2f"
+    },
+    "22.6": {
+      "previous": "9f39e1b93737ca5d11220e86969a7f07642b3afe78d9cec76691ad77de72061c",
+      "reason": "Review absolute wording",
+      "labels": {
+        "Keep identifiable information only as long as needed": "Limit identifiable retention to the period justified by the purpose"
+      },
+      "replacement": "d12ced0ba8dd31e617d5beb47fcbb8f1cf648faaff1f09c1164c632b2da69a61"
+    },
+    "22.8": {
+      "previous": "5e2b7e2944875bf95a36138bb220a49c85c46a0ac92f4119dea3740d3de62c6d",
+      "reason": "Review absolute wording",
+      "labels": {
+        "Keep identifiable information only as long as needed": "Limit identifiable retention to the period justified by the purpose"
+      },
+      "replacement": "d43910843a9932735ac2fd29adebbb52b4716a0f26076d41e10b7bca7b338afc"
+    },
+    "22.9": {
+      "previous": "e4c4e3936bc100a857d1890727e2460d1d444689d6cc7297a76e7f42a09494af",
+      "reason": "Review absolute wording",
+      "labels": {
+        "Keep identifiable information only as long as needed": "Limit identifiable retention to the period justified by the purpose"
+      },
+      "replacement": "7f60f9bbdac3c63acda76a25849a3abcf54597b89347f6f55f897a577e1540df"
+    },
+    "27.6": {
+      "previous": "9e83856ab8865768db916e56a21fcf7b18f15e6db2b394ca8e9336a45422a284",
+      "reason": "Review absolute wording",
+      "labels": {
+        "Grant only permissions needed for the task": "Restrict permissions to those the task requires"
+      },
+      "replacement": "76eeff2992c92ce2eddaae268fdc510330e596fc602233155bea8e2154ab5fd8"
+    },
+    "27.7": {
+      "previous": "25085236720dd94a0e4dd0c31d62734d3eaaaada5eb2abc5f0c1bbba807ebfd1",
+      "reason": "Review absolute wording",
+      "labels": {
+        "Grant only permissions needed for the task": "Restrict permissions to those the task requires"
+      },
+      "replacement": "dd69c34ec40b2ec2b077f7f16117b3a07a96f40d9524364c463a5c176c198c57"
+    },
+    "27.8": {
+      "previous": "1368ed7426620103098294f73c9c21435f0a1c4b668ffa9a7a13d1b41b84c25b",
+      "reason": "Review absolute wording",
+      "labels": {
+        "Grant only permissions needed for the task": "Restrict permissions to those the task requires"
+      },
+      "replacement": "25a44e730d6ea1967049c5b6a904f8a3384aa9deb26960a7b967afa82a6535ba"
+    },
+    "27.9": {
+      "previous": "63ce56c472e25065488ee0bacb49e639d75bf245083c57112f2dded3446b5b7c",
+      "reason": "Review absolute wording",
+      "labels": {
+        "Grant only permissions needed for the task": "Restrict permissions to those the task requires"
+      },
+      "replacement": "2e0e7ce84c788ecfed3b201d4a6a385e2eb78adec74cae8d71943ff278286d1a"
+    },
+    "31.4": {
+      "previous": "89bfacc1186478282004c7d7c734304b63b80d9a3554372fe2dc2246a00ef1c4",
+      "reason": "Check unusually long option",
+      "labels": {
+        "TPM": "Trusted platform module (TPM)",
+        "HSM": "Hardware security module (HSM)",
+        "MMU": "Memory management unit (MMU)",
+        "Hypervisor": "Virtual machine monitor (hypervisor)"
+      },
+      "replacement": "21f1b7c39bd2f0b39efd5277c8058f66f98f72c05f27d338da582bf5bf16ada9"
+    },
+    "38.10": {
+      "previous": "c5537147a5e646b7578de0048f85e7cb43bbeaa003094211e81b6ef0d75a5c2c",
+      "reason": "Check wording for clues",
+      "stem": "The site's standby engine needs 40 seconds to stabilize after utility loss. Which component should sustain the servers during that interval?",
+      "replacement": "729d8d717d2b32a77b9553ba078399a9bb7b3775798b2895863c97001e4e9d56"
+    },
+    "51.5": {
+      "previous": "4bbb7f4a87c4b860ef05bf59c9758c360e84c252815945869f4f1b8ea6668bce",
+      "reason": "Review absolute wording",
+      "labels": {
+        "Route only selected traffic through a tunnel": "Send selected traffic through the tunnel and other traffic outside it"
+      },
+      "replacement": "1a2cc0319f52de0ee40a5c4a5f01e9cae766fe11f8728e322f02d85ff1545ff9"
+    },
+    "51.7": {
+      "previous": "0c9ec92cc4a90aa9c22bac8622f71936e362a8655568bce97c34b8cf737266cd",
+      "reason": "Review absolute wording",
+      "labels": {
+        "Route only selected traffic through a tunnel": "Send selected traffic through the tunnel and other traffic outside it"
+      },
+      "replacement": "c27a4feb827242dcca57ec41734a5b8c595eba0bf34509bcade185e250d64466"
+    },
+    "51.8": {
+      "previous": "1c20f80754d5490a70394f88b20742252fca0f88e6a3080b1bd45e17df3de645",
+      "reason": "Review absolute wording",
+      "labels": {
+        "Route only selected traffic through a tunnel": "Send selected traffic through the tunnel and other traffic outside it"
+      },
+      "replacement": "cac3b529a042ed0877424533080601245eca2122b53e7d89193aac96b55c6056"
+    },
+    "51.9": {
+      "previous": "f15e6adc2c7f3e37c7d1cdcf5f950ec640344e62836c8843b874b890ac534631",
+      "reason": "Review absolute wording",
+      "labels": {
+        "Route only selected traffic through a tunnel": "Send selected traffic through the tunnel and other traffic outside it"
+      },
+      "replacement": "42659edbc1d3f871c30b4f461fffe9bfe10b61dabadd2013c6f85018d015c10e"
+    },
+    "58.1": {
+      "previous": "bb683436b5a57b81074280cd0ed442a2bee98938f34e3dc394e6f0cec5abcd90",
+      "reason": "Check unusually long option",
+      "labels": {
+        "OpenID Connect": "OpenID Connect (OIDC)",
+        "SAML": "Security Assertion Markup Language (SAML)",
+        "SCIM": "System for Cross-domain Identity Management (SCIM)",
+        "LDAP": "Lightweight Directory Access Protocol (LDAP)"
+      },
+      "replacement": "9e84d5df8c3722aad29d72f789cfa0d94fd278613abf3249fa6a6b329feeda11"
+    },
+    "58.3": {
+      "previous": "6dbaca1e19d421d07a98a4eaf3ec4c533a25a69453823dd197f187d0eb11ad18",
+      "reason": "Check unusually long option",
+      "labels": {
+        "OpenID Connect": "OpenID Connect (OIDC)",
+        "SAML": "Security Assertion Markup Language (SAML)",
+        "SCIM": "System for Cross-domain Identity Management (SCIM)",
+        "LDAP": "Lightweight Directory Access Protocol (LDAP)"
+      },
+      "replacement": "e6069caf80c0d903de2879463f8132ff86577d4f97a2c794c321e2b4392a351d"
+    },
+    "60.0": {
+      "previous": "0fb695b7f6b9c0132c50585166a2b5827ac57c13a029c5b7cb82817e88338f85",
+      "reason": "Check unusually long option",
+      "labels": {
+        "ABAC": "Attribute-based access control",
+        "DAC": "Discretionary access control",
+        "MAC": "Mandatory access control",
+        "Capability-based access": "Capability-based access control"
+      },
+      "replacement": "6ca8b0037709936589189353516906562bd116f2db9e56b6e758f3d8a8d1e883"
+    },
+    "60.1": {
+      "previous": "760370fca8679ad2291e4f4764cb116d7f1e0ce87234b40247cd534c8f768bcd",
+      "reason": "Check unusually long option",
+      "labels": {
+        "ABAC": "Attribute-based access control",
+        "RBAC": "Role-based access control",
+        "DAC": "Discretionary access control",
+        "Capability-based access": "Capability-based access control"
+      },
+      "replacement": "1ed2b763438a1b906f4fd7a5c730bba89fe2f8174f833dba523aa824d2e059ea"
+    },
+    "60.2": {
+      "previous": "0a606695b9c797842971e5c70bf7d7f1c21de7a02c9c72032d2a8a3f68ea4c62",
+      "reason": "Check unusually long option",
+      "labels": {
+        "RBAC": "Role-based access control",
+        "DAC": "Discretionary access control",
+        "MAC": "Mandatory access control",
+        "Capability-based access": "Capability-based access control"
+      },
+      "replacement": "faf030165a0771f92c24685f003458f5029ea99a8d870753a7603527e1e3135c"
+    },
+    "60.3": {
+      "previous": "70f53293d4ea01d7882b2cc42595450a943d116307a41786547543ab942f6827",
+      "reason": "Check unusually long option",
+      "labels": {
+        "ABAC": "Attribute-based access control",
+        "RBAC": "Role-based access control",
+        "MAC": "Mandatory access control",
+        "Capability-based access": "Capability-based access control"
+      },
+      "replacement": "27633b1ac0e95ba4655848d25d54844e83ac7a76daf1bb93f8f3da888ba71361"
+    },
+    "60.4": {
+      "previous": "c6ca6416463a2d11165e3fefd7bf13075b07b5e346d08b49b07df9d22b9e12bd",
+      "reason": "Check unusually long option",
+      "labels": {
+        "RBAC": "Role-based access control",
+        "DAC": "Discretionary access control",
+        "MAC": "Mandatory access control",
+        "Capability-based access": "Capability-based access control"
+      },
+      "replacement": "b3a67714674917352b2282d9a47af15e64a9a2ac229d4b18e91c332a39db6162"
+    },
+    "60.10": {
+      "previous": "acbd6090c3a60c7f7d1683e82eaf8f48c9eabad4909130c6177115da23458d14",
+      "reason": "Check unusually long option",
+      "labels": {
+        "ABAC": "Attribute-based access control",
+        "RBAC": "Role-based access control",
+        "DAC": "Discretionary access control",
+        "Capability-based access": "Capability-based access control"
+      },
+      "replacement": "ca17aab1378510cf192caca8832981555465920d32fca7709c0c2d7e4960b793"
+    },
+    "79.1": {
+      "previous": "333f72e19ff87fa1ce0a500c1150e1c2d6a8663e054037ed8f3508c7e73d9081",
+      "reason": "Check unusually long option",
+      "labels": {
+        "SIEM": "Security information and event management",
+        "SOAR": "Security orchestration, automation and response",
+        "NTP": "Network Time Protocol",
+        "Log rotation": "Log file rotation"
+      },
+      "replacement": "003e103ce1997fd49771436e180932fbe55558c200546d7966305f8c7eaf542c"
+    },
+    "79.3": {
+      "previous": "6da5ac669852ab7689f0bc10b98901b47a6bdbdab63930d64044ab5fabe30ef9",
+      "reason": "Check unusually long option",
+      "labels": {
+        "SIEM": "Security information and event management",
+        "EDR": "Endpoint detection and response",
+        "NTP": "Network Time Protocol",
+        "Log rotation": "Log file rotation"
+      },
+      "replacement": "e1db181cf9de59826cf41e5766ce463aee0582465a378043dbfe2eae2bc54f05"
+    },
+    "79.4": {
+      "previous": "be6a59e37dee7de574976a0bb7c2cc3a3550466cd0927a8589c33cb88015a774",
+      "reason": "Check unusually long option",
+      "labels": {
+        "SIEM": "Security information and event management",
+        "SOAR": "Security orchestration, automation and response",
+        "EDR": "Endpoint detection and response",
+        "Log rotation": "Log file rotation"
+      },
+      "replacement": "f83fec26c3e90a0312711e487251e447e61067d19cfa7020ee4f8ee1594ab4d4"
+    },
+    "79.10": {
+      "previous": "764fa6ad27d3a1dfea4d19ab309ea8ad8b870f22caf15fa09c729c6f4fe09010",
+      "reason": "Check unusually long option",
+      "labels": {
+        "SIEM": "Security information and event management",
+        "SOAR": "Security orchestration, automation and response",
+        "NTP": "Network Time Protocol",
+        "Log rotation": "Log file rotation"
+      },
+      "replacement": "4ffdfbd53182144e8f3c07145d0f30fb5034987f027f15b3ea67cf0aa12e1d97"
+    },
+    "81.5": {
+      "previous": "4e9a472ce53672709a36c0c48f7c5f7c9eaafe4ebd84b28127114c5c96e9114b",
+      "reason": "Review absolute wording",
+      "labels": {
+        "Provide only essential system capabilities": "Disable capabilities beyond those needed to perform the mission"
+      },
+      "replacement": "fdef1f22c1b7f37a6e97180b97997875cd5f5df5807a0f6cfae10687f820e989"
+    },
+    "81.6": {
+      "previous": "451763dba67a29988acc2fe10351e9b834ac14e0faf38ade29351e306067c12f",
+      "reason": "Review absolute wording",
+      "labels": {
+        "Provide only essential system capabilities": "Disable capabilities beyond those needed to perform the mission"
+      },
+      "replacement": "f27faf301e7ad48f1b00d9b4e4f77c332250e581c50237940be2e331e0b67618"
+    },
+    "81.7": {
+      "previous": "1823736d612012bdd00ef56e6b5fc7739f84dc5efee59617289782e3a981ab48",
+      "reason": "Review absolute wording",
+      "labels": {
+        "Provide only essential system capabilities": "Disable capabilities beyond those needed to perform the mission"
+      },
+      "replacement": "9b760a964987f3f9d60cad4ce79a70cae5b1d00bba5e6af98e50d74300094c2c"
+    },
+    "81.8": {
+      "previous": "3f5337d46f528d36f26d703ceed50eb2ad99bc92df54a1e52198d971a692bf92",
+      "reason": "Review absolute wording",
+      "labels": {
+        "Provide only essential system capabilities": "Disable capabilities beyond those needed to perform the mission"
+      },
+      "replacement": "2c27efaaebde781bf5da7968bf9fd0f00742373ade13f2ff4520a43708996f19"
+    },
+    "81.9": {
+      "previous": "ca2030c924f7389ace2ce96b86d95daee67f161d55e5993f705db23f28fbc18d",
+      "reason": "Review absolute wording",
+      "labels": {
+        "Provide only essential system capabilities": "Disable capabilities beyond those needed to perform the mission"
+      },
+      "replacement": "d90c34f73768ce522fe91a1252979e1132df9568bc196740a0d16b7a357bb11e"
+    },
+    "82.0": {
+      "previous": "8e3d7c473a0f4d0f78e0d6aec5f18cea40c1db489d919b1c12d0d244593af200",
+      "reason": "Check wording for clues",
+      "stem": "Which copy type contains cumulative changes since the latest complete copy of the selected data?",
+      "replacement": "5e3157c1ce83291da4d66d71786775507824a9d7a932f4f7e96c60a25bba964c"
+    },
+    "82.10": {
+      "previous": "1f80a43be52a8ff1fc764cd02c5d5e621198f4138b4dfbab65b4ae404dbbf63e",
+      "reason": "Check wording for clues",
+      "stem": "Sunday’s job copies every selected file. Monday’s job copies changes since Sunday. Tuesday’s includes Monday’s changes as well as Tuesday’s, even for files unchanged on Tuesday. Which method describes the weekday jobs?",
+      "replacement": "17d40463679bc8638809cb789db51d3dd6ef603779f73af009011bf81d8d08ad"
+    },
+    "95.1": {
+      "previous": "2de3ae0c11d92d58034f480d4a3cf7a9cac3f80ca1693cbf03c0c446dead3e1b",
+      "reason": "Check unusually long option",
+      "labels": {
+        "SAST": "Static application security testing",
+        "DAST": "Dynamic application security testing",
+        "SCA": "Software composition analysis",
+        "Manual code review": "Manual source code review"
+      },
+      "replacement": "698a1bbc2989212df84d2eca01ac05bfc3e7863e3148ab7e19c885f6fb6601e0"
+    },
+    "95.3": {
+      "previous": "a3265bc7bbf3e51b88377dcff3567f7254fac8f2dca8813daae4fefaabc30c3f",
+      "reason": "Check unusually long option",
+      "labels": {
+        "SAST": "Static application security testing",
+        "IAST": "Interactive application security testing",
+        "SCA": "Software composition analysis",
+        "Manual code review": "Manual source code review"
+      },
+      "replacement": "b0bec483f8e41a04e37305334c40f8d2d0d01f6bedef16b7601e4c3aa75d3c90"
+    },
+    "95.4": {
+      "previous": "de9aee6ec7a66069adf11de8e62ce4aafb6bddffa98938c8a0c880c5aa4e1a80",
+      "reason": "Check unusually long option",
+      "labels": {
+        "SAST": "Static application security testing",
+        "DAST": "Dynamic application security testing",
+        "IAST": "Interactive application security testing",
+        "Manual code review": "Manual source code review"
+      },
+      "replacement": "345717926fd3882dd0c72727ca74892c694e7ec0477e1ae31c23dc04685e02eb"
+    },
+    "95.10": {
+      "previous": "98aca7861d9efd098d1d63a965dfdc0a789d19741004f349044cf9b9295a9bf1",
+      "reason": "Check unusually long option",
+      "labels": {
+        "SAST": "Static application security testing",
+        "DAST": "Dynamic application security testing",
+        "SCA": "Software composition analysis",
+        "Manual code review": "Manual source code review"
+      },
+      "replacement": "affb8a7ea55935dc81f7f7ac385608ce9d05fe360d1e0e901335978bceba3553"
+    },
+    "38.11": {
+      "previous": "ea9e382f89cf347b888c671182aa15a4e064231d675325a05c1df49a0fe476ef",
+      "reason": "Check wording for clues",
+      "stem": "The standby supply has reached its required voltage and frequency, yet the facility is still connected to the failed utility line. Which device should select the alternate supply?",
+      "replacement": "c7fd882a497a340c99df02a46402b5437dd89e2bcbf1b1f56cc77049ce21713a"
+    },
+    "60.11": {
+      "previous": "3e4016d5d49d2a131b04e8aaea87e708aac906e37e65dcb3338c8abde75fa17e",
+      "reason": "Check unusually long option",
+      "labels": {
+        "RBAC": "Role-based access control",
+        "ABAC": "Attribute-based access control",
+        "DAC": "Discretionary access control",
+        "Capability-based access": "Capability-based access control"
+      },
+      "replacement": "e1bc66708c30eb332b8fec62a9fc8c55a2e6ccf0d8b437019e1e30368a269fb9"
+    },
+    "79.11": {
+      "previous": "5aeffb28daa28a0e21db6ab4f25e414b3b688b4a461c42bdda637a959254ae3e",
+      "reason": "Check unusually long option",
+      "labels": {
+        "SOAR": "Security orchestration, automation and response",
+        "SIEM": "Security information and event management",
+        "EDR": "Endpoint detection and response",
+        "Log rotation": "Log file rotation"
+      },
+      "replacement": "5ddae1d42adaaf023c3fe3281dbc0f895f45b090a996b33829825bbe2f224ea8"
+    }
+  },
+  "previousFinal": {
+    "21": "aa959a4c551ecae1",
+    "41": "786f9b0b75c025cb",
+    "60": "ef72c9de8f817125",
+    "31": "f9475bac33038592",
+    "58": "11273424de06b1c0",
+    "79": "62c09035833823f3",
+    "95": "201e049cee6080e5"
+  },
+  "displayNames": {
+    "TPM": "Trusted platform module (TPM)",
+    "HSM": "Hardware security module (HSM)",
+    "MMU": "Memory management unit (MMU)",
+    "Hypervisor": "Virtual machine monitor (hypervisor)",
+    "OpenID Connect": "OpenID Connect (OIDC)",
+    "SAML": "Security Assertion Markup Language (SAML)",
+    "SCIM": "System for Cross-domain Identity Management (SCIM)",
+    "LDAP": "Lightweight Directory Access Protocol (LDAP)",
+    "ABAC": "Attribute-based access control",
+    "DAC": "Discretionary access control",
+    "MAC": "Mandatory access control",
+    "Capability-based access": "Capability-based access control",
+    "RBAC": "Role-based access control",
+    "SIEM": "Security information and event management",
+    "SOAR": "Security orchestration, automation and response",
+    "NTP": "Network Time Protocol",
+    "Log rotation": "Log file rotation",
+    "EDR": "Endpoint detection and response",
+    "SAST": "Static application security testing",
+    "DAST": "Dynamic application security testing",
+    "SCA": "Software composition analysis",
+    "Manual code review": "Manual source code review",
+    "IAST": "Interactive application security testing"
   }
 }

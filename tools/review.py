@@ -18,7 +18,7 @@ def packet(include_final=False):
     rng = secrets.SystemRandom()
     rng.shuffle(items)
     for q in items:
-        choices = list(q["choices"])
+        choices = [q.get("labels",{}).get(o,o) for o in q["choices"]]
         rng.shuffle(choices)
         yield dict(code=education.revision(q), prompt=q["stem"], options=choices)
 
@@ -34,7 +34,7 @@ def report():
         d = s.DAYS[q["day"] - 1]
         examples = d["coach"]["examples"]
         items[key] = dict(
-            **s.CATALOGUE[key], prompt=q["stem"], key=q["answer"], reason=q["why"],
+            **s.CATALOGUE[key], prompt=q["stem"], displayed=q.get("labels",{}), key=q["answer"], reason=q["why"],
             decision=d["coach"], contrast=d["contrast"],
             reading_target=d["knowledge"]["page"], source=d["knowledge"]["reference"],
             section=d["knowledge"]["section"],
@@ -69,13 +69,14 @@ def report():
     for task in tasks.values():
         linked = [s.DAYS[i-1] for i in task["lessons"]]
         task["evidence"] = [dict(day=d["day"], concepts=[t[0] for t in d["terms"]],
-            practice=[f"{d['day']}.{i}" for i in range(12)], reserved=d["final"]["id"],
+            practice=[f"{d['day']}.{i}" for i in range(14)], reserved=d["final"]["id"],
             demonstration=d["coach"]["action"], artifact=d["knowledge"]["books"]["artifact"],
             required_evidence=d["coach"]["evidence"], guide_page=d["knowledge"]["page"],
             worked=d["knowledge"]["books"]["worked"],
             incident_sources=[h[5] for h in s.PROFILE["history"] if d["day"] in h[0]],
             incidents=[h[1] for h in s.PROFILE["history"] if d["day"] in h[0]]) for d in linked]
-    return dict(concepts=concepts, tasks=tasks, reserved=reserved, items=items, priority=sorted(
+    from tools.integrity import report as integrity_report
+    return dict(integrity=integrity_report(), concepts=concepts, tasks=tasks, reserved=reserved, items=items, priority=sorted(
         items, key=lambda k: (-len(items[k]["flags"]), s.BANK[k]["kind"] != "Case", k)
     ))
 

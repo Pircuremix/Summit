@@ -20,3 +20,7 @@
 - The adaptive tutor uses local model estimates and hand-set teaching priorities. Transfer and difficulty remain uncalibrated. Plans are device-local. A prior build treats the tutor as ordinary mixed practice.
 
 - The 2.8 timer uses provisional item offsets and a routine pool that can run out. Unanswered items may have been seen in Studio. The 500 concepts do not all have dedicated case evidence. Repository checks cannot authenticate expertise or force remote branch protections.
+
+## 2.9 compatibility
+
+Back up learner records before upgrading and upgrade every sync peer together. Older builds cannot interpret new .12 and .13 attempts. After recording these, preserve the current database and replicas for forward recovery. For rollback, use only an isolated pre-upgrade snapshot with sync disabled. First-attempt statistics follow stable IDs across wording changes. Opening Studio or the public source exposes answers. Reserved cases are separated for study discipline and are readable in local files.

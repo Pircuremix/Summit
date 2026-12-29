@@ -79,8 +79,10 @@ export function knowledgePage(open, initial) {
         active = e;
         const { day, term, alias, ids, definition, example } = e;
         const lead = day.knowledge?.terms.find(t => t.term === term)?.research;
+        const decisions = m.items.filter(q => q.day === day.day && q.kind === 'Case');
         if (!controls.has(e))
             controls.set(e, primary('Practice both directions', () => begin([...ids])) +
+                (decisions.length ? button('Apply this lesson', () => begin(decisions.map(q => q.id))) : '') +
                 button('Open day ' + day.day, () => open(day)) +
                 button('Notebook', () => go('Notebook', day.day), 'link') +
                 (lead ? '<aside>Research lead · ' + link([lead.title, lead.url]) +

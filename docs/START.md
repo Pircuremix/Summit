@@ -22,3 +22,7 @@ The first deployment target is CachyOS x86-64, KDE Plasma on Wayland, 4K at frac
 ## Decision precedence
 
 The latest authorized product requirements govern intent. The released tree and verified runs establish delivered behavior. The new handbook supersedes earlier implementation notes where dates conflict. Historical entries are records of their release. Treat roadmap prose, proposed model settings and targets as hypotheses until independently verified. No study score is an ISC2 result.
+
+## Reproducing the 2.9 baseline
+
+Run python3 tools/integrity.py for the cross-pool index and python3 quality.py --strict for the independent evidence boundary. Keep keyed files away from blind solvers. The current release adds practice IDs, so check [recovery](operations/SYSTEM.md) before changing versions.

@@ -3,7 +3,7 @@ import { advanceTutor, repair } from '../packages/learning-engine/tutor.mjs';
 import { drillLink } from './drills.mjs';
 import { diagnosis } from './academy.mjs';
 import { example, feedback } from './coaching.mjs';
-import { mixedCases } from '../packages/learning-engine/engine.mjs';
+import { mixedCases, leadership } from '../packages/learning-engine/engine.mjs';
 import { model as m, save, record, edition, correct, due } from './model.mjs';
 import { start, show, go, button, primary, heading, tag, row, bar, link, $, ticker, esc, notice, } from './core.mjs';
 import { icon } from './icons.mjs';
@@ -96,7 +96,16 @@ export function practice() {
         stars.length +
         ' saved questions</h2><p>Use the bookmark on a practice question to add it here.</p>' +
         (stars.length ? button('Practice saved', () => begin(shuffle([...stars]))) : '') +
-        '</article></div></div>' + drillLink());
+        '</article></div></div>' +
+        '<article><h2>Leadership decisions</h2><p>Eight different situations. Identify the responsible party, the constraint and the evidence you would need. Missed decisions come first.</p>' +
+        button('Practice leadership decisions', () => begin(leadership(m))) + '</article>' + drillLink());
+}
+function contrastCue(q, selected) {
+    const info = m.catalogue?.[q.id]?.distractors?.[selected];
+    if (!info?.cue)
+        return '';
+    return '<p><b>Check the ' + esc(info.category) + '</b></p><p>When would ' + esc(info.chosen) +
+        ' fit? ' + esc(info.cue) + '</p><p>Which fact here points to ' + esc(info.expected) + ' instead?</p>';
 }
 function custom() {
     const filter = +$('#domain').value, mode = $('#mode').value, limit = +$('#length').value;
@@ -151,7 +160,7 @@ function options(list, selected, q, answer) {
         .map((opt, i) => {
         const match = selected && opt === q.answer;
         const wrong = opt === selected && !match;
-        return button('<b>' + 'ABCD'[i] + '</b><span>' + esc(opt) + '</span>' + (match ? ' ✓' : wrong ? ' ✕' : ''), () => answer(opt), 'option' + (match ? ' correct' : wrong ? ' wrong' : ''), selected ? 'disabled' : '');
+        return button('<b>' + 'ABCD'[i] + '</b><span>' + esc(q.labels?.[opt] ?? opt) + '</span>' + (match ? ' ✓' : wrong ? ' ✕' : ''), () => answer(opt), 'option' + (match ? ' correct' : wrong ? ' wrong' : ''), selected ? 'disabled' : '');
     })
         .join('');
 }
@@ -236,7 +245,7 @@ function tutorQuestion(s) {
         '</p><p><b>Auditor</b> · ' + esc(worked.test) + '</p><p><b>Operator</b> · ' + esc(lesson.coach?.action) +
         '</p></details></details>' : '';
     const feedbackPanel = selected ?
-        '<aside role="status"><b>Best answer · ' + esc(q.answer) + '</b><p>' + esc(q.why) + '</p>' +
+        '<aside role="status"><b>Best answer · ' + esc(q.labels?.[q.answer] ?? q.answer) + '</b><p>' + esc(q.why) + '</p>' +
             '<p>Your choice · ' + esc(selected) + ' — ' + esc(q.choices[selected]) + '</p>' + feedback(q, selected) +
             button('Continue', () => next(), 'primary next') +
             (m.days[q.day - 1].knowledge ? button('Study this concept', () => go('Library', q.day), 'link') : '') + lenses + '</aside>' : '';
@@ -307,16 +316,16 @@ export function question() {
             ? '<aside role="status"><b>' +
                 (selected === q.answer ? 'Correct' : 'Review this') +
                 ' · ' +
-                q.answer +
+                esc(q.labels?.[q.answer] ?? q.answer) +
                 '</b><p>' +
                 q.why +
                 '</p>' +
                 (selected !== q.answer
-                    ? '<p>Your choice · ' + selected + ' — ' + q.choices[selected] + '</p>'
+                    ? '<p>Your choice · ' + esc(q.labels?.[selected] ?? selected) + ' — ' + q.choices[selected] + '</p>'
                     : '') +
-                feedback(q, selected) + diagnosis(d, q.id, selected) +
+                contrastCue(q, selected) + feedback(q, selected) + diagnosis(d, q.id, selected) +
                 '<details><summary>Compare all options</summary>' +
-                s.options.map((o) => '<p>' + o + ' — ' + q.choices[o] + (d.coach ? '<br>Example · ' + example(q, o) : '') + '</p>').join('') +
+                s.options.map((o) => '<p>' + esc(q.labels?.[o] ?? o) + ' — ' + q.choices[o] + (d.coach ? '<br>Example · ' + example(q, o) : '') + '</p>').join('') +
                 '</details>' +
                 reading(d) +
                 (d.knowledge ? button('Explore this lesson', () => go('Library', d.day), 'link') : '') +
@@ -458,7 +467,7 @@ async function report() {
                 ' — ' +
                 q.choices[e.value] +
                 '</p><aside>' +
-                q.answer +
+                esc(q.labels?.[q.answer] ?? q.answer) +
                 ' · ' +
                 q.why +
                 feedback(q, e.value) +

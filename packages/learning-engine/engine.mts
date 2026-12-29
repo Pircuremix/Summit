@@ -119,9 +119,33 @@ export function confusions(model:Model) {
   return [...pairs.values()].sort((a,b)=>(b.high+b.count)-(a.high+a.count));
 }
 
+export function decisionKeys(model:Model, lesson:number, targets:string[]) {
+  const rank=(id:string)=>{
+    const i=targets.indexOf(model.bank[id].answer);
+    return i<0 ? targets.length : i;
+  };
+  return [10,11,12,13].map(i=>lesson+'.'+i).filter(id=>model.bank[id])
+    .sort((a,b)=>rank(a)-rank(b));
+}
+
+// A short, resumable set across different governance and operations decisions.
+export function leadership(model:Model) {
+  const days=[2,3,4,5,6,7,8,9,12,15,16,17,19,21,22,23,30,37,39,54,62,66,
+    67,68,69,70,73,75,76,77,78,81,83,85,86,87,89,90,97,98];
+  const rank=(id:string)=>{
+    const last=model.history[id]?.at(-1);
+    return last ? (last.value===model.bank[id].answer ? 2 : 0) : 1;
+  };
+  const compare=(a:string,b:string)=>rank(a)-rank(b) ||
+    (model.history[a]?.at(-1)?.at??0)-(model.history[b]?.at(-1)?.at??0);
+  return days.map(n=>decisionKeys(model,n,[]).sort(compare)[0])
+    .filter(Boolean).sort(compare).slice(0,8);
+}
+
 export function remediate(model:Model, entry:Pair) {
   const recalls=[entry.expected,entry.chosen].map(([term])=>recallKey(model,entry.day,term));
-  const cases=['10','11'].map(index=>entry.day+'.'+index);
+  const targets=[entry.expected[0],entry.chosen[0]];
+  const cases=decisionKeys(model,entry.day,targets).slice(0,2);
   return [...recalls,...cases];
 }
 
@@ -150,7 +174,7 @@ export function mixedCases(model:Model, limit=10) {
     return e ? (e.value===model.bank[key].answer ? e.at : e.at-1e13) : 0;
   };
   for (const n of model.done) {
-    const keys=[n+'.10',n+'.11'];
+    const keys=[10,11,12,13].map(i=>n+'.'+i).filter(id=>model.bank[id]);
     const key=keys.sort((a,b)=>priority(a)-priority(b))[0];
     buckets[model.bank[key].domain-1].push(key);
   }

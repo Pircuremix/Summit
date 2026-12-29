@@ -42,6 +42,52 @@ def recall_cue(meaning):
     return meaning
 
 
+def apply_revisions(bank, revisions):
+    """Retire a specific revision without rewriting answer text in the event log."""
+    replacements = {}
+    for key, edit in revisions.items():
+        q = bank[key]
+        if revision(q) == edit.get("replacement"):
+            continue
+        if revision(q) != edit["previous"] or not edit["reason"].strip():
+            raise ValueError("Stale retirement " + key)
+        if set(edit) - {"previous", "replacement", "stem", "labels", "reason"}:
+            raise ValueError("A key change requires an event migration " + key)
+        revised = dict(q)
+        for field in ("stem", "labels"):
+            if field in edit:
+                revised[field] = edit[field]
+        labels = revised.get("labels", {})
+        shown = [labels.get(o, o) for o in q["choices"]]
+        if (not set(labels) <= set(q["choices"]) or len({o.strip().casefold() for o in shown}) != 4
+                or any(not v.strip() or "<" in v or ">" in v for v in [*shown, revised["stem"]])
+                or ("stem" in edit and not revised["stem"].endswith("?")) or edit.get("replacement") != revision(revised)
+                or edit["previous"] == edit["replacement"]):
+            raise ValueError("Quarantined revision has no valid replacement " + key)
+        replacements[key] = revised
+    bank.update(replacements)
+
+
+def applied_cases(days, bank):
+    """Each concept has exactly one keyed scenario across practice and final."""
+    for d in days:
+        n = d["day"]
+        items = d["knowledge"]["books"].pop("applied")
+        terms = dict(d["terms"])
+        tested = {bank[f"{n}.{i}"]["answer"] for i in (10, 11)} | {d["final"]["answer"]}
+        if len(items) != 2 or {x["answer"] for x in items} != set(terms)-tested:
+            raise ValueError(f"Application coverage mismatch {n}")
+        for i, item in enumerate(items, 12):
+            key = f"{n}.{i}"
+            if (set(item) != {"answer","why","stem"} or not item["stem"].endswith("?")
+                    or min(len(item["why"]),len(item["stem"])) < 30
+                    or any(c in item["stem"]+item["why"] for c in "<>")):
+                raise ValueError("Invalid application case " + key)
+            others = sorted(set(terms)-{item["answer"]},key=lambda t:revision([key,t]))
+            choices = {t:terms[t] for t in sorted([item["answer"], *others[:3]])}
+            bank[key] = dict(**item, id=key, day=n, domain=d["domain"], kind="Case", choices=choices)
+
+
 def audit(days, bank):
     """Cross-check all four choices and link every paired question to its evidence."""
     seen = set()
@@ -55,7 +101,7 @@ def audit(days, bank):
         if coach["prompt"].casefold() in seen:
             raise ValueError(f"Duplicate decision {n}")
         seen.add(coach["prompt"].casefold())
-        for i in range(12):
+        for i in range(14):
             key = f"{n}.{i}"
             q = bank[key]
             lookup = reverse if 5 <= i < 10 else terms
@@ -67,13 +113,14 @@ def audit(days, bank):
                     raise ValueError(f"Unexplained alternative {key}")
             if i < 10:
                 partner = bank[f"{n}.{(i+5)%10}"]
-                if lookup[q["answer"]] != partner["answer"] or not q["stem"].endswith(
+                rewrite = d.get("revisedCues", {}).get(key)
+                if lookup[q["answer"]] != partner["answer"] or not (q["stem"] == rewrite or q["stem"].endswith(
                     partner["answer"] + "?" if i >= 5 else recall_cue(partner["answer"])
-                ):
+                )):
                     raise ValueError(f"Recall mismatch {key}")
         if bank[f"{n}.10"]["answer"] == bank[f"{n}.11"]["answer"]:
             raise ValueError(f"Case pair lacks transfer {n}")
-    if len(bank) != len(days) * 12:
+    if len(bank) != len(days) * 14:
         raise ValueError("Unexpected item count")
 
 
@@ -101,7 +148,7 @@ def scope(days, bank, profile, sources, objectives):
     for index, ed in enumerate(profile["editions"]):
         for task in sorted(objectives):
             linked = [d for d in days if task in d.get("tasks", {})]
-            ids = [f"{d['day']}.{i}" for d in linked for i in range(12)]
+            ids = [f"{d['day']}.{i}" for d in linked for i in range(14)]
             key = ed["date"] + "/" + task
             rows[key] = dict(
                 objective=task, effective=ed["date"], source=sources[index][1],
@@ -292,7 +339,28 @@ def knowledge(folder, days, bank, profile):
     if profile["slug"] == "cissp":
         check_clinic(profile["history"], library["companion"])
         book_plan(days, library["companion"])
+        revisions = library.get("revisions", {})
+        apply_revisions(bank, revisions)
+        for key, edit in revisions.items():
+            if "stem" in edit:
+                q = bank[key]
+                lesson = days[q["day"]-1]
+                if q["kind"] == "Recall":
+                    lesson.setdefault("revisedCues", {})[key] = q["stem"]
+                elif key.endswith(".10"):
+                    lesson["case"] = q["stem"]
         reserved(days, bank)
+        applied_cases(days, bank)
+        names = library["displayNames"]
+        for d in days:
+            n = d["day"]
+            if str(n) in library["previousFinal"]:
+                d["previousFinal"] = library["previousFinal"][str(n)]
+            for q in (bank[f"{n}.12"], bank[f"{n}.13"], d["final"]):
+                labels = {a:names[a] for a in q["choices"] if a in names}
+                if labels:
+                    q["labels"] = labels
+            d["finalCode"] = revision(d["final"])[:16]
     if research:
         raise ValueError("Unmapped research lead")
     if used != set(refs):

@@ -16,7 +16,7 @@ print(json.dumps(dict(days=s.DAYS,bank=s.BANK,profile=s.PROFILE,domains=s.DOMAIN
 initialize(payload);
 const nodes = graph(m);
 assert.equal(nodes.length, 500);
-assert.equal(new Set(nodes.flatMap((n) => n.keys)).size, 1200);
+assert.equal(new Set(nodes.flatMap((n) => n.keys)).size, 1400);
 for (const n of nodes) {
   assert.equal(n.prerequisites.length, 2);
   assert.ok(n.keys.includes(recommend([n])[0]));
@@ -162,7 +162,7 @@ for(const future of [false,true]){
   }
   assert.equal(domains.size,8);
 }
-console.log('Tutor checked all 3,600 wrong choices, nested misses, learning direction and both editions');
+console.log('Tutor checked all 4,200 wrong choices, nested misses, learning direction and both editions');
 
 import {trace,estimate,adaptiveOrder} from '../packages/learning-engine/evidence.mjs';
 initialize({...payload,events:[]});
@@ -194,3 +194,21 @@ for (const {weights} of m.profile.editions){
   }
 }
 await import('./students.mjs').then(s=>s.simulate(payload));
+
+import {leadership,decisionKeys} from '../packages/learning-engine/engine.mjs';
+initialize({...payload,events:[]});
+const round=leadership(m);
+assert.equal(round.length,8);
+assert.equal(new Set(round.map(id=>m.bank[id].day)).size,8);
+const decision=m.bank['98.13'];
+const wrongChoice=Object.keys(decision.choices).find(v=>v!==decision.answer);
+initialize({...payload,events:[{...win(decision.id,'lead',now),value:wrongChoice}]});
+assert.equal(leadership(m)[0],decision.id);
+for(const d of m.days) {
+  for(const qid of decisionKeys(m,d.day,[])) {
+    const q=m.bank[qid];
+    assert.equal(decisionKeys(m,d.day,[q.answer])[0],qid);
+    assert.equal(q.kind,'Case');
+    assert.notEqual(qid,d.final.id);
+  }
+}

@@ -63,3 +63,9 @@ Create and list local snapshots. Merge a selected snapshot into current progress
 ## Studio
 
 Search the editorial preview by ID, question, answer, objective, reference or flag. Keys are visible. Use the blind export for independent solving. Reviewing an item in Studio does not approve it or prove it is unseen in practice.
+
+## Applied study in 2.9
+
+In a day open Two applied decisions to attempt the new pair without changing checkpoint requirements. In Library use Apply this lesson to try all four routine cases. Practice leadership decisions selects one situation per lesson across eight lessons. Say who can decide, what limits their options and which fact would change your answer. When wrong, compare the example for your chosen concept to the decisive clue. A retry uses the normal answer log.
+
+Review → First attempts on routine cases counts only the first response per routine decision across all modes. Read correct, attempted and unseen together. Studio → Academic audit filters the routine list by form, evidence and wording flags. Search results are capped at 40 displayed rows. The open item stays selected until another is chosen. Expand choices to inspect distractor context. Use the keyed report for reserved items.

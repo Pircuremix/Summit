@@ -166,7 +166,7 @@ export function firstAttempts(days, events) {
         const d = days[+e.key - 1];
         if (!d?.final)
             continue;
-        const entry = e.value.split('\n').find(line => line.startsWith('[Final ' + d.finalCode + '] '));
+        const entry = e.value.split('\n').find(line => [d.finalCode, d.previousFinal].some(code => code && line.startsWith('[Final ' + code + '] ')));
         const match = entry?.match(/^\[Final [a-f0-9]{16}\] ([0-3]) (low|medium|high) (\d{1,8})$/);
         if (!match)
             continue;
@@ -210,7 +210,7 @@ function finalTest() {
         '<article><h2>' + esc(q.stem) + '</h2><label for="certainty">Confidence</label>' +
         '<select id="certainty" required><option value="">Choose confidence</option><option value="low">Guessing</option>' +
         '<option value="medium">Somewhat sure</option><option value="high">Confident</option></select>' +
-        '<div class="reserve-options">' + order.map(i => button(esc(options[i]), async () => {
+        '<div class="reserve-options">' + order.map(i => button(esc(q.labels?.[options[i]] ?? options[i]), async () => {
         const certainty = $('#certainty');
         if (!certainty.reportValidity())
             return;
@@ -222,6 +222,17 @@ function finalTest() {
         await save({}, [record('journal', d.day, value)]);
         finalTest();
     })).join('') + '</div></article>' + button('Pause assessment', () => go('Review')), true);
+}
+function firstDecisions() {
+    const rows = m.domains.map((name, i) => {
+        const pool = m.items.filter(q => q.kind === 'Case' && q.domain === i + 1);
+        const tried = pool.filter(q => m.history[q.id]?.length);
+        const hits = tried.filter(q => correct(m.history[q.id][0])).length;
+        return '<p>' + esc(name) + ' · ' + hits + '/' + tried.length + ' correct · ' + (pool.length - tried.length) + ' unseen</p>';
+    });
+    return '<details><summary>First attempts on routine cases</summary>' +
+        '<p>Each case counts once across all study modes. A retry cannot change this measure. Small samples are unstable.</p>' +
+        rows.join('') + '</details>';
 }
 export function evidencePanel() {
     const now = Date.now();
@@ -241,8 +252,8 @@ export function evidencePanel() {
         '</p><p>' + schedule.length + ' model reviews due · ' + gaps.length + ' repeated confusions needing attention.</p>' +
         (urgent ? '<p>Suggested focus · ' + esc(urgent.node.term) + ' · Day ' + urgent.node.day + '</p>' +
             button('Study the suggested topic', () => go('Library', urgent.node.day)) : '') +
-        '<details><summary>Learning evidence by day</summary><p>All modes contribute. Recognition requires a correct response. Distinction uses different question forms. Application also needs a correct first encounter with a case outside a same-day retry. Retention and proficiency require one and two delayed successes. A miss resets the sequence. Overdue evidence can fall back. Some terms have no direct case. Checkpoints and written work are separate.</p>' +
-        roadmap + '</details></article>';
+        '<details><summary>Learning evidence by day</summary><p>All modes contribute. Recognition requires a correct response. Distinction uses different question forms. Application also needs a correct first encounter with a case outside a same-day retry. Retention and proficiency require one and two delayed successes. A miss resets the sequence. Overdue evidence can fall back. Some terms have a case only in the reserved assessment. Checkpoints and written work are separate.</p>' +
+        roadmap + '</details>' + firstDecisions() + '</article>';
 }
 export function readiness() {
     if (!m.days[0]?.final)
@@ -271,7 +282,7 @@ export function readiness() {
         primary(complete ? 'Review final answers' : list.length ? 'Resume reserved cases' : 'Start reserved cases', finalTest) + '</article>';
 }
 const closing = [
-    'Review the seven qualifiers. Defend one escalation and one immediate safety decision.',
+    'Review the eight qualifiers. Defend one escalation and one immediate safety decision.',
     'Complete a timed rehearsal in Practice. Reserve a separate session for corrections.',
     'Rebuild weak concepts. Explain why the most tempting alternative fails.',
     'Complete a second timed rehearsal. Compare pacing and confidence with day 95.',

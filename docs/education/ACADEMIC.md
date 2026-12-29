@@ -8,7 +8,7 @@ Read the [teaching plan](../../quality/EDUCATION.md), [evidence register](../../
 2. Record the claim, scope, edition, governing authority, section, exceptions and access date. Use issuer documents for exam scope, governing standards or regulators for technical and legal claims, and lawful editions of teaching materials for explanations. Do not publish paid text or recalled questions. The 2026-12-28 book inventory has 295 provisional literal or alias matches, plus 205 research leads. Neither count is a factual approval.
 3. Run python3 tools/impact.py with a URL fragment before and after changing a source. Save the union of dependent scope rows, lessons, terms and ordinary and reserved IDs for review. The reverse index is conservative at lesson granularity. It identifies candidates, including linked lessons. It cannot identify a changed passage at an unchanged URL automatically. Invalidate affected approvals and re-read the passage. Use python3 tools/audit.py day-12 for an example ID lookup.
 4. Define an observable decision with the actor, constraints, relevant time and authority. Draft an original scenario and a counterfactual. Give each distractor a function such as wrong actor, wrong sequence, excessive cost, or a valid response to different facts. Record what would make each one correct. Protect stable IDs and historical choice text.
-5. Run python3 tools/review.py --blind for shuffled unkeyed tasks. A qualified independent solver receives only the blind packet. Record reasoning before comparing with python3 tools/review.py. A disagreement or two defensible options blocks approval. Withdraw a disputed live prompt through a tested pack revision preserving historical interpretation. There is no automatic live quarantine. Do not silently change scoring history.
+5. Run python3 tools/review.py --blind for shuffled unkeyed tasks. A qualified independent solver receives only the blind packet. Record reasoning before comparing with python3 tools/review.py. A disagreement or two defensible options blocks approval. Withdraw a disputed live prompt through a tested pack revision preserving historical interpretation. Use a hash-bound retirement for wording edits and refuse a mismatched replacement. Do not silently change scoring history.
 6. Check all alternate choices, wording, semantic overlap, numeric recomputation, accessibility and transfer to unfamiliar situations. Record evidence in quality/reviews.json, quality/final-reviews.json and quality/scope-reviews.json using quality.reviewed and education.signed_scope. A filled field is not authentication of a reviewer. Independently verify identity and competence in the PR.
 7. Run both quality commands and publish the counts. Only a clean strict gate plus independent evidence, approved manifest and publication checks allow course approval. Current practice is supplemental. Objective 3.7 remains external.
 
@@ -21,7 +21,7 @@ Read the [teaching plan](../../quality/EDUCATION.md), [evidence register](../../
 | 3 | Repeated substitutions and confident misses in Expedition and Review. Validate diagnoses |
 | 4 | Contrast, retrieval, alternate decision and retry. Expand instructor-specific interventions |
 | 5 | Experimental one-parameter difficulty model. Item calibration and discrimination estimates remain open |
-| 6 | 1,200 routine questions. Target 5,000 independently authored and reviewed. Generated drills excluded |
+| 6 | 1,400 routine questions. Target 5,000 independently authored and reviewed. Generated drills excluded |
 | 7 | Blind and keyed pipelines, flags, revision checks and review ledgers. Approval outstanding |
 | 8 | Management cases, decision owner and acceptance tests. Additional management bank needed |
 | 9 | Distractor examples and contrast feedback. Individual rationale verification remains open |
@@ -30,7 +30,7 @@ Read the [teaching plan](../../quality/EDUCATION.md), [evidence register](../../
 | 12 | 100 changed-context cases and seminar counterfactuals. Test generalization |
 | 13 | Earlier lesson prioritization after repeated misses. Curate finer prerequisite edges |
 | 14 | Plain language, manager, operator and auditor perspectives. Expand executive and examiner explanations |
-| 15 | Seven levels with delayed evidence. Case coverage is incomplete |
+| 15 | Seven levels with delayed evidence. Every concept has one keyed case across both pools. More unseen measures are needed |
 | 16 | 100–150 adaptive routine rehearsal and separate 100 reserved cases. Target 500 independently reviewed reserved items |
 | 17 | Domain results, delayed rechecks, recent gaps and challenge progress. No passing estimate |
 | 18 | Tutor evidence across 100 days. Preserve checkpoints and written work. Automatic workload planning remains open |
@@ -38,3 +38,11 @@ Read the [teaching plan](../../quality/EDUCATION.md), [evidence register](../../
 | 20 | Source impact, documentation gates and synthetic runs. Independent educational outcome studies remain open |
 
 Before expanding counts, migrate fixed loader, item IDs, cross-links, event validation, exam quotas, pack schema, installer and update tests together. Never inflate counts with permutations. Follow [learning research guidance](https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/20072004.pdf) and [testing standards](https://www.testingstandards.net/) as starting references. Validate any proposed score interpretation with its intended population.
+
+## Review protocol for course 1.6.0
+
+1. Run python3 tools/review.py and keep the result separate from blind work. The integrity section lists 100 lessons, 500 term links, 1,500 decisions and 124 edition assignments. Inspect the evidence URL and section in context. A related source or vocabulary match is a research lead. For each edition compare every issuer example with the linked instruction, retrieval, decision and feedback. Record uncovered exceptions explicitly. Leave unmapped rows open.
+2. Send only the output of python3 tools/review.py --blind to an independent subject specialist. Require one JSON object per line with code, choice (exact displayed text), solver, reason, section and ambiguity. Record “none” only when no ambiguity remains. Freeze responses before revealing keys. Keep identifying details private.
+3. Pipe the responses to python3 tools/compare_review.py. It rejects duplicate or stale codes and empty evidence. Resolve every adjudicate ID, including any ambiguous agreement, and every missing response. Compare the reasoning and primary passage manually. Map displayed choices back to their underlying keys for the signed ledgers. The tool never writes approvals. Confirm conflicts of interest and preserve the original decision outside the public repo.
+4. Investigate token overlap at Jaccard 0.52 or higher with at least three distinct tokens after aliasing. Check false positives caused by opposite directions and antonyms. Also search manually for equivalent ideas using different words. Inspect all four options and explain the one fact that makes each competing concept fail here. Category and example hints are author guidance only.
+5. Preserve old choice values. In readings.json record the previous digest, reason, replacement digest and revised stem or labels. A structural disagreement blocks loading. For a scoring change design a separate versioned identity and migration. Re-run both gates, the blind export and the full browser and update matrix. Never infer approval from cleared flags.

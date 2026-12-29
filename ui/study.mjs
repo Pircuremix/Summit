@@ -123,6 +123,7 @@ export function lesson(d, reveal = false) {
             ...shuffle([0, 1, 2, 3, 4]).map((i) => n + '.' + (i + (Math.random() < 0.5 ? 5 : 0))),
             n + '.11',
         ], n)) +
+        (m.bank[n + '.12'] ? button('Two applied decisions', () => begin([n + '.12', n + '.13'])) : '') +
         '</article>';
     const field = d.workshop?.[+m.future];
     show(button('← All lessons', course, 'link') +

@@ -13,13 +13,14 @@ export interface Knowledge {
   accessed:string; contents:string; sample:string; practice:string;
 }
 export interface Day {
-  knowledge?:Knowledge; final?:Question; finalCode?:string;
+  knowledge?:Knowledge; final?:Question; finalCode?:string; previousFinal?:string;
   coach?:{prompt:string;action:string;evidence:string;examples:Record<string,string>};
   tasks?:Record<string,[string,string,string]>;
   day: number; domain: number; obj: string; title: string; terms: Term[];
   why: string; case: string; workshop: Term[]; reading: string; contrast: string; parents: number[];
 }
 export interface Question {
+  labels?:Record<string,string>;
   id: string; day: number; domain: number; stem: string; answer: string;
   choices: Record<string,string>; kind: string; why: string;
 }
@@ -56,7 +57,9 @@ export interface Payload {
   sources:[string,string,string][]; events:Entry[]; state:Partial<State>; revision:number;
   bank:Record<string,Question>; pending:boolean; shared:boolean; safe:boolean; encrypted:boolean;
   apiVersion:number; version:string; courseVersion:string; dbVersion:number; enhanced:boolean;
-  catalogue:Record<string,{revision:string; status:string; flags:string[]}>;
+  catalogue:Record<string,{revision:string; status:string; flags:string[];
+    difficulty?:string;
+    distractors?:Record<string,{category:string;expected:string;chosen:string;cue:string}>}>;
 }
 export interface Model extends Payload {
   state:State; future:boolean; xp:number; exam:string; items:Question[]; domainItems:Question[][];

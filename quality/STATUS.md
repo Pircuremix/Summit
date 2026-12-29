@@ -11,8 +11,8 @@ The application is eligible for a software update when the required CI jobs pass
 | E1 | ISC2 outlines effective 2024-04-15 and 2027-04-15, linked in sources.json. Live job compares expected IDs, domain weights, dates and selected exam markers against HTML and PDF | Detect every subtopic or wording change, including additions. Verify online before scheduling an exam |
 | E2 / E3 | 100 core days across eight domains. 61 numbered objective tags out of 62. Ten worked numerical labs. Sixteen field exercises per edition. Timed sets of 100 or 125 with exact practice weights. | External 3.7. Objective tags do not establish depth across every example. Written reflections are self-assessed |
 | E4 | Goals, first-attempt accuracy, delayed recall, domain challenges, daily and weekly activity, recovery counts | No behavioral pilot or measurement of learning gains |
-| Q1 | 1,200 locked stems. 500 term pairs in two directions, plus 100 initial and 100 changed-context cases. All 4,800 options checked against local dictionaries. UI journey renders all prompts in the Node harness | Independent measurement of difficulty and distractor performance |
-| Q2 | Author comparison for each of the 100 case pairs in contrasts.txt. All numerical answers checked by separate calculations. Original 1,100 revisions unchanged | No independent item signoffs. 1,200 records open. Per-item authoritative factual evidence remains incomplete |
+| Q1 | 1,400 locked routine stems. 500 term pairs in two directions, plus 100 initial and 100 changed-context and 200 applied cases. All 5,600 options checked against local dictionaries. UI journey renders all prompts in the Node harness | Independent measurement of difficulty and distractor performance |
+| Q2 | Author comparison for each of the 100 case pairs in contrasts.txt. All numerical answers checked by separate calculations. See 2.9 revision history below | No independent item signoffs. 1,400 routine records open. Per-item authoritative factual evidence remains incomplete |
 | Q3 | Incident studies link to GAO, FTC, AWS and Cloudflare primary accounts. Related controls and objective identifiers are available per day | Related reading does not verify every key |
 | M1 / M2 | CI and AI handoff. Two-edition loader tested with a synthetic second pack, alternate namespace and invalid slug | New issuers require custom source checks. Only CISSP ships |
 
@@ -71,3 +71,9 @@ Starting from 14 shared reports, added 86 new case discussions and reassigned ea
 | 60.0–4, 60.10–11, 79.1, 79.3–4, 79.10–11, 95.1, 95.3–4, 95.10 | Acronym sets make the descriptive option stand out. Retain canonical names for history. Test recognition with labels hidden and compare distractor performance before rewriting. |
 
 The 41 retained flags are unresolved. This triage by the author supplies no blind approval. All 1,300 items and 124 scope checks remain pending. Objective 3.7 stays external.
+
+## 2.9 superseding audit · 2026-12-28
+
+The 41 previous wording flags have hash-bound replacements. All 1,500 items now clear the three lexical screens. Five overlap pairs require contextual review. Check 13.1 and 13.2 for control timing, 29.0 and 29.1 for direction, 49.5 and 49.6 for channel placement and 55.0 and 55.1 against 55.2 for authentication factors. All 4,500 distractors have a concept and example. No independent approval is implied.
+
+The 200 new cases are original applications of the lesson definitions and linked reading leads in readings.json. Sections in the keyed report require passage verification. All 1,400 routine and 100 reserved items plus 124 scope rows await independent clearance. Objective 3.7 is external. No claim of syllabus completeness or score calibration.

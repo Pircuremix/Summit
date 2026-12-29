@@ -14,10 +14,10 @@ class Tests(unittest.TestCase):
     def test_blueprint(self):
         self.assertEqual(sum("workshop" in d for d in s.DAYS),16)
         self.assertEqual(list(collections.Counter(d['domain'] for d in s.DAYS).values()),[16,10,13,13,13,12,13,10])
-        self.assertEqual(len(set(q['stem'] for q in s.BANK.values())),1200)
+        self.assertEqual(len(set(q['stem'] for q in s.BANK.values())),1400)
         for n,day in enumerate(s.DAYS,1):
             self.assertEqual(day['day'],n)
-            for i in range(12):
+            for i in range(14):
                 q=s.BANK[f'{n}.{i}']
                 self.assertEqual(len(q['choices']),4)
                 self.assertIn(q['answer'],q['choices'])
