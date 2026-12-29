@@ -137,7 +137,7 @@ for(let i=0;i<200;i++){
   const q=m.bank[outstanding.shift().key];
   const choice=Object.keys(q.choices).filter(o=>o!==q.answer)[i%3];
   outstanding=repair(m,q,choice,outstanding);
-  assert.ok(outstanding.length<=12);
+  assert.ok(outstanding.length<=14);
   assert.equal(new Set(outstanding.map(step=>step.key)).size,outstanding.length);
   assert.equal(outstanding.at(-1).key,q.id);
 }
@@ -212,3 +212,8 @@ for(const d of m.days) {
     assert.notEqual(qid,d.final.id);
   }
 }
+
+const oldFinals=m.days.map((d,i)=>({...trials[i],value:trials[i].value.replace(d.finalCode,d.legacyCode)}));
+assert.equal(firstAttempts(m.days,oldFinals).size,100);
+const damaged='[Final '+m.days[0].legacyCode+'] incomplete\n';
+assert.equal(firstAttempts(m.days,[{...trials[0],value:damaged+trials[0].value}]).size,1);

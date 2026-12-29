@@ -174,11 +174,13 @@ export function firstAttempts(days:Day[], events:Entry[]) {
     if (e.kind!=='journal' || result.has(+e.key)) continue;
     const d=days[+e.key-1];
     if (!d?.final) continue;
-    const entry=e.value.split('\n').find(line=>[d.finalCode,d.previousFinal].some(code=>code && line.startsWith('[Final '+code+'] ')));
-    const match=entry?.match(/^\[Final [a-f0-9]{16}\] ([0-3]) (low|medium|high) (\d{1,8})$/);
+    const codes=[d.finalCode,d.legacyCode,d.previousFinal];
+    const match=e.value.split('\n')
+      .map(line=>line.match(/^\[Final ([a-f0-9]{16})\] ([0-3]) (low|medium|high) (\d{1,8})$/))
+      .find(row=>row && codes.includes(row[1]));
     if (!match) continue;
-    const selected=Object.keys(d.final.choices)[+match[1]];
-    result.set(d.day,{day:d,selected,hit:selected===d.final.answer,confidence:match[2],elapsed:+match[3]});
+    const selected=Object.keys(d.final.choices)[+match[2]];
+    result.set(d.day,{day:d,selected,hit:selected===d.final.answer,confidence:match[3],elapsed:+match[4]});
   }
   return result;
 }
@@ -188,7 +190,7 @@ function scoreText(set:Attempt[]) {
   return hits+'/'+set.length+' · '+percent(hits,set.length);
 }
 
-function finalTest() {
+export function finalTest() {
   start('Practice');
   const previous=firstAttempts(m.days,m.events);
   const pending=m.days.filter(d=>d.final && !previous.has(d.day));
@@ -197,8 +199,8 @@ function finalTest() {
       [...previous.values()].map(({day,selected,hit})=>{
         const q=day.final!;
         return '<article>'+tag('Day '+day.day+' · '+(hit?'Correct':'Revisit'))+'<h2>'+esc(q.stem)+
-          '</h2><p>Your answer · '+esc(selected)+'</p><b>'+esc(q.answer)+'</b><p>'+esc(q.why)+'</p>'+
-          Object.keys(q.choices).filter(t=>t!==q.answer).map(t=>'<p>'+esc(t)+' would fit · '+esc(day.coach!.examples[t])+'</p>').join('')+
+          '</h2><p>Your answer · '+esc(q.labels?.[selected]??selected)+'</p><b>'+esc(q.labels?.[q.answer]??q.answer)+'</b><p>'+esc(q.why)+'</p>'+
+          Object.keys(q.choices).filter(t=>t!==q.answer).map(t=>'<p>'+esc(q.labels?.[t]??t)+' would fit · '+esc(day.coach!.examples[t])+'</p>').join('')+
           button('Revisit concepts',()=>go('Library',day.day))+'</article>';
       }).join(''));
     return;

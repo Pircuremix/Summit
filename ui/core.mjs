@@ -12,6 +12,11 @@ export const bar = (n, total, label = 'Progress') => '<progress aria-label="' + 
 export const link = ([title, url]) => '<a target="_blank" rel="noreferrer" href="' + esc(url) + '">' + esc(title) + ' ↗</a>';
 export const heading = (label, title, caption = '') => tag(label) + '<h1>' + title + '</h1>' + (caption ? '<p>' + caption + '</p>' : '');
 let pages = {};
+let shortcuts = {};
+const hotkeys = {
+    Today: 'T', Course: 'C', Practice: 'P', Review: 'R', Labs: 'L', Statistics: 'S', Goals: 'G',
+    Library: 'B', Expedition: 'E', Insights: 'I', Notebook: 'N', Timer: 'F', Recovery: 'U', Studio: 'A', Settings: 'O',
+};
 let actions = [];
 let busy = false;
 let queuedPage;
@@ -40,6 +45,8 @@ function status(message = '') {
                 : m.shared
                     ? 'Saved · folder sync'
                     : 'Saved locally');
+    if (m.studyProfile)
+        $('#status').textContent += ' · ' + m.studyProfile;
     $('#status').classList.toggle('pending', m.pending);
 }
 export function start(page, locked = false) {
@@ -68,14 +75,14 @@ export function start(page, locked = false) {
             ? tag('Study')
             : index === 5
                 ? tag('Progress')
-                : index === 7
+                : index === 9
                     ? tag('Workspace')
                     : '') +
             button(icon(name) + name, pages[name], name === page ? 'active' : '', name === page ? 'aria-current="page"' : ''))
             .join('');
     $('#tools').innerHTML = locked
         ? 'Timed rehearsal'
-        : button('Actions · Ctrl K', palette, 'link') +
+        : button('Find actions · Ctrl K', palette, 'link') +
             button(icon('Search') + 'Find a lesson <kbd>/</kbd>', search, 'searchBtn');
     $('footer').textContent =
         'Summit ' + m.version + '   ·   Independent ' + m.profile.name + ' study';
@@ -127,10 +134,12 @@ export function bindDraft(day) {
 function palette() {
     const dialog = document.createElement('dialog');
     dialog.className = 'palette';
+    dialog.setAttribute('aria-label', 'Quick actions');
     dialog.innerHTML =
         '<h2>Quick actions</h2><input aria-label="Find action" placeholder="Type to filter…"><section></section><small>Ctrl K · Actions &nbsp; / · Search &nbsp; 1–4 · Answer &nbsp; Enter · Continue &nbsp; Esc · Close</small>';
     const commands = {
         ...pages,
+        ...shortcuts,
         [m.state.focus ? 'Exit focus mode' : 'Focus mode']: async () => {
             await save({ focus: !m.state.focus });
             document.documentElement.classList.toggle('minimal', !!m.state.focus);
@@ -141,11 +150,10 @@ function palette() {
     function list() {
         section.replaceChildren();
         for (const [name, action] of Object.entries(commands)) {
-            if (!name.toLowerCase().includes(input.value.toLowerCase()))
+            if (!input.value.toLowerCase().trim().split(/\s+/).every(word => name.toLowerCase().includes(word)))
                 continue;
             const item = document.createElement('button');
-            const shortcuts = { Today: 'T', Course: 'C', Practice: 'P', Review: 'R', Labs: 'L', Statistics: 'S',
-                Goals: 'G', Library: 'B', Expedition: 'E', Insights: 'I', Notebook: 'N', Timer: 'F', Recovery: 'U', Studio: 'A' };
+            const shortcuts = m.state.hotkeys === false ? {} : hotkeys;
             item.textContent = name;
             if (shortcuts[name]) {
                 const label = document.createElement('kbd');
@@ -164,6 +172,8 @@ function palette() {
             };
             section.append(item);
         }
+        if (!section.childElementCount)
+            section.textContent = 'No matching action. Try tutor, case or lesson.';
     }
     input.oninput = list;
     input.onkeydown = (e) => {
@@ -176,7 +186,8 @@ function palette() {
     dialog.showModal();
     input.focus();
 }
-export function mount(routes) {
+export function mount(routes, commands = {}) {
+    shortcuts = commands;
     pages = routes;
     onSave(status);
     document.addEventListener('click', async (e) => {
@@ -254,9 +265,7 @@ export function mount(routes) {
             palette();
         }
         else if (m.state.hotkeys !== false && $('#tools button') && /^[a-z]$/.test(e.key) && !e.shiftKey) {
-            const target = { t: 'Today', c: 'Course', p: 'Practice', r: 'Review', l: 'Labs', s: 'Statistics', g: 'Goals',
-                b: 'Library', e: 'Expedition', i: 'Insights', n: 'Notebook', f: 'Timer', u: 'Recovery', a: 'Studio' };
-            const page = target[e.key];
+            const page = Object.keys(hotkeys).find(name => hotkeys[name] === e.key.toUpperCase());
             if (page && !e.target.closest('[role=tablist],dialog')) {
                 e.preventDefault();
                 [...document.querySelectorAll('nav button')].find(b => b.textContent.trim() === page)?.click();
@@ -267,7 +276,7 @@ export function mount(routes) {
             $('#tools .searchBtn').click();
         }
         else if (/^[1-4]$/.test(e.key)) {
-            document.querySelectorAll('.option')[Number(e.key) - 1]?.click();
+            document.querySelectorAll('.option, .reserve-options button')[Number(e.key) - 1]?.click();
         }
         else if (e.key === "Enter" && e.target === $('main')) {
             $('.next')?.click();

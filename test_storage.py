@@ -98,6 +98,9 @@ class Persistence(unittest.TestCase):
                        tutor=dict(phase="mix", pending=pending))
         self.store.commit(0, {"session": session}, [dict(note(1), kind="answer", key=q["id"], value=wrong)])
         self.assertEqual(self.open_store().snapshot()["state"]["session"], session)
+        full = [dict(key=k,phase="concept") for k in summit.BANK if k.startswith("1.") and k!=q["id"]]+pending[-1:]
+        self.assertEqual(len(full),14)
+        self.store.validate_session(dict(session,tutor=dict(phase="mix",pending=full)))
         for bad in ([], pending*2, [dict(key="2.0", phase="concept"), pending[-1]],
                     [dict(key="1.4", phase="invalid"), pending[-1]]):
             with self.assertRaises(ValueError):

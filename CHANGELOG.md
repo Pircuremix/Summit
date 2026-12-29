@@ -1,3 +1,11 @@
+# Summit 3.0.0 · Student rehearsal and decision practice
+
+- Run `env SUMMIT_PROFILE=fresh ~/.local/bin/summit` to create or reopen a local study profile. Use another new lowercase name to start again. Close Summit and launch normally to return to the default account. Named profiles disable folder sync.
+- Press Ctrl+K to find a lesson, tutor, incident, assessment or decision workshop. Both timed modes now select routine cases. Recall drills remain in the tutor and study sessions.
+- Updated explanations for all 1,500 items. Added a workshop with 16 action and responsibility problems. Existing choice IDs are preserved.
+- Versioned both item pools. Added individual option checks, a full-course browser rehearsal and a documented correction process. Independent academic approval is outstanding. No pass prediction.
+- Back up first. Keep sync peers on one version. Preserve new records for forward recovery. Older versions cannot interpret the new reserved journal codes. Roll back only against an isolated pre-upgrade snapshot with sync off.
+
 # Summit 2.9.0 · Applied decisions and academic audit
 
 - Two original cases per day bring routine practice to 1,400 questions. All 500 concepts now have one keyed case across practice and the separate 100 reserved decisions.

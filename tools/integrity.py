@@ -23,7 +23,7 @@ FAMILIES = (
     "decision approval approve", "audit auditor",
 )
 ALIASES={term:family.split()[0] for family in FAMILIES for term in family.split()}
-STOP=set("which what should would best matches description concept fits role this that directly most does following these with from after before during have specific their under into they appropriate must about describes when first activity each".split())
+STOP=set("which what should would best matches description concept fits role this that directly most does following these with from after before during have specific their under into they appropriate must about both clues statement describes when first activity each".split())
 
 
 def signature(text):

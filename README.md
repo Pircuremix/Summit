@@ -2,7 +2,7 @@
 
 [Start here without chat history](docs/START.md) · [All screens](docs/PRODUCT.md) · [Decision memory](docs/MEMORY.md) · [File register](docs/INVENTORY.md)
 
-For direct tutor startup use `env SUMMIT_TUTOR=1 ~/.local/bin/summit`. Review shows evidence for each day. Practice includes an experimental adaptive timed rehearsal with unused routine prompts. See [model boundaries](docs/education/MODELS.md).
+For direct tutor startup use `env SUMMIT_TUTOR=1 ~/.local/bin/summit`. Review shows evidence for each day. Practice includes an experimental adaptive timed rehearsal with unused routine scenarios. See [model boundaries](docs/education/MODELS.md).
 
 # Summit • CISSP
 
@@ -14,7 +14,9 @@ Select **Start adaptive tutor** on Today, Practice or Review. Click an answer or
 
 Each answer contributes to normal statistics, goals, spaced review and first-success XP. Lesson checkpoints and reserved assessment results stay separate. The model trains locally from your history. Practice uses Summit's original questions. It cannot reproduce the issuer's proprietary CAT, scoring or live items. For forward-only practice choose the timed rehearsal. See [model and verification](docs/education/adaptive-tutor.md).
 
-## Platform 2.9
+## Platform 3.0
+
+Run `env SUMMIT_PROFILE=fresh ~/.local/bin/summit` to create or reopen a local study profile. Use another new lowercase name to start again. Close Summit and launch normally to return to the default account. Named profiles disable folder sync. Open Practice for the decision workshop or press Ctrl+K and type “tutor”. [Remaining work](docs/OPEN.md) · [Student test protocol](TESTING.md) · [Question design](docs/education/ACADEMIC.md)
 
 Use Practice → Practice leadership decisions for eight situations or open a lesson for two additional cases. Review separates first attempts from retries. [Academic audit and review instructions](docs/education/ACADEMIC.md). Back up learner records before upgrading and upgrade every sync peer together. Older builds cannot interpret new .12 and .13 attempts. After recording these, preserve the current database and replicas for forward recovery. For rollback, use only an isolated pre-upgrade snapshot with sync disabled.
 

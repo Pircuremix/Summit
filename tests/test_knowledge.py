@@ -31,7 +31,7 @@ class Knowledge(unittest.TestCase):
             def load(lines, data):
                 (path / "knowledge.txt").write_text("\n".join(lines))
                 (path / "readings.json").write_text(json.dumps(data))
-                education.knowledge(path, deepcopy(s.DAYS), s.BANK, s.PROFILE)
+                education.knowledge(path, deepcopy(s.DAYS), s.course(refresh=False)[1], s.PROFILE)
 
             load(rows, registry)
             for field, invalid in [(0, "2"), (1, "0"), (2, "missing"), (3, ""), (4, "1"),

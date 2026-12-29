@@ -13,14 +13,14 @@ export interface Knowledge {
   accessed:string; contents:string; sample:string; practice:string;
 }
 export interface Day {
-  knowledge?:Knowledge; final?:Question; finalCode?:string; previousFinal?:string;
+  knowledge?:Knowledge; final?:Question; finalCode?:string; legacyCode?:string; previousFinal?:string;
   coach?:{prompt:string;action:string;evidence:string;examples:Record<string,string>};
   tasks?:Record<string,[string,string,string]>;
   day: number; domain: number; obj: string; title: string; terms: Term[];
   why: string; case: string; workshop: Term[]; reading: string; contrast: string; parents: number[];
 }
 export interface Question {
-  labels?:Record<string,string>;
+  form?:string; labels?:Record<string,string>;
   id: string; day: number; domain: number; stem: string; answer: string;
   choices: Record<string,string>; kind: string; why: string;
 }
@@ -50,7 +50,7 @@ export type Entry<K extends keyof Values = keyof Values> = {
 export type Answer = Entry<'answer'>;
 interface Edition {date:string; weights:number[]; domains:string[]; size:number; minutes:number}
 export interface Payload {
-  tutorStartup?:boolean;
+  studyProfile?:string; tutorStartup?:boolean;
   profile:{name:string; editions:Edition[]; reading:string; readingIndex:number; format:string;
     notice:string; history:[number[],string,string,string,string,string][]};
   domains:string[]; days:Day[]; labs:[number,string,string,number,string][];

@@ -73,7 +73,7 @@ def validate(base=None):
         raise ValueError("Stale handbook. Stage new paths and run python3 tools/handbook.py --write")
     if (ROOT/"apps/desktop/logo.svg").read_bytes() != (ROOT/"summit.svg").read_bytes():
         raise ValueError("Desktop and web icons differ")
-    routes = re.search(r"mount\(\{(.*?)\}\);", (ROOT/"app.ts").read_text(), re.S)[1]
+    routes = re.search(r"mount\(\{(.*?)\}(?:,\s*actions)?\);", (ROOT/"app.ts").read_text(), re.S)[1]
     product = (ROOT/CHAPTERS["Study"]).read_text()
     for route in re.findall(r"^\s*(\w+):", routes, re.M):
         if "\n## "+route+"\n" not in product:

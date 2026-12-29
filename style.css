@@ -1043,3 +1043,17 @@ article {
 .tutor .option {overflow-wrap:anywhere;white-space:normal;line-height:1.5}
 .tutor aside {margin-block:1rem}
 .tutor .option:enabled:hover {border-color:var(--accent)}
+
+/* Practice paths share a footer line when room permits. */
+.paths {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));
+  gap:1.5rem;
+}
+.paths > div {display:flex; flex-direction:column; align-items:flex-start}
+.paths button {margin-top:auto}
+.paths h2 {font-size:1.16rem}
+.paths p {color:var(--muted); font-size:.92rem}
+.paths .eyebrow {color:var(--accent)}
+.palette section button:focus-visible {background:var(--tint)}
+code {overflow-wrap:anywhere}

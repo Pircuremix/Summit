@@ -22,9 +22,18 @@ SAFE = os.getenv("SUMMIT_SAFE") == "1"
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 ROOT = Path(__file__).resolve().parent
-DATA = Path(os.environ.get("SUMMIT_HOME", Path.home() / ".local/share/summit"))
+def study_folder(root, profile):
+    if not profile:
+        return root
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,31}", profile):
+        raise ValueError("Use a study profile of 1–32 lowercase letters, digits or hyphens")
+    return root / "profiles" / profile
+
+
+STUDY_PROFILE = os.getenv("SUMMIT_PROFILE", "")
+DATA = study_folder(Path(os.environ.get("SUMMIT_HOME", Path.home() / ".local/share/summit")), STUDY_PROFILE)
 SYNC = (
-    Path(os.environ["SUMMIT_SYNC"]).expanduser() if os.getenv("SUMMIT_SYNC") and not SAFE else None
+    Path(os.environ["SUMMIT_SYNC"]).expanduser() if os.getenv("SUMMIT_SYNC") and not SAFE and not STUDY_PROFILE else None
 )
 import pack, catalogue, course_update
 import education
@@ -38,7 +47,7 @@ SPACE = PROFILE["slug"] + "-v1"
 DOMAINS = PROFILE["editions"][0]["domains"]
 
 
-def course():
+def course(refresh=True):
     days, bank = [], {}
     for n, row in enumerate((COURSE / "course.txt").read_text().splitlines(), 1):
         obj, title, case, raw, why = row.split("|")
@@ -87,6 +96,9 @@ def course():
     education.attach(COURSE, days, bank, PROFILE)
     education.tasks(COURSE, days, PROFILE)
     education.knowledge(COURSE, days, bank, PROFILE)
+    if refresh and PROFILE["slug"] == "cissp":
+        import item_design
+        item_design.refresh(days, bank)
     for ed in PROFILE["editions"]:
         for i, w in enumerate(ed["weights"], 1):
             if sum(d["domain"] == i for d in days) * 6 < round(w * ed["size"] / 100):
@@ -310,6 +322,7 @@ class Handler(BaseHTTPRequestHandler):
                     self.send(
                         dict(
                             apiVersion=1,
+                            studyProfile=STUDY_PROFILE,
                             courseVersion=(course_update.MANIFEST if BASE==ROOT and SLUG=="cissp"
                                 else json.loads((COURSE/"manifest.json").read_text())
                                 if (COURSE/"manifest.json").exists() else {}).get("version","local"),

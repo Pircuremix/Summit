@@ -43,8 +43,9 @@ export function examPool() {
     return shuffle(m.domainItems.flatMap((domain, i) => {
         const count = (weights[i] * size) / 100;
         const cases = shuffle(domain.filter((q) => q.kind === 'Case')).slice(0, Math.round(count));
-        const other = shuffle(domain.filter((q) => q.kind === 'Recall' && +q.id.split('.')[1] < 5));
-        return [...cases, ...other.slice(0, Math.round(count) - cases.length)].map((q) => q.id);
+        if (cases.length < Math.round(count))
+            throw Error('Insufficient scenarios in domain ' + (i + 1));
+        return cases.map(q => q.id);
     }));
 }
 export function resumeBanner() {
@@ -59,13 +60,34 @@ export function resumeBanner() {
         : (s.day ? 'Day ' + s.day + ' checkpoint' : 'Practice') + ' · ' + s.attempts + ' answered';
     return '<aside>' + row('<b>' + title + '</b>', primary('Resume session', resume)) + '</aside>';
 }
+export function workshop() {
+    const cases = m.items.filter(q => q.form === 'action');
+    const last = (id) => m.history[id]?.at(-1);
+    const rank = (id) => !last(id) ? 1 : last(id)?.value === m.bank[id].answer ? 2 : 0;
+    const ids = cases.map(q => q.id).sort((a, b) => rank(a) - rank(b) || (last(a)?.at ?? 0) - (last(b)?.at ?? 0));
+    if (!ids.length)
+        return go('Review');
+    return begin(ids.slice(0, 5));
+}
 export function practice() {
     start('Practice');
     const stars = m.state.stars;
+    const cases = m.items.filter(q => q.kind === 'Case');
+    const unseen = cases.filter(q => !m.history[q.id]?.length).length;
     show(heading('Question bank', 'Practice', 'Build recall or work through decisions. Choose how much to take on today.') +
         resumeBanner() +
         '<article class="tutor-start">' + row('<div><h2>One question at a time</h2>' +
         '<small>Practice continuously. Work through mistakes, then try again.</small></div>', tutorButton()) + '</article>' +
+        '<article class="paths">' +
+        '<div>' + tag('Make a decision') + '<h2>Pick the best action</h2>' +
+        '<p>Choose between practical alternatives. Misses return before new decisions.</p>' +
+        button('Decision workshop · 5 actions', workshop) + '</div>' +
+        '<div>' + tag('Lead a team') + '<h2>Leadership decisions</h2>' +
+        '<p>Identify the owner, constraint and evidence in eight situations.</p>' +
+        button('Practice leadership decisions', () => begin(leadership(m))) + '</div>' +
+        '<div>' + tag('Transfer to new cases') + '<h2>' + unseen + ' unseen</h2>' +
+        '<p>' + cases.length + ' routine scenarios · after your first try, review results by domain.</p>' +
+        button('See learning evidence', () => go('Review')) + '</div></article>' +
         '<div class="split"><article>' +
         tag('Adaptive') +
         '<h2>Build a session</h2><label for="domain">Domain</label><select id="domain">' +
@@ -82,13 +104,13 @@ export function practice() {
         primary('Start practice', custom) +
         '</article><div><article>' +
         tag('Timed rehearsal') +
-        '<h2>' +
+        '<p>Scenario practice · Original questions pending independent review. No official score.</p><h2>' +
         edition().size +
         ' questions</h2><p>' +
         edition().minutes +
         ' minutes · weighted by domain. Each response is final. Your deadline continues during a restart. This is a fixed set, not a scaled score.</p>' +
         button('Start timed rehearsal', () => beginExam()) +
-        '<h3>Adaptive timed practice</h3><p>100–150 unused practice items · 180 minutes. Difficulty and stopping rules are experimental. No pass prediction.</p>' +
+        '<h3>Adaptive timed practice</h3><p>100–150 unseen scenarios · 180 minutes. Difficulty and stopping rules are experimental. No pass prediction.</p>' +
         button('Start adaptive rehearsal', () => beginExam(true)) +
         '</article><article>' +
         tag('Your collection') +
@@ -97,8 +119,7 @@ export function practice() {
         ' saved questions</h2><p>Use the bookmark on a practice question to add it here.</p>' +
         (stars.length ? button('Practice saved', () => begin(shuffle([...stars]))) : '') +
         '</article></div></div>' +
-        '<article><h2>Leadership decisions</h2><p>Eight different situations. Identify the responsible party, the constraint and the evidence you would need. Missed decisions come first.</p>' +
-        button('Practice leadership decisions', () => begin(leadership(m))) + '</article>' + drillLink());
+        drillLink());
 }
 function contrastCue(q, selected) {
     const info = m.catalogue?.[q.id]?.distractors?.[selected];
@@ -246,7 +267,7 @@ function tutorQuestion(s) {
         '</p></details></details>' : '';
     const feedbackPanel = selected ?
         '<aside role="status"><b>Best answer · ' + esc(q.labels?.[q.answer] ?? q.answer) + '</b><p>' + esc(q.why) + '</p>' +
-            '<p>Your choice · ' + esc(selected) + ' — ' + esc(q.choices[selected]) + '</p>' + feedback(q, selected) +
+            '<p>Your choice · ' + esc(q.labels?.[selected] ?? selected) + ' — ' + esc(q.choices[selected]) + '</p>' + contrastCue(q, selected) + feedback(q, selected) +
             button('Continue', () => next(), 'primary next') +
             (m.days[q.day - 1].knowledge ? button('Study this concept', () => go('Library', q.day), 'link') : '') + lenses + '</aside>' : '';
     show(row(tag('Adaptive tutor · ' + (s.attempts + Number(!selected))), button('Pause', () => go('Today'), 'link')) +
@@ -258,7 +279,7 @@ function tutorQuestion(s) {
             question();
         }, 'link', 'aria-pressed="' + starred + '"')) + '</article>' +
         (previous ? '<details><summary>Previous answer · ' + s.hits + ' / ' + s.attempts + ' correct</summary><p>' +
-            esc(previous.stem) + '</p><b>' + esc(previous.answer) + '</b><p>' + esc(previous.why) + '</p></details>' : '') +
+            esc(previous.stem) + '</p><b>' + esc(previous.labels?.[previous.answer] ?? previous.answer) + '</b><p>' + esc(previous.why) + '</p></details>' : '') +
         '<details><summary>Why this question?</summary><p>' + reasons[tutor.phase] + '</p><p>Day ' + q.day +
         ' · Domain ' + q.domain + ' · ' + edition().date.slice(0, 4) + ' outline. Original practice questions. Training results are not an exam score.</p>' +
         button('End tutor', () => finish(s), 'link') + '</details>', true);
@@ -386,13 +407,13 @@ async function finish(s) {
         primary('Dashboard', () => go('Today')) +
         '</article>', true);
 }
-async function beginExam(adaptive = false) {
+export async function beginExam(adaptive = false) {
     if (!canReplace())
         return;
     const adaptiveWeights = adaptive ? [...edition().weights] : undefined;
     let ids;
     if (adaptiveWeights) {
-        const fresh = m.domainItems.map(pool => shuffle(pool.filter(q => !m.history[q.id]?.length)));
+        const fresh = m.domainItems.map(pool => shuffle(pool.filter(q => q.kind === 'Case' && !m.history[q.id]?.length)));
         const shares = adaptiveWeights.map(w => 150 * w / 100);
         const quotas = shares.map(Math.floor);
         const rest = 150 - quotas.reduce((a, b) => a + b, 0);
@@ -463,7 +484,7 @@ async function report() {
             return ('<details><summary>' +
                 q.stem +
                 '</summary><p>Your choice · ' +
-                e.value +
+                esc(q.labels?.[e.value] ?? e.value) +
                 ' — ' +
                 q.choices[e.value] +
                 '</p><aside>' +

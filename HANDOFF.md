@@ -1,4 +1,4 @@
-# Summit 2.9.0 · resume here
+# Summit 3.0.0 · resume here
 
 Start with the live main commit, all open PRs, latest release and workflow runs. Read AGENTS.md, PROJECT_STATE.md and the matching rows in REQUIREMENTS.md. Check git status. Keep unrelated modifications. Never rebuild the whole remote from a stale copy.
 
@@ -39,3 +39,7 @@ For 2.6 see quality/STATUS.md for cue revisions, source limits and next review t
 ## Current boundary · 2.9 supersedes earlier fallback advice
 
 Back up learner records before upgrading and upgrade every sync peer together. Older builds cannot interpret new .12 and .13 attempts. After recording these, preserve the current database and replicas for forward recovery. For rollback, use only an isolated pre-upgrade snapshot with sync disabled. Read docs/education/ACADEMIC.md for the blind solver protocol. Inspect the five similarity candidates before accepting any clearance. All 124 edition tasks and 1,500 items are pending. Keep the independent course channel closed.
+
+## 3.0 supersedes earlier counts and rollback guidance
+
+Read docs/OPEN.md first. Reconcile live work, then execute TESTING.md and docs/education/ACADEMIC.md before merging. The two similarity candidates are 29.0/29.1 and 49.5/49.6. Run `env SUMMIT_PROFILE=fresh ~/.local/bin/summit` to create or reopen a local study profile. Use another new lowercase name to start again. Close Summit and launch normally to return to the default account. Named profiles disable folder sync. Back up first. Keep sync peers on one version. Preserve new records for forward recovery. Older versions cannot interpret the new reserved journal codes. Roll back only against an isolated pre-upgrade snapshot with sync off.

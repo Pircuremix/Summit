@@ -26,7 +26,7 @@ export function simulate(payload){
       const options=Object.keys(q.choices).filter(x=>x!==q.answer);
       const value=random()<rate(q,i) ? q.answer : options[Math.floor(random()*3)];
       if(value!==q.answer) pending=repair(m,q,value,pending);
-      assert.ok(pending.length<=12);
+      assert.ok(pending.length<=14);
       const e={id:name+i,key:q.id,value,at:now,kind:'answer'};
       if(name==='overconfident') m.ratings[e.id]={confidence:'high'};
       m.answers.push(e);

@@ -14,3 +14,9 @@
 - [ ] Stage new paths, run python3 tools/handbook.py --write and stage docs/INVENTORY.md.
 - [ ] Verify the committed range with python3 tools/handbook.py --base origin/main.
 - [ ] Recheck changed references with tools/impact.py and record outstanding evidence.
+
+## Student acceptance
+
+- [ ] Link full-course simulation, synthetic profile, visual, restore, item audit and strict results.
+- [ ] Record red test, root cause, repair and final SHA for each failure.
+- [ ] Update docs/OPEN.md and attach post-release verification to this PR.

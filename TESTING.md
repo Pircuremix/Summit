@@ -5,7 +5,7 @@ Install jsonschema 4.25.1 in a development environment and run python3 tools/con
 | Requirements | Commands and checks |
 |---|---|
 | S01–10 | python3 tools/governance.py, npm ci --ignore-scripts, npm run check, npm audit --omit=dev --audit-level=high, bash check-install.sh |
-| S11–20 | node tests/engine.mjs and node journey.js. Check all 500 concept pairs, 1,200 items, both dates, overdue, high-confidence error and delayed success |
+| S11–20 | node tests/engine.mjs and node journey.js. Check all 500 concept pairs, 1,400 routine and 100 reserved items, both dates, overdue, high-confidence error and delayed success |
 | S21–30 | python3 quality.py, python3 quality.py --strict, python3 monitor.py, python3 tools/audit.py day-1. Inspect the exact missing reviews and source changes |
 | S31–50 | python3 smoke.py after installing Playwright Chromium. Review desktop-screens, ratings, navigation, keyboard, notebook, chart and backup behavior |
 | S51–60 | python3 -m unittest -v. Include age-keygen. Verify rejected collisions, offline restore, corrupt snapshots, schema refusal, redaction and retained event IDs |
@@ -38,3 +38,19 @@ Run python3 tools/handbook.py --write after staging new paths. Check the committ
 ## Cross-pool regression
 
 Run python3 -m unittest tests.test_integrity and node tests/engine.mjs. Detect altered keys, collapsed labels, contradictory cues, stale revisions, incomplete blind responses and reserved leakage. In smoke.py verify Studio returns 400 routine decisions and the leadership set accepts feedback. Verify both gates independently. Back up learner records before upgrading and upgrade every sync peer together. Older builds cannot interpret new .12 and .13 attempts. After recording these, preserve the current database and replicas for forward recovery. For rollback, use only an isolated pre-upgrade snapshot with sync disabled.
+
+## Every update · student rehearsal and repair protocol
+
+**Before editing** record the main SHA, tag, open work, platform, affected S/E/Q requirements, route, content IDs, event types, recovery plan and expected user-visible outcome. Use a fresh temporary HOME, no user data, no sync path or identity files. Only the replica test creates its own shared directory. Preserve a failing seed and the smallest redacted reproducer. Never upload personal screenshots.
+
+**Run in this order** and compare with the last known good release.
+
+1. Build with the pinned Node toolchain. Run npm ci --ignore-scripts, npm run check and the table above. Reject generated JS drift, contract failures, dependency findings and unregistered paths. Verify that editions straddle the effective day. Inspect issuer changes beyond the online marker check.
+2. Run python3 tools/item_gate.py, python3 tools/review.py, python3 tools/review.py --blind and both quality commands. Keep the keyed reports separate. Compare both lock files to the previous release. tests/test_release.py corrupts each choice in turn. A nonzero structural gate blocks delivery. Any missing academic evidence blocks course approval. A known wrong key blocks both.
+3. Run env SUMMIT_LONG_TEST=1 node tests/engine.mjs. Review all 14 profiles, 10,010 synthetic attempts, nested misses, confidence, delays, retries, quota selection and first attempts. Run node journey.js for every lesson and routine prompt. Inspect altered labels as a student. A synthetic right answer does not validate the key.
+4. Install Playwright Chromium. Run python3 smoke.py and python3 tests/student_browser.py. The latter uses actual buttons and synthetic notes in batches of ten lessons. It opens the workshop from Ctrl+K, completes 100 seven-item checkpoints with one intentional miss every tenth day, restarts between batches, uses the reserved set, resumes halfway and checks 710 responses, 100 notes, 100 distinct completions and 100 reserved decisions after reload. Answer lookup is an oracle for software behavior only. Capture the failing screen and console. Compare screens/student.json to the expected counts.
+5. Run visual, accessibility and benchmark tests. Review screenshots of the tutor, answer correction, menu, editor, notebook, reserved state and course finish on light, dark and narrow layouts. Check keyboard order and focus after navigation. Compare measured latency with prior builds. Exercise offline restart, rejected stale writes, backups, restore, signed installer, rollback, profile isolation, real replica convergence and virtual Wayland. Record unavailable environments explicitly.
+6. For any failure, stop promotion. Record the failing command, assertion, reproduction seed, synthetic event order, expected and actual result, environment, impact and responsible module. Reproduce on base and head. Add a regression that fails for the original cause. Repair the smallest relevant layer. Rerun the focused test, adjacent workflows and complete CI on the corrected SHA. Inspect the new artifacts. Do not change thresholds, suppress errors, regenerate locks or replace image baselines to make a failure disappear. Review intentional changes against their design first.
+7. After merge check the tested head against the merge tree. Verify main jobs, actual release tag, attestation, downloaded digest, smoke install, preserved synthetic data, and independent course rehearsal. Append links and residual risks to the PR. Reopen defects on regression. If a deployed release is broken, publish a corrected higher version and preserve recovery copies. Never rewrite a tag.
+
+The maintainer AI must use this protocol even for content-only revisions. GitHub runs the automated portion. The issue log, screenshot inspection, adjudication and correction loop remain the responsibility of the active maintainer.
