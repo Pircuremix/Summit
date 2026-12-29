@@ -176,6 +176,7 @@ def scope(days, bank, profile, sources, objectives):
                 objective=task, effective=ed["date"], source=sources[index][1],
                 lessons=[d["day"] for d in linked], items=ids,
                 checkpoint=linked[0]["tasks"][task][index] if linked else None,
+                rubric=linked[0].get("rubrics", {}).get(task, [None, None])[index] if linked else None,
                 status="mapped" if linked else "external",
                 revision=revision([ed, task, linked, [bank[k] for k in ids], sources,
                                    profile["labs"], profile["history"]]),
@@ -303,6 +304,16 @@ def knowledge(folder, days, bank, profile):
     if profile["slug"] != "cissp" and not path.exists():
         return
     library = json.loads((folder / "readings.json").read_text())
+    rubrics = library.get("rubrics", {})
+    if rubrics:
+        if set(rubrics) != {key for day in days for key in day["tasks"]}:
+            raise ValueError("Edition rubric inventory changed")
+        for key, pair in rubrics.items():
+            if (not isinstance(pair, list) or len(pair) != 2 or pair[0] == pair[1]
+                    or any(not isinstance(x,str) or len(x.strip()) < 55 for x in pair)):
+                raise ValueError("Invalid edition rubric " + key)
+        for day in days:
+            day["rubrics"] = {key: rubrics[key] for key in day["tasks"]}
     research = dict(library.get("research", {}))
     date.fromisoformat(library["accessed"])
     guide, practice = library["guide"], library["practice"]

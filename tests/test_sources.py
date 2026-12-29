@@ -26,3 +26,20 @@ class Evidence(unittest.TestCase):
             self.assertFalse(item_gate.sourced(q,record))
             del rows[q['answer']]
             self.assertFalse(item_gate.sourced(q,record))
+
+    def test_author_reconciliation(self):
+        from tools import academic
+        pool = {**s.BANK, **{d['final']['id']:d['final'] for d in s.DAYS}}
+        self.assertEqual(academic.reconcile(pool), 1600)
+        for key in ['1.0', '2.5', '3.10', '45.14', 'final.94']:
+            wrong = next(x for x in pool[key]['choices'] if x != pool[key]['answer'])
+            with self.assertRaisesRegex(ValueError, 'author disagreement'):
+                academic.reconcile({**pool, key: dict(pool[key], answer=wrong)})
+
+    def test_edition_evidence(self):
+        from tools import academic
+        self.assertEqual(academic.REPORT.read_text(), academic.report())
+        self.assertEqual(academic.report().count('External | Unmapped'), 2)
+        for day in s.DAYS:
+            self.assertEqual(set(day['rubrics']), set(day['tasks']))
+            self.assertTrue(all(t.get('authority') for t in day['knowledge']['terms']))

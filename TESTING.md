@@ -62,3 +62,7 @@ The development tree could import item_design.py while the installation allowlis
 ## 3.1 evidence regressions
 
 Run python3 tools/coverage.py, python3 tools/item_gate.py and python3 -m unittest discover -s tests -p test_sources.py. Check 500 unique decision targets by lesson, reserved isolation, author key comparisons and missing, malformed or mismatched option evidence. In the leadership browser journey expand Check the four choices after submitting, confirm the review limit appears and exit the session. Treat a strict academic failure separately from software results.
+
+## 3.2 academic checks
+
+Run python3 tools/academic.py and python3 tools/item_gate.py. Require 1,600 matching keys and 6,400 annotated occurrences. Test modified answers across forward, reverse, case and final items. Reject missing, duplicated and short edition rubrics in the bundled pack. Verify the Day 1 evidence text and numbered readings in the browser screenshots. Run python3 quality.py --strict separately and report every open review.

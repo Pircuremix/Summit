@@ -28,3 +28,7 @@ Back up learner records before upgrading and upgrade every sync peer together. O
 ## 3.0
 
 See [open work](docs/OPEN.md). Named profiles stay local. Tutor and workshop examples can prime later responses. Historical answers span wording changes. For a clean baseline start a new profile. Back up first. Keep sync peers on one version. Preserve new records for forward recovery. Older versions cannot interpret the new reserved journal codes. Roll back only against an isolated pre-upgrade snapshot with sync off.
+
+## 3.2 interpretation limits
+
+A comparison can include several concepts and one narrower source. Some readings are worked examples, historical guidance or vendor documentation. Source scope, jurisdiction, supersession and applicability to each option need individual adjudication. The displayed examples are original teaching aids. No independent reviewer identity or approval has been inferred.

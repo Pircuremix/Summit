@@ -108,6 +108,9 @@ def main():
     if errors:
         raise SystemExit(errors[:15])
     pool = {**s.BANK, **{d["final"]["id"]:d["final"] for d in s.DAYS}}
+    from tools import academic
+    expected = academic.answer_map()
+    academic.reconcile(pool)
     meta = catalogue.describe(pool, s.DAYS, reviews)
     screen = json.loads((quality.ROOT/"term-screen.json").read_text())
     if set(screen) != {term for d in s.DAYS for term,_ in d["terms"]}:
@@ -125,7 +128,9 @@ def main():
                                 term=term, definition=dict(d["terms"])[term], example=d["coach"]["examples"][term])
         if meta[key]["flags"]:
             raise SystemExit("Resolve wording risk " + key)
-        rows[key] = dict(revision=locks[key], lesson=education.revision(d), form=q["form"],
+        rows[key] = dict(author_answer=expected[key],
+                         check_method="paired definition" if q["form"] == "retrieval" else "author solution",
+                         revision=locks[key], lesson=education.revision(d), form=q["form"],
                          objective=d["obj"], stem=q["stem"], rule=q["why"], options=options,
                          source=d["knowledge"]["reference"], section=d["knowledge"]["section"],
                          approved=quality.reviewed(q,reviews.get(key)))

@@ -34,6 +34,11 @@ class Knowledge(unittest.TestCase):
                 education.knowledge(path, deepcopy(s.DAYS), s.course(refresh=False)[1], s.PROFILE)
 
             load(rows, registry)
+            for pair in [[], ["too short", "too short"], ["a"*80, "a"*80]]:
+                broken = deepcopy(registry)
+                broken["rubrics"]["1.1"] = pair
+                with self.assertRaises(ValueError):
+                    load(rows, broken)
             stale = deepcopy(registry)
             stale["authority"]["Integrity"]["binding"] = "bad"
             with self.assertRaises(ValueError):

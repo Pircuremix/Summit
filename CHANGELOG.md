@@ -1,3 +1,10 @@
+# Summit 3.2.0 · Evidence and teach-back
+
+- Open Check the four choices for specific examples and numbered readings. All 500 concepts now link to teaching notes. Some readings support one aspect of a comparison.
+- In each lesson open Teach it back and Compare your explanation for 122 edition-specific response guides across 61 objectives. Objective 3.7 remains external.
+- Clarified network translation on Day 45 and the distinction between database consistency and referential integrity on Day 94. Existing answers and progress identifiers are unchanged.
+- Reconciled 1,600 keys against recorded author solutions and term pairs. The course remains supplemental pending independent review. Back up first and retain the journal for forward repair.
+
 # Summit 3.1.0 · Apply every daily concept
 
 - Added one original scenario per lesson. Each of the five concepts now has its own routine decision before the reserved test. The 100 reserved cases remain separate.

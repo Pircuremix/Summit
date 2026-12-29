@@ -1,14 +1,14 @@
-# Summit 3.1.0 · platform state
+# Summit 3.2.0 · platform state
 
 The canonical remote is Pircuremix/Summit. Determine release state from GitHub Releases, tag SHA and the successful publish job. This file describes the source tree. It never grants release or course approval.
 
 | Boundary | Version | Source of truth |
 |---|---|---|
-| Linux software | 3.1.0 | VERSION |
+| Linux software | 3.2.0 | VERSION |
 | Learning engine | 2 | packages/learning-engine/engine.mts |
 | HTTP and event protocol | v1 | summit.py and packages/sync/README.md |
 | SQLite | 1 | packages/storage/migrations.py |
-| Bundled CISSP | 1.8.0 supplemental | courses/cissp/manifest.json |
+| Bundled CISSP | 1.9.0 supplemental | courses/cissp/manifest.json |
 | Item revisions | Per-ID digest | quality/lock.json and quality/reserved-lock.json |
 | Exam dates | 2024-04-15 and 2027-04-15 | profile.json |
 
@@ -18,4 +18,6 @@ The approved course channel remains closed. Run python3 quality.py and python3 q
 
 2.8 adds optional adaptive weights to local exam state. Tutor estimates use the existing event ledger. The main academic register is docs/education/ACADEMIC.md.
 
-Software 3.1 bundles supplemental course 1.8.0. The 1,500 routine items and 100 reserved items share a cross-pool audit. Release evidence belongs on the PR.
+Software 3.2 bundles supplemental course 1.9.0. The 1,500 routine items and 100 reserved items share a cross-pool audit. Release evidence belongs on the PR.
+
+3.2 includes 500 linked concepts, 122 teach-back rubrics and two explicit external edition rows. Key consistency and coherent reading links do not constitute independent clearance. See quality/STATUS.md.

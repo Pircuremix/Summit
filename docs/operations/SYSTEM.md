@@ -48,3 +48,7 @@ The installer explicitly copies item_design.py. Browser modules travel with ui/.
 ## Course 1.8.0
 
 The bundled data supplies .14 decisions and bound source notes through readings.json. No runtime search is required. Keep developer search leads out of the learner view. Back up before upgrading every replica. Preserve journals with new IDs for forward recovery. Roll back only against a disconnected pre-upgrade copy.
+
+## 1.9.0 course data
+
+The bundled readings supply optional rubric pairs ordered by edition. A legacy pack can omit this field. A present inventory must cover every mapped task and provide distinct evidence for each date. The bundled-content tests require full rubric coverage. Upgrading does not rewrite sync events. Use isolated snapshots when comparing older software.

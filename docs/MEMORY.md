@@ -49,3 +49,11 @@ Read chronologically. This record supplements the [full release history](../CHAN
 - **Evidence** Compare quality/COVERAGE.md, the item gate, author responses, tutor simulations and the browser feedback disclosure.
 - **Recovery** Back up before upgrade and update all peers. Keep new records for forward repair and isolate older snapshots offline.
 - **Remaining** Resolve absent notes, independently verify all options and edition rows and retain the external scope boundary.
+
+## 3.2.0 · Edition and answer review
+
+- **Intent** Close the remaining reading gaps and distinguish recorded solutions from independent reviews.
+- **Behavior** Add 357 links to comparison notes, 122 response rubrics, grouped readings and two precision edits.
+- **Evidence** Reconcile raw course order with retrieval keys and compare 600 case decisions with recorded answers. Inspect both education reports, the new browser views and strict results.
+- **Recovery** No answer values or journal identities changed. Back up before upgrade, isolate old snapshots and preserve active records for forward repair.
+- **Remaining** Independent review for 1,600 questions and 124 scope rows is open. Both 3.7 entries remain external.

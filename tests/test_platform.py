@@ -71,7 +71,7 @@ class Platform(TestCase):
     def test_course_manifest_and_impact(self):
         base = course_update.MANIFEST
         data = dict(
-            manifest=dict(base, version="1.8.1", status="approved"),
+            manifest=dict(base, version=base["version"].rsplit(".", 1)[0] + "." + str(course_update.version(base)[2] + 1), status="approved"),
             files={k: "" for k in base["inputs"]},
         )
         course_update.validate(data, base)
